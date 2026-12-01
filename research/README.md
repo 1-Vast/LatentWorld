@@ -12,6 +12,7 @@
 
 ## 报告与回执
 
+- 2026-12-01 [普通 RNA 群体快照能支持多远的未来预测](2026-12-01-partial-observation/REPORT.md)。四篇论文各五轮实算，另在 Cuomo、Jerber 用不同供体的单步记录检验两步预测。
 - 2026-12-01 [预测中间群体能否承接下一次干预](2026-12-01-predictive-state/REPORT.md)。八轮研究包括神经递推接口、真实两步 RNA 预测、整药留出迁移与顺序干预记录核验。
 - R6 [时间外推报告](v5/r6_iterations/future/REPORT.md)和[聚合回执](v5/r6_iterations/future/result.json)。
 - R7 [多步推演报告](v5/r7_identified_rollout/REPORT.md)、[实验协议](v5/r7_identified_rollout/PROTOCOL.md)和[聚合回执](v5/r7_identified_rollout/result.json)。
