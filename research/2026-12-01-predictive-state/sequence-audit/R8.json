@@ -1,0 +1,196 @@
+{
+  "round": "R8",
+  "source_file": "GSE306207_A375_Seq_All_Samples_TPM.xlsx",
+  "bytes": 3005866,
+  "sha256": "5ec2d9ded179e501a194376b39110e3ccf01dd6457d26c42b0c8c60f14239e01",
+  "n_genes_total": 62710,
+  "sample_columns": [
+    "S1_A375_IBET726",
+    "S1_A375_IBET726W",
+    "S1_A375_NC",
+    "S2_A375_IBET726",
+    "S2_A375_IBET726W",
+    "S2_A375_NC",
+    "S1_A375_726_Oxa",
+    "S2_A375_726_Oxa"
+  ],
+  "group_design": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "group_rank": 4,
+  "group_contrast": [
+    0.0,
+    0.0,
+    -1.0,
+    1.0
+  ],
+  "contrast_row_space_residual": 3.1401849173675503e-16,
+  "candidate_columns": [
+    "intercept",
+    "later_time_indicator",
+    "first_action",
+    "second_action",
+    "interaction"
+  ],
+  "candidate_design": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "candidate_rank": 4,
+  "second_action_equals_interaction": true,
+  "rows": [
+    {
+      "source_number": 1,
+      "target_number": 2,
+      "arm": "measured_72h_restart",
+      "n_genes": 16577,
+      "rmse": 0.5414492029273916
+    },
+    {
+      "source_number": 1,
+      "target_number": 2,
+      "arm": "other_repeat_72h",
+      "n_genes": 16577,
+      "rmse": 0.5433725797805459
+    },
+    {
+      "source_number": 1,
+      "target_number": 2,
+      "arm": "other_repeat_endpoint",
+      "n_genes": 16577,
+      "rmse": 0.2583402076890203
+    },
+    {
+      "source_number": 1,
+      "target_number": 2,
+      "arm": "measured_withdrawal_endpoint_extra",
+      "n_genes": 16577,
+      "rmse": 0.48691266304506137
+    },
+    {
+      "source_number": 2,
+      "target_number": 1,
+      "arm": "measured_72h_restart",
+      "n_genes": 16543,
+      "rmse": 0.5313676339226413
+    },
+    {
+      "source_number": 2,
+      "target_number": 1,
+      "arm": "other_repeat_72h",
+      "n_genes": 16543,
+      "rmse": 0.5328052122042714
+    },
+    {
+      "source_number": 2,
+      "target_number": 1,
+      "arm": "other_repeat_endpoint",
+      "n_genes": 16543,
+      "rmse": 0.25720700635048194
+    },
+    {
+      "source_number": 2,
+      "target_number": 1,
+      "arm": "measured_withdrawal_endpoint_extra",
+      "n_genes": 16543,
+      "rmse": 0.4859736314753874
+    }
+  ],
+  "differences": [
+    {
+      "source_number": 1,
+      "target_number": 2,
+      "n_genes": 16577,
+      "observed_delta_rms": 0.48691266304506137,
+      "other_repeat_delta_rmse": 0.36080654846475024,
+      "delta_correlation": 0.7348573306291841
+    },
+    {
+      "source_number": 2,
+      "target_number": 1,
+      "n_genes": 16543,
+      "observed_delta_rms": 0.4859736314753874,
+      "other_repeat_delta_rmse": 0.35988054963099336,
+      "delta_correlation": 0.7352900983995774
+    }
+  ],
+  "macro": {
+    "measured_72h_restart": 0.5364084184250164,
+    "other_repeat_72h": 0.5380888959924086,
+    "other_repeat_endpoint": 0.2577736070197511,
+    "measured_withdrawal_endpoint_extra": 0.4864431472602244
+  }
+}
