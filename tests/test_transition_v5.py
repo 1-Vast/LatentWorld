@@ -1,9 +1,11 @@
 """Mechanism tests, not biological-effect or causal validation."""
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 import torch
 
+from src.world import AffinePopulationTransition
 from src.world.transition import ProgramAnchoredTransition
 
 
@@ -195,3 +197,29 @@ def test_unanchored_ablation_does_not_fit_program_supervision_in_other_coordinat
     assert loss == 0 and stats["structural_targets"] == 0
     loss.backward()
     assert torch.count_nonzero(model.self_program.grad) == 0
+
+
+def test_affine_rollout_supports_contrast_after_absolute_trajectory_diverges():
+    x = np.array([[0., 0.], [1., 0.], [0., 0.]])
+    a = np.array([[0.], [0.], [1.]])
+    y = np.array([[0., 1.], [.5, 1.], [2., 1.]])
+    model = AffinePopulationTransition(x, a, y)
+    actions = [[1.], [0.], [0.]]
+    absolute = model.rollout([0., 0.], actions, null_bound=1.)
+    effect = model.rollout([0., 0.], actions, reference_initial=[0., 0.],
+                           reference_actions=np.zeros((3, 1)))
+    np.testing.assert_array_equal(absolute['supported_prefix'], [True, False, False])
+    assert np.isnan(absolute['prediction'][1:]).all()
+    assert absolute['error_radius'][1] >= 1
+    np.testing.assert_allclose(effect['prediction'], [[2., 0.], [1., 0.], [.5, 0.]], atol=1e-12)
+    assert effect['error_radius'] == [None] * 3
+    with pytest.raises(ValueError, match='provide both'):
+        model.rollout([0., 0.], actions, reference_initial=[0., 0.])
+
+
+def test_affine_rollout_does_not_use_rank_cutoff_as_support_tolerance():
+    transition = AffinePopulationTransition([[0., 0.], [1., 0.]], np.empty((2, 0)),
+                                            [[0., 0.], [1., 0.]], rtol=1e-2)
+    query = transition.rollout([1., 1e-4], np.empty((2, 0)))
+    np.testing.assert_array_equal(query['supported_prefix'], [False, False])
+    assert query['nominal_row_residual'][1] < 1e-12

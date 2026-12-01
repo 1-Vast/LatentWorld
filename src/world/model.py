@@ -48,6 +48,20 @@ class LatentWorld(nn.Module):
     def decode(self, z):
         return self.decoder(z * self.latent_std + self.latent_mean)
 
+    @torch.no_grad()
+    def population_state(self, source):
+        """Read normalized latent means for an equal-step population transition.
+
+        Use the same eval-mode encoder, calibration and feature panel for every
+        training and query population.
+        """
+        if self.encoder.training:
+            raise RuntimeError('population_state requires an eval-mode encoder')
+        valid = source['valid']
+        if valid.dtype != torch.bool or valid.ndim != 2 or not valid.any(1).all():
+            raise ValueError('nonempty source sets required')
+        return masked_mean(self.normalize(self.encode(source)), valid)
+
     def _condition(self, source, action, null_action=None, source_kind='contemporaneous_control', spatial_mode='real'):
         valid = source['valid']
         if valid.dtype != torch.bool or not valid.any(1).all():

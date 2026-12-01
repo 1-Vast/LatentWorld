@@ -26,6 +26,19 @@ def test_shape_and_cell_permutation(example):
     p=m(s,a,n=9,steps=2,noise=noise)['expression']; ids=torch.tensor([3,0,4,2,1]); ss={k:(x[:,ids] if k in ('x','observed','valid','coords','paired','paired_mask') else x) for k,x in s.items()}
     q=m(ss,a,n=9,steps=2,noise=noise)['expression']; assert p.shape==(2,9,12); torch.testing.assert_close(p,q,atol=3e-6,rtol=3e-5)
 
+def test_population_state_uses_only_valid_cells_in_fixed_coordinates(example):
+    m, source, _, _ = example
+    with pytest.raises(RuntimeError, match='eval-mode'):
+        m.world.population_state(source)
+    m.eval()
+    m.world.latent_mean.fill_(1.)
+    m.world.latent_std.fill_(2.)
+    encoded = m.world.normalize(m.world.encode(source))
+    expected = torch.stack([z[valid].mean(0) for z, valid in zip(encoded, source['valid'])])
+    actual = m.world.population_state(source)
+    assert not actual.requires_grad
+    torch.testing.assert_close(actual, expected)
+
 def test_missing_values_and_modalities(example):
     m,s,a,t=example; m.eval(); noise=torch.randn(2,6,m.world.config.latent)
     p=m(s,a,n=6,steps=2,noise=noise)['expression']; ss={**s,'x':s['x'].masked_fill(~s['observed'],float('nan')),'paired':s['paired'].masked_fill(~s['paired_mask'],float('nan'))}

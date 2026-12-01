@@ -14,11 +14,126 @@ from __future__ import annotations
 import math
 from typing import Any
 
+import numpy as np
 import torch
 from torch import nn
 
 from .blocks import masked_mean
 from .relations import spatial_weights
+
+
+class AffinePopulationTransition:
+    """Equal-step transition on fixed population-state coordinates.
+
+    Fit from aligned population summaries across intervals. Cells within a
+    summary can be sampled independently. The fitted law is shared across steps.
+    Actions are exogenous numeric inputs supplied by the caller.
+    """
+
+    def __init__(self, source, action, target, *, rtol=1e-8):
+        source = np.asarray(source, dtype=np.float64)
+        action = np.asarray(action, dtype=np.float64)
+        target = np.asarray(target, dtype=np.float64)
+        if (source.ndim != 2 or not all(source.shape) or target.shape != source.shape
+                or action.ndim != 2 or len(action) != len(source)):
+            raise ValueError("expected aligned source and target [rows, state] and action [rows, inputs]")
+        if not all(np.isfinite(values).all() for values in (source, action, target)):
+            raise ValueError("training states and actions must be finite")
+        if not 0 < rtol < 1:
+            raise ValueError("rtol must be in (0, 1)")
+
+        design = np.column_stack((source, action, np.ones(len(source))))
+        left, singular, right = np.linalg.svd(design, full_matrices=False)
+        keep = singular > rtol * singular[0]
+        if not keep.any() or not np.isfinite(singular).all():
+            raise ValueError("training design exceeded the supported numeric range")
+        self._basis = right[keep]
+        self._inverse_singular = 1 / singular[keep]
+        self._operator = (self._basis.T * self._inverse_singular) @ (left[:, keep].T @ target)
+        self.state_dim = source.shape[1]
+        self.action_dim = action.shape[1]
+        self.rank = int(keep.sum())
+        self.fit_residual = float(np.linalg.norm(design @ self._operator - target))
+        self._state_gain = np.linalg.norm(self._operator[:self.state_dim], ord=2)
+        self._support_tolerance = 64 * np.finfo(np.float64).eps * design.shape[1]
+
+    def rollout(self, initial, actions, *, reference_initial=None, reference_actions=None,
+                fitted_error=0., null_bound=None):
+        """Return supported predictions, nominal values and optional error radii.
+
+        Supply both reference arguments to predict trajectory differences under
+        a shared operator. Otherwise predict absolute states. Index 0 is the
+        first future step. Support is reported for the full state and stops
+        after the first unsupported step, allowing for roundoff in projection.
+        It refers to exact fit in the retained design, conditional on this
+        affine law. Check fit residual and model assumptions separately.
+        Unsupported rows in ``prediction`` are NaN. ``nominal`` contains the
+        full minimum-norm rollout for diagnostics.
+
+        The radii enclose deviations across operators whose changes on the
+        retained training design have Frobenius norm at most fitted_error and
+        whose coefficients in the discarded directions have Frobenius norm
+        at most null_bound. These are deterministic sensitivity bounds.
+        In a rank-deficient fit, supply null_bound to compute finite radii.
+        Without it, radii are None even for numerical row-space matches.
+        """
+        initial = np.asarray(initial, dtype=np.float64)
+        actions = np.asarray(actions, dtype=np.float64)
+        if (initial.shape != (self.state_dim,) or actions.ndim != 2
+                or actions.shape[1] != self.action_dim or not len(actions)):
+            raise ValueError("expected initial [state] and nonempty actions [steps, inputs]")
+        if (reference_initial is None) != (reference_actions is None):
+            raise ValueError("provide both reference_initial and reference_actions")
+        intercept = 1.
+        if reference_initial is not None:
+            reference_initial = np.asarray(reference_initial, dtype=np.float64)
+            reference_actions = np.asarray(reference_actions, dtype=np.float64)
+            if reference_initial.shape != initial.shape or reference_actions.shape != actions.shape:
+                raise ValueError("reference states and actions must match query shapes")
+            initial = initial - reference_initial
+            actions = actions - reference_actions
+            intercept = 0.
+        if not np.isfinite(initial).all() or not np.isfinite(actions).all():
+            raise ValueError("query states and actions must be finite")
+        if not np.isfinite(fitted_error) or fitted_error < 0:
+            raise ValueError("fitted_error must be finite and nonnegative")
+        if null_bound is not None and (not np.isfinite(null_bound) or null_bound < 0):
+            raise ValueError("null_bound must be finite and nonnegative")
+
+        # Frobenius constraints imply the corresponding spectral-norm bounds.
+        state_gain = self._state_gain + fitted_error * self._inverse_singular[-1]
+        state_gain += 0. if null_bound is None else null_bound
+        full_rank = self.rank == len(self._operator)
+        nominal, supported, distances, radii = [], [], [], []
+        prefix_supported = True
+        radius = 0. if full_rank or null_bound is not None else None
+        for action in actions:
+            row = np.r_[initial, action, intercept]
+            coordinates = row @ self._basis.T
+            unseen = 0. if full_rank else np.linalg.norm(row - coordinates @ self._basis)
+            scale = np.max(np.abs(row))
+            distance = 0.
+            if not full_rank and scale:
+                normalized = row / scale
+                remainder = normalized - (normalized @ self._basis.T) @ self._basis
+                distance = float(np.linalg.norm(remainder) / np.linalg.norm(normalized))
+            prefix_supported = prefix_supported and distance <= self._support_tolerance
+            if radius is not None:
+                radius = float(state_gain * radius
+                               + fitted_error * np.linalg.norm(coordinates * self._inverse_singular)
+                               + (0. if null_bound is None else null_bound * unseen))
+            initial = row @ self._operator
+            if not np.isfinite(initial).all() or (radius is not None and not np.isfinite(radius)):
+                raise ValueError("rollout exceeded the supported numeric range")
+            nominal.append(initial)
+            supported.append(prefix_supported)
+            distances.append(distance)
+            radii.append(radius)
+        nominal = np.stack(nominal)
+        supported = np.array(supported)
+        return {"prediction": np.where(supported[:, None], nominal, np.nan),
+                "nominal": nominal, "supported_prefix": supported,
+                "nominal_row_residual": np.array(distances), "error_radius": radii}
 
 
 class ProgramAnchoredTransition(nn.Module):
