@@ -1,0 +1,85 @@
+{
+  "kind": "static",
+  "observation_unit": "cell",
+  "species": "Homo sapiens",
+  "feature_names": [
+    "ENSG00000141510",
+    "ENSG00000146648",
+    "ENSG00000198793"
+  ],
+  "normalization_target_sum": 10000,
+  "max_cells": 256,
+  "seed": 7,
+  "inputs": {
+    "spatial": {
+      "path": "../data/spatial_observations.h5ad",
+      "dataset_id": "REPLACE_WITH_ACCESSION_AND_RELEASE",
+      "gene_id_column": "ensembl_id",
+      "layer": "counts",
+      "input_unit": "raw_counts",
+      "rna_only": true,
+      "full_measured_rna": true,
+      "all_var_genes_measured": true,
+      "sample_id_column": "sample_id",
+      "donor_id_column": "donor_id",
+      "section_id_column": "section_id",
+      "coordinates": {
+        "obsm_key": "spatial",
+        "unit": "micrometer"
+      }
+    }
+  },
+  "rows": [
+    {
+      "split": "train",
+      "group_id": "donor_0",
+      "source_id": "donor_0_section_0_patch_0",
+      "source": {
+        "input": "spatial",
+        "sample_id": "sample_0",
+        "donor_id": "donor_0",
+        "section_id": "section_0",
+        "complete_spatial_patch": true,
+        "selector": {
+          "sample_id": "sample_0",
+          "section_id": "section_0",
+          "patch_id": 0
+        }
+      }
+    },
+    {
+      "split": "val",
+      "group_id": "donor_1",
+      "source_id": "donor_1_section_1_patch_0",
+      "source": {
+        "input": "spatial",
+        "sample_id": "sample_1",
+        "donor_id": "donor_1",
+        "section_id": "section_1",
+        "complete_spatial_patch": true,
+        "selector": {
+          "sample_id": "sample_1",
+          "section_id": "section_1",
+          "patch_id": 0
+        }
+      }
+    },
+    {
+      "split": "test",
+      "group_id": "donor_2",
+      "source_id": "donor_2_section_2_patch_0",
+      "source": {
+        "input": "spatial",
+        "sample_id": "sample_2",
+        "donor_id": "donor_2",
+        "section_id": "section_2",
+        "complete_spatial_patch": true,
+        "selector": {
+          "sample_id": "sample_2",
+          "section_id": "section_2",
+          "patch_id": 0
+        }
+      }
+    }
+  ]
+}

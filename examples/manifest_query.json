@@ -1,0 +1,90 @@
+{
+  "kind": "query",
+  "observation_unit": "cell",
+  "species": "Homo sapiens",
+  "feature_names": [
+    "ENSG00000141510",
+    "ENSG00000146648",
+    "ENSG00000198793"
+  ],
+  "normalization_target_sum": 10000,
+  "max_cells": 256,
+  "seed": 7,
+  "source_kind": "contemporaneous_control",
+  "endpoint_label": "REPLACE_WITH_FIXED_EXPERIMENTAL_ENDPOINT",
+  "dose_unit": "uM",
+  "action_file": "../prepared/actions.npz",
+  "action_version": "REPLACE_WITH_EXACT_FEATURIZER_ACTION_VERSION",
+  "inputs": {
+    "rna": {
+      "path": "../data/query_source.h5ad",
+      "dataset_id": "REPLACE_WITH_ACCESSION_AND_RELEASE",
+      "gene_id_column": "ensembl_id",
+      "layer": "counts",
+      "input_unit": "raw_counts",
+      "rna_only": true,
+      "full_measured_rna": true,
+      "all_var_genes_measured": true,
+      "sample_id_column": "sample_id"
+    }
+  },
+  "rows": [
+    {
+      "condition_id": "compound_0",
+      "family_id": "REPLACE_WITH_STRUCTURE_FAMILY_0",
+      "background_id": "REPLACE_WITH_CELL_LINE",
+      "active": true,
+      "dose": {
+        "value": 100,
+        "unit": "nM"
+      },
+      "action_row": 0,
+      "source": {
+        "input": "rna",
+        "sample_id": "REPLACE_WITH_ONE_OBSERVED_CONTROL_SAMPLE",
+        "selector": {
+          "sample_id": "REPLACE_WITH_ONE_OBSERVED_CONTROL_SAMPLE"
+        }
+      },
+      "query_id": "candidate_0"
+    },
+    {
+      "condition_id": "compound_1",
+      "family_id": "REPLACE_WITH_STRUCTURE_FAMILY_1",
+      "background_id": "REPLACE_WITH_CELL_LINE",
+      "active": true,
+      "dose": {
+        "value": 100,
+        "unit": "nM"
+      },
+      "action_row": 1,
+      "source": {
+        "input": "rna",
+        "sample_id": "REPLACE_WITH_ONE_OBSERVED_CONTROL_SAMPLE",
+        "selector": {
+          "sample_id": "REPLACE_WITH_ONE_OBSERVED_CONTROL_SAMPLE"
+        }
+      },
+      "query_id": "candidate_1"
+    },
+    {
+      "condition_id": "compound_2",
+      "family_id": "REPLACE_WITH_STRUCTURE_FAMILY_2",
+      "background_id": "REPLACE_WITH_CELL_LINE",
+      "active": true,
+      "dose": {
+        "value": 100,
+        "unit": "nM"
+      },
+      "action_row": 2,
+      "source": {
+        "input": "rna",
+        "sample_id": "REPLACE_WITH_ONE_OBSERVED_CONTROL_SAMPLE",
+        "selector": {
+          "sample_id": "REPLACE_WITH_ONE_OBSERVED_CONTROL_SAMPLE"
+        }
+      },
+      "query_id": "candidate_2"
+    }
+  ]
+}

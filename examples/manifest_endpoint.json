@@ -1,0 +1,121 @@
+{
+  "kind": "endpoint",
+  "observation_unit": "cell",
+  "species": "Homo sapiens",
+  "feature_names": [
+    "ENSG00000141510",
+    "ENSG00000146648",
+    "ENSG00000198793"
+  ],
+  "normalization_target_sum": 10000,
+  "max_cells": 256,
+  "seed": 7,
+  "source_kind": "contemporaneous_control",
+  "endpoint_label": "REPLACE_WITH_FIXED_EXPERIMENTAL_ENDPOINT",
+  "protocol": "cold_condition",
+  "dose_unit": "uM",
+  "action_file": "../prepared/actions.npz",
+  "action_version": "REPLACE_WITH_EXACT_FEATURIZER_ACTION_VERSION",
+  "inputs": {
+    "rna": {
+      "path": "../data/endpoint_observations.h5ad",
+      "dataset_id": "REPLACE_WITH_ACCESSION_AND_RELEASE",
+      "gene_id_column": "ensembl_id",
+      "layer": "counts",
+      "input_unit": "raw_counts",
+      "rna_only": true,
+      "full_measured_rna": true,
+      "all_var_genes_measured": true,
+      "sample_id_column": "sample_id"
+    }
+  },
+  "rows": [
+    {
+      "split": "train",
+      "group_id": "train_physical_experiment_group",
+      "source_id": "train_control_population",
+      "target_id": "train_treated_population",
+      "condition_id": "compound_0",
+      "family_id": "REPLACE_WITH_STRUCTURE_FAMILY_0",
+      "background_id": "REPLACE_WITH_CELL_LINE",
+      "active": true,
+      "dose": {
+        "value": 100,
+        "unit": "nM"
+      },
+      "action_row": 0,
+      "source": {
+        "input": "rna",
+        "sample_id": "train_control_well",
+        "selector": {
+          "sample_id": "train_control_well"
+        }
+      },
+      "target": {
+        "input": "rna",
+        "sample_id": "train_treated_well",
+        "selector": {
+          "sample_id": "train_treated_well"
+        }
+      }
+    },
+    {
+      "split": "val",
+      "group_id": "val_physical_experiment_group",
+      "source_id": "val_control_population",
+      "target_id": "val_treated_population",
+      "condition_id": "compound_1",
+      "family_id": "REPLACE_WITH_STRUCTURE_FAMILY_1",
+      "background_id": "REPLACE_WITH_CELL_LINE",
+      "active": true,
+      "dose": {
+        "value": 100,
+        "unit": "nM"
+      },
+      "action_row": 1,
+      "source": {
+        "input": "rna",
+        "sample_id": "val_control_well",
+        "selector": {
+          "sample_id": "val_control_well"
+        }
+      },
+      "target": {
+        "input": "rna",
+        "sample_id": "val_treated_well",
+        "selector": {
+          "sample_id": "val_treated_well"
+        }
+      }
+    },
+    {
+      "split": "test",
+      "group_id": "test_physical_experiment_group",
+      "source_id": "test_control_population",
+      "target_id": "test_treated_population",
+      "condition_id": "compound_2",
+      "family_id": "REPLACE_WITH_STRUCTURE_FAMILY_2",
+      "background_id": "REPLACE_WITH_CELL_LINE",
+      "active": true,
+      "dose": {
+        "value": 100,
+        "unit": "nM"
+      },
+      "action_row": 2,
+      "source": {
+        "input": "rna",
+        "sample_id": "test_control_well",
+        "selector": {
+          "sample_id": "test_control_well"
+        }
+      },
+      "target": {
+        "input": "rna",
+        "sample_id": "test_treated_well",
+        "selector": {
+          "sample_id": "test_treated_well"
+        }
+      }
+    }
+  ]
+}

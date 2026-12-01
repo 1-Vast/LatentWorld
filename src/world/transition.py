@@ -1,0 +1,348 @@
+"""Program-anchored, control-referenced endpoint transitions.
+
+This is an independent implementation inspired by Celcomen's separation of
+within-node and between-node associations, not its Gibbs model or a causal
+identifiability theorem. The first ``groups`` latent coordinates must already be
+fixed gene-program scores. Free neural residual heads cannot overwrite them.
+
+The spatial graph is observed source geometry. A transition is one experimental
+endpoint, not a physical time step. Independent source/target populations never
+establish a correspondence between their cells.
+"""
+from __future__ import annotations
+
+import math
+from typing import Any
+
+import torch
+from torch import nn
+
+from .blocks import masked_mean
+from .relations import spatial_weights
+
+
+class ProgramAnchoredTransition(nn.Module):
+    """Factor an endpoint into untreated baseline and treatment contrasts.
+
+    Required configuration attributes are ``latent``, ``groups``, ``action_dim``,
+    ``width``, and ``neighbors``. ``spatial_effect`` defaults to False. Enabling
+    that option is an explicit request to train/use the spatial treatment branch;
+    the caller must separately audit spatial endpoint evidence and checkpoint
+    calibration. Static associations alone do not calibrate this branch.
+
+    For program state ``m`` and action ``a``, the intrinsic response is
+    ``e = m * tanh(g(a, context)) + b(a, context)`` followed by ``e + e @ H_self``.
+    A separate action gate sends program responses through the fixed graph and
+    ``H_neighbor``. Both are differenced against the *same protocol's* control
+    action before aggregation. H_self is symmetric with zero diagonal;
+    H_neighbor is symmetric. These are association operators, not causal edges.
+
+    Input shapes: z [B,N,D], valid [B,N], action/null_action [B,A,action_dim],
+    context [B,width]. Output node tensors are [B,N,D], population mean [B,D],
+    and weights [B,N,N]. Invalid nodes may contain NaN and are excluded before
+    every network and graph operation. Valid-node values must be finite.
+    """
+
+    def __init__(self, c: Any):
+        super().__init__()
+        self.latent = int(c.latent)
+        self.groups = int(c.groups)
+        self.action_dim = int(c.action_dim)
+        self.width = int(c.width)
+        self.neighbors = int(c.neighbors)
+        if not 0 < self.groups <= self.latent:
+            raise ValueError("program groups must satisfy 0 < groups <= latent")
+        if min(self.action_dim, self.width, self.neighbors) < 1:
+            raise ValueError("positive action_dim, width and neighbors required")
+        self.residual_dim = self.latent - self.groups
+
+        scale = 0.03 / math.sqrt(self.groups)
+        self.self_program = nn.Parameter(torch.randn(self.groups, self.groups) * scale)
+        self.neighbor_program = nn.Parameter(torch.randn(self.groups, self.groups) * scale)
+        self.program_bias = nn.Parameter(torch.zeros(self.groups))
+        self.register_buffer("off_diagonal", 1.0 - torch.eye(self.groups))
+        self.register_buffer(
+            "spatial_effect_enabled", torch.tensor(bool(getattr(c, "spatial_effect", False)))
+        )
+        self.register_buffer(
+            "anchored_coordinates", torch.tensor(bool(getattr(c, "anchor_programs", True)))
+        )
+
+        # Deterministic gates: dropout would break exact null-action cancellation
+        # when response and reference are evaluated in the same training step.
+        gate_dim = self.action_dim + self.width
+        self.self_action = nn.Sequential(
+            nn.Linear(gate_dim, self.width), nn.SiLU(),
+            nn.Linear(self.width, 2 * self.groups),
+        )
+        self.neighbor_action = nn.Sequential(
+            nn.Linear(gate_dim, self.width), nn.SiLU(),
+            nn.Linear(self.width, 2 * self.groups),
+        )
+
+        if self.residual_dim:
+            self.self_residual = nn.Sequential(
+                nn.Linear(self.latent + gate_dim, self.width), nn.SiLU(),
+                nn.Linear(self.width, self.width), nn.SiLU(),
+                nn.Linear(self.width, self.residual_dim),
+            )
+            # Spatial residuals derive from the explicit program-message field.
+            self.neighbor_residual = nn.Linear(
+                self.groups, self.residual_dim, bias=False
+            )
+            self.drift_residual = nn.Sequential(
+                nn.Linear(self.latent + self.width, self.width), nn.SiLU(),
+                nn.Linear(self.width, self.residual_dim),
+            )
+            nn.init.zeros_(self.drift_residual[-1].weight)
+            nn.init.zeros_(self.drift_residual[-1].bias)
+        else:
+            self.self_residual = None
+            self.neighbor_residual = None
+            self.drift_residual = None
+
+        # Untreated endpoint drift is a separate mechanism. Initial identity is
+        # merely initialization; pretreatment experiments must fit real controls.
+        self.drift_program = nn.Parameter(torch.zeros(self.groups, self.groups))
+        self.drift_context = nn.Linear(self.width, self.groups)
+        nn.init.zeros_(self.drift_context.weight)
+        nn.init.zeros_(self.drift_context.bias)
+        self._set_neighbor_effect_grad(bool(self.spatial_effect_enabled.item()))
+
+    def _set_neighbor_effect_grad(self, enabled: bool) -> None:
+        self.neighbor_action.requires_grad_(enabled)
+        if self.neighbor_residual is not None:
+            self.neighbor_residual.requires_grad_(enabled)
+        # neighbor_program remains trainable for the *static* association loss.
+
+    def set_spatial_effect(self, enabled: bool) -> None:
+        """Switch the branch for explicitly audited spatial calibration.
+
+        This method records only execution intent. It does not certify data
+        support or calibration; those belong in the training checkpoint receipt.
+        """
+        if type(enabled) is not bool:
+            raise ValueError("enabled must be bool")
+        self.spatial_effect_enabled.fill_(enabled)
+        self._set_neighbor_effect_grad(enabled)
+
+    def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs):
+        super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
+        self._set_neighbor_effect_grad(bool(self.spatial_effect_enabled.item()))
+
+    def program_operators(self) -> tuple[torch.Tensor, torch.Tensor]:
+        """Effective, inspectable program operators; no directed-causal claim."""
+        hs = 0.5 * (self.self_program + self.self_program.T) * self.off_diagonal
+        hn = 0.5 * (self.neighbor_program + self.neighbor_program.T)
+        return hs, hn
+
+    @property
+    def coordinate_kind(self) -> str:
+        """Interpretation label for checkpoints, reports, and matched ablations."""
+        return "fixed_program" if bool(self.anchored_coordinates.item()) else "unanchored"
+
+    def _validate_state(self, z, valid):
+        if z.ndim != 3 or z.shape[-1] != self.latent or not z.is_floating_point():
+            raise ValueError("z must be floating [B,N,latent]")
+        if valid.dtype != torch.bool or valid.shape != z.shape[:2]:
+            raise ValueError("valid must be bool [B,N]")
+        if z.shape[0] < 1 or z.shape[1] < 1 or not valid.any(1).all():
+            raise ValueError("every source population must contain a valid node")
+        if valid.device != z.device or not torch.isfinite(z[valid]).all():
+            raise ValueError("finite valid-node states on one device required")
+        return z.masked_fill(~valid[..., None], 0)
+
+    def _action_summary(self, action, b, reference):
+        if (
+            action.ndim != 3 or action.shape[0] != b or action.shape[1] < 1
+            or action.shape[-1] != self.action_dim
+        ):
+            raise ValueError("actions must be [B,A,action_dim] with A >= 1")
+        if action.device != reference.device or not torch.isfinite(action).all():
+            raise ValueError("finite action tokens on the state device required")
+        # The upstream action encoder removes absent views; all received tokens
+        # are semantic tokens, not unmasked padding.
+        return action.to(reference.dtype).mean(1)
+
+    def _context(self, context, b, reference):
+        if context is None:
+            return reference.new_zeros(b, self.width)
+        if context.shape != (b, self.width) or context.device != reference.device:
+            raise ValueError("context must be [B,width] on the state device")
+        if not torch.isfinite(context).all():
+            raise ValueError("context must be finite")
+        return context.to(reference.dtype)
+
+    def _weights(self, coords, valid, coord_valid, spatial_mode, dtype):
+        if spatial_mode not in ("real", "shuffle", "off"):
+            raise ValueError("spatial_mode must be real, shuffle or off")
+        if spatial_mode == "off":
+            return torch.zeros(
+                *valid.shape, valid.shape[1], device=valid.device, dtype=dtype
+            )
+        if spatial_mode == "shuffle" and coords is not None:
+            cv = valid if coord_valid is None else coord_valid
+            if cv.dtype != torch.bool or cv.shape != valid.shape or (cv & ~valid).any():
+                raise ValueError("invalid coord_valid")
+            coords = coords.clone()
+            for i in range(len(valid)):
+                ids = torch.where(cv[i])[0]
+                order = torch.randperm(len(ids), device=coords.device)
+                coords[i, ids] = coords[i, ids[order]]
+        return spatial_weights(
+            coords, valid, self.neighbors, coord_valid
+        ).to(dtype=dtype)
+
+    def _program_contrast(self, module, m, ac, reference_ac):
+        gate, offset = module(ac).chunk(2, -1)
+        gate0, offset0 = module(reference_ac).chunk(2, -1)
+        return m * (gate.tanh() - gate0.tanh())[:, None] + (offset - offset0)[:, None]
+
+    def _append_residual(self, programs, residual=None):
+        if self.residual_dim == 0:
+            return programs
+        if residual is None:
+            residual = programs.new_zeros(*programs.shape[:-1], self.residual_dim)
+        return torch.cat((programs, residual), dim=-1)
+
+    def forward(
+        self, z, valid, action, null_action, coords=None, coord_valid=None,
+        context=None, source_kind="contemporaneous_control", spatial_mode="real",
+    ):
+        """Return an endpoint field and its exact additive decomposition.
+
+        ``contemporaneous_control`` uses the measured control endpoint as its
+        baseline. ``pretreatment`` permits learned untreated drift. Neither mode
+        means that source nodes have matched target cells.
+        """
+        clean = self._validate_state(z, valid)
+        b, n, _ = clean.shape
+        if source_kind not in ("contemporaneous_control", "pretreatment"):
+            raise ValueError("unknown source_kind")
+        a = self._action_summary(action, b, clean)
+        a0 = self._action_summary(null_action, b, clean)
+        ctx = self._context(context, b, clean)
+        ac = torch.cat((a, ctx), -1)
+        reference_ac = torch.cat((a0, ctx), -1)
+        m = clean[..., :self.groups]
+        hs, hn = self.program_operators()
+        weights = self._weights(coords, valid, coord_valid, spatial_mode, clean.dtype)
+
+        baseline = clean
+        if source_kind == "pretreatment":
+            drift_m = m @ self.drift_program + self.drift_context(ctx)[:, None]
+            drift_r = None
+            if self.drift_residual is not None:
+                drift_r = self.drift_residual(
+                    torch.cat((clean, ctx[:, None].expand(-1, n, -1)), -1)
+                )
+            baseline = baseline + self._append_residual(drift_m, drift_r)
+        baseline = baseline.masked_fill(~valid[..., None], 0)
+
+        direct = self._program_contrast(self.self_action, m, ac, reference_ac)
+        self_program_effect = direct + direct @ hs
+        self_r = None
+        if self.self_residual is not None:
+            joined = torch.cat((clean, ac[:, None].expand(-1, n, -1)), -1)
+            joined0 = torch.cat((clean, reference_ac[:, None].expand(-1, n, -1)), -1)
+            self_r = self.self_residual(joined) - self.self_residual(joined0)
+        delta_self = self._append_residual(self_program_effect, self_r)
+        delta_self = delta_self.masked_fill(~valid[..., None], 0)
+
+        delta_neighbor = torch.zeros_like(clean)
+        if bool(self.spatial_effect_enabled.item()) and bool(weights.any().item()):
+            sender = self._program_contrast(self.neighbor_action, m, ac, reference_ac)
+            sender = sender.masked_fill(~valid[..., None], 0)
+            neighbor_m = (weights @ sender) @ hn
+            neighbor_r = None
+            if self.neighbor_residual is not None:
+                neighbor_r = self.neighbor_residual(neighbor_m)
+            delta_neighbor = self._append_residual(neighbor_m, neighbor_r)
+            has_neighbors = weights.sum(-1) > 0
+            delta_neighbor = delta_neighbor.masked_fill(~has_neighbors[..., None], 0)
+
+        node_mean = (baseline + delta_self + delta_neighbor).masked_fill(~valid[..., None], 0)
+        return {
+            "baseline": baseline,
+            "delta_self": delta_self,
+            "delta_neighbor": delta_neighbor,
+            "node_mean": node_mean,
+            "mean": masked_mean(node_mean, valid),
+            "weights": weights,
+        }
+
+    def predict_programs(
+        self, values, visible, valid, coords=None, coord_valid=None, spatial_mode="real",
+    ):
+        """Static association prediction with hidden values removed everywhere.
+
+        ``visible`` is [B,N,K], not just a node mask. Sender programs with missing
+        or hidden values contribute neither values nor support. The graph is
+        constructed from the complete observed source geometry before masking;
+        it is never rewired using expression. Returns predictions and weights.
+        """
+        if values.ndim != 3 or values.shape[-1] != self.groups:
+            raise ValueError("program values must be [B,N,groups]")
+        if visible.shape != values.shape or visible.dtype != torch.bool:
+            raise ValueError("visible must be bool and match program values")
+        if valid.shape != values.shape[:2] or valid.dtype != torch.bool:
+            raise ValueError("valid must be bool [B,N]")
+        if (visible & ~valid[..., None]).any():
+            raise ValueError("padded nodes cannot have visible programs")
+        if not torch.isfinite(values[visible]).all():
+            raise ValueError("visible program values must be finite")
+        w = self._weights(coords, valid, coord_valid, spatial_mode, values.dtype)
+        masked = values.masked_fill(~visible, 0)
+        support = w @ visible.to(values.dtype)
+        neigh = (w @ masked) / support.clamp_min(1e-8)
+        neigh = neigh.masked_fill(support <= 0, 0)
+        hs, hn = self.program_operators()
+        prediction = masked @ hs + neigh @ hn + self.program_bias
+        return prediction.masked_fill(~valid[..., None], 0), w
+
+    def structural_loss(
+        self, program_values, program_mask, valid, coords=None, coord_valid=None,
+        *, hide=None, mask_rate=0.35, spatial_mode="real",
+    ):
+        """Masked-program association loss; does not fit a future transition.
+
+        Pass values in the same fixed program coordinates used by the state.
+        Labels are used only after masking and only in the loss. Supplying
+        ``hide`` is useful for deterministic evaluation and leakage checks.
+        Returns (loss, scalar diagnostics).
+        """
+        if not bool(self.anchored_coordinates.item()):
+            # In this capacity-matched ablation the first K latent axes are
+            # learned. Fitting the shared operators to *fixed* program values
+            # would assign two incompatible coordinate systems to one matrix.
+            zero = (self.self_program.sum() + self.neighbor_program.sum()) * 0.0
+            return zero, {"structural": zero, "structural_targets": zero.detach()}
+        if program_values.ndim != 3 or program_values.shape[-1] != self.groups:
+            raise ValueError("program_values must be [B,N,groups]")
+        if program_mask.shape != program_values.shape or program_mask.dtype != torch.bool:
+            raise ValueError("program_mask must be bool and match program_values")
+        if valid.shape != program_values.shape[:2] or valid.dtype != torch.bool:
+            raise ValueError("valid must be bool [B,N]")
+        observed = program_mask & valid[..., None]
+        if not torch.isfinite(program_values[observed]).all():
+            raise ValueError("measured program targets must be finite")
+        if hide is None:
+            if not 0 < mask_rate < 1:
+                raise ValueError("mask_rate must be in (0, 1)")
+            hide = torch.rand_like(program_values) < mask_rate
+        elif hide.shape != program_values.shape or hide.dtype != torch.bool:
+            raise ValueError("hide must be bool and match program_values")
+        selected = hide & observed
+        visible = observed & ~selected
+        pred, _ = self.predict_programs(
+            program_values, visible, valid, coords, coord_valid, spatial_mode
+        )
+        if selected.any():
+            loss = (pred[selected] - program_values[selected].detach()).square().mean()
+        else:
+            # Preserve a valid zero-gradient path even for entirely absent panels.
+            loss = pred.sum() * 0.0
+        return loss, {
+            "structural": loss,
+            "structural_targets": selected.sum().to(program_values.dtype),
+        }
