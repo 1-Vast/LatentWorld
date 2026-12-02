@@ -130,6 +130,21 @@ class CompactPopulationPredictor(nn.Module):
             raise ValueError("requested phase exceeds the fitted reference")
         return self._roll(x, hours, start_stage)
 
+    def predict_with_clock(self, initial, elapsed_hours, *, clock, condition_id, start_stage=None,
+                           feature_names=None):
+        """Run measured schedule candidates on the same fitted transition and decoder."""
+        names = self.features if feature_names is None else tuple(feature_names)
+        if names != self.features or len(clock.times) != self.stages:
+            raise ValueError("clock and input must match the model's fitted feature and stage axes")
+        x = torch.as_tensor(initial, dtype=self.center.dtype, device=self.center.device)
+        return clock.rollout(x, elapsed_hours, feature_names=names, condition_id=condition_id,
+                             encode=self.encode, step=self.step, decode=self.decode,
+                             start_stage=start_stage)
+
+    def continue_with_clock(self, previous, elapsed_hours, *, clock):
+        """Continue on the same fitted clock using the previous candidate states."""
+        return clock.continue_rollout(previous, elapsed_hours, step=self.step, decode=self.decode)
+
     @classmethod
     def fit(
         cls,

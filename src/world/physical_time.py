@@ -1,5 +1,5 @@
-"""A physical-time transition for population RNA in a measured culture protocol."""
-from dataclasses import dataclass
+"""Physical-time transitions and origin evidence for measured culture protocols."""
+from dataclasses import dataclass, field
 
 import numpy as np
 import torch
@@ -12,6 +12,156 @@ class TimedPopulation:
     coordinates: np.ndarray
     residual: np.ndarray
     condition_id: str
+
+
+@dataclass(frozen=True)
+class ScheduledRollout:
+    """One elapsed-time path per candidate origin, retained before averaging."""
+
+    start_stages: np.ndarray
+    target_stages: np.ndarray
+    probability: np.ndarray
+    expression: torch.Tensor
+    origin_states: tuple
+    states: tuple
+    _clock: "StageClock" = field(repr=False)
+    _log_mass: np.ndarray = field(repr=False)
+    _duration_template: torch.Tensor = field(repr=False)
+
+    def mean(self):
+        mass = torch.as_tensor(self.probability, dtype=self.expression.dtype, device=self.expression.device)
+        return (self.expression * mass[:, :, None, None]).sum(dim=1)
+
+
+class StageClock:
+    """Fit RNA evidence for origins on one measured, ordered population schedule."""
+
+    def __init__(self, times, reference, scale, temperature, features, condition_id, anchor_counts, unanchored_count):
+        self.times = times
+        self.reference = reference
+        self.scale = scale
+        self.temperature = temperature
+        self.features = tuple(features)
+        self.condition_id = condition_id
+        self.anchor_counts = anchor_counts
+        self.unanchored_count = unanchored_count
+
+    @classmethod
+    def fit(cls, histories, observation_hours, *, feature_names, condition_id):
+        x = np.asarray(histories, dtype=float)
+        times = np.asarray(observation_hours, dtype=float)
+        if x.ndim != 3 or not all(x.shape):
+            raise ValueError("finite population histories [history, time, named RNA feature] required")
+        if (times.shape != (x.shape[1],) or len(times) < 2
+                or not np.isfinite(times).all() or np.any(np.diff(times) <= 0)):
+            raise ValueError("observation hours must increase strictly on a shared measured schedule")
+        return cls.fit_snapshots(x.reshape(-1, x.shape[-1]), np.tile(times, len(x)),
+                                 feature_names=feature_names, condition_id=condition_id)
+
+    @classmethod
+    def fit_snapshots(cls, snapshots, observation_hours, *, feature_names, condition_id):
+        """Fit from independent snapshots using dated rows only; NaN marks an undated row."""
+        x = np.asarray(snapshots, dtype=float)
+        labels = np.asarray(observation_hours, dtype=float)
+        features = tuple(feature_names)
+        if (x.ndim != 2 or not all(x.shape) or len(features) != x.shape[1]
+                or len(set(features)) != len(features)
+                or not all(isinstance(name, str) and name.strip() for name in features)):
+            raise ValueError("population snapshots [row, named RNA feature] required")
+        if labels.shape != (len(x),) or np.isinf(labels).any():
+            raise ValueError("one finite observation hour or NaN is required per snapshot")
+        if not isinstance(condition_id, str) or not condition_id.strip():
+            raise ValueError("a named culture condition is required")
+        dated = np.isfinite(labels)
+        times, stages, counts = np.unique(labels[dated], return_inverse=True, return_counts=True)
+        if len(times) < 2:
+            raise ValueError("at least two distinct dated hours are required to anchor a measured schedule")
+        anchored = x[dated]
+        if not np.isfinite(anchored).all():
+            raise ValueError("dated population snapshots require finite RNA")
+        reference = np.stack([anchored[stages == stage].mean(axis=0) for stage in range(len(times))])
+        scale = np.maximum(.05, anchored.std(axis=0))
+        errors = np.mean(((anchored - reference[stages]) / scale)**2, axis=-1)
+        diameter = np.mean(((reference[-1] - reference[0]) / scale)**2)
+        temperature = max(.01, .025 * diameter, .25 * np.median(errors))
+        return cls(times, reference, scale, temperature, features, condition_id, counts, int((~dated).sum()))
+
+    def _paths(self, elapsed_hours, candidates):
+        durations = np.asarray(elapsed_hours, dtype=float)
+        if (durations.ndim != 1 or not len(durations)
+                or not np.isfinite(durations).all() or (durations < 0).any()):
+            raise ValueError("finite nonnegative elapsed hours [steps] required")
+        requested = np.cumsum(durations)
+        paths, keep = [], []
+        for index, start in enumerate(candidates):
+            offsets = self.times[start:] - self.times[start]
+            matches = np.isclose(offsets[:, None], requested[None, :], rtol=1e-10, atol=1e-8)
+            if np.all(matches.sum(axis=0) == 1):
+                paths.append([start, *(start + matches.argmax(axis=0))])
+                keep.append(index)
+        if not paths:
+            raise ValueError("no measured schedule path matches the requested elapsed hours")
+        return np.asarray(paths), np.asarray(keep)
+
+    @torch.no_grad()
+    def rollout(self, initial, elapsed_hours, *, feature_names, condition_id, encode, step, decode,
+                start_stage=None, use_rna=True):
+        """Use observed calendar edges for each origin and carry its own predicted state."""
+        if tuple(feature_names) != self.features or condition_id != self.condition_id:
+            raise ValueError("culture condition or RNA feature order differs from the fitted clock")
+        x = torch.as_tensor(initial)
+        if x.ndim == 1:
+            x = x[None]
+        if (x.ndim != 2 or not len(x) or x.shape[1] != len(self.features)
+                or not x.is_floating_point() or not torch.isfinite(x).all()):
+            raise ValueError("finite starting population RNA [population, feature] required")
+        if start_stage is None:
+            candidates = range(len(self.times))
+        elif type(start_stage) is int and 0 <= start_stage < len(self.times):
+            candidates = (start_stage,)
+        else:
+            raise ValueError("start_stage must be a stage on the measured schedule")
+        paths, _ = self._paths(elapsed_hours, candidates)
+        origins = paths[:, 0]
+        log_mass = np.zeros((len(x), len(origins)))
+        if use_rna and len(origins) > 1:
+            evidence_rna = x.to(device="cpu", dtype=torch.float64).numpy()
+            delta = (evidence_rna[:, None] - self.reference[origins]) / self.scale
+            log_mass = -np.mean(delta**2, axis=-1) / (2 * self.temperature)
+        origin_states = tuple(encode(x, int(start)) for start in origins)
+        return self._advance(paths, origins, origin_states, origin_states, log_mass,
+                             x.new_empty((len(x),)), step, decode)
+
+    @torch.no_grad()
+    def continue_rollout(self, previous, elapsed_hours, *, step, decode):
+        """Condition on the longer measured schedule and advance the retained states."""
+        if not isinstance(previous, ScheduledRollout) or previous._clock is not self:
+            raise ValueError("continuation requires the original fitted clock")
+        paths, keep = self._paths(elapsed_hours, previous.target_stages[:, -1])
+        return self._advance(paths, previous.start_stages[keep],
+                             tuple(previous.origin_states[k] for k in keep),
+                             tuple(previous.states[k][-1] for k in keep),
+                             previous._log_mass[:, keep], previous._duration_template, step, decode)
+
+    def _advance(self, paths, origins, origin_states, start_states, log_mass, duration_template, step, decode):
+        probability = np.exp(log_mass - log_mass.max(axis=1, keepdims=True))
+        probability /= probability.sum(axis=1, keepdims=True)
+        forecasts, candidate_states = [], []
+        for (start, *targets), state in zip(paths.tolist(), start_states, strict=True):
+            previous = start
+            outcomes, states = [], []
+            for target in targets:
+                for stage in range(previous, target):
+                    hours = torch.full_like(duration_template, float(self.times[stage + 1] - self.times[stage]))
+                    state = step(state, hours)
+                outcomes.append(decode(state, target))
+                states.append(state)
+                previous = target
+            forecasts.append(torch.stack(outcomes, dim=1))
+            candidate_states.append(tuple(states))
+        return ScheduledRollout(origins, paths[:, 1:], probability,
+                                torch.stack(forecasts, dim=1), origin_states, tuple(candidate_states),
+                                self, log_mass, duration_template)
 
 
 class PhysicalTimeTransition:

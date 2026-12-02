@@ -1,0 +1,308 @@
+{
+  "panels": {
+    "historical": {
+      "selected_round": 19,
+      "config": {
+        "rank": 12,
+        "terminal": 1.0,
+        "contrast": 1.0,
+        "centered": 0.0,
+        "paired_reference": false,
+        "source_directions": 0.35,
+        "phase_slope": true,
+        "arm_rank": 0,
+        "mid_contrast": 1.0,
+        "memory": 0,
+        "nonlinear": false,
+        "counts": false,
+        "tail_directions": 0.0,
+        "robust": true,
+        "consistency": 0.0,
+        "geometry": 0.0,
+        "penalty": 0.0005,
+        "equal_stages": true,
+        "interaction": true
+      },
+      "seed": 1729,
+      "scores": {
+        "rollout": {
+          "rmse": 0.6956654443189454,
+          "centered": 0.6735254668682502,
+          "objective": 0.6845954555935978,
+          "centered_skill": -0.06681517273834436
+        },
+        "direct": {
+          "rmse": 0.6751050596695312,
+          "centered": 0.6637923730451446,
+          "objective": 0.6694487163573379,
+          "centered_skill": -0.03620493598975538
+        },
+        "main_open": {
+          "rmse": 0.699008825149984,
+          "centered": 0.6795749412450928,
+          "objective": 0.6892918831975383,
+          "centered_skill": -0.08606508734001195
+        }
+      },
+      "comparison": {
+        "clones": 8,
+        "rollout_minus_direct_rmse": 0.020560384649414273,
+        "rollout_better_clones": 3,
+        "direct_better_clones": 5
+      },
+      "sha256": {
+        "historical-rollout.pt": "c8af8d04711f1b4a033ce943a6f60f544e5add73845bf4c3b44fa528cce1ca60",
+        "historical-direct.pt": "e1733f2d141551078280a8c92f92251770598a3e3666629aae4ac67a8091d3c4",
+        "historical.npz": "3aaf1da17c67902426b5481a3bc6f1aa34aba089054713cafd6cda0cc48c11b9"
+      }
+    },
+    "oof0": {
+      "selected_round": 19,
+      "config": {
+        "rank": 20,
+        "terminal": 1.0,
+        "contrast": 1.0,
+        "centered": 0.0,
+        "paired_reference": false,
+        "source_directions": 0.0,
+        "phase_slope": false,
+        "arm_rank": 0,
+        "mid_contrast": 1.0,
+        "memory": 0,
+        "nonlinear": true,
+        "counts": false,
+        "tail_directions": 0.0,
+        "robust": false,
+        "consistency": 0.0,
+        "geometry": 0.25,
+        "penalty": 0.01,
+        "equal_stages": true,
+        "interaction": true
+      },
+      "seed": 1729,
+      "scores": {
+        "rollout": {
+          "rmse": 0.7272361252501636,
+          "centered": 0.7111375048608141,
+          "objective": 0.7191868150554888,
+          "centered_skill": -0.06545716878836627
+        },
+        "direct": {
+          "rmse": 0.7244636846556126,
+          "centered": 0.7177515594682459,
+          "objective": 0.7211076220619292,
+          "centered_skill": -0.08536826254363494
+        },
+        "main_open": {
+          "rmse": 0.7466333704301351,
+          "centered": 0.7426189974518457,
+          "objective": 0.7446261839409904,
+          "centered_skill": -0.16187909734644035
+        }
+      },
+      "comparison": {
+        "clones": 12,
+        "rollout_minus_direct_rmse": 0.002772440594550951,
+        "rollout_better_clones": 7,
+        "direct_better_clones": 5
+      },
+      "sha256": {
+        "oof0-rollout.pt": "ecd66a9051ec2b8304264198ffc96c08750c233785e06f879b87ed9e0f140af8",
+        "oof0-direct.pt": "f9dfcb8b2f2e4462e7d48424a8e04dbf02da6e47e3883d88234c1579d306bc61",
+        "oof0.npz": "e5060db0718e587f5ee3b43e7af4724bcfc94935ad85cae92828c76e8c538b27"
+      }
+    },
+    "oof1": {
+      "selected_round": 17,
+      "config": {
+        "rank": 20,
+        "terminal": 1.0,
+        "contrast": 1.0,
+        "centered": 0.0,
+        "paired_reference": false,
+        "source_directions": 0.35,
+        "phase_slope": true,
+        "arm_rank": 0,
+        "mid_contrast": 0.0,
+        "memory": 4,
+        "nonlinear": false,
+        "counts": true,
+        "tail_directions": 0.0,
+        "robust": false,
+        "consistency": 0.0,
+        "geometry": 0.25,
+        "penalty": 0.0005,
+        "equal_stages": false,
+        "interaction": true
+      },
+      "seed": 1729,
+      "scores": {
+        "rollout": {
+          "rmse": 0.7671318712811999,
+          "centered": 0.7509410724131714,
+          "objective": 0.7590364718471856,
+          "centered_skill": -0.13225589307649432
+        },
+        "direct": {
+          "rmse": 0.7609508937567135,
+          "centered": 0.734465410084775,
+          "objective": 0.7477081519207442,
+          "centered_skill": -0.08311748643120209
+        },
+        "main_open": {
+          "rmse": 0.7407848298285843,
+          "centered": 0.7285952323459316,
+          "objective": 0.7346900310872579,
+          "centered_skill": -0.06587315142226724
+        }
+      },
+      "comparison": {
+        "clones": 11,
+        "rollout_minus_direct_rmse": 0.006180977524486158,
+        "rollout_better_clones": 4,
+        "direct_better_clones": 7
+      },
+      "sha256": {
+        "oof1-rollout.pt": "dbf58482264faae9f5d7e68a44e2f24acddbe41a5ca69ef269a279746565957b",
+        "oof1-direct.pt": "b530320a647e9bf2384da1cfbe287b19f13ccca7edca5e4910d1827b882cb7d5",
+        "oof1.npz": "fcecb1890481a9e6abb50ba238d50f4bfb19899d6da6d9119eb4c87f3467f28c"
+      }
+    },
+    "oof2": {
+      "selected_round": 19,
+      "config": {
+        "rank": 20,
+        "terminal": 1.0,
+        "contrast": 1.0,
+        "centered": 0.0,
+        "paired_reference": false,
+        "source_directions": 0.0,
+        "phase_slope": true,
+        "arm_rank": 2,
+        "mid_contrast": 1.0,
+        "memory": 4,
+        "nonlinear": false,
+        "counts": false,
+        "tail_directions": 0.35,
+        "robust": false,
+        "consistency": 0.0,
+        "geometry": 0.0,
+        "penalty": 0.0005,
+        "equal_stages": true,
+        "interaction": true
+      },
+      "seed": 1729,
+      "scores": {
+        "rollout": {
+          "rmse": 0.7031000621004713,
+          "centered": 0.6988510823204301,
+          "objective": 0.7009755722104507,
+          "centered_skill": -0.02613094705273933
+        },
+        "direct": {
+          "rmse": 0.7022440907739141,
+          "centered": 0.6961587810056468,
+          "objective": 0.6992014358897805,
+          "centered_skill": -0.018239903451627404
+        },
+        "main_open": {
+          "rmse": 0.7022278192413455,
+          "centered": 0.6850637701601315,
+          "objective": 0.6936457947007385,
+          "centered_skill": 0.013957799770736856
+        }
+      },
+      "comparison": {
+        "clones": 11,
+        "rollout_minus_direct_rmse": 0.0008559713265571205,
+        "rollout_better_clones": 7,
+        "direct_better_clones": 4
+      },
+      "sha256": {
+        "oof2-rollout.pt": "3c905eb962259121a02954e49b24dcf7f108603b74c32b3105385d786bd81af7",
+        "oof2-direct.pt": "41159f891a359e07e9b69bbf3348945a8b9cb7a0b92f290e4441e3af1f55a0c6",
+        "oof2.npz": "029e0c38e826f0b530e3fc12b82918ba19ad1d4fc59d28f80ebea0c224ebe54d"
+      }
+    },
+    "oof3": {
+      "selected_round": 18,
+      "config": {
+        "rank": 6,
+        "terminal": 1.0,
+        "contrast": 1.0,
+        "centered": 0.0,
+        "paired_reference": true,
+        "source_directions": 0.35,
+        "phase_slope": false,
+        "arm_rank": 2,
+        "mid_contrast": 1.0,
+        "memory": 0,
+        "nonlinear": false,
+        "counts": true,
+        "tail_directions": 0.35,
+        "robust": true,
+        "consistency": 0.0,
+        "geometry": 0.25,
+        "penalty": 0.01,
+        "equal_stages": false,
+        "interaction": true
+      },
+      "seed": 1729,
+      "scores": {
+        "rollout": {
+          "rmse": 0.6879579600236447,
+          "centered": 0.651807864293918,
+          "objective": 0.6698829121587814,
+          "centered_skill": -0.009964661337764635
+        },
+        "direct": {
+          "rmse": 0.6867700243109052,
+          "centered": 0.650226460117881,
+          "objective": 0.668498242214393,
+          "centered_skill": -0.0050698912141422525
+        },
+        "main_open": {
+          "rmse": 0.6824965561612955,
+          "centered": 0.6543982555195931,
+          "objective": 0.6684474058404443,
+          "centered_skill": -0.018008142711340547
+        }
+      },
+      "comparison": {
+        "clones": 10,
+        "rollout_minus_direct_rmse": 0.0011879357127395963,
+        "rollout_better_clones": 4,
+        "direct_better_clones": 6
+      },
+      "sha256": {
+        "oof3-rollout.pt": "bce0e4aff48da38b7f50e7fc1f29bee4a57b6d56f88a799635891e0130538d61",
+        "oof3-direct.pt": "ca8aec96404faf382933706bce856ac9f028d6df09d02371197ad7641e71bd2c",
+        "oof3.npz": "de2c0e1a9ef3cf71d1fd053de1c6f652bfc6aeb0358e1c8da42788547a18ea76"
+      }
+    }
+  },
+  "oof": {
+    "rollout": {
+      "rmse": 0.7222491902371999,
+      "centered": 0.7053769487731404,
+      "objective": 0.7138130695051701
+    },
+    "direct": {
+      "rmse": 0.7194638474730298,
+      "centered": 0.7018610563191717,
+      "objective": 0.7106624518961008
+    },
+    "main_open": {
+      "rmse": 0.7194932987850865,
+      "centered": 0.7055295186209606,
+      "objective": 0.7125114087030235
+    }
+  },
+  "oof_comparison": {
+    "clones": 44,
+    "rollout_minus_direct_rmse": 0.002785342764170078,
+    "rollout_better_clones": 22,
+    "direct_better_clones": 22
+  },
+  "main_freeze_sha256": "f00a78ec49187ae09e4d83dec8f5048d7368518ccb70d090ccb046dd1a3f3150"
+}
