@@ -1,0 +1,9 @@
+*.py text eol=lf whitespace=blank-at-eol,space-before-tab,-blank-at-eof
+*.md text eol=lf
+*.json text eol=lf
+# Keep the exact training-host bytes of the fingerprinted inputs.
+run.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+clone_reuse.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+PROTOCOL.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+WOT-PROTOCOL.md whitespace=blank-at-eol,space-before-tab,-blank-at-eof
+ROBUSTNESS.md whitespace=blank-at-eol,space-before-tab,-blank-at-eof
