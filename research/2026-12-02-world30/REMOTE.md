@@ -1,5 +1,7 @@
 # 服务器与离线推理
 
+从[已标记的研究提交](https://github.com/1-Vast/LatentWorld/commit/5b1e31b5299a1bada6d3e79e5971a2201eb3548c) 解包到干净目录，重新训练并复核了克隆、供体和 ERK 面板。独立回放最初发现旧窗口脚本在 Git 与 Linux 归档中的换行字节不同。验证正文相同后，对源脚本按 LF 核验指纹；原始数据指纹仍按字节核验。复跑后，全部记录的评分、开发选择、归属反例与打包样例输出一致。[发布复跑回执](publication.json)
+
 复现实验使用 Python 3.10 和 NumPy。正式评估与测试另用服务器原 v4 的 PyTorch 环境。下载仓库内的示例权重即可在本地生成 D4 和 D6，无需安装训练所用的数据依赖。[离线推理命令](EXAMPLE.md)
 
 服务器研究根目录是 `/root/autodl-tmp/lcw_world30_20261202`。其中 `clone-run/fold0` 至 `fold4` 保存训练与开发克隆 ID、各候选的预测、最终权重、比较路线和全部外测 RNA；`natural-run`、`external-run` 保存两个独立实验的逐样本输出。下面从已检出本研究的绝对路径启动，建议在单独的输出目录中运行。
