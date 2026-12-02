@@ -1,0 +1,193 @@
+{
+  "A375": {
+    "ordered": 10000,
+    "chemicals": 100,
+    "complete_unordered": 4950,
+    "exactly_tied": 1,
+    "folds": [
+      1028,
+      958,
+      988,
+      968,
+      1008
+    ],
+    "posterior_direction": {
+      "non_tied": {
+        "n": 4949,
+        "forward": 0.7253990705192969,
+        "swapped": 0.2746009294807032,
+        "equal": 0.5,
+        "per_fold": [
+          0.7217898832684825,
+          0.7293625914315569,
+          0.729757085020243,
+          0.7107438016528925,
+          0.7351190476190477
+        ]
+      },
+      "abs_difference_gt_0.05": {
+        "n": 2813,
+        "forward": 0.8133665126199787,
+        "swapped": 0.18663348738002133,
+        "equal": 0.5,
+        "per_fold": [
+          0.8026315789473685,
+          0.8037037037037037,
+          0.8348294434470377,
+          0.7952898550724637,
+          0.8309352517985612
+        ]
+      }
+    },
+    "endpoint_rmse": 0.1249032862807594,
+    "intercept_rmse": 0.18023860326626934,
+    "retest_overlap": 195,
+    "retest_max_abs_score_delta": 4.6213971670601536e-08,
+    "n_retest_agree_to_1e_8": 193
+  },
+  "PANC1": {
+    "ordered": 10000,
+    "chemicals": 100,
+    "complete_unordered": 4950,
+    "exactly_tied": 2,
+    "folds": [
+      1028,
+      958,
+      988,
+      968,
+      1008
+    ],
+    "posterior_direction": {
+      "non_tied": {
+        "n": 4948,
+        "forward": 0.7008892481810832,
+        "swapped": 0.2991107518189167,
+        "equal": 0.5,
+        "per_fold": [
+          0.7147030185004869,
+          0.7025052192066806,
+          0.690982776089159,
+          0.6735537190082644,
+          0.7212301587301587
+        ]
+      },
+      "abs_difference_gt_0.05": {
+        "n": 2735,
+        "forward": 0.7824497257769653,
+        "swapped": 0.21755027422303475,
+        "equal": 0.5,
+        "per_fold": [
+          0.7967332123411979,
+          0.805019305019305,
+          0.768141592920354,
+          0.7390510948905109,
+          0.8047016274864376
+        ]
+      }
+    },
+    "endpoint_rmse": 0.10240746143910807,
+    "intercept_rmse": 0.12977213505175847,
+    "retest_overlap": 190,
+    "retest_max_abs_score_delta": 1.6463480274404212e-08,
+    "n_retest_agree_to_1e_8": 189
+  },
+  "raw_count_example": {
+    "total": 66,
+    "counts": {
+      "A": 36,
+      "AB": 24,
+      "A0": 6
+    },
+    "unordered_pairs": 1,
+    "matched_dose": 1.0,
+    "dose_diagnostics": {
+      "0.01": {
+        "direction_means": [
+          0.6427624763279166,
+          1.2267218052511233
+        ],
+        "absolute_difference": 0.5839593289232067,
+        "between_plate_direction_agreement": 1.0,
+        "two_plates_predict_third": 1.0,
+        "swapped_two_plates_predict_third": 0.0,
+        "equal_prediction": 0.5,
+        "iso_component_dose": false
+      },
+      "0.1": {
+        "direction_means": [
+          0.5596347518380663,
+          1.07310726792093
+        ],
+        "absolute_difference": 0.5134725160828636,
+        "between_plate_direction_agreement": 1.0,
+        "two_plates_predict_third": 1.0,
+        "swapped_two_plates_predict_third": 0.0,
+        "equal_prediction": 0.5,
+        "iso_component_dose": false,
+        "add": {
+          "order_accuracy": 1.0,
+          "mean_endpoint_rmse": 0.18093284655702538
+        },
+        "product": {
+          "order_accuracy": 1.0,
+          "mean_endpoint_rmse": 0.11698791689428517
+        }
+      },
+      "1.0": {
+        "direction_means": [
+          0.586621714527899,
+          1.2034601753125542
+        ],
+        "absolute_difference": 0.6168384607846552,
+        "between_plate_direction_agreement": 1.0,
+        "two_plates_predict_third": 1.0,
+        "swapped_two_plates_predict_third": 0.0,
+        "equal_prediction": 0.5,
+        "iso_component_dose": true,
+        "add": {
+          "order_accuracy": 0.0,
+          "mean_endpoint_rmse": 0.5014965407023915
+        },
+        "product": {
+          "order_accuracy": 1.0,
+          "mean_endpoint_rmse": 0.34162008266204885
+        }
+      },
+      "10.0": {
+        "direction_means": [
+          0.5803181903959674,
+          0.8756028627821083
+        ],
+        "absolute_difference": 0.29528467238614087,
+        "between_plate_direction_agreement": 1.0,
+        "two_plates_predict_third": 1.0,
+        "swapped_two_plates_predict_third": 0.0,
+        "equal_prediction": 0.5,
+        "iso_component_dose": false,
+        "add": {
+          "order_accuracy": 1.0,
+          "mean_endpoint_rmse": 0.2179697781437121
+        },
+        "product": {
+          "order_accuracy": 1.0,
+          "mean_endpoint_rmse": 0.23391557107060834
+        }
+      }
+    },
+    "distinct_runs_by_direction": [
+      1,
+      1
+    ],
+    "same_run_for_both": false
+  },
+  "2A_overlap": {
+    "chemicals_with_exact_casefolded_label": 14,
+    "panel_cell_lines": [
+      "A549",
+      "K562",
+      "MCF7"
+    ],
+    "cell_line_overlap": 0,
+    "posterior_supplement_third_table_rows": 193
+  }
+}
