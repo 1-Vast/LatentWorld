@@ -142,13 +142,68 @@ def _training_contrasts(train, needed):
     for key,groups in grouped.items():
         # Replicates and reused origins do not give a group extra votes.
         means = np.ma.stack([np.ma.stack(v).mean(0) for v in groups.values()])
-        references[key] = (means.mean(0).filled(np.nan), ~np.ma.getmaskarray(means))
+        references[key] = (means.mean(0).filled(np.nan), ~np.ma.getmaskarray(means), groups)
     return references
+
+
+def _geometric_median(contrasts, weights):
+    """Minimize the weighted sum of Euclidean distances to complete contrasts."""
+    points = np.asarray(contrasts, dtype=float)
+    weights = np.asarray(weights, dtype=float)
+    # Start at a weighted coordinate median to avoid a distant outlier setting the scale of the first step.
+    scale = np.max(np.abs(points)) or 1.
+    points = points / scale
+    weights = weights / weights.sum()
+    order = np.argsort(points, axis=0)
+    cumulative = np.cumsum(weights[order], axis=0)
+    coords = np.arange(points.shape[1])
+    lower = order[(cumulative >= .5).argmax(0), coords]
+    upper = order[(cumulative > .5).argmax(0), coords]
+    center = (points[lower, coords] + points[upper, coords]) / 2
+    for _ in range(512):
+        delta = points - center
+        distances = np.hypot.reduce(delta, axis=1)
+        other = distances > 0
+        if not other.any():
+            break
+        d = distances[other]
+        direction = weights[other] @ (delta[other] / d[:, None])
+        magnitude = np.linalg.norm(direction)
+        coincident = weights[~other].sum()
+        # Modified Weiszfeld update, including the subgradient at a training point.
+        if magnitude <= coincident + 1e-12:
+            break
+        near = d.min()
+        shift = direction * ((1 - coincident / magnitude) * near / (weights[other] @ (near / d)))
+        updated = center + shift
+        if np.array_equal(updated, center):
+            break
+        center = updated
+    else:
+        # Convergence can be slow near an observed contrast that minimizes
+        # the objective. Keep the better of that contrast and the last iterate.
+        distances = np.hypot.reduce(points-center, axis=1)
+        nearest = points[distances.argmin()]
+        if weights @ np.hypot.reduce(points-nearest, axis=1) < weights @ distances:
+            center = nearest
+    return center * scale
+
+
+def _complete_contrast_median(groups, panel):
+    contrasts, weights = [], []
+    count = 0
+    for pairs in groups.values():
+        complete = [p.data[panel] for p in pairs if not p.mask[panel].any() and np.isfinite(p.data[panel]).all()]
+        if complete:
+            count += 1
+            contrasts.extend(complete)
+            weights.extend([1 / len(complete)] * len(complete))
+    return (_geometric_median(contrasts, weights) if count else None), count
 
 
 def _branch_comparisons(rows, *, residual):
     comparisons = {}
-    for method in ("open","direct","predicted_state_swap","measured_restart"):
+    for method in ("open","direct","predicted_state_swap","measured_restart","train_geometric_median"):
         matched = [r for r in rows if r.get(method) is not None]
         opened,score = _macro(matched,"open"),_macro(matched,method)
         comparison = dict(pairs=len(matched), groups=len({r["group"] for r in matched}),
@@ -162,6 +217,7 @@ def _branch_comparisons(rows, *, residual):
 
 def _score_branch_pairs(branches, train, swap_prediction):
     references = _training_contrasts(train,{k for k,_,_,_ in branches}) if branches else {}
+    medians = {}
     peers = defaultdict(list)
     for key,a,b,panel in branches:
         if len(a["schedule"]) > 1:
@@ -174,7 +230,8 @@ def _score_branch_pairs(branches, train, swap_prediction):
                    target_ids=[a["target_id"],b["target_id"]], measured_genes=int(panel.sum()),
                    first_differing_step=first_difference, shared_prefix_steps=first_difference-1,
                    shared_recorded_prestep_id=a["prestep_id"] if same_prestep else None,
-                   supported_genes=0, training_groups=0, swap_groups=0)
+                   supported_genes=0, training_groups=0, swap_groups=0,
+                   train_geometric_median=None, geometric_median_training_groups=0)
         rows.append(row)
         truth = a["truth"] - b["truth"]
         prediction = a["prediction"] - b["prediction"]
@@ -186,7 +243,15 @@ def _score_branch_pairs(branches, train, swap_prediction):
         if key not in references:
             row["status"] = "no_matching_training_contrast"
         else:
-            mean, support = references[key]
+            mean, support, groups = references[key]
+            median_key = (key, panel.tobytes())
+            if median_key not in medians:
+                medians[median_key] = _complete_contrast_median(groups, panel)
+            median, count = medians[median_key]
+            row["geometric_median_training_groups"] = count
+            if count:
+                raw["train_geometric_median"] = row["train_geometric_median"] = float(
+                    np.sqrt(np.mean((truth[panel] - median) ** 2)))
             use = panel & np.isfinite(mean)
             if use.any():
                 row.update(status="scored", supported_genes=int(use.sum()), training_groups=int(support[:,use].any(1).sum()),
@@ -364,4 +429,6 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                                 "Compare methods on identical supported pairs and genes, averaging pairs within group_id. "
                                 "The swap uses both predicted prior displacements of another matching origin and averages "
                                 "over eligible other groups. Measured restart uses the observed prestep RNA. "
-                                "A shared recorded prestep ID identifies the same declared population observation.")
+                                "A shared recorded prestep ID identifies the same declared population observation. "
+                                "The geometric median uses complete training contrasts on the held pair's panel, "
+                                "with equal total weight per independent group.")

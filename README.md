@@ -1,5 +1,7 @@
 # LatentCellWorld v4.0.0
 
+`evaluate-rollout` 在实测分支差上另给出训练组几何中位数参照（`train_geometric_median`），按独立训练组等权，并报告覆盖当前基因面板的组数。44 个留出姐妹克隆上，三十轮研究原型开环 RMSE 为 0.70125，几何中位数为 0.69987。当所有克隆都进入相同中态时，错换首段增量也能使误差上升，判断群体特异响应还要对照完整中态和同信息直达预测。[三十轮结果与可运行样例](https://github.com/1-Vast/LatentWorld/blob/research/research/2026-12-02-world30/REPORT.md)
+
 LatentCellWorld 从起点 RNA 编码群体状态，用共享转移按实际经过的小时数和处理条件逐段推演，输出各步的群体 RNA。固定终点模型还可生成处理条件下的群体分布。软件版本可用 `lcwm --version` 查询，既有 `lcwm.world.v5` 格式的权重可直接加载。
 
 ## 时间、状态与干预
