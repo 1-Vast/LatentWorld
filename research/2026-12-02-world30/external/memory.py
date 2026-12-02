@@ -25,7 +25,9 @@ def digest(path):
 
 
 def import_previous(path):
-    if digest(path) != PRIOR_HASH:
+    # The archived Windows checkout and the Linux training copy use different line endings.
+    source = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(source).hexdigest() != PRIOR_HASH:
         raise ValueError("wrong window builder")
     spec = importlib.util.spec_from_file_location("erk_windows", path)
     module = importlib.util.module_from_spec(spec)
