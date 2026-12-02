@@ -1,0 +1,7988 @@
+{
+  "n_records": 594,
+  "drugs": [
+    "Afatinib",
+    "Everolimus",
+    "Gemcitabine",
+    "JQ1",
+    "Prexasertib",
+    "Taselisib",
+    "Trametinib"
+  ],
+  "n_cells": 91,
+  "n_genes": 64,
+  "folds": [
+    {
+      "held": "Afatinib",
+      "train": 508,
+      "test": 86,
+      "forecast_rmse": 0.3109850951494891
+    },
+    {
+      "held": "Everolimus",
+      "train": 517,
+      "test": 77,
+      "forecast_rmse": 0.281584954527126
+    },
+    {
+      "held": "Gemcitabine",
+      "train": 508,
+      "test": 86,
+      "forecast_rmse": 0.33820794760694384
+    },
+    {
+      "held": "JQ1",
+      "train": 507,
+      "test": 87,
+      "forecast_rmse": 0.3526996770792998
+    },
+    {
+      "held": "Prexasertib",
+      "train": 512,
+      "test": 82,
+      "forecast_rmse": 0.37066160664739267
+    },
+    {
+      "held": "Taselisib",
+      "train": 509,
+      "test": 85,
+      "forecast_rmse": 0.3377042294220628
+    },
+    {
+      "held": "Trametinib",
+      "train": 503,
+      "test": 91,
+      "forecast_rmse": 0.36026819166208696
+    }
+  ],
+  "summary": {
+    "within_cell": {
+      "chemical_krr": {
+        "top1": 0.02197802197802198,
+        "hit3": 0.04395604395604395,
+        "regret": 0.6544357089037177
+      },
+      "joint_krr": {
+        "top1": 0.0,
+        "hit3": 0.02197802197802198,
+        "regret": 0.755168616546721
+      },
+      "extra_trees": {
+        "top1": 0.04395604395604396,
+        "hit3": 0.0879120879120879,
+        "regret": 0.5708280279102004
+      },
+      "successor": {
+        "top1": 0.13186813186813187,
+        "hit3": 0.1868131868131868,
+        "regret": 0.5472023820202329
+      },
+      "rna_direct": {
+        "top1": 0.6703296703296703,
+        "hit3": 0.5824175824175823,
+        "regret": 0.1652894500870251
+      },
+      "shuffled_rna": {
+        "top1": 0.0989010989010989,
+        "hit3": 0.1465201465201465,
+        "regret": 0.6338650081577888
+      },
+      "mean_source": {
+        "top1": 0.07692307692307693,
+        "hit3": 0.04395604395604395,
+        "regret": 0.5533000337687384
+      },
+      "cell_average": {
+        "top1": 0.0,
+        "hit3": 0.0,
+        "regret": 0.7987874433721145
+      }
+    },
+    "within_drug": {
+      "chemical_krr": {
+        "top1": 0.20705738466301096,
+        "hit3": 0.20705738466301096,
+        "regret": 0.44620558665687493
+      },
+      "joint_krr": {
+        "top1": 0.14285714285714285,
+        "hit3": 0.3333333333333333,
+        "regret": 0.40140640267260697
+      },
+      "extra_trees": {
+        "top1": 0.14285714285714285,
+        "hit3": 0.2857142857142857,
+        "regret": 0.4093938747383915
+      },
+      "successor": {
+        "top1": 0.2857142857142857,
+        "hit3": 0.19047619047619047,
+        "regret": 0.41793949479198617
+      },
+      "rna_direct": {
+        "top1": 0.14285714285714285,
+        "hit3": 0.19047619047619047,
+        "regret": 0.45991571303172585
+      },
+      "shuffled_rna": {
+        "top1": 0.14285714285714285,
+        "hit3": 0.23809523809523808,
+        "regret": 0.4408077806928286
+      },
+      "mean_source": {
+        "top1": 0.20705738466301096,
+        "hit3": 0.20705738466301096,
+        "regret": 0.44620558665687493
+      },
+      "cell_average": {
+        "top1": 0.7142857142857143,
+        "hit3": 0.42857142857142855,
+        "regret": 0.2605676269125462
+      }
+    }
+  },
+  "rows": [
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000001",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.41992403710434,
+      "n": 4,
+      "truth_range": 0.4580838857005056
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000012",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7898587508776185,
+      "n": 7,
+      "truth_range": 0.7898587508776185
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000014",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6935319531569377,
+      "n": 6,
+      "truth_range": 0.6935319531569377
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000023",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6963833670396927,
+      "n": 7,
+      "truth_range": 0.7057111009021625
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000026",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5503961551360391,
+      "n": 6,
+      "truth_range": 0.5503961551360391
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000035",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9267444919756873,
+      "n": 7,
+      "truth_range": 0.9267444919756873
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000037",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8462353206733011,
+      "n": 7,
+      "truth_range": 0.8462353206733011
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000098",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8335430401090519,
+      "n": 7,
+      "truth_range": 1.0006865465847445
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000123",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7362758277541133,
+      "n": 6,
+      "truth_range": 1.115329338183486
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000142",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7843580263702578,
+      "n": 7,
+      "truth_range": 0.7843580263702578
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000149",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6549694679831414,
+      "n": 4,
+      "truth_range": 0.7488345821148532
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000189",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.46891626921620944,
+      "n": 7,
+      "truth_range": 0.6005643393582105
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000200",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0069365443713876,
+      "n": 4,
+      "truth_range": 1.0069365443713876
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000209",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7252410007619418,
+      "n": 6,
+      "truth_range": 0.867489020996771
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000228",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5750381856410594,
+      "n": 7,
+      "truth_range": 0.5750381856410594
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000244",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4056547612988557,
+      "n": 7,
+      "truth_range": 0.4056547612988557
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000252",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7385807808118712,
+      "n": 7,
+      "truth_range": 0.7385807808118712
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000270",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5735063559496898,
+      "n": 7,
+      "truth_range": 0.5735063559496898
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000280",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.26974648893846664,
+      "n": 6,
+      "truth_range": 0.2826923152721955
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000281",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5480932327381336,
+      "n": 7,
+      "truth_range": 0.5480932327381336
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000288",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8057480111256534,
+      "n": 7,
+      "truth_range": 0.8057480111256534
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000329",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7521069965305784,
+      "n": 6,
+      "truth_range": 0.815067938296085
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000341",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5032743535845075,
+      "n": 4,
+      "truth_range": 0.5032743535845075
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000367",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5335961871392858,
+      "n": 7,
+      "truth_range": 0.7924462322152477
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000368",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7292238602007226,
+      "n": 7,
+      "truth_range": 0.7292238602007226
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000374",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7404009357461916,
+      "n": 7,
+      "truth_range": 0.7404009357461916
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000389",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.45605105838670623,
+      "n": 7,
+      "truth_range": 1.164418530520791
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000397",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.952331019230781,
+      "n": 7,
+      "truth_range": 0.952331019230781
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000415",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9083962654200718,
+      "n": 6,
+      "truth_range": 0.9083962654200718
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000423",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5351564423722619,
+      "n": 7,
+      "truth_range": 0.5351564423722619
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000427",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.899238915881628,
+      "n": 6,
+      "truth_range": 0.899238915881628
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000444",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5584184677487841,
+      "n": 6,
+      "truth_range": 0.7229984947869329
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000449",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5744622464551541,
+      "n": 7,
+      "truth_range": 0.8031930016370503
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000452",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9382122778333993,
+      "n": 6,
+      "truth_range": 0.9382122778333993
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000486",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6635064955508174,
+      "n": 7,
+      "truth_range": 1.0564407425240203
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000502",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6190657777325953,
+      "n": 6,
+      "truth_range": 1.031462267009716
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000504",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.37465143799627587,
+      "n": 7,
+      "truth_range": 0.5513388027656464
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000517",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.217283708015195,
+      "n": 7,
+      "truth_range": 1.217283708015195
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000527",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4863561005736481,
+      "n": 7,
+      "truth_range": 0.5543761209220192
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000535",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5902140076438924,
+      "n": 6,
+      "truth_range": 0.5902140076438924
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000537",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5171073915879514,
+      "n": 6,
+      "truth_range": 1.5029151526249929
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000552",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5700852640590452,
+      "n": 7,
+      "truth_range": 0.7547903790536199
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000553",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.16060163799893368,
+      "n": 6,
+      "truth_range": 0.479285954264124
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000565",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5672249210073268,
+      "n": 6,
+      "truth_range": 0.9175883745615254
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000587",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6023015172467966,
+      "n": 7,
+      "truth_range": 0.6023015172467966
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000589",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6244070117780887,
+      "n": 7,
+      "truth_range": 0.7640919112618023
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000624",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0454048457405731,
+      "n": 7,
+      "truth_range": 1.7069278075705574
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000644",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.40453853697148745,
+      "n": 4,
+      "truth_range": 0.40453853697148745
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000649",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6874073903145352,
+      "n": 7,
+      "truth_range": 1.3140418927202537
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000652",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.566872120786718,
+      "n": 6,
+      "truth_range": 0.7091264498553241
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000661",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6579387158524667,
+      "n": 7,
+      "truth_range": 0.6661637950314705
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000662",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6879174000821069,
+      "n": 7,
+      "truth_range": 0.9473997780176402
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000666",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8056695143498593,
+      "n": 7,
+      "truth_range": 0.8056695143498593
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000672",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6603709492183457,
+      "n": 7,
+      "truth_range": 1.0927113032824263
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000680",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.32895103905189504,
+      "n": 7,
+      "truth_range": 0.35277556588401715
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000681",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8505201708194265,
+      "n": 7,
+      "truth_range": 1.0322256964695091
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000701",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.02346377500466046,
+      "n": 6,
+      "truth_range": 0.13063544432685548
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000713",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7453733638748155,
+      "n": 7,
+      "truth_range": 1.00057722737615
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000717",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5029213666339061,
+      "n": 7,
+      "truth_range": 0.5029213666339061
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000738",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9041426059905353,
+      "n": 7,
+      "truth_range": 0.9041426059905353
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000750",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5900201078627326,
+      "n": 7,
+      "truth_range": 0.7641458440133624
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000756",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7998956441829527,
+      "n": 7,
+      "truth_range": 0.8142018312588627
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000764",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5147865629958486,
+      "n": 7,
+      "truth_range": 1.097282617455527
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000774",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.405268695774741,
+      "n": 7,
+      "truth_range": 0.4844181899049639
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000776",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6196328129077434,
+      "n": 7,
+      "truth_range": 0.970023845031458
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000791",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7253327016322866,
+      "n": 6,
+      "truth_range": 0.7253327016322866
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000796",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5426582904325833,
+      "n": 6,
+      "truth_range": 0.5426582904325833
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000824",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8035622403421228,
+      "n": 7,
+      "truth_range": 0.8686790960606386
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000834",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7327431393361091,
+      "n": 6,
+      "truth_range": 0.7327431393361091
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000837",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.597117490783582,
+      "n": 7,
+      "truth_range": 0.597117490783582
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000875",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.50497103765426,
+      "n": 7,
+      "truth_range": 0.520607992390192
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000884",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6709399398054036,
+      "n": 6,
+      "truth_range": 1.0311289563222885
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000886",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7190234006719112,
+      "n": 7,
+      "truth_range": 0.7590169771677447
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000888",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6652494690594395,
+      "n": 6,
+      "truth_range": 0.6652494690594395
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000897",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5209592743426719,
+      "n": 7,
+      "truth_range": 2.2741807233470777
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000905",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7137546371897345,
+      "n": 7,
+      "truth_range": 0.7137546371897345
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000921",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9859812988468065,
+      "n": 7,
+      "truth_range": 0.9859812988468065
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000927",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.6018031021338669,
+      "n": 6,
+      "truth_range": 0.6018031021338669
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000950",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6173545834125885,
+      "n": 7,
+      "truth_range": 0.8773879940037704
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000954",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7966373731371046,
+      "n": 7,
+      "truth_range": 0.7966373731371046
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000958",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5069214838438646,
+      "n": 6,
+      "truth_range": 0.5069214838438646
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000966",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8808232402009736,
+      "n": 7,
+      "truth_range": 0.8808232402009736
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000967",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.767900684727191,
+      "n": 7,
+      "truth_range": 0.767900684727191
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000971",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6015991103651361,
+      "n": 7,
+      "truth_range": 0.608256469940071
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000973",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5145666697120517,
+      "n": 7,
+      "truth_range": 0.6387829473328049
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000977",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.26347463118855563,
+      "n": 7,
+      "truth_range": 0.4784858567856908
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000997",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5874733874749383,
+      "n": 7,
+      "truth_range": 0.7056595750239565
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000998",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7644013176126918,
+      "n": 4,
+      "truth_range": 0.7644013176126918
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-001190",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8549972966491866,
+      "n": 7,
+      "truth_range": 1.2070040960805999
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-001239",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8157775097654796,
+      "n": 6,
+      "truth_range": 0.8157775097654796
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_cell",
+      "unit": "ACH-001307",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8731742147483272,
+      "n": 7,
+      "truth_range": 1.3729147067032514
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_drug",
+      "unit": "Afatinib",
+      "top1": 0.20930232558139533,
+      "hit3": 0.2093023255813953,
+      "regret": 0.6793842421837625,
+      "n": 86,
+      "truth_range": 0.9902181068477298
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_drug",
+      "unit": "Everolimus",
+      "top1": 0.2077922077922078,
+      "hit3": 0.20779220779220778,
+      "regret": 0.5808561046879532,
+      "n": 77,
+      "truth_range": 2.408433193554216
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_drug",
+      "unit": "Gemcitabine",
+      "top1": 0.20930232558139533,
+      "hit3": 0.20930232558139536,
+      "regret": 0.3478050497778593,
+      "n": 86,
+      "truth_range": 0.8498343028120059
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_drug",
+      "unit": "JQ1",
+      "top1": 0.2068965517241379,
+      "hit3": 0.2068965517241379,
+      "regret": 0.47046294945590766,
+      "n": 87,
+      "truth_range": 1.009198377032411
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_drug",
+      "unit": "Prexasertib",
+      "top1": 0.20731707317073172,
+      "hit3": 0.20731707317073167,
+      "regret": 0.25106898159423974,
+      "n": 82,
+      "truth_range": 0.673747527436799
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_drug",
+      "unit": "Taselisib",
+      "top1": 0.2,
+      "hit3": 0.19999999999999998,
+      "regret": 0.338756712107144,
+      "n": 85,
+      "truth_range": 1.213485331201976
+    },
+    {
+      "arm": "chemical_krr",
+      "axis": "within_drug",
+      "unit": "Trametinib",
+      "top1": 0.20879120879120877,
+      "hit3": 0.2087912087912088,
+      "regret": 0.45510506679125806,
+      "n": 91,
+      "truth_range": 1.067890843259455
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000001",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.41992403710434,
+      "n": 4,
+      "truth_range": 0.4580838857005056
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000012",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7898587508776185,
+      "n": 7,
+      "truth_range": 0.7898587508776185
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000014",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6935319531569377,
+      "n": 6,
+      "truth_range": 0.6935319531569377
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000023",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6963833670396927,
+      "n": 7,
+      "truth_range": 0.7057111009021625
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000026",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5503961551360391,
+      "n": 6,
+      "truth_range": 0.5503961551360391
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000035",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9267444919756873,
+      "n": 7,
+      "truth_range": 0.9267444919756873
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000037",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8462353206733011,
+      "n": 7,
+      "truth_range": 0.8462353206733011
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000098",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0006865465847445,
+      "n": 7,
+      "truth_range": 1.0006865465847445
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000123",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.115329338183486,
+      "n": 6,
+      "truth_range": 1.115329338183486
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000142",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7843580263702578,
+      "n": 7,
+      "truth_range": 0.7843580263702578
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000149",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6549694679831414,
+      "n": 4,
+      "truth_range": 0.7488345821148532
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000189",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6005643393582105,
+      "n": 7,
+      "truth_range": 0.6005643393582105
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000200",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0069365443713876,
+      "n": 4,
+      "truth_range": 1.0069365443713876
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000209",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7252410007619418,
+      "n": 6,
+      "truth_range": 0.867489020996771
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000228",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5750381856410594,
+      "n": 7,
+      "truth_range": 0.5750381856410594
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000244",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4056547612988557,
+      "n": 7,
+      "truth_range": 0.4056547612988557
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000252",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7385807808118712,
+      "n": 7,
+      "truth_range": 0.7385807808118712
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000270",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5735063559496898,
+      "n": 7,
+      "truth_range": 0.5735063559496898
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000280",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.26974648893846664,
+      "n": 6,
+      "truth_range": 0.2826923152721955
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000281",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5480932327381336,
+      "n": 7,
+      "truth_range": 0.5480932327381336
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000288",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8057480111256534,
+      "n": 7,
+      "truth_range": 0.8057480111256534
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000329",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7521069965305784,
+      "n": 6,
+      "truth_range": 0.815067938296085
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000341",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5032743535845075,
+      "n": 4,
+      "truth_range": 0.5032743535845075
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000367",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5335961871392858,
+      "n": 7,
+      "truth_range": 0.7924462322152477
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000368",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7292238602007226,
+      "n": 7,
+      "truth_range": 0.7292238602007226
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000374",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7404009357461916,
+      "n": 7,
+      "truth_range": 0.7404009357461916
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000389",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.135151094948101,
+      "n": 7,
+      "truth_range": 1.164418530520791
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000397",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.952331019230781,
+      "n": 7,
+      "truth_range": 0.952331019230781
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000415",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9083962654200718,
+      "n": 6,
+      "truth_range": 0.9083962654200718
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000423",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5351564423722619,
+      "n": 7,
+      "truth_range": 0.5351564423722619
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000427",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.899238915881628,
+      "n": 6,
+      "truth_range": 0.899238915881628
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000444",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7229984947869329,
+      "n": 6,
+      "truth_range": 0.7229984947869329
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000449",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5744622464551541,
+      "n": 7,
+      "truth_range": 0.8031930016370503
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000452",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9382122778333993,
+      "n": 6,
+      "truth_range": 0.9382122778333993
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000486",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0564407425240203,
+      "n": 7,
+      "truth_range": 1.0564407425240203
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000502",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6190657777325953,
+      "n": 6,
+      "truth_range": 1.031462267009716
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000504",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.37465143799627587,
+      "n": 7,
+      "truth_range": 0.5513388027656464
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000517",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.217283708015195,
+      "n": 7,
+      "truth_range": 1.217283708015195
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000527",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4863561005736481,
+      "n": 7,
+      "truth_range": 0.5543761209220192
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000535",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5902140076438924,
+      "n": 6,
+      "truth_range": 0.5902140076438924
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000537",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 1.5029151526249929,
+      "n": 6,
+      "truth_range": 1.5029151526249929
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000552",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5700852640590452,
+      "n": 7,
+      "truth_range": 0.7547903790536199
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000553",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.479285954264124,
+      "n": 6,
+      "truth_range": 0.479285954264124
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000565",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9175883745615254,
+      "n": 6,
+      "truth_range": 0.9175883745615254
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000587",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6023015172467966,
+      "n": 7,
+      "truth_range": 0.6023015172467966
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000589",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6244070117780887,
+      "n": 7,
+      "truth_range": 0.7640919112618023
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000624",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.7069278075705574,
+      "n": 7,
+      "truth_range": 1.7069278075705574
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000644",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.40453853697148745,
+      "n": 4,
+      "truth_range": 0.40453853697148745
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000649",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.3140418927202537,
+      "n": 7,
+      "truth_range": 1.3140418927202537
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000652",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.566872120786718,
+      "n": 6,
+      "truth_range": 0.7091264498553241
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000661",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6579387158524667,
+      "n": 7,
+      "truth_range": 0.6661637950314705
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000662",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6879174000821069,
+      "n": 7,
+      "truth_range": 0.9473997780176402
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000666",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8056695143498593,
+      "n": 7,
+      "truth_range": 0.8056695143498593
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000672",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0927113032824263,
+      "n": 7,
+      "truth_range": 1.0927113032824263
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000680",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.32895103905189504,
+      "n": 7,
+      "truth_range": 0.35277556588401715
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000681",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0322256964695091,
+      "n": 7,
+      "truth_range": 1.0322256964695091
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000701",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.13063544432685548,
+      "n": 6,
+      "truth_range": 0.13063544432685548
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000713",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7453733638748155,
+      "n": 7,
+      "truth_range": 1.00057722737615
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000717",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5029213666339061,
+      "n": 7,
+      "truth_range": 0.5029213666339061
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000738",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9041426059905353,
+      "n": 7,
+      "truth_range": 0.9041426059905353
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000750",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5900201078627326,
+      "n": 7,
+      "truth_range": 0.7641458440133624
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000756",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7998956441829527,
+      "n": 7,
+      "truth_range": 0.8142018312588627
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000764",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.097282617455527,
+      "n": 7,
+      "truth_range": 1.097282617455527
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000774",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.405268695774741,
+      "n": 7,
+      "truth_range": 0.4844181899049639
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000776",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.970023845031458,
+      "n": 7,
+      "truth_range": 0.970023845031458
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000791",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7253327016322866,
+      "n": 6,
+      "truth_range": 0.7253327016322866
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000796",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5426582904325833,
+      "n": 6,
+      "truth_range": 0.5426582904325833
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000824",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8035622403421228,
+      "n": 7,
+      "truth_range": 0.8686790960606386
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000834",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7327431393361091,
+      "n": 6,
+      "truth_range": 0.7327431393361091
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000837",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.597117490783582,
+      "n": 7,
+      "truth_range": 0.597117490783582
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000875",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.50497103765426,
+      "n": 7,
+      "truth_range": 0.520607992390192
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000884",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6709399398054036,
+      "n": 6,
+      "truth_range": 1.0311289563222885
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000886",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7190234006719112,
+      "n": 7,
+      "truth_range": 0.7590169771677447
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000888",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6652494690594395,
+      "n": 6,
+      "truth_range": 0.6652494690594395
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000897",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 2.2741807233470777,
+      "n": 7,
+      "truth_range": 2.2741807233470777
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000905",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7137546371897345,
+      "n": 7,
+      "truth_range": 0.7137546371897345
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000921",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9859812988468065,
+      "n": 7,
+      "truth_range": 0.9859812988468065
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000927",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6018031021338669,
+      "n": 6,
+      "truth_range": 0.6018031021338669
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000950",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6173545834125885,
+      "n": 7,
+      "truth_range": 0.8773879940037704
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000954",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7966373731371046,
+      "n": 7,
+      "truth_range": 0.7966373731371046
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000958",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5069214838438646,
+      "n": 6,
+      "truth_range": 0.5069214838438646
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000966",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8808232402009736,
+      "n": 7,
+      "truth_range": 0.8808232402009736
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000967",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.767900684727191,
+      "n": 7,
+      "truth_range": 0.767900684727191
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000971",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6015991103651361,
+      "n": 7,
+      "truth_range": 0.608256469940071
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000973",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5647154965029128,
+      "n": 7,
+      "truth_range": 0.6387829473328049
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000977",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.26347463118855563,
+      "n": 7,
+      "truth_range": 0.4784858567856908
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000997",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5874733874749383,
+      "n": 7,
+      "truth_range": 0.7056595750239565
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-000998",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7644013176126918,
+      "n": 4,
+      "truth_range": 0.7644013176126918
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-001190",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.2070040960805999,
+      "n": 7,
+      "truth_range": 1.2070040960805999
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-001239",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8157775097654796,
+      "n": 6,
+      "truth_range": 0.8157775097654796
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_cell",
+      "unit": "ACH-001307",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.3729147067032514,
+      "n": 7,
+      "truth_range": 1.3729147067032514
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_drug",
+      "unit": "Afatinib",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.7789585564848891,
+      "n": 86,
+      "truth_range": 0.9902181068477298
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_drug",
+      "unit": "Everolimus",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.68950896096216,
+      "n": 77,
+      "truth_range": 2.408433193554216
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_drug",
+      "unit": "Gemcitabine",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.11632951496967503,
+      "n": 86,
+      "truth_range": 0.8498343028120059
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_drug",
+      "unit": "JQ1",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.4186586466346799,
+      "n": 87,
+      "truth_range": 1.009198377032411
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_drug",
+      "unit": "Prexasertib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.12897051086078104,
+      "n": 82,
+      "truth_range": 0.673747527436799
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_drug",
+      "unit": "Taselisib",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.245657691793572,
+      "n": 85,
+      "truth_range": 1.213485331201976
+    },
+    {
+      "arm": "joint_krr",
+      "axis": "within_drug",
+      "unit": "Trametinib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4317609370024914,
+      "n": 91,
+      "truth_range": 1.067890843259455
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000001",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.41992403710434,
+      "n": 4,
+      "truth_range": 0.4580838857005056
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000012",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7455236574690335,
+      "n": 7,
+      "truth_range": 0.7898587508776185
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000014",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.06808482090211898,
+      "n": 6,
+      "truth_range": 0.6935319531569377
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000023",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5300637650694263,
+      "n": 7,
+      "truth_range": 0.7057111009021625
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000026",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.464858716616268,
+      "n": 6,
+      "truth_range": 0.5503961551360391
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000035",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4843073980090774,
+      "n": 7,
+      "truth_range": 0.9267444919756873
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000037",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.418673457746235,
+      "n": 7,
+      "truth_range": 0.8462353206733011
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000098",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.47765302052003145,
+      "n": 7,
+      "truth_range": 1.0006865465847445
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000123",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7977885737053909,
+      "n": 6,
+      "truth_range": 1.115329338183486
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000142",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3187929385180611,
+      "n": 7,
+      "truth_range": 0.7843580263702578
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000149",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6549694679831414,
+      "n": 4,
+      "truth_range": 0.7488345821148532
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000189",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.46891626921620944,
+      "n": 7,
+      "truth_range": 0.6005643393582105
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000200",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0069365443713876,
+      "n": 4,
+      "truth_range": 1.0069365443713876
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000209",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8149399031037418,
+      "n": 6,
+      "truth_range": 0.867489020996771
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000228",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5750381856410594,
+      "n": 7,
+      "truth_range": 0.5750381856410594
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000244",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.12721261825736097,
+      "n": 7,
+      "truth_range": 0.4056547612988557
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000252",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.21109146245291477,
+      "n": 7,
+      "truth_range": 0.7385807808118712
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000270",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.4182909677157989,
+      "n": 7,
+      "truth_range": 0.5735063559496898
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000280",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.26974648893846664,
+      "n": 6,
+      "truth_range": 0.2826923152721955
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000281",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5480932327381336,
+      "n": 7,
+      "truth_range": 0.5480932327381336
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000288",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.22226616726364368,
+      "n": 7,
+      "truth_range": 0.8057480111256534
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000329",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7521069965305784,
+      "n": 6,
+      "truth_range": 0.815067938296085
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000341",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5032743535845075,
+      "n": 4,
+      "truth_range": 0.5032743535845075
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000367",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4310664277675358,
+      "n": 7,
+      "truth_range": 0.7924462322152477
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000368",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3156125202055461,
+      "n": 7,
+      "truth_range": 0.7292238602007226
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000374",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.612311315470977,
+      "n": 7,
+      "truth_range": 0.7404009357461916
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000389",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.164418530520791,
+      "n": 7,
+      "truth_range": 1.164418530520791
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000397",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7804010369536369,
+      "n": 7,
+      "truth_range": 0.952331019230781
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000415",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7418527899367078,
+      "n": 6,
+      "truth_range": 0.9083962654200718
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000423",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.432942846451855,
+      "n": 7,
+      "truth_range": 0.5351564423722619
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000427",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3273040022026048,
+      "n": 6,
+      "truth_range": 0.899238915881628
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000444",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6323164077455269,
+      "n": 6,
+      "truth_range": 0.7229984947869329
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000449",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.08024914165903474,
+      "n": 7,
+      "truth_range": 0.8031930016370503
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000452",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9382122778333993,
+      "n": 6,
+      "truth_range": 0.9382122778333993
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000486",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6809935350908753,
+      "n": 7,
+      "truth_range": 1.0564407425240203
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000502",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 1.031462267009716,
+      "n": 6,
+      "truth_range": 1.031462267009716
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000504",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5513388027656464,
+      "n": 7,
+      "truth_range": 0.5513388027656464
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000517",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.823892324297408,
+      "n": 7,
+      "truth_range": 1.217283708015195
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000527",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4735243729735884,
+      "n": 7,
+      "truth_range": 0.5543761209220192
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000535",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5902140076438924,
+      "n": 6,
+      "truth_range": 0.5902140076438924
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000537",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6005785755284828,
+      "n": 6,
+      "truth_range": 1.5029151526249929
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000552",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7547903790536199,
+      "n": 7,
+      "truth_range": 0.7547903790536199
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000553",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.13479441864212893,
+      "n": 6,
+      "truth_range": 0.479285954264124
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000565",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5672249210073268,
+      "n": 6,
+      "truth_range": 0.9175883745615254
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000587",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.48625645171164344,
+      "n": 7,
+      "truth_range": 0.6023015172467966
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000589",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5945417181603716,
+      "n": 7,
+      "truth_range": 0.7640919112618023
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000624",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.7069278075705574,
+      "n": 7,
+      "truth_range": 1.7069278075705574
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000644",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.40453853697148745,
+      "n": 4,
+      "truth_range": 0.40453853697148745
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000649",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6089748519876447,
+      "n": 7,
+      "truth_range": 1.3140418927202537
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000652",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.566872120786718,
+      "n": 6,
+      "truth_range": 0.7091264498553241
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000661",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6579387158524667,
+      "n": 7,
+      "truth_range": 0.6661637950314705
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000662",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9473997780176402,
+      "n": 7,
+      "truth_range": 0.9473997780176402
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000666",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3107826789218986,
+      "n": 7,
+      "truth_range": 0.8056695143498593
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000672",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5657784663705031,
+      "n": 7,
+      "truth_range": 1.0927113032824263
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000680",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.09103570151770624,
+      "n": 7,
+      "truth_range": 0.35277556588401715
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000681",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8505201708194265,
+      "n": 7,
+      "truth_range": 1.0322256964695091
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000701",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.053376763996577425,
+      "n": 6,
+      "truth_range": 0.13063544432685548
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000713",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.00057722737615,
+      "n": 7,
+      "truth_range": 1.00057722737615
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000717",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5029213666339061,
+      "n": 7,
+      "truth_range": 0.5029213666339061
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000738",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6516258146444092,
+      "n": 7,
+      "truth_range": 0.9041426059905353
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000750",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3177595021349334,
+      "n": 7,
+      "truth_range": 0.7641458440133624
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000756",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2759953887898884,
+      "n": 7,
+      "truth_range": 0.8142018312588627
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000764",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2145969386188632,
+      "n": 7,
+      "truth_range": 1.097282617455527
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000774",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.405268695774741,
+      "n": 7,
+      "truth_range": 0.4844181899049639
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000776",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3343923250291889,
+      "n": 7,
+      "truth_range": 0.970023845031458
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000791",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7253327016322866,
+      "n": 6,
+      "truth_range": 0.7253327016322866
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000796",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5426582904325833,
+      "n": 6,
+      "truth_range": 0.5426582904325833
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000824",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.666156571405056,
+      "n": 7,
+      "truth_range": 0.8686790960606386
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000834",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7327431393361091,
+      "n": 6,
+      "truth_range": 0.7327431393361091
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000837",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5087272660233545,
+      "n": 7,
+      "truth_range": 0.597117490783582
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000875",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.13718881466988375,
+      "n": 7,
+      "truth_range": 0.520607992390192
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000884",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.2322888169860765,
+      "n": 6,
+      "truth_range": 1.0311289563222885
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000886",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6269281652521667,
+      "n": 7,
+      "truth_range": 0.7590169771677447
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000888",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6652494690594395,
+      "n": 6,
+      "truth_range": 0.6652494690594395
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000897",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 2.2741807233470777,
+      "n": 7,
+      "truth_range": 2.2741807233470777
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000905",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.469593598174718,
+      "n": 7,
+      "truth_range": 0.7137546371897345
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000921",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8554255688601612,
+      "n": 7,
+      "truth_range": 0.9859812988468065
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000927",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2122060251723945,
+      "n": 6,
+      "truth_range": 0.6018031021338669
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000950",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8773879940037704,
+      "n": 7,
+      "truth_range": 0.8773879940037704
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000954",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5573283545568434,
+      "n": 7,
+      "truth_range": 0.7966373731371046
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000958",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.5069214838438646
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000966",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5023377427725298,
+      "n": 7,
+      "truth_range": 0.8808232402009736
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000967",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6044254895093288,
+      "n": 7,
+      "truth_range": 0.767900684727191
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000971",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6015991103651361,
+      "n": 7,
+      "truth_range": 0.608256469940071
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000973",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4948090864056698,
+      "n": 7,
+      "truth_range": 0.6387829473328049
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000977",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.1823705400149518,
+      "n": 7,
+      "truth_range": 0.4784858567856908
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000997",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.49107333370158024,
+      "n": 7,
+      "truth_range": 0.7056595750239565
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-000998",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7644013176126918,
+      "n": 4,
+      "truth_range": 0.7644013176126918
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-001190",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 1.1994012310617999,
+      "n": 7,
+      "truth_range": 1.2070040960805999
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-001239",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8157775097654796,
+      "n": 6,
+      "truth_range": 0.8157775097654796
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_cell",
+      "unit": "ACH-001307",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6936247138031986,
+      "n": 7,
+      "truth_range": 1.3729147067032514
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_drug",
+      "unit": "Afatinib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6888026778592973,
+      "n": 86,
+      "truth_range": 0.9902181068477298
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_drug",
+      "unit": "Everolimus",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.576208437405523,
+      "n": 77,
+      "truth_range": 2.408433193554216
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_drug",
+      "unit": "Gemcitabine",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.14016778315842193,
+      "n": 86,
+      "truth_range": 0.8498343028120059
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_drug",
+      "unit": "JQ1",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.39088202778927816,
+      "n": 87,
+      "truth_range": 1.009198377032411
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_drug",
+      "unit": "Prexasertib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.334635628995655,
+      "n": 82,
+      "truth_range": 0.673747527436799
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_drug",
+      "unit": "Taselisib",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.414579706412037,
+      "n": 85,
+      "truth_range": 1.213485331201976
+    },
+    {
+      "arm": "extra_trees",
+      "axis": "within_drug",
+      "unit": "Trametinib",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.32048086154852806,
+      "n": 91,
+      "truth_range": 1.067890843259455
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000001",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.38000471087483334,
+      "n": 4,
+      "truth_range": 0.4580838857005056
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000012",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.2523825332176136,
+      "n": 7,
+      "truth_range": 0.7898587508776185
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000014",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5398079041838676,
+      "n": 6,
+      "truth_range": 0.6935319531569377
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000023",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7057111009021625,
+      "n": 7,
+      "truth_range": 0.7057111009021625
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000026",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.21035170045046947,
+      "n": 6,
+      "truth_range": 0.5503961551360391
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000035",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6121179716468632,
+      "n": 7,
+      "truth_range": 0.9267444919756873
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000037",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6258387491353395,
+      "n": 7,
+      "truth_range": 0.8462353206733011
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000098",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7932283081009145,
+      "n": 7,
+      "truth_range": 1.0006865465847445
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000123",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7142775705533331,
+      "n": 6,
+      "truth_range": 1.115329338183486
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000142",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6023905188604343,
+      "n": 7,
+      "truth_range": 0.7843580263702578
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000149",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7488345821148532,
+      "n": 4,
+      "truth_range": 0.7488345821148532
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000189",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.4161072429580108,
+      "n": 7,
+      "truth_range": 0.6005643393582105
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000200",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 4,
+      "truth_range": 1.0069365443713876
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000209",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.867489020996771,
+      "n": 6,
+      "truth_range": 0.867489020996771
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000228",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5278420012285098,
+      "n": 7,
+      "truth_range": 0.5750381856410594
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000244",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.2256087233562294,
+      "n": 7,
+      "truth_range": 0.4056547612988557
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000252",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7385807808118712,
+      "n": 7,
+      "truth_range": 0.7385807808118712
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000270",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5735063559496898,
+      "n": 7,
+      "truth_range": 0.5735063559496898
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000280",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.2826923152721955,
+      "n": 6,
+      "truth_range": 0.2826923152721955
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000281",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.41703968722184503,
+      "n": 7,
+      "truth_range": 0.5480932327381336
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000288",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6755519298568797,
+      "n": 7,
+      "truth_range": 0.8057480111256534
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000329",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4353790427402111,
+      "n": 6,
+      "truth_range": 0.815067938296085
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000341",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3332865958551591,
+      "n": 4,
+      "truth_range": 0.5032743535845075
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000367",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3717935890363685,
+      "n": 7,
+      "truth_range": 0.7924462322152477
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000368",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6275289730728438,
+      "n": 7,
+      "truth_range": 0.7292238602007226
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000374",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3054902629265256,
+      "n": 7,
+      "truth_range": 0.7404009357461916
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000389",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6650232825529154,
+      "n": 7,
+      "truth_range": 1.164418530520791
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000397",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.11349412863795194,
+      "n": 7,
+      "truth_range": 0.952331019230781
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000415",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.7984323338836086,
+      "n": 6,
+      "truth_range": 0.9083962654200718
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000423",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.49860151632393246,
+      "n": 7,
+      "truth_range": 0.5351564423722619
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000427",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.899238915881628,
+      "n": 6,
+      "truth_range": 0.899238915881628
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000444",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.7229984947869329
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000449",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.8031930016370503,
+      "n": 7,
+      "truth_range": 0.8031930016370503
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000452",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9382122778333993,
+      "n": 6,
+      "truth_range": 0.9382122778333993
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000486",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6354487291059321,
+      "n": 7,
+      "truth_range": 1.0564407425240203
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000502",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3594080059261324,
+      "n": 6,
+      "truth_range": 1.031462267009716
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000504",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.5513388027656464
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000517",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.217283708015195,
+      "n": 7,
+      "truth_range": 1.217283708015195
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000527",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.35864575217701433,
+      "n": 7,
+      "truth_range": 0.5543761209220192
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000535",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.5902140076438924
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000537",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5842086050581515,
+      "n": 6,
+      "truth_range": 1.5029151526249929
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000552",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7241619915920089,
+      "n": 7,
+      "truth_range": 0.7547903790536199
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000553",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.4039673640085938,
+      "n": 6,
+      "truth_range": 0.479285954264124
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000565",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5378988942573171,
+      "n": 6,
+      "truth_range": 0.9175883745615254
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000587",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5493602466036039,
+      "n": 7,
+      "truth_range": 0.6023015172467966
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000589",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7640919112618023,
+      "n": 7,
+      "truth_range": 0.7640919112618023
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000624",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7754916726454035,
+      "n": 7,
+      "truth_range": 1.7069278075705574
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000644",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3515528632326097,
+      "n": 4,
+      "truth_range": 0.40453853697148745
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000649",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8949351827625649,
+      "n": 7,
+      "truth_range": 1.3140418927202537
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000652",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.7091264498553241,
+      "n": 6,
+      "truth_range": 0.7091264498553241
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000661",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6661637950314705,
+      "n": 7,
+      "truth_range": 0.6661637950314705
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000662",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6585290078784,
+      "n": 7,
+      "truth_range": 0.9473997780176402
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000666",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8056695143498593,
+      "n": 7,
+      "truth_range": 0.8056695143498593
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000672",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.534345263423917,
+      "n": 7,
+      "truth_range": 1.0927113032824263
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000680",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.005499036509297728,
+      "n": 7,
+      "truth_range": 0.35277556588401715
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000681",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6008729674956153,
+      "n": 7,
+      "truth_range": 1.0322256964695091
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000701",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.13063544432685548,
+      "n": 6,
+      "truth_range": 0.13063544432685548
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000713",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6406734569589972,
+      "n": 7,
+      "truth_range": 1.00057722737615
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000717",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.5029213666339061
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000738",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7971973916571897,
+      "n": 7,
+      "truth_range": 0.9041426059905353
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000750",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6812782880206242,
+      "n": 7,
+      "truth_range": 0.7641458440133624
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000756",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7998956441829527,
+      "n": 7,
+      "truth_range": 0.8142018312588627
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000764",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7033392219024986,
+      "n": 7,
+      "truth_range": 1.097282617455527
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000774",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.405268695774741,
+      "n": 7,
+      "truth_range": 0.4844181899049639
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000776",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6569267628331905,
+      "n": 7,
+      "truth_range": 0.970023845031458
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000791",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5350881709553127,
+      "n": 6,
+      "truth_range": 0.7253327016322866
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000796",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5426582904325833,
+      "n": 6,
+      "truth_range": 0.5426582904325833
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000824",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8686790960606386,
+      "n": 7,
+      "truth_range": 0.8686790960606386
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000834",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7327431393361091,
+      "n": 6,
+      "truth_range": 0.7327431393361091
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000837",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.597117490783582,
+      "n": 7,
+      "truth_range": 0.597117490783582
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000875",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.520607992390192,
+      "n": 7,
+      "truth_range": 0.520607992390192
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000884",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.656838271928649,
+      "n": 6,
+      "truth_range": 1.0311289563222885
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000886",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7590169771677447,
+      "n": 7,
+      "truth_range": 0.7590169771677447
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000888",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2247229765873161,
+      "n": 6,
+      "truth_range": 0.6652494690594395
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000897",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9160879330585556,
+      "n": 7,
+      "truth_range": 2.2741807233470777
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000905",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.20314937723962445,
+      "n": 7,
+      "truth_range": 0.7137546371897345
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000921",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.9542815570911428,
+      "n": 7,
+      "truth_range": 0.9859812988468065
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000927",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.1775031108003985,
+      "n": 6,
+      "truth_range": 0.6018031021338669
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000950",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6218431106080738,
+      "n": 7,
+      "truth_range": 0.8773879940037704
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000954",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6835330831848475,
+      "n": 7,
+      "truth_range": 0.7966373731371046
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000958",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5069214838438646,
+      "n": 6,
+      "truth_range": 0.5069214838438646
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000966",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6179585472792298,
+      "n": 7,
+      "truth_range": 0.8808232402009736
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000967",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5740357759945349,
+      "n": 7,
+      "truth_range": 0.767900684727191
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000971",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.32122835582386133,
+      "n": 7,
+      "truth_range": 0.608256469940071
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000973",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6387829473328049,
+      "n": 7,
+      "truth_range": 0.6387829473328049
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000977",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4784858567856908,
+      "n": 7,
+      "truth_range": 0.4784858567856908
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000997",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7056595750239565,
+      "n": 7,
+      "truth_range": 0.7056595750239565
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-000998",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.167431957730936,
+      "n": 4,
+      "truth_range": 0.7644013176126918
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-001190",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6824766595916771,
+      "n": 7,
+      "truth_range": 1.2070040960805999
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-001239",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7266507102863424,
+      "n": 6,
+      "truth_range": 0.8157775097654796
+    },
+    {
+      "arm": "successor",
+      "axis": "within_cell",
+      "unit": "ACH-001307",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.731000821601974,
+      "n": 7,
+      "truth_range": 1.3729147067032514
+    },
+    {
+      "arm": "successor",
+      "axis": "within_drug",
+      "unit": "Afatinib",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7115478419985317,
+      "n": 86,
+      "truth_range": 0.9902181068477298
+    },
+    {
+      "arm": "successor",
+      "axis": "within_drug",
+      "unit": "Everolimus",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.45206384570198,
+      "n": 77,
+      "truth_range": 2.408433193554216
+    },
+    {
+      "arm": "successor",
+      "axis": "within_drug",
+      "unit": "Gemcitabine",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3814341634506363,
+      "n": 86,
+      "truth_range": 0.8498343028120059
+    },
+    {
+      "arm": "successor",
+      "axis": "within_drug",
+      "unit": "JQ1",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3204264543563725,
+      "n": 87,
+      "truth_range": 1.009198377032411
+    },
+    {
+      "arm": "successor",
+      "axis": "within_drug",
+      "unit": "Prexasertib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.263566083572769,
+      "n": 82,
+      "truth_range": 0.673747527436799
+    },
+    {
+      "arm": "successor",
+      "axis": "within_drug",
+      "unit": "Taselisib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.644062481368386,
+      "n": 85,
+      "truth_range": 1.213485331201976
+    },
+    {
+      "arm": "successor",
+      "axis": "within_drug",
+      "unit": "Trametinib",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.15247559309522773,
+      "n": 91,
+      "truth_range": 1.067890843259455
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000001",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.4580838857005056,
+      "n": 4,
+      "truth_range": 0.4580838857005056
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000012",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.2523825332176136,
+      "n": 7,
+      "truth_range": 0.7898587508776185
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000014",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.06808482090211898,
+      "n": 6,
+      "truth_range": 0.6935319531569377
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000023",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.24321937114391423,
+      "n": 7,
+      "truth_range": 0.7057111009021625
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000026",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.5503961551360391
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000035",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.9267444919756873
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000037",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.20804374627278,
+      "n": 7,
+      "truth_range": 0.8462353206733011
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000098",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.6332994451936255,
+      "n": 7,
+      "truth_range": 1.0006865465847445
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000123",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 1.115329338183486
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000142",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.7843580263702578
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000149",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 4,
+      "truth_range": 0.7488345821148532
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000189",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.2339142965216805,
+      "n": 7,
+      "truth_range": 0.6005643393582105
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000200",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 4,
+      "truth_range": 1.0069365443713876
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000209",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.867489020996771
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000228",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.3004306573978561,
+      "n": 7,
+      "truth_range": 0.5750381856410594
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000244",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.1318234858821089,
+      "n": 7,
+      "truth_range": 0.4056547612988557
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000252",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.17313030212696878,
+      "n": 7,
+      "truth_range": 0.7385807808118712
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000270",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.5735063559496898
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000280",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.2826923152721955
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000281",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.157068768873886,
+      "n": 7,
+      "truth_range": 0.5480932327381336
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000288",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.8057480111256534
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000329",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.815067938296085
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000341",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.08901825328079216,
+      "n": 4,
+      "truth_range": 0.5032743535845075
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000367",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.12405324214298774,
+      "n": 7,
+      "truth_range": 0.7924462322152477
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000368",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.04874561646715203,
+      "n": 7,
+      "truth_range": 0.7292238602007226
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000374",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.3054902629265256,
+      "n": 7,
+      "truth_range": 0.7404009357461916
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000389",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 1.164418530520791
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000397",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.11349412863795194,
+      "n": 7,
+      "truth_range": 0.952331019230781
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000415",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.27784185715626375,
+      "n": 6,
+      "truth_range": 0.9083962654200718
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000423",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.14328409950014198,
+      "n": 7,
+      "truth_range": 0.5351564423722619
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000427",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.03482258137212879,
+      "n": 6,
+      "truth_range": 0.899238915881628
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000444",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.17362276937331678,
+      "n": 6,
+      "truth_range": 0.7229984947869329
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000449",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.30182683317770076,
+      "n": 7,
+      "truth_range": 0.8031930016370503
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000452",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.9382122778333993
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000486",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.031047674604213316,
+      "n": 7,
+      "truth_range": 1.0564407425240203
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000502",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.3594080059261324,
+      "n": 6,
+      "truth_range": 1.031462267009716
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000504",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.5513388027656464
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000517",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.4338109889212689,
+      "n": 7,
+      "truth_range": 1.217283708015195
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000527",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.5543761209220192
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000535",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.5902140076438924
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000537",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5842086050581515,
+      "n": 6,
+      "truth_range": 1.5029151526249929
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000552",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.3343116038614319,
+      "n": 7,
+      "truth_range": 0.7547903790536199
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000553",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.479285954264124
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000565",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.13077661842653643,
+      "n": 6,
+      "truth_range": 0.9175883745615254
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000587",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.6023015172467966
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000589",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.25002190362597065,
+      "n": 7,
+      "truth_range": 0.7640919112618023
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000624",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 1.7069278075705574
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000644",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.22626283537993352,
+      "n": 4,
+      "truth_range": 0.40453853697148745
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000649",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.4215168087885056,
+      "n": 7,
+      "truth_range": 1.3140418927202537
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000652",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.44763533611087813,
+      "n": 6,
+      "truth_range": 0.7091264498553241
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000661",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.11495581782615538,
+      "n": 7,
+      "truth_range": 0.6661637950314705
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000662",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.14446901521677513,
+      "n": 7,
+      "truth_range": 0.9473997780176402
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000666",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.8056695143498593
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000672",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.13240402580063215,
+      "n": 7,
+      "truth_range": 1.0927113032824263
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000680",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.35277556588401715
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000681",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.3425448269950381,
+      "n": 7,
+      "truth_range": 1.0322256964695091
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000701",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.09101793944284542,
+      "n": 6,
+      "truth_range": 0.13063544432685548
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000713",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.14833935147036836,
+      "n": 7,
+      "truth_range": 1.00057722737615
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000717",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.5029213666339061
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000738",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.38109999766373115,
+      "n": 7,
+      "truth_range": 0.9041426059905353
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000750",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.19589475372314435,
+      "n": 7,
+      "truth_range": 0.7641458440133624
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000756",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.8142018312588627
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000764",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.11209860279348727,
+      "n": 7,
+      "truth_range": 1.097282617455527
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000774",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.16949919278667536,
+      "n": 7,
+      "truth_range": 0.4844181899049639
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000776",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.1590276293202202,
+      "n": 7,
+      "truth_range": 0.970023845031458
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000791",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.7253327016322866
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000796",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.347008652859894,
+      "n": 6,
+      "truth_range": 0.5426582904325833
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000824",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.510603961210283,
+      "n": 7,
+      "truth_range": 0.8686790960606386
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000834",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.7327431393361091
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000837",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.19904201610788852,
+      "n": 7,
+      "truth_range": 0.597117490783582
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000875",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.019625697649148788,
+      "n": 7,
+      "truth_range": 0.520607992390192
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000884",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.41298958733500224,
+      "n": 6,
+      "truth_range": 1.0311289563222885
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000886",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.6384703038838704,
+      "n": 7,
+      "truth_range": 0.7590169771677447
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000888",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.6652494690594395
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000897",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.9160879330585556,
+      "n": 7,
+      "truth_range": 2.2741807233470777
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000905",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.20314937723962445,
+      "n": 7,
+      "truth_range": 0.7137546371897345
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000921",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.9859812988468065
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000927",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.1775031108003985,
+      "n": 6,
+      "truth_range": 0.6018031021338669
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000950",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.8773879940037704
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000954",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.6835330831848475,
+      "n": 7,
+      "truth_range": 0.7966373731371046
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000958",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.13378561222115704,
+      "n": 6,
+      "truth_range": 0.5069214838438646
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000966",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.15139580817034082,
+      "n": 7,
+      "truth_range": 0.8808232402009736
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000967",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.17565324177429975,
+      "n": 7,
+      "truth_range": 0.767900684727191
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000971",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.32122835582386133,
+      "n": 7,
+      "truth_range": 0.608256469940071
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000973",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.6387829473328049
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000977",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.05290307915880477,
+      "n": 7,
+      "truth_range": 0.4784858567856908
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000997",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.4005279773882483,
+      "n": 7,
+      "truth_range": 0.7056595750239565
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-000998",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.015799669042945608,
+      "n": 4,
+      "truth_range": 0.7644013176126918
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-001190",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 1.2070040960805999
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-001239",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.8157775097654796
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_cell",
+      "unit": "ACH-001307",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 1.3729147067032514
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_drug",
+      "unit": "Afatinib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7115478419985317,
+      "n": 86,
+      "truth_range": 0.9902181068477298
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_drug",
+      "unit": "Everolimus",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.533181047396181,
+      "n": 77,
+      "truth_range": 2.408433193554216
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_drug",
+      "unit": "Gemcitabine",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3814341634506363,
+      "n": 86,
+      "truth_range": 0.8498343028120059
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_drug",
+      "unit": "JQ1",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9691397269607432,
+      "n": 87,
+      "truth_range": 1.009198377032411
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_drug",
+      "unit": "Prexasertib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.263566083572769,
+      "n": 82,
+      "truth_range": 0.673747527436799
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_drug",
+      "unit": "Taselisib",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.20806553474799194,
+      "n": 85,
+      "truth_range": 1.213485331201976
+    },
+    {
+      "arm": "rna_direct",
+      "axis": "within_drug",
+      "unit": "Trametinib",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.15247559309522773,
+      "n": 91,
+      "truth_range": 1.067890843259455
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000001",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.38000471087483334,
+      "n": 4,
+      "truth_range": 0.4580838857005056
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000012",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2523825332176136,
+      "n": 7,
+      "truth_range": 0.7898587508776185
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000014",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.6935319531569377
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000023",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6695273056118073,
+      "n": 7,
+      "truth_range": 0.7057111009021625
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000026",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.464858716616268,
+      "n": 6,
+      "truth_range": 0.5503961551360391
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000035",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.9267444919756873,
+      "n": 7,
+      "truth_range": 0.9267444919756873
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000037",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8462353206733011,
+      "n": 7,
+      "truth_range": 0.8462353206733011
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000098",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8335430401090519,
+      "n": 7,
+      "truth_range": 1.0006865465847445
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000123",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.115329338183486,
+      "n": 6,
+      "truth_range": 1.115329338183486
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000142",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7843580263702578,
+      "n": 7,
+      "truth_range": 0.7843580263702578
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000149",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 4,
+      "truth_range": 0.7488345821148532
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000189",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.2339142965216805,
+      "n": 7,
+      "truth_range": 0.6005643393582105
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000200",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 1.0069365443713876,
+      "n": 4,
+      "truth_range": 1.0069365443713876
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000209",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8149399031037418,
+      "n": 6,
+      "truth_range": 0.867489020996771
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000228",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3004306573978561,
+      "n": 7,
+      "truth_range": 0.5750381856410594
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000244",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.4056547612988557,
+      "n": 7,
+      "truth_range": 0.4056547612988557
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000252",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7385807808118712,
+      "n": 7,
+      "truth_range": 0.7385807808118712
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000270",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5735063559496898,
+      "n": 7,
+      "truth_range": 0.5735063559496898
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000280",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2826923152721955,
+      "n": 6,
+      "truth_range": 0.2826923152721955
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000281",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.36317091134770896,
+      "n": 7,
+      "truth_range": 0.5480932327381336
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000288",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.22226616726364368,
+      "n": 7,
+      "truth_range": 0.8057480111256534
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000329",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7521069965305784,
+      "n": 6,
+      "truth_range": 0.815067938296085
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000341",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.08901825328079216,
+      "n": 4,
+      "truth_range": 0.5032743535845075
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000367",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7924462322152477,
+      "n": 7,
+      "truth_range": 0.7924462322152477
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000368",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5055681589962681,
+      "n": 7,
+      "truth_range": 0.7292238602007226
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000374",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.612311315470977,
+      "n": 7,
+      "truth_range": 0.7404009357461916
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000389",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.164418530520791,
+      "n": 7,
+      "truth_range": 1.164418530520791
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000397",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7804010369536369,
+      "n": 7,
+      "truth_range": 0.952331019230781
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000415",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7418527899367078,
+      "n": 6,
+      "truth_range": 0.9083962654200718
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000423",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5351564423722619,
+      "n": 7,
+      "truth_range": 0.5351564423722619
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000427",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.899238915881628,
+      "n": 6,
+      "truth_range": 0.899238915881628
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000444",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5584184677487841,
+      "n": 6,
+      "truth_range": 0.7229984947869329
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000449",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.43949162277086573,
+      "n": 7,
+      "truth_range": 0.8031930016370503
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000452",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9382122778333993,
+      "n": 6,
+      "truth_range": 0.9382122778333993
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000486",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6809935350908753,
+      "n": 7,
+      "truth_range": 1.0564407425240203
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000502",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3594080059261324,
+      "n": 6,
+      "truth_range": 1.031462267009716
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000504",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.5513388027656464
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000517",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.217283708015195,
+      "n": 7,
+      "truth_range": 1.217283708015195
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000527",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4735243729735884,
+      "n": 7,
+      "truth_range": 0.5543761209220192
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000535",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.5902140076438924
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000537",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9440375943920829,
+      "n": 6,
+      "truth_range": 1.5029151526249929
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000552",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5700852640590452,
+      "n": 7,
+      "truth_range": 0.7547903790536199
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000553",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.13479441864212893,
+      "n": 6,
+      "truth_range": 0.479285954264124
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000565",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9175883745615254,
+      "n": 6,
+      "truth_range": 0.9175883745615254
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000587",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.48625645171164344,
+      "n": 7,
+      "truth_range": 0.6023015172467966
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000589",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6244070117780887,
+      "n": 7,
+      "truth_range": 0.7640919112618023
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000624",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.7069278075705574,
+      "n": 7,
+      "truth_range": 1.7069278075705574
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000644",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3515528632326097,
+      "n": 4,
+      "truth_range": 0.40453853697148745
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000649",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6874073903145352,
+      "n": 7,
+      "truth_range": 1.3140418927202537
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000652",
+      "top1": 0.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.7091264498553241,
+      "n": 6,
+      "truth_range": 0.7091264498553241
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000661",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6579387158524667,
+      "n": 7,
+      "truth_range": 0.6661637950314705
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000662",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6879174000821069,
+      "n": 7,
+      "truth_range": 0.9473997780176402
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000666",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.8056695143498593,
+      "n": 7,
+      "truth_range": 0.8056695143498593
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000672",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6603709492183457,
+      "n": 7,
+      "truth_range": 1.0927113032824263
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000680",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.32895103905189504,
+      "n": 7,
+      "truth_range": 0.35277556588401715
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000681",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0322256964695091,
+      "n": 7,
+      "truth_range": 1.0322256964695091
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000701",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.09101793944284542,
+      "n": 6,
+      "truth_range": 0.13063544432685548
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000713",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9756151987744501,
+      "n": 7,
+      "truth_range": 1.00057722737615
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000717",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5029213666339061,
+      "n": 7,
+      "truth_range": 0.5029213666339061
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000738",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9041426059905353,
+      "n": 7,
+      "truth_range": 0.9041426059905353
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000750",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5900201078627326,
+      "n": 7,
+      "truth_range": 0.7641458440133624
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000756",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7998956441829527,
+      "n": 7,
+      "truth_range": 0.8142018312588627
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000764",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 1.097282617455527,
+      "n": 7,
+      "truth_range": 1.097282617455527
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000774",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.405268695774741,
+      "n": 7,
+      "truth_range": 0.4844181899049639
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000776",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6196328129077434,
+      "n": 7,
+      "truth_range": 0.970023845031458
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000791",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7253327016322866,
+      "n": 6,
+      "truth_range": 0.7253327016322866
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000796",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.49839212414494494,
+      "n": 6,
+      "truth_range": 0.5426582904325833
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000824",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.718630775844566,
+      "n": 7,
+      "truth_range": 0.8686790960606386
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000834",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7327431393361091,
+      "n": 6,
+      "truth_range": 0.7327431393361091
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000837",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.597117490783582,
+      "n": 7,
+      "truth_range": 0.597117490783582
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000875",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.520607992390192,
+      "n": 7,
+      "truth_range": 0.520607992390192
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000884",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0311289563222885,
+      "n": 6,
+      "truth_range": 1.0311289563222885
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000886",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6269281652521667,
+      "n": 7,
+      "truth_range": 0.7590169771677447
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000888",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.38716123972694905,
+      "n": 6,
+      "truth_range": 0.6652494690594395
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000897",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 2.2741807233470777,
+      "n": 7,
+      "truth_range": 2.2741807233470777
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000905",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.36224576788541596,
+      "n": 7,
+      "truth_range": 0.7137546371897345
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000921",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.9859812988468065
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000927",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.1775031108003985,
+      "n": 6,
+      "truth_range": 0.6018031021338669
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000950",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6173545834125885,
+      "n": 7,
+      "truth_range": 0.8773879940037704
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000954",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5152110862399373,
+      "n": 7,
+      "truth_range": 0.7966373731371046
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000958",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5069214838438646,
+      "n": 6,
+      "truth_range": 0.5069214838438646
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000966",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8808232402009736,
+      "n": 7,
+      "truth_range": 0.8808232402009736
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000967",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6044254895093288,
+      "n": 7,
+      "truth_range": 0.767900684727191
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000971",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6015991103651361,
+      "n": 7,
+      "truth_range": 0.608256469940071
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000973",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5145666697120517,
+      "n": 7,
+      "truth_range": 0.6387829473328049
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000977",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.26347463118855563,
+      "n": 7,
+      "truth_range": 0.4784858567856908
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000997",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5874733874749383,
+      "n": 7,
+      "truth_range": 0.7056595750239565
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-000998",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7644013176126918,
+      "n": 4,
+      "truth_range": 0.7644013176126918
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-001190",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.1994012310617999,
+      "n": 7,
+      "truth_range": 1.2070040960805999
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-001239",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5551958479118666,
+      "n": 6,
+      "truth_range": 0.8157775097654796
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_cell",
+      "unit": "ACH-001307",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 1.3729147067032514,
+      "n": 7,
+      "truth_range": 1.3729147067032514
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_drug",
+      "unit": "Afatinib",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7115478419985317,
+      "n": 86,
+      "truth_range": 0.9902181068477298
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_drug",
+      "unit": "Everolimus",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.45206384570198,
+      "n": 77,
+      "truth_range": 2.408433193554216
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_drug",
+      "unit": "Gemcitabine",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3814341634506363,
+      "n": 86,
+      "truth_range": 0.8498343028120059
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_drug",
+      "unit": "JQ1",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.39088202778927816,
+      "n": 87,
+      "truth_range": 1.009198377032411
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_drug",
+      "unit": "Prexasertib",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.353188511445761,
+      "n": 82,
+      "truth_range": 0.673747527436799
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_drug",
+      "unit": "Taselisib",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.644062481368386,
+      "n": 85,
+      "truth_range": 1.213485331201976
+    },
+    {
+      "arm": "shuffled_rna",
+      "axis": "within_drug",
+      "unit": "Trametinib",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.15247559309522773,
+      "n": 91,
+      "truth_range": 1.067890843259455
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000001",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.38000471087483334,
+      "n": 4,
+      "truth_range": 0.4580838857005056
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000012",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 7,
+      "truth_range": 0.7898587508776185
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000014",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5398079041838676,
+      "n": 6,
+      "truth_range": 0.6935319531569377
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000023",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7057111009021625,
+      "n": 7,
+      "truth_range": 0.7057111009021625
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000026",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.21035170045046947,
+      "n": 6,
+      "truth_range": 0.5503961551360391
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000035",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6121179716468632,
+      "n": 7,
+      "truth_range": 0.9267444919756873
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000037",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6258387491353395,
+      "n": 7,
+      "truth_range": 0.8462353206733011
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000098",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7932283081009145,
+      "n": 7,
+      "truth_range": 1.0006865465847445
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000123",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.7142775705533331,
+      "n": 6,
+      "truth_range": 1.115329338183486
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000142",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6023905188604343,
+      "n": 7,
+      "truth_range": 0.7843580263702578
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000149",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7488345821148532,
+      "n": 4,
+      "truth_range": 0.7488345821148532
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000189",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4161072429580108,
+      "n": 7,
+      "truth_range": 0.6005643393582105
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000200",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6984846499305475,
+      "n": 4,
+      "truth_range": 1.0069365443713876
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000209",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.867489020996771,
+      "n": 6,
+      "truth_range": 0.867489020996771
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000228",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5278420012285098,
+      "n": 7,
+      "truth_range": 0.5750381856410594
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000244",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2256087233562294,
+      "n": 7,
+      "truth_range": 0.4056547612988557
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000252",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.45949575382810437,
+      "n": 7,
+      "truth_range": 0.7385807808118712
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000270",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.34900797005078477,
+      "n": 7,
+      "truth_range": 0.5735063559496898
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000280",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2826923152721955,
+      "n": 6,
+      "truth_range": 0.2826923152721955
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000281",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.41703968722184503,
+      "n": 7,
+      "truth_range": 0.5480932327381336
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000288",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6755519298568797,
+      "n": 7,
+      "truth_range": 0.8057480111256534
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000329",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4353790427402111,
+      "n": 6,
+      "truth_range": 0.815067938296085
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000341",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3332865958551591,
+      "n": 4,
+      "truth_range": 0.5032743535845075
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000367",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3717935890363685,
+      "n": 7,
+      "truth_range": 0.7924462322152477
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000368",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6275289730728438,
+      "n": 7,
+      "truth_range": 0.7292238602007226
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000374",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.47049563436337893,
+      "n": 7,
+      "truth_range": 0.7404009357461916
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000389",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6650232825529154,
+      "n": 7,
+      "truth_range": 1.164418530520791
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000397",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7076786958586188,
+      "n": 7,
+      "truth_range": 0.952331019230781
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000415",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7984323338836086,
+      "n": 6,
+      "truth_range": 0.9083962654200718
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000423",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.49860151632393246,
+      "n": 7,
+      "truth_range": 0.5351564423722619
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000427",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.899238915881628
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000444",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5584184677487841,
+      "n": 6,
+      "truth_range": 0.7229984947869329
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000449",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8031930016370503,
+      "n": 7,
+      "truth_range": 0.8031930016370503
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000452",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.47482145304868506,
+      "n": 6,
+      "truth_range": 0.9382122778333993
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000486",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6354487291059321,
+      "n": 7,
+      "truth_range": 1.0564407425240203
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000502",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6190657777325953,
+      "n": 6,
+      "truth_range": 1.031462267009716
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000504",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.516490058308569,
+      "n": 7,
+      "truth_range": 0.5513388027656464
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000517",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8871431593184084,
+      "n": 7,
+      "truth_range": 1.217283708015195
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000527",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.35864575217701433,
+      "n": 7,
+      "truth_range": 0.5543761209220192
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000535",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.3941186963563177,
+      "n": 6,
+      "truth_range": 0.5902140076438924
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000537",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5171073915879514,
+      "n": 6,
+      "truth_range": 1.5029151526249929
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000552",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7241619915920089,
+      "n": 7,
+      "truth_range": 0.7547903790536199
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000553",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4039673640085938,
+      "n": 6,
+      "truth_range": 0.479285954264124
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000565",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5378988942573171,
+      "n": 6,
+      "truth_range": 0.9175883745615254
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000587",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5493602466036039,
+      "n": 7,
+      "truth_range": 0.6023015172467966
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000589",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7640919112618023,
+      "n": 7,
+      "truth_range": 0.7640919112618023
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000624",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7754916726454035,
+      "n": 7,
+      "truth_range": 1.7069278075705574
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000644",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.3515528632326097,
+      "n": 4,
+      "truth_range": 0.40453853697148745
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000649",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8949351827625649,
+      "n": 7,
+      "truth_range": 1.3140418927202537
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000652",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7091264498553241,
+      "n": 6,
+      "truth_range": 0.7091264498553241
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000661",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6661637950314705,
+      "n": 7,
+      "truth_range": 0.6661637950314705
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000662",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6585290078784,
+      "n": 7,
+      "truth_range": 0.9473997780176402
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000666",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6294507882914522,
+      "n": 7,
+      "truth_range": 0.8056695143498593
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000672",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.534345263423917,
+      "n": 7,
+      "truth_range": 1.0927113032824263
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000680",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.35277556588401715,
+      "n": 7,
+      "truth_range": 0.35277556588401715
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000681",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6008729674956153,
+      "n": 7,
+      "truth_range": 1.0322256964695091
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000701",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.13063544432685548,
+      "n": 6,
+      "truth_range": 0.13063544432685548
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000713",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6406734569589972,
+      "n": 7,
+      "truth_range": 1.00057722737615
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000717",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.36867607997252194,
+      "n": 7,
+      "truth_range": 0.5029213666339061
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000738",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7971973916571897,
+      "n": 7,
+      "truth_range": 0.9041426059905353
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000750",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6812782880206242,
+      "n": 7,
+      "truth_range": 0.7641458440133624
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000756",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8142018312588627,
+      "n": 7,
+      "truth_range": 0.8142018312588627
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000764",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7033392219024986,
+      "n": 7,
+      "truth_range": 1.097282617455527
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000774",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.28939329625872023,
+      "n": 7,
+      "truth_range": 0.4844181899049639
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000776",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6569267628331905,
+      "n": 7,
+      "truth_range": 0.970023845031458
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000791",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5350881709553127,
+      "n": 6,
+      "truth_range": 0.7253327016322866
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000796",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.5426582904325833,
+      "n": 6,
+      "truth_range": 0.5426582904325833
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000824",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8686790960606386,
+      "n": 7,
+      "truth_range": 0.8686790960606386
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000834",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7327431393361091,
+      "n": 6,
+      "truth_range": 0.7327431393361091
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000837",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.48129338089222595,
+      "n": 7,
+      "truth_range": 0.597117490783582
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000875",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.520607992390192,
+      "n": 7,
+      "truth_range": 0.520607992390192
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000884",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.656838271928649,
+      "n": 6,
+      "truth_range": 1.0311289563222885
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000886",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7590169771677447,
+      "n": 7,
+      "truth_range": 0.7590169771677447
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000888",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2247229765873161,
+      "n": 6,
+      "truth_range": 0.6652494690594395
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000897",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5680289046994295,
+      "n": 7,
+      "truth_range": 2.2741807233470777
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000905",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4414142568087033,
+      "n": 7,
+      "truth_range": 0.7137546371897345
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000921",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9542815570911428,
+      "n": 7,
+      "truth_range": 0.9859812988468065
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000927",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.0,
+      "n": 6,
+      "truth_range": 0.6018031021338669
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000950",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6218431106080738,
+      "n": 7,
+      "truth_range": 0.8773879940037704
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000954",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.644794501659117,
+      "n": 7,
+      "truth_range": 0.7966373731371046
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000958",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.275384782856827,
+      "n": 6,
+      "truth_range": 0.5069214838438646
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000966",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6179585472792298,
+      "n": 7,
+      "truth_range": 0.8808232402009736
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000967",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5740357759945349,
+      "n": 7,
+      "truth_range": 0.767900684727191
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000971",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.608256469940071,
+      "n": 7,
+      "truth_range": 0.608256469940071
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000973",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6387829473328049,
+      "n": 7,
+      "truth_range": 0.6387829473328049
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000977",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4784858567856908,
+      "n": 7,
+      "truth_range": 0.4784858567856908
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000997",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7056595750239565,
+      "n": 7,
+      "truth_range": 0.7056595750239565
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-000998",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.0,
+      "n": 4,
+      "truth_range": 0.7644013176126918
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-001190",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6824766595916771,
+      "n": 7,
+      "truth_range": 1.2070040960805999
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-001239",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7266507102863424,
+      "n": 6,
+      "truth_range": 0.8157775097654796
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_cell",
+      "unit": "ACH-001307",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.731000821601974,
+      "n": 7,
+      "truth_range": 1.3729147067032514
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_drug",
+      "unit": "Afatinib",
+      "top1": 0.20930232558139533,
+      "hit3": 0.2093023255813953,
+      "regret": 0.6793842421837625,
+      "n": 86,
+      "truth_range": 0.9902181068477298
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_drug",
+      "unit": "Everolimus",
+      "top1": 0.2077922077922078,
+      "hit3": 0.20779220779220778,
+      "regret": 0.5808561046879532,
+      "n": 77,
+      "truth_range": 2.408433193554216
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_drug",
+      "unit": "Gemcitabine",
+      "top1": 0.20930232558139533,
+      "hit3": 0.20930232558139536,
+      "regret": 0.3478050497778593,
+      "n": 86,
+      "truth_range": 0.8498343028120059
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_drug",
+      "unit": "JQ1",
+      "top1": 0.2068965517241379,
+      "hit3": 0.2068965517241379,
+      "regret": 0.47046294945590766,
+      "n": 87,
+      "truth_range": 1.009198377032411
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_drug",
+      "unit": "Prexasertib",
+      "top1": 0.20731707317073172,
+      "hit3": 0.20731707317073167,
+      "regret": 0.25106898159423974,
+      "n": 82,
+      "truth_range": 0.673747527436799
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_drug",
+      "unit": "Taselisib",
+      "top1": 0.2,
+      "hit3": 0.19999999999999998,
+      "regret": 0.338756712107144,
+      "n": 85,
+      "truth_range": 1.213485331201976
+    },
+    {
+      "arm": "mean_source",
+      "axis": "within_drug",
+      "unit": "Trametinib",
+      "top1": 0.20879120879120877,
+      "hit3": 0.2087912087912088,
+      "regret": 0.45510506679125806,
+      "n": 91,
+      "truth_range": 1.067890843259455
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000001",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4580838857005056,
+      "n": 4,
+      "truth_range": 0.4580838857005056
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000012",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7898587508776185,
+      "n": 7,
+      "truth_range": 0.7898587508776185
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000014",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6935319531569377,
+      "n": 6,
+      "truth_range": 0.6935319531569377
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000023",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7057111009021625,
+      "n": 7,
+      "truth_range": 0.7057111009021625
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000026",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5503961551360391,
+      "n": 6,
+      "truth_range": 0.5503961551360391
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000035",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9267444919756873,
+      "n": 7,
+      "truth_range": 0.9267444919756873
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000037",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8462353206733011,
+      "n": 7,
+      "truth_range": 0.8462353206733011
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000098",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0006865465847445,
+      "n": 7,
+      "truth_range": 1.0006865465847445
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000123",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.115329338183486,
+      "n": 6,
+      "truth_range": 1.115329338183486
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000142",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7843580263702578,
+      "n": 7,
+      "truth_range": 0.7843580263702578
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000149",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7488345821148532,
+      "n": 4,
+      "truth_range": 0.7488345821148532
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000189",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6005643393582105,
+      "n": 7,
+      "truth_range": 0.6005643393582105
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000200",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0069365443713876,
+      "n": 4,
+      "truth_range": 1.0069365443713876
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000209",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.867489020996771,
+      "n": 6,
+      "truth_range": 0.867489020996771
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000228",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5750381856410594,
+      "n": 7,
+      "truth_range": 0.5750381856410594
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000244",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4056547612988557,
+      "n": 7,
+      "truth_range": 0.4056547612988557
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000252",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7385807808118712,
+      "n": 7,
+      "truth_range": 0.7385807808118712
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000270",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5735063559496898,
+      "n": 7,
+      "truth_range": 0.5735063559496898
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000280",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.2826923152721955,
+      "n": 6,
+      "truth_range": 0.2826923152721955
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000281",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5480932327381336,
+      "n": 7,
+      "truth_range": 0.5480932327381336
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000288",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8057480111256534,
+      "n": 7,
+      "truth_range": 0.8057480111256534
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000329",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.815067938296085,
+      "n": 6,
+      "truth_range": 0.815067938296085
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000341",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5032743535845075,
+      "n": 4,
+      "truth_range": 0.5032743535845075
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000367",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7924462322152477,
+      "n": 7,
+      "truth_range": 0.7924462322152477
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000368",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7292238602007226,
+      "n": 7,
+      "truth_range": 0.7292238602007226
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000374",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7404009357461916,
+      "n": 7,
+      "truth_range": 0.7404009357461916
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000389",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.164418530520791,
+      "n": 7,
+      "truth_range": 1.164418530520791
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000397",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.952331019230781,
+      "n": 7,
+      "truth_range": 0.952331019230781
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000415",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9083962654200718,
+      "n": 6,
+      "truth_range": 0.9083962654200718
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000423",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5351564423722619,
+      "n": 7,
+      "truth_range": 0.5351564423722619
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000427",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.899238915881628,
+      "n": 6,
+      "truth_range": 0.899238915881628
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000444",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7229984947869329,
+      "n": 6,
+      "truth_range": 0.7229984947869329
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000449",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8031930016370503,
+      "n": 7,
+      "truth_range": 0.8031930016370503
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000452",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9382122778333993,
+      "n": 6,
+      "truth_range": 0.9382122778333993
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000486",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0564407425240203,
+      "n": 7,
+      "truth_range": 1.0564407425240203
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000502",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.031462267009716,
+      "n": 6,
+      "truth_range": 1.031462267009716
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000504",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5513388027656464,
+      "n": 7,
+      "truth_range": 0.5513388027656464
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000517",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.217283708015195,
+      "n": 7,
+      "truth_range": 1.217283708015195
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000527",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5543761209220192,
+      "n": 7,
+      "truth_range": 0.5543761209220192
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000535",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5902140076438924,
+      "n": 6,
+      "truth_range": 0.5902140076438924
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000537",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.5029151526249929,
+      "n": 6,
+      "truth_range": 1.5029151526249929
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000552",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7547903790536199,
+      "n": 7,
+      "truth_range": 0.7547903790536199
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000553",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.479285954264124,
+      "n": 6,
+      "truth_range": 0.479285954264124
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000565",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9175883745615254,
+      "n": 6,
+      "truth_range": 0.9175883745615254
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000587",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6023015172467966,
+      "n": 7,
+      "truth_range": 0.6023015172467966
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000589",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7640919112618023,
+      "n": 7,
+      "truth_range": 0.7640919112618023
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000624",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.7069278075705574,
+      "n": 7,
+      "truth_range": 1.7069278075705574
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000644",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.40453853697148745,
+      "n": 4,
+      "truth_range": 0.40453853697148745
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000649",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.3140418927202537,
+      "n": 7,
+      "truth_range": 1.3140418927202537
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000652",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7091264498553241,
+      "n": 6,
+      "truth_range": 0.7091264498553241
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000661",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6661637950314705,
+      "n": 7,
+      "truth_range": 0.6661637950314705
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000662",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9473997780176402,
+      "n": 7,
+      "truth_range": 0.9473997780176402
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000666",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8056695143498593,
+      "n": 7,
+      "truth_range": 0.8056695143498593
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000672",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0927113032824263,
+      "n": 7,
+      "truth_range": 1.0927113032824263
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000680",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.35277556588401715,
+      "n": 7,
+      "truth_range": 0.35277556588401715
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000681",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0322256964695091,
+      "n": 7,
+      "truth_range": 1.0322256964695091
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000701",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.13063544432685548,
+      "n": 6,
+      "truth_range": 0.13063544432685548
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000713",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.00057722737615,
+      "n": 7,
+      "truth_range": 1.00057722737615
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000717",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5029213666339061,
+      "n": 7,
+      "truth_range": 0.5029213666339061
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000738",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9041426059905353,
+      "n": 7,
+      "truth_range": 0.9041426059905353
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000750",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7641458440133624,
+      "n": 7,
+      "truth_range": 0.7641458440133624
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000756",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8142018312588627,
+      "n": 7,
+      "truth_range": 0.8142018312588627
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000764",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.097282617455527,
+      "n": 7,
+      "truth_range": 1.097282617455527
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000774",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4844181899049639,
+      "n": 7,
+      "truth_range": 0.4844181899049639
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000776",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.970023845031458,
+      "n": 7,
+      "truth_range": 0.970023845031458
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000791",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7253327016322866,
+      "n": 6,
+      "truth_range": 0.7253327016322866
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000796",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5426582904325833,
+      "n": 6,
+      "truth_range": 0.5426582904325833
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000824",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8686790960606386,
+      "n": 7,
+      "truth_range": 0.8686790960606386
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000834",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7327431393361091,
+      "n": 6,
+      "truth_range": 0.7327431393361091
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000837",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.597117490783582,
+      "n": 7,
+      "truth_range": 0.597117490783582
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000875",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.520607992390192,
+      "n": 7,
+      "truth_range": 0.520607992390192
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000884",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.0311289563222885,
+      "n": 6,
+      "truth_range": 1.0311289563222885
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000886",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7590169771677447,
+      "n": 7,
+      "truth_range": 0.7590169771677447
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000888",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6652494690594395,
+      "n": 6,
+      "truth_range": 0.6652494690594395
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000897",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 2.2741807233470777,
+      "n": 7,
+      "truth_range": 2.2741807233470777
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000905",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7137546371897345,
+      "n": 7,
+      "truth_range": 0.7137546371897345
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000921",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.9859812988468065,
+      "n": 7,
+      "truth_range": 0.9859812988468065
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000927",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6018031021338669,
+      "n": 6,
+      "truth_range": 0.6018031021338669
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000950",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8773879940037704,
+      "n": 7,
+      "truth_range": 0.8773879940037704
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000954",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7966373731371046,
+      "n": 7,
+      "truth_range": 0.7966373731371046
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000958",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.5069214838438646,
+      "n": 6,
+      "truth_range": 0.5069214838438646
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000966",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8808232402009736,
+      "n": 7,
+      "truth_range": 0.8808232402009736
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000967",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.767900684727191,
+      "n": 7,
+      "truth_range": 0.767900684727191
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000971",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.608256469940071,
+      "n": 7,
+      "truth_range": 0.608256469940071
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000973",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.6387829473328049,
+      "n": 7,
+      "truth_range": 0.6387829473328049
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000977",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.4784858567856908,
+      "n": 7,
+      "truth_range": 0.4784858567856908
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000997",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7056595750239565,
+      "n": 7,
+      "truth_range": 0.7056595750239565
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-000998",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.7644013176126918,
+      "n": 4,
+      "truth_range": 0.7644013176126918
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-001190",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.2070040960805999,
+      "n": 7,
+      "truth_range": 1.2070040960805999
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-001239",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.8157775097654796,
+      "n": 6,
+      "truth_range": 0.8157775097654796
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_cell",
+      "unit": "ACH-001307",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 1.3729147067032514,
+      "n": 7,
+      "truth_range": 1.3729147067032514
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_drug",
+      "unit": "Afatinib",
+      "top1": 0.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.6888026778592973,
+      "n": 86,
+      "truth_range": 0.9902181068477298
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_drug",
+      "unit": "Everolimus",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.206870396049593,
+      "n": 77,
+      "truth_range": 2.408433193554216
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_drug",
+      "unit": "Gemcitabine",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.14016778315842193,
+      "n": 86,
+      "truth_range": 0.8498343028120059
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_drug",
+      "unit": "JQ1",
+      "top1": 0.0,
+      "hit3": 0.0,
+      "regret": 0.39088202778927816,
+      "n": 87,
+      "truth_range": 1.009198377032411
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_drug",
+      "unit": "Prexasertib",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.10637537153300203,
+      "n": 82,
+      "truth_range": 0.673747527436799
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_drug",
+      "unit": "Taselisib",
+      "top1": 1.0,
+      "hit3": 0.6666666666666666,
+      "regret": 0.160148889838168,
+      "n": 85,
+      "truth_range": 1.213485331201976
+    },
+    {
+      "arm": "cell_average",
+      "axis": "within_drug",
+      "unit": "Trametinib",
+      "top1": 1.0,
+      "hit3": 0.3333333333333333,
+      "regret": 0.13072624216006312,
+      "n": 91,
+      "truth_range": 1.067890843259455
+    }
+  ],
+  "data_sha256": "3575e8423a71de07416c557dca980dbff5e9178e7e3f084bc4733940d3ec6919",
+  "caveat": "Cross-drug activity rankings require commensurate functional-label scaling."
+}

@@ -1,0 +1,734 @@
+{
+  "dataset": "Jerber",
+  "input_sha256": "679fddfe15fbe2c1f4124f0188666259ae70af9c1a3e21dbe153730d061a03f5",
+  "prediction_file": "jerber_predictions.npz",
+  "prediction_sha256": "8c66dccef36b0495748ca6758ec208cf91dbca14547037d525f25baa26e4c62d",
+  "fit_rows": [
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    24,
+    25,
+    26,
+    35,
+    36,
+    38,
+    40,
+    41,
+    43,
+    47,
+    51,
+    52,
+    53,
+    54,
+    56,
+    57,
+    58,
+    59,
+    61,
+    62,
+    63,
+    64,
+    65,
+    67,
+    69,
+    70,
+    71,
+    72,
+    75,
+    81,
+    82,
+    83,
+    84,
+    85,
+    89,
+    90,
+    95,
+    101,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    110,
+    111,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    124,
+    125,
+    129,
+    131,
+    140,
+    143,
+    146,
+    147,
+    148,
+    149,
+    150,
+    166,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    189,
+    196,
+    197,
+    198,
+    200,
+    201,
+    202,
+    203,
+    206,
+    209,
+    210,
+    211,
+    212,
+    213,
+    217,
+    218,
+    221,
+    222,
+    224,
+    225,
+    228,
+    229,
+    230,
+    232,
+    233,
+    234,
+    236,
+    237,
+    240,
+    242,
+    243,
+    244,
+    247,
+    248
+  ],
+  "validation_rows": [
+    11,
+    12,
+    21,
+    22,
+    45,
+    46,
+    49,
+    55,
+    60,
+    66,
+    87,
+    93,
+    97,
+    99,
+    112,
+    123,
+    126,
+    142,
+    144,
+    162,
+    163,
+    187,
+    204,
+    208,
+    214,
+    219,
+    227,
+    231,
+    245
+  ],
+  "test_rows": [
+    1,
+    31,
+    44,
+    141,
+    164,
+    205,
+    238
+  ],
+  "epochs": 240,
+  "seeds": [
+    7,
+    29,
+    97
+  ],
+  "device": "cuda",
+  "validation_matrix": {
+    "persistence": [
+      {
+        "parameters": {
+          "ridge": 0.1
+        },
+        "validation_rmse": 0.4640593091808183
+      }
+    ],
+    "stage_mean": [
+      {
+        "parameters": {
+          "ridge": 0.1
+        },
+        "validation_rmse": 0.16748795370856
+      }
+    ],
+    "mean_displacement": [
+      {
+        "parameters": {
+          "ridge": 0.1
+        },
+        "validation_rmse": 0.24572378160595537
+      }
+    ],
+    "rna_ridge": [
+      {
+        "parameters": {
+          "ridge": 0.1
+        },
+        "validation_rmse": 0.1343755344390234
+      },
+      {
+        "parameters": {
+          "ridge": 1.0
+        },
+        "validation_rmse": 0.12360969373420798
+      },
+      {
+        "parameters": {
+          "ridge": 10.0
+        },
+        "validation_rmse": 0.1402459407787757
+      }
+    ],
+    "direct_ridge": [
+      {
+        "parameters": {
+          "ridge": 0.1
+        },
+        "validation_rmse": 0.12289813627273397
+      },
+      {
+        "parameters": {
+          "ridge": 1.0
+        },
+        "validation_rmse": 0.11544493582970095
+      },
+      {
+        "parameters": {
+          "ridge": 10.0
+        },
+        "validation_rmse": 0.12944128462000692
+      }
+    ],
+    "direct_krr": [
+      {
+        "parameters": {
+          "ridge": 0.1
+        },
+        "validation_rmse": 0.10862153000269785
+      },
+      {
+        "parameters": {
+          "ridge": 1.0
+        },
+        "validation_rmse": 0.11969202573803048
+      },
+      {
+        "parameters": {
+          "ridge": 10.0
+        },
+        "validation_rmse": 0.14626136333725542
+      }
+    ],
+    "pca_shrink": [
+      {
+        "parameters": {
+          "ridge": 0.1,
+          "shrink": 0.25
+        },
+        "validation_rmse": 0.21559375861918634
+      },
+      {
+        "parameters": {
+          "ridge": 0.1,
+          "shrink": 0.5
+        },
+        "validation_rmse": 0.18741665010306752
+      },
+      {
+        "parameters": {
+          "ridge": 0.1,
+          "shrink": 1.0
+        },
+        "validation_rmse": 0.16324278476854376
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 0.25
+        },
+        "validation_rmse": 0.21599437271286792
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 0.5
+        },
+        "validation_rmse": 0.1879384234608235
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0
+        },
+        "validation_rmse": 0.16318881340137176
+      },
+      {
+        "parameters": {
+          "ridge": 10.0,
+          "shrink": 0.25
+        },
+        "validation_rmse": 0.21873229529595167
+      },
+      {
+        "parameters": {
+          "ridge": 10.0,
+          "shrink": 0.5
+        },
+        "validation_rmse": 0.19166068378270995
+      },
+      {
+        "parameters": {
+          "ridge": 10.0,
+          "shrink": 1.0
+        },
+        "validation_rmse": 0.16569364308422235
+      }
+    ],
+    "pca_ridge": [
+      {
+        "parameters": {
+          "ridge": 0.1,
+          "shrink": 1.0
+        },
+        "validation_rmse": 0.16324278476854376
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0
+        },
+        "validation_rmse": 0.16318881340137176
+      },
+      {
+        "parameters": {
+          "ridge": 10.0,
+          "shrink": 1.0
+        },
+        "validation_rmse": 0.16569364308422235
+      }
+    ],
+    "neural": [
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 0.25
+        },
+        "validation_rmse": 0.15701142239677995
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 0.5
+        },
+        "validation_rmse": 0.15525840283633874
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 1.0
+        },
+        "validation_rmse": 0.17240287900295737
+      }
+    ],
+    "neural_direction": [
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 0.25
+        },
+        "validation_rmse": 0.1574067500728181
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 0.5
+        },
+        "validation_rmse": 0.15624486850495495
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 1.0
+        },
+        "validation_rmse": 0.1723971272537722
+      }
+    ],
+    "multistep": [
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 0.25
+        },
+        "validation_rmse": 0.15576230373849692
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 0.5
+        },
+        "validation_rmse": 0.15146653401460838
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 1.0
+        },
+        "validation_rmse": 0.15567723042220355
+      }
+    ],
+    "multistep_direction": [
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 0.25
+        },
+        "validation_rmse": 0.15619028702704077
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 0.5
+        },
+        "validation_rmse": 0.15264689692875433
+      },
+      {
+        "parameters": {
+          "ridge": 1.0,
+          "shrink": 1.0,
+          "residual_scale": 1.0
+        },
+        "validation_rmse": 0.15958768917208493
+      }
+    ]
+  },
+  "selected": {
+    "persistence": {
+      "parameters": {
+        "ridge": 0.1
+      },
+      "validation_rmse": 0.4640593091808183
+    },
+    "stage_mean": {
+      "parameters": {
+        "ridge": 0.1
+      },
+      "validation_rmse": 0.16748795370856
+    },
+    "mean_displacement": {
+      "parameters": {
+        "ridge": 0.1
+      },
+      "validation_rmse": 0.24572378160595537
+    },
+    "direct_ridge": {
+      "parameters": {
+        "ridge": 1.0
+      },
+      "validation_rmse": 0.11544493582970095
+    },
+    "direct_krr": {
+      "parameters": {
+        "ridge": 0.1
+      },
+      "validation_rmse": 0.10862153000269785
+    },
+    "rna_ridge": {
+      "parameters": {
+        "ridge": 1.0
+      },
+      "validation_rmse": 0.12360969373420798
+    },
+    "pca_ridge": {
+      "parameters": {
+        "ridge": 1.0,
+        "shrink": 1.0
+      },
+      "validation_rmse": 0.16318881340137176
+    },
+    "pca_shrink": {
+      "parameters": {
+        "ridge": 1.0,
+        "shrink": 1.0
+      },
+      "validation_rmse": 0.16318881340137176
+    },
+    "neural": {
+      "parameters": {
+        "ridge": 1.0,
+        "shrink": 1.0,
+        "residual_scale": 0.5
+      },
+      "validation_rmse": 0.15525840283633874
+    },
+    "neural_direction": {
+      "parameters": {
+        "ridge": 1.0,
+        "shrink": 1.0,
+        "residual_scale": 0.5
+      },
+      "validation_rmse": 0.15624486850495495
+    },
+    "multistep": {
+      "parameters": {
+        "ridge": 1.0,
+        "shrink": 1.0,
+        "residual_scale": 0.5
+      },
+      "validation_rmse": 0.15146653401460838
+    },
+    "multistep_direction": {
+      "parameters": {
+        "ridge": 1.0,
+        "shrink": 1.0,
+        "residual_scale": 0.5
+      },
+      "validation_rmse": 0.15264689692875433
+    }
+  },
+  "best_dynamics": "multistep",
+  "best_baseline": "direct_krr",
+  "diagnostic_model": "multistep_direction",
+  "losses": {
+    "validation_neural": [
+      0.09489603340625763,
+      0.09448041766881943,
+      0.09558907151222229
+    ],
+    "validation_neural_direction": [
+      0.10984719544649124,
+      0.10916582494974136,
+      0.10936661064624786
+    ],
+    "validation_multistep": [
+      0.09828640520572662,
+      0.09752821922302246,
+      0.09808183461427689
+    ],
+    "validation_multistep_direction": [
+      0.1055857241153717,
+      0.10478135943412781,
+      0.10572028160095215
+    ],
+    "refit_neural": [
+      0.09845902770757675,
+      0.09448469430208206,
+      0.09442570805549622
+    ],
+    "refit_neural_direction": [
+      0.10973993688821793,
+      0.10918991267681122,
+      0.10880602896213531
+    ],
+    "refit_multistep": [
+      0.09760228544473648,
+      0.09678898751735687,
+      0.09738384187221527
+    ],
+    "refit_multistep_direction": [
+      0.10495046526193619,
+      0.10485862195491791,
+      0.10414254665374756
+    ]
+  },
+  "scores": {
+    "persistence": {
+      "pool1": [
+        0.41893146184693986,
+        0.4324292955846082
+      ]
+    },
+    "stage_mean": {
+      "pool1": [
+        0.13032368093468213,
+        0.1225625675719507
+      ]
+    },
+    "mean_displacement": {
+      "pool1": [
+        0.16586205291886877,
+        0.1571655459290795
+      ]
+    },
+    "direct_ridge": {
+      "pool1": [
+        0.1341616412282624,
+        0.12805675741026684
+      ]
+    },
+    "direct_krr": {
+      "pool1": [
+        0.14428450695941394,
+        0.10190167479109447
+      ]
+    },
+    "rna_ridge": {
+      "pool1": [
+        0.11824612102268982,
+        0.11620378781062568
+      ]
+    },
+    "pca_ridge": {
+      "pool1": [
+        0.1275756950984373,
+        0.1456571298309422
+      ]
+    },
+    "pca_shrink": {
+      "pool1": [
+        0.1275756950984373,
+        0.1456571298309422
+      ]
+    },
+    "neural": {
+      "pool1": [
+        0.16985739366030456,
+        0.17047232599180676
+      ]
+    },
+    "neural_direction": {
+      "pool1": [
+        0.16593762841828988,
+        0.1436839913345069
+      ]
+    },
+    "multistep": {
+      "pool1": [
+        0.15570623541347578,
+        0.13639358365506898
+      ]
+    },
+    "multistep_direction": {
+      "pool1": [
+        0.16145028128071473,
+        0.139149176671536
+      ]
+    },
+    "observed_restart": {
+      "pool1": [
+        0.16145028128071473,
+        0.13562167655719307
+      ]
+    },
+    "within_group_mismatched_start": {
+      "pool1": [
+        0.1796636404682071,
+        0.16129745274922766
+      ]
+    },
+    "no_individual_source": {
+      "pool1": [
+        0.1767383626375289,
+        0.14548530315140823
+      ]
+    }
+  },
+  "macro_rmse": {
+    "persistence": [
+      0.41893146184693986,
+      0.4324292955846082
+    ],
+    "stage_mean": [
+      0.13032368093468213,
+      0.1225625675719507
+    ],
+    "mean_displacement": [
+      0.16586205291886877,
+      0.1571655459290795
+    ],
+    "direct_ridge": [
+      0.1341616412282624,
+      0.12805675741026684
+    ],
+    "direct_krr": [
+      0.14428450695941394,
+      0.10190167479109447
+    ],
+    "rna_ridge": [
+      0.11824612102268982,
+      0.11620378781062568
+    ],
+    "pca_ridge": [
+      0.1275756950984373,
+      0.1456571298309422
+    ],
+    "pca_shrink": [
+      0.1275756950984373,
+      0.1456571298309422
+    ],
+    "neural": [
+      0.16985739366030456,
+      0.17047232599180676
+    ],
+    "neural_direction": [
+      0.16593762841828988,
+      0.1436839913345069
+    ],
+    "multistep": [
+      0.15570623541347578,
+      0.13639358365506898
+    ],
+    "multistep_direction": [
+      0.16145028128071473,
+      0.139149176671536
+    ],
+    "observed_restart": [
+      0.16145028128071473,
+      0.13562167655719307
+    ],
+    "within_group_mismatched_start": [
+      0.1796636404682071,
+      0.16129745274922766
+    ],
+    "no_individual_source": [
+      0.1767383626375289,
+      0.14548530315140823
+    ]
+  },
+  "code_sha256": {
+    "run.py": "552e71ff4f78514ee173e7658f733c4856bb9526bf90c2425682ff2eb12e8467",
+    "successor.py": "67993d7f5e6fc8672b1c313716b924214ee32b0528a653185dfd79cf7e4d1bb5"
+  }
+}
