@@ -298,20 +298,22 @@ def _summary(records, keys, cluster):
 def evaluate(checkpoint, data, device='cpu', seed=7, cap=64, draws=64, steps=12, split='test', reference_data=None):
     from .training import load_experiment, file_hash
     from .data import Archive
+    from .multimodal import validate_query_schema
     from src.runtime import setup
     if split not in ('val', 'test') or min(cap, draws, steps) < 1:
         raise ValueError('held-out split and positive evaluation budgets required')
     device = setup(seed, device)
     model, p, stats = load_experiment(checkpoint, device)
     archive = Archive(data, 'endpoint')
-    if archive.schema() != p['schema']:
-        raise ValueError('schema mismatch')
+    validate_query_schema(archive.schema(), p['schema'])
     external = file_hash(data) != p['archive_hash']
     if external and reference_data is None:
         raise ValueError('external evaluation requires --reference-data pointing to the original fit archive')
     reference = Archive(reference_data, 'endpoint') if reference_data is not None else archive
-    if file_hash(reference_data if reference_data is not None else data) != p['archive_hash'] or reference.schema() != p['schema']:
+    if file_hash(reference_data if reference_data is not None else data) != p['archive_hash']:
         raise ValueError('reference-data must be the exact original fit archive with matching schema')
+    if reference is not archive:
+        validate_query_schema(reference.schema(), p['schema'])
     audit = audit_external(p, archive, reference, split) if external else {'group_and_population_audit': 'original_archive_split_contract'}
     model.eval()
     ridges = {name: fit_ridge(reference, stats, device, 8, cap, seed, mode=mode)

@@ -1,6 +1,14 @@
-# LatentCellWorld
+# LatentCellWorld v4.0.0
 
-LatentCellWorld 在隐空间中建模固定实验协议下的细胞群体干预终点分布，支持非配对群体观测。核心代码位于 `src/world/`，药物 action 接口位于 `src/drug/`。
+LatentCellWorld 从起点 RNA 编码群体状态，用共享转移按实际经过的小时数和处理条件逐段推演，输出各步的群体 RNA。固定终点模型还可生成处理条件下的群体分布。软件版本可用 `lcwm --version` 查询，既有 `lcwm.world.v5` 格式的权重可直接加载。
+
+## 时间、状态与干预
+
+起点 RNA 保留为整组细胞的隐状态。已知起始小时可直接传入；起点阶段缺失且同一培养过程有带日期的参照时，可显式使用 `StageClock`，对各个可行起点分别推演再汇总。普通 `rollout --progress-head` 会附加起点进度读数。[状态与共享转移](src/world/model.py) · [阶段后验与实际时长](src/world/physical_time.py)
+
+Stage 1 先用 `pretrain` 学习 RNA 表示，再用 `fit-transition` 从实测先后快照学习自然转移。Stage 2 用 `fit` 学单药响应，再用 `fit-transition` 和真实多段路径校准同一转移。开环推演从第一段的预测状态执行第二段动作。对应数据格式和运行命令见[分阶段训练示例](https://github.com/1-Vast/LatentWorld/blob/b5fae52198ad5aa68650d35f8c70ec43fca979ca/research/2026-12-02-core-integration/USAGE.md)。
+
+`evaluate-rollout` 单列共享前段、仅末动作不同的实测分支，并比较同输入直达、训练群体平均响应、错换预测中态和实测重启。在 44 个留出姐妹克隆上，训练群体平均响应的分支差 RMSE 为 0.70122，十轮研究模型经预测中态续推为 0.70911。对新群体选择后续动作仍待验证。[v4 实验与验收结果](https://github.com/1-Vast/LatentWorld/blob/b5fae52198ad5aa68650d35f8c70ec43fca979ca/research/2026-12-02-v4-integration/REPORT.md)
 
 ## 安装与验证
 

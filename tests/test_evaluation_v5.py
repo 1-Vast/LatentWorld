@@ -119,11 +119,12 @@ def test_evaluate_returns_null_ineligible_diagnostics_and_requires_reference(tmp
     np.savez_compressed(data, **payload)
     archive = Archive(data, 'endpoint')
     stats = GeneStats.fit(archive)
-    config = WorldConfig.small(archive.genes, context_dim=archive.context_dim)
+    config = WorldConfig.small(archive.genes, context_dim=archive.context_dim, paired_dim=2)
     world = LatentWorld(config)
     world.calibrated.fill_(True)
     model = ConditionedExperiment(world, ActionConfig(archive.action_blocks, dim=config.action_dim), archive.source_kind).eval()
-    metadata = {'schema': archive.schema(), 'archive_hash': file_hash(data), 'data_status': 'synthetic',
+    # A paired-pretrained parent retains its axes after fitting on this RNA-only archive.
+    metadata = {'schema': {**archive.schema(), 'paired_names': ['M1','M2']}, 'archive_hash': file_hash(data), 'data_status': 'synthetic',
                 'sample_semantics': 'exchangeable_centered_population', 'program_semantics': world.encoder.program_semantics}
     monkeypatch.setattr('src.world.training.load_experiment', lambda *args: (model, metadata, stats))
     report = evaluate('unused.pt', data, cap=24, draws=8, steps=1)
@@ -137,12 +138,20 @@ def test_evaluate_returns_null_ineligible_diagnostics_and_requires_reference(tmp
     np.savez_compressed(external, **payload)
     with pytest.raises(ValueError, match='reference-data'):
         evaluate('unused.pt', external, cap=24, draws=8, steps=1)
+    with pytest.raises(ValueError, match='exact original'):
+        evaluate('unused.pt', external, reference_data=external)
     external_report = evaluate('unused.pt', external, cap=24, draws=8, steps=1, reference_data=data)
     assert external_report['external_evaluation']
     assert external_report['external_audit']['group_and_population_audit'] == 'passed'
     for original, heldout in zip(report['records'], external_report['records']):
         for name in ('ridge', 'source_only_ridge', 'action_only_ridge', 'train_mean_effect'):
             assert original[name + '_energy'] == heldout[name + '_energy']
+    payload['paired_names'] = np.array(['M2','M1'])
+    payload['paired_x'] = np.zeros((*payload['source_valid'].shape,2),dtype='f')
+    payload['paired_mask'] = np.broadcast_to(payload['source_valid'][...,None],payload['paired_x'].shape)
+    np.savez_compressed(external, **payload)
+    with pytest.raises(ValueError, match='schema'):
+        evaluate('unused.pt', external, reference_data=data)
 
 
 def test_identifiability_removes_scaled_nuisance():

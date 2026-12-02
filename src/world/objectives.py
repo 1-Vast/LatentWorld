@@ -90,7 +90,19 @@ def representation_loss(model,source,mask_rate=.35,spatial_weight=.5,relation_we
         if sc is not None and spatial_mode=='shuffle': sc=coords
         structure,_=model.transition.structural_loss(programs,pmask,v,coords=sc,coord_valid=cv)
     loss=jepa+reconstruction+.5*denoise+.1*reg+.2*program_cycle+spatial_weight*spatial+relation_weight*(module+relation)+paired_weight*paired+structure_weight*structure
-    return loss,dict(jepa=jepa,reconstruction=reconstruction,denoise=denoise,regularizer=reg,spatial=spatial,module=module,relation=relation,paired=paired,program_cycle=program_cycle,structure=structure,spatial_cells=eligible)
+    metrics=dict(jepa=jepa,reconstruction=reconstruction,denoise=denoise,regularizer=reg,spatial=spatial,module=module,relation=relation,paired=paired,program_cycle=program_cycle,structure=structure,spatial_cells=eligible)
+    if c.paired_prediction_weight:
+        prediction=model.population.rna_to_paired(z)
+        if c.paired_dim and 'paired' in source:
+            auxiliary=mse_mask(prediction,source['paired'],pm)
+            loss=loss+c.paired_prediction_weight*auxiliary
+            metrics['paired_prediction']=auxiliary
+        if 'group_aux' in source:
+            # One measured auxiliary mean per stratum; no cross-assay cell correspondence.
+            auxiliary=mse_mask(masked_mean(prediction,v),source['group_aux'],source['group_aux_mask'])
+            loss=loss+c.paired_prediction_weight*auxiliary
+            metrics['group_prediction']=auxiliary
+    return loss,metrics
 
 def endpoint_loss(model,source,target,action,mean_weight=1.,expression_weight=.5,null_action=None,source_kind='contemporaneous_control',spatial_mode='real'):
     require_endpoint_program_support(model,source,target)

@@ -7,6 +7,15 @@ import torch
 from torch import nn
 
 
+def validate_query_schema(actual, expected):
+    """Allow an entirely absent paired view at query time; check every other field exactly."""
+    schema = dict(actual)
+    if schema.get('paired_names') == [] and 'paired_names' in expected:
+        schema['paired_names'] = expected['paired_names']
+    if schema != expected:
+        raise ValueError('query schema or endpoint protocol differs from checkpoint')
+
+
 class OptionalModalityFusion(nn.Module):
     """Typed, gated attention to paired/context tokens with zero absent output."""
 

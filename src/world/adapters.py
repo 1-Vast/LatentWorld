@@ -342,8 +342,8 @@ def _actions(manifest, rows, base):
             if "action_version" in archive and str(archive["action_version"].item()) != manifest["action_version"]:
                 raise ValueError("action_file version differs from manifest")
     else:
-        schema = manifest["action_schema"]
-        if not isinstance(schema, dict) or not schema:
+        schema = manifest.get("action_schema",{})
+        if not isinstance(schema, dict) or (not schema and not all(row.get("event")=="natural" for row in rows)):
             raise ValueError("action_schema must be a nonempty mapping")
         if any(set(row.get("action", {})) - set(schema) for row in rows):
             raise ValueError("row contains an undeclared action block")
@@ -386,6 +386,24 @@ def _actions(manifest, rows, base):
     return data
 
 
+def _source_times(manifest, rows):
+    fields = {key for row in rows for key in ("source_time", "source_time_hours") if key in row}
+    if not fields:
+        return {}
+    if len(fields) != 1:
+        raise ValueError("use one source_time convention throughout the manifest")
+    field = fields.pop()
+    unit = manifest.get("source_time_unit", "hours" if field == "source_time_hours" else None)
+    factors = {"hours": 1., "days": 24.}
+    if unit not in factors or (field == "source_time_hours" and unit != "hours"):
+        raise ValueError("source_time needs an explicit source_time_unit of hours or days")
+    values = [row.get(field) for row in rows]
+    if any(v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))
+                              or not np.isfinite(v) or v < 0) for v in values):
+        raise ValueError("source_time must be a nonnegative number or null")
+    return {"source_time_hours": np.asarray(values, dtype=np.float64) * factors[unit]}
+
+
 def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
     """Prepare and validate a bounded population archive from explicit H5AD input.
 
@@ -418,6 +436,7 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
     if not math.isfinite(normalize_to) or normalize_to <= 0:
         raise ValueError("normalization_target_sum must be positive and finite")
     rows, inputs = manifest["rows"], manifest["inputs"]
+    source_times = _source_times(manifest,rows) if manifest["kind"] in {"endpoint", "query"} else {}
     opened, populations, provenance = {}, [], []
     try:
         for name, spec in inputs.items():
@@ -427,7 +446,7 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
         for i, row in enumerate(rows):
             record = {}
             prov = {k: row[k] for k in ("split", "group_id", "source_id", "target_id", "condition_id",
-                                       "family_id", "background_id", "control_id", "active") if k in row}
+                                       "family_id", "background_id", "control_id", "active","trajectory_id","step_index") if k in row}
             for role in ("source", "target") if manifest["kind"] == "endpoint" else ("source",):
                 pop = row[role]
                 spec = inputs[pop["input"]]
@@ -437,6 +456,8 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
                                      cap=cap, seed=sampling_seed,
                                      normalize_to=normalize_to)
                 record[role] = p
+                if "canonical_donor_id" in pop:
+                    prov[f"{role}_canonical_donor_id"]=pop["canonical_donor_id"]
                 for field in ("dataset_id", "sample_id", "donor_id", "section_id", "cell_ids"):
                     if p[field] is not None:
                         prov[f"{role}_{field}"] = p[field]
@@ -464,7 +485,8 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
         for key in ("split", "group_id", "source_id"):
             data[key] = np.asarray([r[key] for r in rows], dtype="U")
         for key in ("source_dataset_id", "target_dataset_id", "source_sample_id", "target_sample_id",
-                    "source_donor_id", "target_donor_id", "source_section_id", "target_section_id", "control_id"):
+                    "source_donor_id", "target_donor_id", "source_section_id", "target_section_id", "control_id",
+                    "source_canonical_donor_id","target_canonical_donor_id"):
             if any(key in p for p in provenance):
                 data[key] = np.asarray([p.get(key, "") for p in provenance], dtype="U")
     else:
@@ -521,6 +543,33 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
                 px[i, :len(paired)] = paired
                 pm[i, :len(paired)] = p["source"]["paired_mask"]
         data.update(paired_x=px, paired_mask=pm, paired_names=np.asarray(names, dtype="U"))
+    if "group_aux_names" in manifest or any("group_aux" in row for row in rows):
+        names=manifest.get("group_aux_names")
+        if manifest["kind"]!="static" or not isinstance(names,list) or not names or not all(isinstance(n,str) and n for n in names):
+            raise ValueError("group_aux requires a static manifest and named auxiliary features")
+        values=np.zeros((len(rows),len(names)),dtype=np.float32)
+        measured=np.zeros_like(values,dtype=bool)
+        strata,aux_strata,sources=[],[],[]
+        for i,row in enumerate(rows):
+            target=row.get("group_aux")
+            stratum=row.get("source_stratum","")
+            if target is None:
+                strata.append(stratum); aux_strata.append(""); sources.append("")
+                continue
+            if (not isinstance(target,dict) or not all(isinstance(s,str) and s for s in
+                    (stratum,target.get("stratum"),target.get("source_id"))) or target["stratum"]!=stratum):
+                raise ValueError("group auxiliary target requires matching RNA and auxiliary strata and a measurement source")
+            mean=target.get("mean")
+            if not isinstance(mean,list) or len(mean)!=len(names):
+                raise ValueError("group_aux.mean must match group_aux_names; use null for unmeasured features")
+            for j,val in enumerate(mean):
+                if val is not None:
+                    values[i,j]=val
+                    measured[i,j]=True
+            strata.append(stratum); aux_strata.append(target["stratum"]); sources.append(target["source_id"])
+        data.update(group_aux_x=values,group_aux_mask=measured,group_aux_names=np.asarray(names,dtype="U"),
+                    source_stratum=np.asarray(strata,dtype="U"),group_aux_stratum=np.asarray(aux_strata,dtype="U"),
+                    group_aux_source_id=np.asarray(sources,dtype="U"))
     if manifest.get("context_names"):
         names = list(manifest["context_names"])
         cx, cm = np.zeros((len(rows), len(names)), dtype=np.float32), np.zeros((len(rows), len(names)), dtype=bool)
@@ -533,6 +582,15 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
         data.update(context_x=cx, context_mask=cm, context_names=np.asarray(names, dtype="U"))
     if manifest["kind"] in {"endpoint", "query"}:
         data.update(_actions(manifest, rows, base))
+        data.update(source_times)
+        from .data import EVENTS
+        for key in ("elapsed_hours","event","trajectory_id","step_index"):
+            if any(key in row for row in rows):
+                if not all(key in row for row in rows):
+                    raise ValueError(f"partial {key} schedule")
+                data[key]=np.asarray([EVENTS.index(row[key]) if key=="event" else row[key] for row in rows])
+    if "donor_identity_source" in manifest:
+        data["donor_identity_source"]=np.asarray(manifest["donor_identity_source"])
     if "program_matrix" in manifest and "program_file" in manifest:
         raise ValueError("use program_matrix or program_file, not both")
     if "program_file" in manifest:

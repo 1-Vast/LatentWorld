@@ -28,6 +28,8 @@ class WorldConfig:
     latent_noise: float = 0.03
     spatial_effect: bool = False
     center_samples: bool = True
+    paired_prediction_weight: float = 0.0
+    group_aux_dim: int = 0
 
     def __post_init__(self):
         positive = ('genes', 'groups', 'width', 'latent', 'heads', 'encoder_depth',
@@ -40,9 +42,16 @@ class WorldConfig:
             raise ValueError('groups <= genes; width divisible by heads')
         if self.latent <= self.groups:
             raise ValueError('latent must exceed groups to retain residual coordinates')
-        for key in ('context_dim', 'paired_dim'):
+        for key in ('context_dim', 'paired_dim', 'group_aux_dim'):
             if type(getattr(self, key)) is not int or getattr(self, key) < 0:
                 raise ValueError('optional dimensions')
+        weight = self.paired_prediction_weight
+        if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not math.isfinite(weight) or weight < 0:
+            raise ValueError('paired_prediction_weight must be finite and nonnegative')
+        if weight and not (self.paired_dim or self.group_aux_dim):
+            raise ValueError('RNA auxiliary supervision needs a measured feature schema')
+        if self.paired_dim and self.group_aux_dim and self.paired_dim != self.group_aux_dim:
+            raise ValueError('cell and group auxiliary labels must share the readout feature schema')
         for key in ('dropout', 'modality_dropout'):
             value = getattr(self, key)
             if isinstance(value, bool) or not isinstance(value, (float, int)) or not math.isfinite(value) or not 0 <= value < 1:

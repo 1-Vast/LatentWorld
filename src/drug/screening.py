@@ -11,6 +11,7 @@ import torch
 from src.world.data import Archive
 from src.world.training import load_experiment, file_hash
 from src.world.objectives import require_endpoint_program_support
+from src.world.multimodal import validate_query_schema
 from src.runtime import setup
 from .model import reference_condition
 
@@ -94,7 +95,7 @@ def screen(checkpoints,query,goal,out,device='cpu',seed=7,draws=64,steps=12,repe
     values=[]; spread=[]; supports=[]; statuses=[]; schema=None
     for path in checkpoints:
         model,p,stats=load_experiment(path,dev)
-        if a.schema()!=p['schema']: raise ValueError('query gene/action/unit/protocol schema differs from checkpoint')
+        validate_query_schema(a.schema(),p['schema'])
         if schema is not None and p['schema']!=schema: raise ValueError('ensemble schema mismatch')
         schema=p['schema']; statuses.append(p.get('data_status','unreported'))
         scores=np.empty((repeats,a.n),float); cell_sd=np.empty_like(scores)

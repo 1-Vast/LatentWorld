@@ -4,6 +4,7 @@ import json
 import numpy as np
 import pytest
 import torch
+from src import __version__
 from validation.synthetic import make
 from src.world import LatentWorld,WorldConfig
 from src.world.data import Archive
@@ -26,8 +27,23 @@ def test_restricted_checkpoint_roundtrip(tmp_path):
     p=tmp_path/'safe.pt'
     save(p,{'format':FORMAT,'population_ids':[np.str_('sample')],'count':np.int64(5),'tensor':torch.ones(2)})
     r=read(p)
+    assert r['format']=='lcwm.world.v5' and r['software_version']==__version__
     assert r['population_ids']==['sample'] and type(r['population_ids'][0]) is str
     assert r['count']==5
+
+
+def test_release_keeps_existing_world_weights_and_rejects_historical_v4(experiment,tmp_path):
+    p,_=experiment
+    payload=read(p/'fit.pt')
+    del payload['software_version']
+    legacy=tmp_path/'legacy.pt'
+    torch.save(payload,legacy)
+    model,info,_=load_experiment(legacy)
+    assert 'software_version' not in info
+    torch.testing.assert_close(model.world.state_dict(),payload['world_state'])
+    torch.save({**payload,'format':'lcwm.relational.v2','software_version':__version__},legacy)
+    with pytest.raises(ValueError,match='lcwm.relational.v2'):
+        load_experiment(legacy)
 
 
 def test_real_train_load_predict_screen(experiment):

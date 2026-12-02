@@ -1,4 +1,4 @@
-"""One-intervention latent world model. No physical clock or tracked cells."""
+"""Latent population model with endpoint generation and reusable state transitions."""
 import copy
 import math
 import torch
@@ -48,6 +48,68 @@ class LatentWorld(nn.Module):
     def decode(self, z):
         return self.decoder(z * self.latent_std + self.latent_mean)
 
+    def initial_state(self, source):
+        """Encode the observed starting RNA once. Optional source geometry stays fixed."""
+        valid = source["valid"]
+        if valid.dtype != torch.bool or valid.ndim != 2 or not valid.any(1).all():
+            raise ValueError("nonempty source sets required")
+        z = self.normalize(self.encode(source)).masked_fill(~valid[..., None], 0)
+        context = self.population.context(source.get("context"), source.get("context_mask"),
+                                          (len(z), self.config.width), z)
+        state = {"z": z, "valid": valid, "context": context}
+        for name in ("coords", "coord_valid"):
+            if name in source:
+                state[name] = source[name]
+        if source.get("source_time_hours") is not None:
+            state["source_time_hours"] = source["source_time_hours"]
+        return state
+
+    @staticmethod
+    def state_mean(state):
+        """Mean of valid population members in the calibrated latent coordinates."""
+        return masked_mean(state["z"], state["valid"])
+
+    def step(self, state, action, null_action, *, elapsed_hours, event, source_kind="pretreatment"):
+        """Advance latent support points by one recorded interval, preserving source context.
+
+        Event codes: 0 natural, 1 apply, 2 continue, 3 withdraw. The action and
+        reference are the active and null tokens for this interval. Use a null
+        active token during withdrawal. The points represent a population and
+        acquire no measured cross-time cell identities through this operation.
+        """
+        if event is None:
+            raise ValueError("each transition requires an event code")
+        out = self.transition(state["z"], state["valid"], action, null_action,
+                              coords=state.get("coords"), coord_valid=state.get("coord_valid"),
+                              context=state.get("context"), source_kind=source_kind,
+                              elapsed_hours=elapsed_hours, event=event, source_time_hours=state.get("source_time_hours"))
+        result = {**state, "z": out["node_mean"]}
+        if "source_time_hours" in state:
+            if elapsed_hours is None:
+                result.pop("source_time_hours")
+            else:
+                result["source_time_hours"] = state["source_time_hours"] + elapsed_hours
+        return result
+
+    def rollout(self, state, actions, null_actions, *, elapsed_hours, events,
+                source_kind="pretreatment"):
+        """Return successive predicted states using time-major sequences of step inputs.
+
+        Pass None for elapsed_hours if all intervals are unknown; individual
+        entries of the time-major sequence may likewise be None.
+        """
+        count = len(actions)
+        if (not count or len(null_actions) != count or len(events) != count
+                or (elapsed_hours is not None and len(elapsed_hours) != count)):
+            raise ValueError("provide one action, reference, event and optional duration per step")
+        path = []
+        for i in range(count):
+            state = self.step(state, actions[i], null_actions[i], event=events[i],
+                              elapsed_hours=None if elapsed_hours is None else elapsed_hours[i],
+                              source_kind=source_kind if i==0 else "pretreatment")
+            path.append(state)
+        return path
+
     @torch.no_grad()
     def population_state(self, source):
         """Read normalized latent means for an equal-step population transition.
@@ -91,7 +153,9 @@ class LatentWorld(nn.Module):
         direct_context = self.population.context(source.get('context'), source.get('context_mask'),
                                                  (len(valid), self.config.width), raw)
         info = self.transition(z, valid, action, null_action, coords=coords, coord_valid=cv,
-                               context=direct_context, source_kind=source_kind, spatial_mode='real')
+                               context=direct_context, source_kind=source_kind, spatial_mode='real',
+                               elapsed_hours=source.get('elapsed_hours'), event=source.get('event'),
+                               source_time_hours=source.get('source_time_hours'))
         memory = torch.cat([slots, self.action(action) + self.action_type], 1)
         return info, memory
 
