@@ -32,6 +32,8 @@ export PYTHONPATH="$core:/root/autodl-tmp/lcw_time_core_ba8d2e46/test-deps:/root
 
 ## 核对输出
 
+服务器从 [归档提交 68227e5](https://github.com/1-Vast/LatentWorld/commit/68227e53fcaf06d17c6898586ebbdba9501fb6aa) 解包代码到独立目录，重新训练五折双路线的全部 20 轮。各折筛选轨迹、最终外测、交叉读出和独立复算等 18 份 JSON 与提交中发布的数值逐项相同。[服务器输出](publication-check.txt)
+
 - 姐妹克隆面板可在 `clones-final` 中按外折查看权重、开发回执及预测。[冻结配置](clone-frozen.json) · [独立 NumPy 权重回放](clone-verification.json)
 - D2、D4、D6 的原始细胞拆半、对照与交叉读出使用同一基因顺序。[测量复算](context-verification.json) · [交叉读出](cross.json) · [可重复信号](signal.json)
 - Cuomo、Jerber 和 MCF10A 各使用自己的数据、开发划分及评价单位。[Cuomo](CLOCK.md) · [Jerber](native/verification.json) · [MCF10A](external/verification.json)
