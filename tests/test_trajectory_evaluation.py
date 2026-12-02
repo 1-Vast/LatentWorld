@@ -9,7 +9,7 @@ from src.world import LatentWorld, WorldConfig
 from src.world.data import Archive, GeneStats
 from src.world.training import FORMAT, endpoint_partitions, file_hash
 from src.world.trajectory import audit_calibration
-from src.world.trajectory_evaluation import _audit, _branch_scores, evaluate_rollout
+from src.world.trajectory_evaluation import _audit, _branch_scores, _geometric_median, evaluate_rollout
 
 
 def archive_data():
@@ -119,6 +119,10 @@ def test_rollout_scoring_respects_future_isolation_and_comparability(tmp_path):
     assert [(r["training_groups"],r["swap_groups"]) for r in residual["rows"]] == [(2,1),(2,1)]
     final = by["branches"]["last_action_after_shared_prefix"]
     assert final["comparisons"] == residual["comparisons"]
+    reference = final["controls"]["train_geometric_median"]
+    assert reference["groups"] == 2 and reference["method_rmse"] < 1e-6
+    assert reference["open_rmse"] == pytest.approx(by["branches"]["open"])
+    assert all(r["geometric_median_training_groups"]==2 for r in residual["rows"])
     assert final["pairs"] == final["shared_recorded_prestep_pairs"] == final["groups"] == 2
     assert all(r["shared_prefix_steps"] == 1 for r in residual["rows"])
     assert result["horizons"]["1"]["scores"]["swap"]["group_macro_rmse"] is None
@@ -218,3 +222,37 @@ def test_training_contrast_orientation_replicates_gene_support_and_swap_units():
     for name in ("predicted_state_swap","measured_restart"):
         assert final["controls"][name]["groups"] == 2 and final["controls"][name]["method_minus_open"] == 0
         assert final["comparisons"][name]["groups"] == 0 and final["comparisons"][name]["train_mean_rmse"] is None
+    assert final["controls"]["train_geometric_median"]["pairs"] == 0
+    assert all(r["train_geometric_median"] is None for r in report["rows"])
+
+    # One group has many divergent measured contrasts. Give that group one
+    # total vote, distributed over its pairs. Two incomplete pairs from a
+    # fourth group cannot be assembled into a complete measured contrast.
+    train = []
+    for i,x in enumerate([0]*8+[1000]):
+        train.extend(pair("a",f"a{i}",[x,x,0],[1,1,0]))
+    train += pair("b","b0",[10,10,0],[1,1,0]) + pair("c","c0",[20,20,0],[1,1,0])
+    train += pair("d","d0",[99,0,0],[1,0,0]) + pair("d","d1",[0,99,0],[0,1,0])
+    held = pair("e","e0",[10,10,0],[1,1,0]) + pair("f","f0",[3,3,1],[1,1,1])
+    scores = _branch_scores(held,train,exchange)
+    good,partial = scores["residual"]["rows"]
+    assert good["geometric_median_training_groups"]==3 and good["train_geometric_median"]==pytest.approx(0.)
+    assert partial["status"]=="scored" and partial["geometric_median_training_groups"]==0
+    assert partial["train_geometric_median"] is None
+    matched = scores["controls"]["train_geometric_median"]
+    assert matched["pairs"]==matched["groups"]==1
+    assert matched["open_rmse"]==pytest.approx(np.sqrt(40.))
+    assert scores["residual"]["comparisons"]["train_geometric_median"]["open_rmse"] == matched["open_rmse"]
+
+
+def test_geometric_median_coincident_and_extreme_contrasts():
+    assert _geometric_median([[2.,3.]], [1.]) == pytest.approx([2.,3.])
+    assert _geometric_median([[1.,1.],[1.,1.],[1.e120,0.]], [1.,1.,1.]) == pytest.approx([1.,1.])
+    # The initial coordinate median is one of the points. Its subgradient
+    # requires an update toward the interior of this right isosceles triangle.
+    values = np.array([[0.,0.],[3.,0.],[0.,3.]])
+    assert _geometric_median(values, [1.,1.,1.]) == pytest.approx([(3-np.sqrt(3.))/2]*2)
+    # The optimum can be an observed point with less than half the weight.
+    values = [[-.9003,.4913],[.1681,-.2963],[-.2928,-.3068],[.0215,-1.5092]]
+    weights = [.04631,.16014,.29604,.49751]
+    assert _geometric_median(values, weights) == pytest.approx(values[-1])
