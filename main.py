@@ -30,14 +30,27 @@ def parser():
     q.add_argument('--bits',type=int,default=2048); q.add_argument('--radius',type=int,default=2)
     q=sp.add_parser('pretrain'); training(q); q.add_argument('--data',required=True); q.add_argument('--out',required=True)
     q.add_argument('--small',action='store_true'); q.add_argument('--preset',choices=['small','base','large'],default='base'); q.add_argument('--config')
-    q=sp.add_parser('fit'); training(q); q.add_argument('--data',required=True); q.add_argument('--parent',required=True); q.add_argument('--out',required=True)
+    for command in ('fit','fit-transition'):
+        q=sp.add_parser(command); training(q); q.add_argument('--data',required=True); q.add_argument('--parent',required=True); q.add_argument('--out',required=True)
+        if command=='fit': q.add_argument('--transfer',choices=('inherit','reset','freeze'),default='inherit')
+        else: q.add_argument('--horizon',type=int,default=2)
+    q=sp.add_parser('evaluate-rollout'); runtime(q); q.add_argument('--data',required=True); q.add_argument('--checkpoint',required=True); q.add_argument('--out',required=True)
+    q.add_argument('--cap',type=int,default=64); q.add_argument('--split',choices=('val','test'),default='test')
     q=sp.add_parser('evaluate'); runtime(q); q.add_argument('--data',required=True); q.add_argument('--checkpoint',required=True); q.add_argument('--out',required=True)
     q.add_argument('--reference-data'); q.add_argument('--split',choices=['val','test'],default='test'); q.add_argument('--cap',type=int,default=64)
     q.add_argument('--draws',type=int,default=64); q.add_argument('--steps',type=int,default=12)
-    for command in ('predict','spatial'):
+    for command in ('predict','spatial','rollout'):
         q=sp.add_parser(command); runtime(q); q.add_argument('--query',required=True); q.add_argument('--checkpoint',required=True); q.add_argument('--out',required=True)
         if command=='predict': q.add_argument('--draws',type=int,default=128); q.add_argument('--steps',type=int,default=12)
-        else: q.add_argument('--allow-experimental',action='store_true')
+        if command=='spatial': q.add_argument('--allow-experimental',action='store_true')
+        else: q.add_argument('--progress-head'); q.add_argument('--progress-level',choices=('cell','population'))
+    for command in ('fit-compact','predict-compact'):
+        q=sp.add_parser(command); q.add_argument('--data',required=True); q.add_argument('--out',required=True)
+        if command=='fit-compact':
+            q.add_argument('--rank',type=int,default=16); q.add_argument('--steps',type=int,default=100)
+            q.add_argument('--seed',type=int,default=7); q.add_argument('--no-stage-means',action='store_true')
+        else:
+            q.add_argument('--checkpoint',required=True); q.add_argument('--start-stage',type=int,default=0)
     q=sp.add_parser('screen'); runtime(q); q.add_argument('--query',required=True); q.add_argument('--checkpoints',nargs='+',required=True)
     q.add_argument('--goal',required=True); q.add_argument('--out',required=True); q.add_argument('--draws',type=int,default=64)
     q.add_argument('--steps',type=int,default=12); q.add_argument('--repeats',type=int,default=4); q.add_argument('--beta',type=float,default=1.)
@@ -62,22 +75,46 @@ def main():
         arrays=featurize_compounds(records,n_bits=a.bits,radius=a.radius,target_vocabulary=vocab)
         path=Path(a.out); path.parent.mkdir(parents=True,exist_ok=True); np.savez_compressed(path,**arrays)
         result={'rows':len(records),'action_version':str(arrays['action_version'].item()),'structure_dim':a.bits,'output':str(path)}
-    elif cmd in ('pretrain','fit'):
+    elif cmd in ('pretrain','fit','fit-transition'):
         cfg=TrainConfig(**{k:getattr(a,k) for k in TrainConfig.__dataclass_fields__})
         if cmd=='pretrain':
             from src.world.config import WorldConfig
             archive=Archive(a.data,'static'); wc=model_config(archive,a.small or a.preset=='small')
             if a.preset=='large' and not a.small:
-                wc=WorldConfig.large(archive.genes,context_dim=archive.context_dim,paired_dim=archive.paired_dim)
+                wc=WorldConfig.large(archive.genes,context_dim=archive.context_dim,paired_dim=archive.paired_dim,group_aux_dim=archive.group_aux_dim)
                 if archive.gene_groups is not None: wc=replace(wc,groups=int(archive.gene_groups.max())+1)
                 if 'program_matrix' in archive.data: wc=replace(wc,groups=archive.data['program_matrix'].shape[1])
             if a.config: wc=replace(wc,**json.loads(Path(a.config).read_text()))
             result=pretrain(a.data,a.out,cfg,world_config=wc)
-        else: result=fit_endpoint(a.data,a.parent,a.out,cfg)
+        elif cmd=='fit': result=fit_endpoint(a.data,a.parent,a.out,cfg,transfer=a.transfer)
+        else:
+            from src.world.trajectory import fit_transition
+            result=fit_transition(a.data,a.parent,a.out,cfg,horizon=a.horizon)
     elif cmd=='evaluate':
         result=evaluate(a.checkpoint,a.data,a.device,a.seed,a.cap,a.draws,a.steps,a.split,reference_data=a.reference_data)
         write_json(a.out,result); result={k:v for k,v in result.items() if k!='records'}
-    elif cmd=='predict': result=predict(a.checkpoint,a.query,a.out,a.device,a.seed,a.draws,a.steps)
+    elif cmd=='evaluate-rollout':
+        from src.world.trajectory_evaluation import evaluate_rollout
+        result=evaluate_rollout(a.checkpoint,a.data,a.device,a.seed,a.cap,a.split)
+        write_json(a.out,result); result={k:v for k,v in result.items() if k!='records'}
+    elif cmd=='rollout':
+        from src.world.trajectory import predict_rollout
+        result=predict_rollout(a.checkpoint,a.query,a.out,a.device,a.seed,a.progress_head,a.progress_level)
+    elif cmd=='predict': result=predict(a.checkpoint,a.query,a.out,a.device,a.seed,a.draws,a.steps,progress_head=a.progress_head,progress_level=a.progress_level)
+    elif cmd in ('fit-compact','predict-compact'):
+        from src.world.compact import CompactPopulationPredictor
+        with np.load(a.data,allow_pickle=False) as panel:
+            names=panel['feature_names'].tolist()
+            if cmd=='fit-compact':
+                model=CompactPopulationPredictor.fit(panel['histories'],panel['elapsed_hours'],feature_names=names,
+                    rank=a.rank,steps=a.steps,seed=a.seed,phase_means=not a.no_stage_means)
+                model.save(a.out);result={'training_histories':len(panel['histories']),'rank':a.rank}
+            else:
+                model=CompactPopulationPredictor.load(a.checkpoint)
+                pred=model.predict(panel['initial'],panel['elapsed_hours'],start_stage=a.start_stage,feature_names=names)
+                path=Path(a.out);path.parent.mkdir(parents=True,exist_ok=True)
+                np.savez_compressed(path,expression_mean=pred.cpu().numpy(),feature_names=np.asarray(names))
+                result={'shape':list(pred.shape)}
     elif cmd=='spatial': result=predict_spatial(a.checkpoint,a.query,a.out,a.device,a.seed,a.allow_experimental)
     elif cmd=='screen':
         from src.drug.screening import screen

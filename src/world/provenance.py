@@ -37,8 +37,8 @@ def audit_provenance(records: Iterable[Mapping[str, Any]], *, kind: str,
 
     Cell identities must be globally qualified by their actual input observation,
     e.g. resolved H5AD path + obs index. They are never passed to the model.
-    Reusing a source within the same split/group is allowed; reusing target cells
-    as source cells for this one-endpoint task is rejected.
+    A source may recur within a split and group. A target cell can recur as a
+    source only when every occurrence identifies the same measured trajectory boundary.
     """
     records = list(records)
     if kind not in {"static", "endpoint", "query"}:
@@ -53,16 +53,34 @@ def audit_provenance(records: Iterable[Mapping[str, Any]], *, kind: str,
     biological, populations, samples, cells = {}, {}, {}, {}
     sections, donors, control_registry = {}, {}, {}
     source_cells, target_cells = set(), set()
+    # A measured intermediate population may be both ends of adjacent edges.
+    cell_boundaries = {}
+    canonical_donors = {}
+    roles = ("source", "target") if kind == "endpoint" else ("source",)
+    donor_aliases = {}
+    for r in records:
+        for role in roles:
+            local = r.get(f"{role}_donor_id")
+            canonical = r.get(f"{role}_canonical_donor_id")
+            if local and canonical:
+                alias = (r.get(f"{role}_dataset_id"), local)
+                if donor_aliases.setdefault(alias, canonical) != canonical:
+                    raise ValueError("local donor_id maps to different canonical donors")
     cold = defaultdict(dict)
     reused_sources = 0
     source_seen = set()
     for r in records:
+        trajectory = None
+        if "trajectory_id" in r or "step_index" in r:
+            trajectory = _identifier(r.get("trajectory_id"), "trajectory_id")
+            if type(r.get("step_index")) is not int or r["step_index"] < 0:
+                raise ValueError("step_index must be a nonnegative integer")
         split = "query" if kind == "query" else _identifier(r.get("split"), "split")
         group = r.get("group_id", "query")
         if kind != "query":
             group = _identifier(group, "group_id")
             _register(biological, group, split, group, "biological group")
-        for role in ("source", "target") if kind == "endpoint" else ("source",):
+        for role in roles:
             dataset = _identifier(r.get(f"{role}_dataset_id"), f"{role}_dataset_id")
             sample = _identifier(r.get(f"{role}_sample_id"), f"{role}_sample_id")
             _register(samples, (dataset, sample), split, group, "physical sample/control")
@@ -72,12 +90,21 @@ def audit_provenance(records: Iterable[Mapping[str, Any]], *, kind: str,
             for field, registry in (("donor_id", donors), ("section_id", sections)):
                 value = r.get(f"{role}_{field}")
                 if value:
-                    _register(registry, (dataset, value), split, group, field)
+                    alias = (dataset, value)
+                    owner = donor_aliases.get(alias, group) if field == "donor_id" else group
+                    _register(registry, alias, split, owner, field)
+            canonical=r.get(f"{role}_canonical_donor_id")
+            if canonical and canonical_donors.setdefault(canonical, split) != split:
+                raise ValueError(f"canonical donor_id crosses splits: {canonical!r}")
             cell_ids = list(r.get(f"{role}_cell_ids", []))
             if len(cell_ids) != len(set(cell_ids)):
                 raise ValueError(f"duplicate cell identity within {role} population")
+            boundary = ((trajectory, r["step_index"] + int(role == "target"), dataset, sample, population)
+                        if trajectory is not None else None)
             for cell in cell_ids:
                 _register(cells, cell, split, group, "cell identity")
+                if kind == "endpoint" and cell_boundaries.setdefault(cell, boundary) != boundary:
+                    cell_boundaries[cell] = None
             if role == "source":
                 source_cells.update(cell_ids)
                 key = (dataset, sample, population)
@@ -105,7 +132,7 @@ def audit_provenance(records: Iterable[Mapping[str, Any]], *, kind: str,
                     if previous is not None and previous != split:
                         raise ValueError(f"{field} crosses splits: {value!r}")
                     cold[field][value] = split
-    if kind == "endpoint" and source_cells & target_cells:
+    if any(cell_boundaries[cell] is None for cell in source_cells & target_cells):
         raise ValueError("source and target contain the same observed cells; no true longitudinal pairing")
     return {"status": "passed", "kind": kind, "protocol": protocol,
             "rows": len(records), "physical_samples": len(samples),
@@ -165,7 +192,7 @@ def validate_manifest(manifest: Mapping[str, Any]) -> dict:
     records = []
     for i, row in enumerate(rows):
         record = {k: row[k] for k in ("split", "group_id", "source_id", "target_id", "condition_id",
-                                      "family_id", "background_id", "control_id", "active") if k in row}
+                                      "family_id", "background_id", "control_id", "active","trajectory_id","step_index") if k in row}
         if kind != "query":
             for field in ("split", "group_id", "source_id"):
                 _identifier(row.get(field), f"rows[{i}].{field}")
@@ -192,6 +219,9 @@ def validate_manifest(manifest: Mapping[str, Any]) -> dict:
                 val = pop.get(field) or spec.get(f"single_{field}")
                 if val:
                     record[f"{role}_{field}"] = _identifier(val, field)
+            if "canonical_donor_id" in pop:
+                _identifier(manifest.get("donor_identity_source"),"donor_identity_source")
+                record[f"{role}_canonical_donor_id"]=_identifier(pop["canonical_donor_id"],"canonical_donor_id")
             if spec.get("coordinates"):
                 if pop.get("complete_spatial_patch") is not True:
                     raise ValueError("spatial population must declare a complete_spatial_patch; random truncation is forbidden")
@@ -209,7 +239,7 @@ def validate_manifest(manifest: Mapping[str, Any]) -> dict:
             _identifier(manifest.get(field), field)
         if manifest.get("source_kind") not in {"pretreatment", "contemporaneous_control"}:
             raise ValueError("source_kind must distinguish pretreatment from contemporaneous_control")
-        if not (manifest.get("action_schema") or manifest.get("action_file")):
+        if not (manifest.get("action_schema") or manifest.get("action_file") or all(r.get("event")=="natural" and not r["active"] for r in rows)):
             raise ValueError("endpoint/query requires action_schema or action_file")
     return audit_provenance(records, kind=kind, protocol=manifest.get("protocol", "group"))
 
@@ -222,6 +252,19 @@ def audit_archive_provenance(data: Mapping[str, np.ndarray]) -> dict:
     """
     if "split" not in data:
         return {"status": "query_no_training_split"}
+    canonical = [k for k in ("source_canonical_donor_id","target_canonical_donor_id") if k in data]
+    if canonical:
+        ref=np.asarray(data.get("donor_identity_source",""))
+        if ref.shape!=() or ref.dtype.kind!="U" or not str(ref).strip():
+            raise ValueError("canonical donors require a documented donor_identity_source")
+        seen={}
+        for k in canonical:
+            ids=np.asarray(data[k])
+            if ids.shape!=data["split"].shape or ids.dtype.kind!="U":
+                raise ValueError("canonical donor vector does not match rows")
+            for donor,split in zip(ids,data["split"]):
+                if donor and seen.setdefault(donor,split)!=split:
+                    raise ValueError("canonical donor_id crosses splits")
     if "source_sample_id" not in data:
         return {"status": "legacy_unverified_physical_identity"}
     n = len(data["split"])
@@ -231,7 +274,7 @@ def audit_archive_provenance(data: Mapping[str, np.ndarray]) -> dict:
         r = {"split": str(data["split"][i]), "group_id": str(data["group_id"][i]),
              "source_id": str(data["source_id"][i])}
         for role in ("source", "target") if kind == "endpoint" else ("source",):
-            for field in ("dataset_id", "sample_id", "donor_id", "section_id"):
+            for field in ("dataset_id", "sample_id", "donor_id", "section_id", "canonical_donor_id"):
                 key = f"{role}_{field}"
                 if key in data:
                     a = np.asarray(data[key])

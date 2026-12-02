@@ -97,6 +97,7 @@ class PopulationEncoder(nn.Module):
         self.blocks = nn.ModuleList([Block(c.width, c.heads, c.dropout) for _ in range(c.context_depth)])
         self.slot = nn.Parameter(torch.randn(c.slots, c.width) * 0.02)
         self.pool = CrossBlock(c.width, c.heads, c.dropout)
+        self.rna_to_paired = nn.Linear(c.latent, c.group_aux_dim or c.paired_dim) if c.paired_prediction_weight else None
 
     def forward(self, z, valid, coords=None, paired=None, paired_mask=None, context=None, context_mask=None, coord_valid=None):
         if z.ndim != 3 or z.shape[-1] != self.c.latent or valid.shape != z.shape[:2] or valid.dtype != torch.bool or not valid.any(1).all():

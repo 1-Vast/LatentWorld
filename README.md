@@ -2,6 +2,10 @@
 
 LatentCellWorld 在隐空间中建模固定实验协议下的细胞群体干预终点分布，支持非配对群体观测。核心代码位于 `src/world/`，药物 action 接口位于 `src/drug/`。
 
+## RNA 群体状态与多步转移
+
+从起点 RNA 初始化，按已知动作和实际时距重复调用共享转移。只有少量自然发育群体均值时，可单独训练低秩预测器，并与同输入直接岭比较。实验涵盖非配对 ATAC 的训练期作用、实测多步 RNA 和单药迁移。[七项合并与十轮架构实测](research/2026-12-02-core-integration/REPORT.md) · [使用方法与可运行命令](research/2026-12-02-core-integration/USAGE.md)
+
 ## 安装与验证
 
 需要 Python 3.10 或更高版本。依赖由 `pyproject.toml` 管理。

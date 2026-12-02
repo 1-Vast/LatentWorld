@@ -60,6 +60,25 @@ def fixture_manifest(tmp_path):
     return manifest, path
 
 
+def test_static_unpaired_stratum_manifest(fixture_manifest,tmp_path):
+    manifest,_=fixture_manifest
+    manifest=dict(manifest,kind="static",protocol="group",group_aux_names=["peak1","peak2"])
+    rows=[]
+    for i,original in enumerate(manifest["rows"]):
+        row={k:original[k] for k in ("split","group_id","source_id","source")}
+        row["source_stratum"]=f"window{i}"
+        if i<2:
+            row["group_aux"]={"source_id":f"ATAC_lib_{i}","stratum":f"window{i}","mean":[float(i),None]}
+        rows.append(row)
+    manifest["rows"]=rows
+    path=tmp_path/"marginals.npz"
+    prepare_archive(manifest,path)
+    a=Archive(path,"static")
+    assert a.paired_dim==0 and a.group_aux_dim==2
+    assert a.data["group_aux_mask"].tolist()==[[True,False],[True,False],[False,False]]
+    assert a.data["group_aux_source_id"].tolist()==["ATAC_lib_0","ATAC_lib_1",""]
+
+
 def test_h5ad_endpoint_full_library_denominator_and_masks(fixture_manifest, tmp_path):
     manifest, _ = fixture_manifest
     receipt = prepare_archive(manifest, tmp_path / "endpoint.npz")

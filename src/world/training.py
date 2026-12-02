@@ -108,7 +108,7 @@ def representation_objective(model,source,cfg):
 
 
 def model_config(archive,small=False):
-    kw=dict(context_dim=archive.context_dim,paired_dim=archive.paired_dim)
+    kw=dict(context_dim=archive.context_dim,paired_dim=archive.paired_dim,group_aux_dim=archive.group_aux_dim)
     c=WorldConfig.small(archive.genes,**kw) if small else WorldConfig.base(archive.genes,**kw)
     if archive.gene_groups is not None: c=replace(c,groups=int(archive.gene_groups.max())+1)
     if 'program_matrix' in archive.data:
@@ -171,19 +171,41 @@ class StaticSampler:
 
 def _physical_registry(a,selected):
     d=a.data; registry={}
+    fallback=d.get('study_id',np.full(a.n,'unspecified'))
     for role in ('source','target'):
         for field in ('sample_id','donor_id','section_id'):
             k=f'{role}_{field}'
             if k in d:
-                ds=d.get(f'{role}_dataset_id',np.full(a.n,'unspecified'))
+                ds=d.get(f'{role}_dataset_id',fallback)
                 registry[k]=sorted({str(ds[i])+'::'+str(d[k][i]) for i in selected if str(d[k][i])})
+        k=f'{role}_canonical_donor_id'
+        if k in d:
+            registry[k]=sorted({'canonical::'+str(d[k][i]) for i in selected if str(d[k][i])})
+    if 'control_id' in d:
+        ds=d.get('control_dataset_id',d.get('source_dataset_id',fallback))
+        registry['control_sample_id']=sorted({str(ds[i])+'::'+str(d['control_id'][i]) for i in selected if str(d['control_id'][i])})
+    return registry
+
+
+def endpoint_partitions(a,roles=("train","val","test")):
+    """Exact identities by endpoint split, including blind IDs without any test outcomes."""
+    from .evaluation import _descriptor_signature, _physical_sets
+    registry = {}
+    for role in roles:
+        rows = a.indices(role)
+        active = rows[a.data["active"][rows]]
+        ids = _physical_sets(_physical_registry(a, rows))
+        ids.update(group=set(a.groups[rows]),population=set(a.sources[rows])|set(a.target_ids[rows]),
+                   background=set(a.data["background_id"][rows]), condition=set(a.data["condition_id"][active]),
+                   family=set(a.data["family_id"][active]), descriptor={_descriptor_signature(a,i) for i in active})
+        registry[role] = {k:sorted(map(str,v)) for k,v in ids.items()}
     return registry
 
 
 def pretrain(data,out,config=TrainConfig(),small=False,world_config=None):
     a=Archive(data,'static'); device=setup(config.seed,config.device); stats=GeneStats.fit(a)
     c=world_config or model_config(a,small)
-    if c.genes!=a.genes or c.context_dim!=a.context_dim or c.paired_dim!=a.paired_dim: raise ValueError('WorldConfig/input dimensions')
+    if (c.genes,c.context_dim,c.paired_dim,c.group_aux_dim)!=(a.genes,a.context_dim,a.paired_dim,a.group_aux_dim): raise ValueError('WorldConfig/input dimensions')
     model=LatentWorld(c,a.gene_groups,a.data.get('program_matrix')).to(device)
     opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=config.lr)
     scaler=torch.amp.GradScaler('cuda',enabled=config.precision=='fp16')
@@ -209,6 +231,11 @@ def pretrain(data,out,config=TrainConfig(),small=False,world_config=None):
            used_populations=sorted(set(a.sources[a.splits!='test'].tolist())),physical_identity_registry=_physical_registry(a,np.flatnonzero(a.splits!='test')),
            provenance_audit=a.provenance_audit,archive_hash=file_hash(data),history=hist,train_config=asdict(config),
            parameters=model.parameter_counts(),data_status='synthetic' if a.species=='abstract' else 'user_supplied_unvalidated_effects')
+    if a.group_aux_dim or a.paired_dim:
+        p['measurement_names']=a.data.get('group_aux_names',a.data.get('paired_names')).tolist()
+    if a.group_aux_dim:
+        used=(a.splits!='test') & a.data['group_aux_mask'].any(1)
+        p['used_populations']=sorted(set(p['used_populations']) | set(a.data['group_aux_source_id'][used]))
     save(out,p); return hist
 
 
@@ -226,8 +253,10 @@ def load_experiment(path,device='cpu'):
 
 
 def audit_parent(p,a):
-    if p['stage']!='representation' or p['schema']!=schema_for_world(a):
+    from .multimodal import validate_query_schema
+    if p['stage'] not in ('representation','base_transition'):
         raise ValueError('representation checkpoint or input schema mismatch')
+    validate_query_schema(schema_for_world(a),{k:p['schema'][k] for k in WORLD_KEYS})
     if a.gene_groups is not None and a.gene_groups.tolist()!=p['gene_groups']: raise ValueError('gene grouping differs')
     held=a.splits!='train'
     if (set(p['train_groups'])|set(p['val_groups']))&set(a.groups[held]) or set(p['used_populations'])&(set(a.sources[held])|set(a.target_ids[held])):
@@ -285,11 +314,25 @@ def audit_endpoint_programs(model,a):
             'interpretation':'partial programs are measured-subset statistics, not fully observed pathway activity'}
 
 
-def fit_endpoint(data,parent,out,config=TrainConfig()):
+def fit_endpoint(data,parent,out,config=TrainConfig(),*,transfer='inherit'):
     a=Archive(data,'endpoint'); device=setup(config.seed,config.device); p=read(parent,device); audit_parent(p,a)
     if a.source_kind=='pretreatment' and not (~a.data['active'][a.indices('train')]).any():
         raise ValueError('pretreatment needs observed untreated endpoint rows to learn control drift')
     stats=GeneStats(**p['stats']); model=load_world(p,device); model.freeze_representation()
+    if transfer not in ('inherit','reset','freeze') or (transfer!='inherit' and p['stage']!='base_transition'):
+        raise ValueError('reset/freeze requires a fitted base_transition checkpoint')
+    frozen_clock=None
+    if p['stage']=='base_transition':
+        learned=dict(model.transition.named_parameters())
+        with torch.no_grad():
+            for name,initial in p['base_initial_state'].items():
+                if transfer=='reset': learned[name].copy_(initial)
+                if transfer=='freeze':
+                    if name=='protocol_weights':
+                        # Untreated histories supervise only known duration and elapsed time.
+                        frozen_clock=learned[name][:2].detach().clone()
+                    else:
+                        learned[name].requires_grad_(False)
     program_audit=audit_endpoint_programs(model,a)
     if config.spatial_endpoint_weight>0:
         if not model.config.anchor_programs: raise ValueError('spatial program calibration requires anchored coordinates')
@@ -325,6 +368,8 @@ def fit_endpoint(data,parent,out,config=TrainConfig()):
             if not torch.isfinite(loss): raise RuntimeError('nonfinite endpoint loss')
             scaler.scale(loss/config.accumulation_steps).backward()
         _optimizer_step(m,opt,scaler)
+        if frozen_clock is not None:
+            with torch.no_grad(): model.transition.protocol_weights[:2].copy_(frozen_clock)
         if step%config.eval_every==0 or step==config.steps:
             val=endpoint_val(m,a,stats,config,device)
             hist.append(dict(step=step,train=float(loss.detach()),val_energy=val,control=float(control.detach()),spatial_endpoint=float(spatial.detach()),**{k:float(v.detach()) for k,v in parts.items()}))
@@ -344,4 +389,10 @@ def fit_endpoint(data,parent,out,config=TrainConfig()):
                 history=hist,train_config=asdict(config),parameters=model.parameter_counts(),action_support=_support(a),
                 program_support_audit=program_audit,spatial_endpoint_supervision=bool(config.spatial_endpoint_weight),data_status='synthetic' if a.species=='abstract' else 'user_supplied_unvalidated_effects',
                 sample_semantics='exchangeable_centered_population' if model.config.center_samples else 'conditional_independent_population')
+    if p['stage']=='base_transition':
+        result.update(base_transfer=transfer,base_parent_hash=file_hash(parent))
+    result['endpoint_partitions']=endpoint_partitions(a)
+    result['partition_protocols']=[a.protocol]
+    result['schema']['paired_names']=p['schema']['paired_names']
+    if 'measurement_names' in p: result['measurement_names']=p['measurement_names']
     save(out,result); return hist

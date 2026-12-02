@@ -158,6 +158,8 @@ class ProgramAnchoredTransition(nn.Module):
     every network and graph operation. Valid-node values must be finite.
     """
 
+    _version = 2
+
     def __init__(self, c: Any):
         super().__init__()
         self.latent = int(c.latent)
@@ -222,6 +224,8 @@ class ProgramAnchoredTransition(nn.Module):
         self.drift_context = nn.Linear(self.width, self.groups)
         nn.init.zeros_(self.drift_context.weight)
         nn.init.zeros_(self.drift_context.bias)
+        # Five recorded protocol features condition the existing gates and baseline.
+        self.protocol_weights = nn.Parameter(torch.zeros(5, self.width + self.latent))
         self._set_neighbor_effect_grad(bool(self.spatial_effect_enabled.item()))
 
     def _set_neighbor_effect_grad(self, enabled: bool) -> None:
@@ -241,8 +245,13 @@ class ProgramAnchoredTransition(nn.Module):
         self.spatial_effect_enabled.fill_(enabled)
         self._set_neighbor_effect_grad(enabled)
 
-    def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs):
-        super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
+    def _load_from_state_dict(self, state_dict, prefix, local_metadata, *args, **kwargs):
+        key = prefix + "protocol_weights"
+        if key not in state_dict and local_metadata.get("version", 1) < 2:
+            # Legacy checkpoints stored only the single-endpoint parameters.
+            state_dict = dict(state_dict)
+            state_dict[key] = torch.zeros_like(self.protocol_weights)
+        super()._load_from_state_dict(state_dict, prefix, local_metadata, *args, **kwargs)
         self._set_neighbor_effect_grad(bool(self.spatial_effect_enabled.item()))
 
     def program_operators(self) -> tuple[torch.Tensor, torch.Tensor]:
@@ -278,6 +287,24 @@ class ProgramAnchoredTransition(nn.Module):
         # The upstream action encoder removes absent views; all received tokens
         # are semantic tokens, not unmasked padding.
         return action.to(reference.dtype).mean(1)
+
+    def _protocol_terms(self, event, elapsed_hours, ref):
+        batch = ref.shape[0]
+        if (not isinstance(event, torch.Tensor) or event.dtype not in (torch.int32, torch.int64)
+                or event.shape != (batch,) or event.device != ref.device
+                or ((event < 0) | (event > 3)).any()):
+            raise ValueError("event must be integer [B] with natural/apply/continue/withdraw coded as 0/1/2/3")
+        elapsed = ref.new_zeros(batch)
+        known = ref.new_zeros(batch)
+        if elapsed_hours is not None:
+            if (not isinstance(elapsed_hours, torch.Tensor) or not elapsed_hours.is_floating_point()
+                    or elapsed_hours.device != ref.device or elapsed_hours.shape != (batch,)
+                    or not torch.isfinite(elapsed_hours).all() or (elapsed_hours < 0).any()):
+                raise ValueError("elapsed_hours must be finite nonnegative floating [B], or None")
+            elapsed = elapsed_hours.log1p().to(ref.dtype)
+            known = torch.ones_like(elapsed)
+        features = torch.stack((known, elapsed, event == 1, event == 2, event == 3), dim=-1)
+        return (features @ self.protocol_weights).split((self.width, self.latent), dim=-1)
 
     def _context(self, context, b, reference):
         if context is None:
@@ -323,6 +350,7 @@ class ProgramAnchoredTransition(nn.Module):
     def forward(
         self, z, valid, action, null_action, coords=None, coord_valid=None,
         context=None, source_kind="contemporaneous_control", spatial_mode="real",
+        *, elapsed_hours=None, event=None,
     ):
         """Return an endpoint field and its exact additive decomposition.
 
@@ -337,29 +365,43 @@ class ProgramAnchoredTransition(nn.Module):
         a = self._action_summary(action, b, clean)
         a0 = self._action_summary(null_action, b, clean)
         ctx = self._context(context, b, clean)
+        protocol_drift = None
+        if event is not None:
+            protocol_context, protocol_drift = self._protocol_terms(event, elapsed_hours, clean)
+            ctx = ctx + protocol_context
+        elif elapsed_hours is not None:
+            raise ValueError("an event code is required when elapsed_hours is supplied")
         ac = torch.cat((a, ctx), -1)
         reference_ac = torch.cat((a0, ctx), -1)
         m = clean[..., :self.groups]
         hs, hn = self.program_operators()
         weights = self._weights(coords, valid, coord_valid, spatial_mode, clean.dtype)
 
-        baseline = clean
-        if source_kind == "pretreatment":
+        drifted = clean
+        if source_kind == "pretreatment" or event is not None:
             drift_m = m @ self.drift_program + self.drift_context(ctx)[:, None]
             drift_r = None
             if self.drift_residual is not None:
                 drift_r = self.drift_residual(
                     torch.cat((clean, ctx[:, None].expand(-1, n, -1)), -1)
                 )
-            baseline = baseline + self._append_residual(drift_m, drift_r)
+            drifted = clean + self._append_residual(drift_m, drift_r)
+            if protocol_drift is not None:
+                drifted = drifted + protocol_drift[:, None]
+        baseline = drifted if source_kind == "pretreatment" else clean
         baseline = baseline.masked_fill(~valid[..., None], 0)
 
+        # With a recorded interval the same natural-transition parameters also
+        # condition the treatment contrast. A contemporaneous vehicle remains
+        # the exact baseline, irrespective of the estimated untreated drift.
+        response_state = drifted if event is not None else clean
+        m = response_state[..., :self.groups]
         direct = self._program_contrast(self.self_action, m, ac, reference_ac)
         self_program_effect = direct + direct @ hs
         self_r = None
         if self.self_residual is not None:
-            joined = torch.cat((clean, ac[:, None].expand(-1, n, -1)), -1)
-            joined0 = torch.cat((clean, reference_ac[:, None].expand(-1, n, -1)), -1)
+            joined = torch.cat((response_state, ac[:, None].expand(-1, n, -1)), -1)
+            joined0 = torch.cat((response_state, reference_ac[:, None].expand(-1, n, -1)), -1)
             self_r = self.self_residual(joined) - self.self_residual(joined0)
         delta_self = self._append_residual(self_program_effect, self_r)
         delta_self = delta_self.masked_fill(~valid[..., None], 0)
