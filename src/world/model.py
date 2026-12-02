@@ -60,6 +60,8 @@ class LatentWorld(nn.Module):
         for name in ("coords", "coord_valid"):
             if name in source:
                 state[name] = source[name]
+        if source.get("source_time_hours") is not None:
+            state["source_time_hours"] = source["source_time_hours"]
         return state
 
     @staticmethod
@@ -80,8 +82,14 @@ class LatentWorld(nn.Module):
         out = self.transition(state["z"], state["valid"], action, null_action,
                               coords=state.get("coords"), coord_valid=state.get("coord_valid"),
                               context=state.get("context"), source_kind=source_kind,
-                              elapsed_hours=elapsed_hours, event=event)
-        return {**state, "z": out["node_mean"]}
+                              elapsed_hours=elapsed_hours, event=event, source_time_hours=state.get("source_time_hours"))
+        result = {**state, "z": out["node_mean"]}
+        if "source_time_hours" in state:
+            if elapsed_hours is None:
+                result.pop("source_time_hours")
+            else:
+                result["source_time_hours"] = state["source_time_hours"] + elapsed_hours
+        return result
 
     def rollout(self, state, actions, null_actions, *, elapsed_hours, events,
                 source_kind="pretreatment"):
@@ -146,7 +154,8 @@ class LatentWorld(nn.Module):
                                                  (len(valid), self.config.width), raw)
         info = self.transition(z, valid, action, null_action, coords=coords, coord_valid=cv,
                                context=direct_context, source_kind=source_kind, spatial_mode='real',
-                               elapsed_hours=source.get('elapsed_hours'), event=source.get('event'))
+                               elapsed_hours=source.get('elapsed_hours'), event=source.get('event'),
+                               source_time_hours=source.get('source_time_hours'))
         memory = torch.cat([slots, self.action(action) + self.action_type], 1)
         return info, memory
 

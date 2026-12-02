@@ -148,11 +148,36 @@ class Archive:
                 hours=d['elapsed_hours']
                 if 'event' not in d or hours.shape!=(self.n,) or hours.dtype.kind not in 'fiu' or not np.isfinite(hours).all() or (hours<=0).any():
                     raise ValueError('elapsed_hours needs events and positive finite recorded intervals')
+            if 'source_time_hours' in d:
+                t=d['source_time_hours']
+                if ('event' not in d or t.shape!=(self.n,) or t.dtype.kind not in 'ifu'
+                        or np.isinf(t).any() or (t<0).any()):
+                    raise ValueError('source_time_hours needs events and nonnegative hours or NaN for unknown')
             self.trajectories=[]
             if 'trajectory_id' in d or 'step_index' in d:
                 if not {'trajectory_id','step_index','event'}<=d.keys():
                     raise ValueError('ordered trajectories require trajectory_id, step_index and event')
                 self.trajectories=ordered_paths(d,self.n)
+                if 'source_time_hours' in d:
+                    if kind=='endpoint' and 'elapsed_hours' in d:
+                        d['source_time_hours']=np.array(d['source_time_hours'],dtype=float,copy=True)
+                    for path in self.trajectories:
+                        t=d['source_time_hours'][path]
+                        if kind=='query':
+                            if not np.all(np.isnan(t[1:]) | (t[1:]==t[0])):
+                                raise ValueError('a query may supply only its original source_time_hours')
+                        elif 'elapsed_hours' in d:
+                            origin=None
+                            for j,row in enumerate(path):
+                                if np.isfinite(t[j]):
+                                    if origin is not None and not np.isclose(t[j],origin,rtol=1e-6,atol=1e-5):
+                                        raise ValueError('source_time_hours is inconsistent with linked elapsed_hours')
+                                    origin=t[j]
+                                elif origin is not None:
+                                    # A sampled training window can start at this boundary.
+                                    d['source_time_hours'][row]=origin
+                                if origin is not None:
+                                    origin+=d['elapsed_hours'][row]
             self.action_blocks={}
             self.action_names={}
             self.action_version=scalar(d['action_version'],'action_version')
@@ -236,7 +261,7 @@ class Archive:
         if kind=='query':
             allowed={'source_x','source_valid','source_observed','feature_names','expression_unit','source_kind','endpoint_label','active','intensity','action_version','coords','coord_valid','context_x','context_mask','context_names','paired_x','paired_mask','paired_names','query_id','observation_unit','species','coordinate_unit','dose_unit','condition_id','family_id','background_id','program_matrix','program_names','program_source','gene_groups','source_sample_id','control_id','dataset_id','release','source_url','license','source_id','donor_id','section_id'}
             allowed.add('normalization_target_sum')
-            allowed.update(('event','elapsed_hours','trajectory_id','step_index','source_canonical_donor_id','donor_identity_source'))
+            allowed.update(('event','elapsed_hours','source_time_hours','trajectory_id','step_index','source_canonical_donor_id','donor_identity_source'))
             for k in self.action_blocks: allowed|={f'action_{k}_x',f'action_{k}_mask',f'action_{k}_names'}
             if set(d)-allowed: raise ValueError('unexpected query fields: '+str(sorted(set(d)-allowed)))
             if 'query_id' in d: textvec(d['query_id'],'query_id',self.n)
@@ -265,6 +290,19 @@ class Archive:
         if self.kind in ('endpoint','query'): out.update(action_names=self.action_names,action_version=self.action_version,source_kind=self.source_kind,endpoint_label=self.endpoint_label,dose_unit=self.dose_unit)
         out['normalization_target_sum']=self.normalization_target_sum
         return out
+    def schedule_batch(self,rows,device):
+        """Read actions and intervals without accessing any expression or observed source clock."""
+        d=self.data
+        def tensor(k):
+            return torch.as_tensor(np.array(d[k][rows],copy=True),device=device)
+        protocol={}
+        if 'event' in d: protocol['event']=tensor('event').long()
+        if 'elapsed_hours' in d: protocol['elapsed_hours']=tensor('elapsed_hours').float()
+        return {'source':protocol,'condition':{
+            'features':{k:tensor('action_'+k+'_x').float() for k in self.action_blocks},
+            'masks':{k:tensor('action_'+k+'_mask') for k in self.action_blocks},
+            'intensity':tensor('intensity').float(),'active':tensor('active')}}
+
     def batch(self,rows,stats,device,cap=None,rng=None):
         rows=np.asarray(rows); d=self.data; rng=np.random.default_rng(0) if rng is None else rng
         def tensor(a): return torch.as_tensor(np.array(a,copy=True),device=device)
@@ -286,10 +324,8 @@ class Archive:
             x=tensor(x).float(); o=tensor(o); v=tensor(v)
             return {'x':stats.transform(x,o),'observed':o,'valid':v},pick
         src,pick=cloud('source','coords' in d)
-        for key in ('elapsed_hours','event'):
-            if key in d:
-                value=tensor(d[key][rows])
-                src[key]=value.float() if key=='elapsed_hours' else value.long()
+        if 'source_time_hours' in d:
+            src['source_time_hours']=tensor(d['source_time_hours'][rows]).float()
         for key in ('coords','coord_valid','paired_x','paired_mask','context_x','context_mask'):
             if key not in d: continue
             x=d[key][rows]
@@ -312,7 +348,9 @@ class Archive:
                 out['target']['coords']=tensor(tc).float()
                 out['target']['coord_valid']=tensor(tv)&out['target']['valid']
         if self.kind in ('endpoint','query'):
-            out['condition']={'features':{k:tensor(d['action_'+k+'_x'][rows]).float() for k in self.action_blocks},'masks':{k:tensor(d['action_'+k+'_mask'][rows]) for k in self.action_blocks},'intensity':tensor(d['intensity'][rows]).float(),'active':tensor(d['active'][rows])}
+            schedule=self.schedule_batch(rows,device)
+            src.update(schedule['source'])
+            out['condition']=schedule['condition']
         return out
 
 class GeneStats:

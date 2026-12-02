@@ -1,0 +1,337 @@
+{
+  "protocol": "36818069fab1400d8e634a60a309f26d06e247f1d23280daeca44b3a4babc53d",
+  "code": "cf7a3d021aedfd7ae83d5817ac70b0ea129ccca00e50713714c3b5b757a298a1",
+  "input": {
+    "cuomo": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+    "jerber": "679fddfe15fbe2c1f4124f0188666259ae70af9c1a3e21dbe153730d061a03f5",
+    "wot": "45fee8343a78d97d1d2b21c128d993bf5fcd7e01cb2db01e0b24657e26903e56"
+  },
+  "denominators": {
+    "cuomo": 0.36957602984519183,
+    "jerber": 0.1668720665376584,
+    "Dox": 0.24546586406149673,
+    "2i": 0.19528386528500616,
+    "serum": 0.18556441108722663
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "parent": {
+        "method": "midpoint",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "beta",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.2970088527229313,
+        "jerber": 0.15317082783406438,
+        "Dox": 0.2080854486838897,
+        "2i": 0.16060998873131233,
+        "serum": 0.19178336190013193
+      },
+      "objective": 0.8742552927325263,
+      "previous": 1.0,
+      "keep": true
+    },
+    {
+      "round": 2,
+      "parent": {
+        "method": "beta",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "nearest",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.27954862953771653,
+        "jerber": 0.152856778232355,
+        "Dox": 0.20954723292466976,
+        "2i": 0.16007238210178645,
+        "serum": 0.19416841658762546
+      },
+      "objective": 0.8596638983280633,
+      "previous": 0.8742552927325263,
+      "keep": true
+    },
+    {
+      "round": 3,
+      "parent": {
+        "method": "nearest",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "geometry",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.2798210142307334,
+        "jerber": 0.15370698002719813,
+        "Dox": 0.1884354512596271,
+        "2i": 0.14419504760654542,
+        "serum": 0.17695413495700085
+      },
+      "objective": 0.8327103243493156,
+      "previous": 0.8596638983280633,
+      "keep": true
+    },
+    {
+      "round": 4,
+      "parent": {
+        "method": "geometry",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "geometry",
+        "scale": true,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.2808299956385254,
+        "jerber": 0.1546791465447767,
+        "Dox": 0.18938041988645893,
+        "2i": 0.14947402626090323,
+        "serum": 0.17747813001651036
+      },
+      "objective": 0.8393073902076984,
+      "previous": 0.8327103243493156,
+      "keep": false
+    },
+    {
+      "round": 5,
+      "parent": {
+        "method": "geometry",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.2798980925893185,
+        "jerber": 0.15329376084725432,
+        "Dox": 0.18705868955507948,
+        "2i": 0.13615299013030854,
+        "serum": 0.16406194306843777
+      },
+      "objective": 0.8190360111762255,
+      "previous": 0.8327103243493156,
+      "keep": true
+    },
+    {
+      "round": 6,
+      "parent": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "distribution",
+        "scale": false,
+        "precision": true,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.27981357396635376,
+        "jerber": 0.15348240663013984,
+        "Dox": 0.18705868955507948,
+        "2i": 0.13615299013030854,
+        "serum": 0.16406194306843777
+      },
+      "objective": 0.8193366080873186,
+      "previous": 0.8190360111762255,
+      "keep": false
+    },
+    {
+      "round": 7,
+      "parent": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": true,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.27988085843435767,
+        "jerber": 0.15329376084725432,
+        "Dox": 0.190763978278032,
+        "2i": 0.14029515087860597,
+        "serum": 0.17055688549581216
+      },
+      "objective": 0.8269434571831825,
+      "previous": 0.8190360111762255,
+      "keep": false
+    },
+    {
+      "round": 8,
+      "parent": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 0.5,
+        "beta": 0.0,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.2795544125800522,
+        "jerber": 0.15338807712784214,
+        "Dox": 0.18768214310064169,
+        "2i": 0.13846797113293893,
+        "serum": 0.1693449365338883
+      },
+      "objective": 0.8236771217397618,
+      "previous": 0.8190360111762255,
+      "keep": false
+    },
+    {
+      "round": 9,
+      "parent": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.2,
+        "snap": false
+      },
+      "rmse": {
+        "cuomo": 0.28133540628826376,
+        "jerber": 0.15317522415062138,
+        "Dox": 0.18594020156761953,
+        "2i": 0.13687855914562783,
+        "serum": 0.1651195283157156
+      },
+      "objective": 0.8206353872005104,
+      "previous": 0.8190360111762255,
+      "keep": false
+    },
+    {
+      "round": 10,
+      "parent": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": false
+      },
+      "proposal": {
+        "method": "distribution",
+        "scale": false,
+        "precision": false,
+        "local": false,
+        "temperature": 1.0,
+        "beta": 0.0,
+        "snap": true
+      },
+      "rmse": {
+        "cuomo": 0.2796962160628515,
+        "jerber": 0.15332557486863926,
+        "Dox": 0.1886980032261795,
+        "2i": 0.13616452494385936,
+        "serum": 0.1646040027100816
+      },
+      "objective": 0.8199906575583605,
+      "previous": 0.8190360111762255,
+      "keep": false
+    }
+  ],
+  "chosen": {
+    "method": "distribution",
+    "scale": false,
+    "precision": false,
+    "local": false,
+    "temperature": 1.0,
+    "beta": 0.0,
+    "snap": false
+  }
+}

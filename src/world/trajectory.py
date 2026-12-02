@@ -219,6 +219,8 @@ def predict_rollout(checkpoint,query,out,device='cpu',seed=7,progress_head=None,
         from .progress import ProgressHead
         clock=ProgressHead.load(progress_head,level=progress_level)
     values={k:[None]*a.n for k in ('expression_mean','latent_mean')}
+    if 'source_time_hours' in a.data:
+        values['predicted_time_hours']=[np.nan]*a.n
     for chain in a.trajectories:
         first=int(chain[0])
         # Repeated query rows are condition records for one source, never future measurements.
@@ -237,11 +239,15 @@ def predict_rollout(checkpoint,query,out,device='cpu',seed=7,progress_head=None,
                 field=values.setdefault('initial_progress_'+k,[None]*a.n)
                 for row in chain:field[row]=np.asarray(v)[0]
         for h,row in enumerate(chain):
-            b=a.batch([row],stats,dev)
             if h==0:
+                b=a.batch([row],stats,dev)
                 require_endpoint_program_support(model.world,b['source'],b['source'])
                 state=model.world.initial_state(b['source'])
+            else:
+                b=a.schedule_batch([row],dev)
             state=advance(model,state,b,a.source_kind if h==0 else 'pretreatment')
+            if 'source_time_hours' in state:
+                values['predicted_time_hours'][row]=float(state['source_time_hours'][0])
             values['latent_mean'][row]=model.world.state_mean(state)[0].cpu().numpy()
             values['expression_mean'][row]=stats.inverse(masked_mean(model.world.decode(state['z']),state['valid']))[0].cpu().numpy()
     destination=Path(out);destination.parent.mkdir(parents=True,exist_ok=True)

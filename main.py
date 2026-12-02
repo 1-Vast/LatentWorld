@@ -50,13 +50,78 @@ def parser():
             q.add_argument('--rank',type=int,default=16); q.add_argument('--steps',type=int,default=100)
             q.add_argument('--seed',type=int,default=7); q.add_argument('--no-stage-means',action='store_true')
         else:
-            q.add_argument('--checkpoint',required=True); q.add_argument('--start-stage',type=int,default=0)
+            q.add_argument('--checkpoint',required=True); q.add_argument('--start-stage',type=int)
+            q.add_argument('--missing-phase',choices=('nearest','curve'))
+            q.add_argument('--progress-head',help='population RNA head fitted to this process on the .05–.95 stage scale')
     q=sp.add_parser('screen'); runtime(q); q.add_argument('--query',required=True); q.add_argument('--checkpoints',nargs='+',required=True)
     q.add_argument('--goal',required=True); q.add_argument('--out',required=True); q.add_argument('--draws',type=int,default=64)
     q.add_argument('--steps',type=int,default=12); q.add_argument('--repeats',type=int,default=4); q.add_argument('--beta',type=float,default=1.)
     q=sp.add_parser('inspect'); q.add_argument('--checkpoint'); q.add_argument('--genes',type=int,default=2000); q.add_argument('--preset',choices=['small','base','large'],default='base')
     q=sp.add_parser('smoke'); runtime(q); q.add_argument('--out',required=True); q.add_argument('--pretrain-steps',type=int,default=12); q.add_argument('--fit-steps',type=int,default=24)
     return p
+
+
+def hours_from_archive(panel, field, required=True):
+    hour_key, day_key = field+'_hours', field+'_days'
+    if hour_key in panel and day_key in panel:
+        raise ValueError(f'specify {hour_key} or {day_key} with a single unit')
+    if hour_key in panel:
+        return panel[hour_key]
+    if day_key in panel:
+        return np.asarray(panel[day_key], dtype=float)*24.
+    if required:
+        raise ValueError(f'missing {hour_key} or {day_key}')
+
+
+def compact_command(args):
+    from src.world.compact import CompactPopulationPredictor
+    from src.world.physical_time import PhysicalTimeTransition
+    with np.load(args.data, allow_pickle=False) as panel:
+        names = panel['feature_names'].tolist()
+        if args.command == 'fit-compact':
+            x = panel['histories']
+            times = hours_from_archive(panel, 'observation', required=False)
+            if times is None:
+                model = CompactPopulationPredictor.fit(x, hours_from_archive(panel, 'elapsed'), feature_names=names,
+                    rank=args.rank, steps=args.steps, seed=args.seed, phase_means=not args.no_stage_means)
+            else:
+                if args.no_stage_means:
+                    raise ValueError('physical-time fitting requires the measured reference curve')
+                dt = hours_from_archive(panel, 'elapsed', required=False)
+                if dt is not None and not np.allclose(dt, np.diff(times)):
+                    raise ValueError('elapsed intervals disagree with measured observation times')
+                model = PhysicalTimeTransition.fit(x, times, feature_names=names,
+                    condition_id=panel['condition_id'].item(), group_ids=panel.get('group_id'), rank=args.rank)
+            model.save(args.out)
+            return {'training_histories':len(x), 'model':type(model).__name__,
+                    'rank':model.loadings.shape[-1] if times is not None else model.rank}
+
+        model = CompactPopulationPredictor.load(args.checkpoint)
+        dt = hours_from_archive(panel, 'elapsed')
+        origin = hours_from_archive(panel, 'start', required=False)
+        extra = {}
+        if isinstance(model, PhysicalTimeTransition):
+            if args.start_stage is not None:
+                raise ValueError('physical-time models use start_hours or start_days')
+            clock = None
+            if args.progress_head:
+                if args.missing_phase:
+                    raise ValueError('choose one missing-phase estimator')
+                from src.world.progress import ProgressHead
+                clock = ProgressHead.load(args.progress_head, level='population')
+            state = model.initial_state(panel['initial'], feature_names=names, condition_id=panel['condition_id'].item(),
+                                        start_hours=origin, missing_phase=args.missing_phase or 'curve', progress_head=clock)
+            prediction, end = model.rollout(state, dt)
+            extra = dict(start_hours=state.hours, start_probability=state.probability, forecast_mean_hours=end,
+                         condition_id=np.array(state.condition_id), fitted_hours=model.times)
+        else:
+            if origin is not None or args.missing_phase or args.progress_head:
+                raise ValueError('refit with observation hours or days to use a physical origin')
+            prediction = model.predict(panel['initial'], dt, start_stage=args.start_stage or 0, feature_names=names).cpu().numpy()
+        path=Path(args.out)
+        path.parent.mkdir(parents=True,exist_ok=True)
+        np.savez_compressed(path, expression_mean=prediction, feature_names=np.asarray(names), **extra)
+        return {'shape':list(prediction.shape)}
 
 
 def main():
@@ -102,19 +167,7 @@ def main():
         result=predict_rollout(a.checkpoint,a.query,a.out,a.device,a.seed,a.progress_head,a.progress_level)
     elif cmd=='predict': result=predict(a.checkpoint,a.query,a.out,a.device,a.seed,a.draws,a.steps,progress_head=a.progress_head,progress_level=a.progress_level)
     elif cmd in ('fit-compact','predict-compact'):
-        from src.world.compact import CompactPopulationPredictor
-        with np.load(a.data,allow_pickle=False) as panel:
-            names=panel['feature_names'].tolist()
-            if cmd=='fit-compact':
-                model=CompactPopulationPredictor.fit(panel['histories'],panel['elapsed_hours'],feature_names=names,
-                    rank=a.rank,steps=a.steps,seed=a.seed,phase_means=not a.no_stage_means)
-                model.save(a.out);result={'training_histories':len(panel['histories']),'rank':a.rank}
-            else:
-                model=CompactPopulationPredictor.load(a.checkpoint)
-                pred=model.predict(panel['initial'],panel['elapsed_hours'],start_stage=a.start_stage,feature_names=names)
-                path=Path(a.out);path.parent.mkdir(parents=True,exist_ok=True)
-                np.savez_compressed(path,expression_mean=pred.cpu().numpy(),feature_names=np.asarray(names))
-                result={'shape':list(pred.shape)}
+        result=compact_command(a)
     elif cmd=='spatial': result=predict_spatial(a.checkpoint,a.query,a.out,a.device,a.seed,a.allow_experimental)
     elif cmd=='screen':
         from src.drug.screening import screen

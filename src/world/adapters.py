@@ -386,6 +386,24 @@ def _actions(manifest, rows, base):
     return data
 
 
+def _source_times(manifest, rows):
+    fields = {key for row in rows for key in ("source_time", "source_time_hours") if key in row}
+    if not fields:
+        return {}
+    if len(fields) != 1:
+        raise ValueError("use one source_time convention throughout the manifest")
+    field = fields.pop()
+    unit = manifest.get("source_time_unit", "hours" if field == "source_time_hours" else None)
+    factors = {"hours": 1., "days": 24.}
+    if unit not in factors or (field == "source_time_hours" and unit != "hours"):
+        raise ValueError("source_time needs an explicit source_time_unit of hours or days")
+    values = [row.get(field) for row in rows]
+    if any(v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))
+                              or not np.isfinite(v) or v < 0) for v in values):
+        raise ValueError("source_time must be a nonnegative number or null")
+    return {"source_time_hours": np.asarray(values, dtype=np.float64) * factors[unit]}
+
+
 def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
     """Prepare and validate a bounded population archive from explicit H5AD input.
 
@@ -418,6 +436,7 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
     if not math.isfinite(normalize_to) or normalize_to <= 0:
         raise ValueError("normalization_target_sum must be positive and finite")
     rows, inputs = manifest["rows"], manifest["inputs"]
+    source_times = _source_times(manifest,rows) if manifest["kind"] in {"endpoint", "query"} else {}
     opened, populations, provenance = {}, [], []
     try:
         for name, spec in inputs.items():
@@ -563,6 +582,7 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
         data.update(context_x=cx, context_mask=cm, context_names=np.asarray(names, dtype="U"))
     if manifest["kind"] in {"endpoint", "query"}:
         data.update(_actions(manifest, rows, base))
+        data.update(source_times)
         from .data import EVENTS
         for key in ("elapsed_hours","event","trajectory_id","step_index"):
             if any(key in row for row in rows):

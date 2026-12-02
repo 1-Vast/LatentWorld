@@ -7,6 +7,19 @@ import torch
 from torch import nn
 
 
+def save_checkpoint(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stream = NamedTemporaryFile(dir=path.parent, delete=False)
+    temp = Path(stream.name)
+    try:
+        with stream:
+            torch.save(payload, stream)
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 class CompactPopulationPredictor(nn.Module):
     """Share a residual affine latent transition across steps of a population series.
 
@@ -171,8 +184,6 @@ class CompactPopulationPredictor(nn.Module):
         return model.eval()
 
     def save(self, path):
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
         payload = dict(
             version=1,
             feature_names=list(self.features),
@@ -182,18 +193,14 @@ class CompactPopulationPredictor(nn.Module):
             shrink=self.shrink,
             state=self.state_dict(),
         )
-        stream = NamedTemporaryFile(dir=path.parent, delete=False)
-        temp = Path(stream.name)
-        try:
-            with stream:
-                torch.save(payload, stream)
-            temp.replace(path)
-        finally:
-            temp.unlink(missing_ok=True)
+        save_checkpoint(path, payload)
 
     @classmethod
     def load(cls, path):
         d = torch.load(Path(path), map_location="cpu", weights_only=True)
+        if d.get("format") == "lcwm.physical-time.v1":
+            from .physical_time import PhysicalTimeTransition
+            return PhysicalTimeTransition.from_checkpoint(d)
         if d["version"] != 1:
             raise ValueError("Unsupported compact population checkpoint version")
         model = cls(

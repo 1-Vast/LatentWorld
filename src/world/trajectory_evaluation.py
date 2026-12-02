@@ -168,13 +168,18 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
             x = masked_mean(src["x"],src["valid"])
             var = masked_mean((src["x"]-x[:,None]).square(),src["valid"])
             features = [_numpy(t)[0] for t in (baseline_features(origin_batch,action=False),var,world.state_mean(init))]
+            origin_clock = ()
+            if "source_time_hours" in src:
+                t0 = float(src["source_time_hours"].item())
+                origin_clock = (t0 if np.isfinite(t0) else None,)
+                features.append(np.array([np.isfinite(t0), np.log1p(t0/24) if np.isfinite(t0) else 0.]))
             # Exact sampled inputs identify comparable branch origins. IDs and
             # these signatures are used for matching only and never by a model.
             sig = sha256()
-            for name in ("x","observed","valid","context","context_mask","coords","coord_valid"):
+            for name in ("x","observed","valid","context","context_mask","coords","coord_valid","source_time_hours"):
                 if name in src:
                     sig.update(_numpy(src[name]).tobytes())
-            background_inputs = tuple(_numpy(src[k]).tobytes() for k in ("context","context_mask") if k in src)
+            background_inputs = (*origin_clock, *(_numpy(src[k]).tobytes() for k in ("context","context_mask") if k in src))
             panel0 = _numpy(src["observed"].any(1))[0]
             z0 = world.state_mean(init)
             current = init

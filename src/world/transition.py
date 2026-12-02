@@ -158,7 +158,7 @@ class ProgramAnchoredTransition(nn.Module):
     every network and graph operation. Valid-node values must be finite.
     """
 
-    _version = 2
+    _version = 3
 
     def __init__(self, c: Any):
         super().__init__()
@@ -226,6 +226,7 @@ class ProgramAnchoredTransition(nn.Module):
         nn.init.zeros_(self.drift_context.bias)
         # Five recorded protocol features condition the existing gates and baseline.
         self.protocol_weights = nn.Parameter(torch.zeros(5, self.width + self.latent))
+        self.drift_source_clock = nn.Parameter(torch.zeros(self.width + self.latent))
         self._set_neighbor_effect_grad(bool(self.spatial_effect_enabled.item()))
 
     def _set_neighbor_effect_grad(self, enabled: bool) -> None:
@@ -251,6 +252,10 @@ class ProgramAnchoredTransition(nn.Module):
             # Legacy checkpoints stored only the single-endpoint parameters.
             state_dict = dict(state_dict)
             state_dict[key] = torch.zeros_like(self.protocol_weights)
+        clock = prefix + "drift_source_clock"
+        if clock not in state_dict and local_metadata.get("version", 1) < 3:
+            state_dict = dict(state_dict)
+            state_dict[clock] = torch.zeros_like(self.drift_source_clock)
         super()._load_from_state_dict(state_dict, prefix, local_metadata, *args, **kwargs)
         self._set_neighbor_effect_grad(bool(self.spatial_effect_enabled.item()))
 
@@ -288,7 +293,7 @@ class ProgramAnchoredTransition(nn.Module):
         # are semantic tokens, not unmasked padding.
         return action.to(reference.dtype).mean(1)
 
-    def _protocol_terms(self, event, elapsed_hours, ref):
+    def _protocol_terms(self, event, elapsed_hours, ref, source_time_hours):
         batch = ref.shape[0]
         if (not isinstance(event, torch.Tensor) or event.dtype not in (torch.int32, torch.int64)
                 or event.shape != (batch,) or event.device != ref.device
@@ -304,7 +309,15 @@ class ProgramAnchoredTransition(nn.Module):
             elapsed = elapsed_hours.log1p().to(ref.dtype)
             known = torch.ones_like(elapsed)
         features = torch.stack((known, elapsed, event == 1, event == 2, event == 3), dim=-1)
-        return (features @ self.protocol_weights).split((self.width, self.latent), dim=-1)
+        terms = features @ self.protocol_weights
+        if source_time_hours is not None:
+            if (not isinstance(source_time_hours, torch.Tensor) or not source_time_hours.is_floating_point()
+                    or source_time_hours.device != ref.device or source_time_hours.shape != (batch,)
+                    or torch.isinf(source_time_hours).any() or (source_time_hours < 0).any()):
+                raise ValueError("source_time_hours must be nonnegative floating [B], with NaN for unknown origins")
+            clock = (source_time_hours.nan_to_num()/24).log1p().to(terms.dtype)
+            terms = terms + clock[:, None] * self.drift_source_clock.to(terms.dtype)
+        return terms.split((self.width, self.latent), dim=-1)
 
     def _context(self, context, b, reference):
         if context is None:
@@ -350,7 +363,7 @@ class ProgramAnchoredTransition(nn.Module):
     def forward(
         self, z, valid, action, null_action, coords=None, coord_valid=None,
         context=None, source_kind="contemporaneous_control", spatial_mode="real",
-        *, elapsed_hours=None, event=None,
+        *, elapsed_hours=None, event=None, source_time_hours=None,
     ):
         """Return an endpoint field and its exact additive decomposition.
 
@@ -367,10 +380,10 @@ class ProgramAnchoredTransition(nn.Module):
         ctx = self._context(context, b, clean)
         protocol_drift = None
         if event is not None:
-            protocol_context, protocol_drift = self._protocol_terms(event, elapsed_hours, clean)
+            protocol_context, protocol_drift = self._protocol_terms(event, elapsed_hours, clean, source_time_hours)
             ctx = ctx + protocol_context
-        elif elapsed_hours is not None:
-            raise ValueError("an event code is required when elapsed_hours is supplied")
+        elif elapsed_hours is not None or source_time_hours is not None:
+            raise ValueError("an event code is required when protocol times are supplied")
         ac = torch.cat((a, ctx), -1)
         reference_ac = torch.cat((a0, ctx), -1)
         m = clean[..., :self.groups]
