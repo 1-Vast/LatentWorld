@@ -7,6 +7,7 @@ import json
 import numpy as np
 import torch
 from .config import WorldConfig
+from .compact import save_checkpoint
 from .model import LatentWorld
 from .data import Archive, GeneStats
 from .objectives import representation_loss, endpoint_loss, spatial_endpoint_loss
@@ -66,14 +67,13 @@ def _safe_payload(value):
 
 
 def save(path,payload):
-    path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
-    temp=path.with_suffix(path.suffix+'.tmp'); torch.save(_safe_payload(payload),temp); temp.replace(path)
+    save_checkpoint(path,_safe_payload(payload))
 
 
 def read(path,device='cpu'):
     p=torch.load(path,map_location=device,weights_only=True)
     if p.get('format')!=FORMAT:
-        raise ValueError('v5 checkpoint required; earlier architectures must be retrained')
+        raise ValueError(f"expected world checkpoint format {FORMAT}, got {p.get('format')!r}")
     return p
 
 

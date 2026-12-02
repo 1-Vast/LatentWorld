@@ -97,9 +97,9 @@ def _direct(train, val, test):
     if best is None:
         return None
     for r,p in zip(test,_ridge_predictions(train,test,best[1])):
+        r["direct_vector"] = p
         if np.isfinite(p[r["panel"]]).all():
             r["direct"] = _rmse(p,r["truth"],r["panel"])
-            r["direct_vector"] = p
             r["direct_matched_open"] = r["open"]
     return best[1]
 
@@ -110,29 +110,135 @@ def _scores_by_horizon(rows):
                "groups":len({r["group"] for r in rows if r.get(k) is not None})} for k in metrics}
 
 
-def _branch_scores(rows):
+def _branch_pairs(rows):
     comparable = defaultdict(list)
     for r in rows:
         # All records start at the same protocol stage. Match every actual
         # interval, measured background and originating population.
         if all(t is not None for t in r["durations"]):
             comparable[r["start_id"],r["group"],r["backgrounds"],r["durations"],r["start_signature"]].append(r)
-    pairs = []
     for candidates in comparable.values():
         for a,b in combinations(candidates,2):
             if a["schedule"]==b["schedule"] or a["target_id"]==b["target_id"]:
                 continue
             panel = a["panel"] & b["panel"]
-            if not panel.any():
-                continue
-            diff = a["truth"]-b["truth"]
-            pair = {"group":a["group"],"open":_rmse(a["prediction"]-b["prediction"],diff,panel),
-                    "zero":_rmse(np.zeros_like(diff),diff,panel)}
-            if "direct_vector" in a and "direct_vector" in b:
-                pair["direct"] = _rmse(a["direct_vector"]-b["direct_vector"],diff,panel)
-            pairs.append(pair)
+            if panel.any():
+                # The sign of a measured contrast must agree across groups
+                # even when their archive rows are stored in a different order.
+                if b["schedule"] < a["schedule"]:
+                    a,b = b,a
+                key = (a["backgrounds"],a["origin_clock"],a["durations"],a["schedule"],b["schedule"])
+                yield key,a,b,panel
+
+
+def _training_contrasts(train, needed):
+    grouped = defaultdict(lambda: defaultdict(list))
+    for key,a,b,panel in _branch_pairs(train):
+        if key not in needed:
+            continue
+        contrast = np.ma.array(a["truth"]-b["truth"], mask=~panel, dtype=float)
+        grouped[key][a["group"]].append(contrast)
+    references = {}
+    for key,groups in grouped.items():
+        # Replicates and reused origins do not give a group extra votes.
+        means = np.ma.stack([np.ma.stack(v).mean(0) for v in groups.values()])
+        references[key] = (means.mean(0).filled(np.nan), ~np.ma.getmaskarray(means))
+    return references
+
+
+def _branch_comparisons(rows, *, residual):
+    comparisons = {}
+    for method in ("open","direct","predicted_state_swap","measured_restart"):
+        matched = [r for r in rows if r.get(method) is not None]
+        opened,score = _macro(matched,"open"),_macro(matched,method)
+        comparison = dict(pairs=len(matched), groups=len({r["group"] for r in matched}),
+                          open_rmse=opened, method_rmse=score, method_minus_open=None if score is None else score-opened)
+        if residual:
+            common = _macro(matched,"observed_residual_rms")
+            comparison.update(train_mean_rmse=common, method_minus_train_mean=None if score is None else score-common)
+        comparisons[method] = comparison
+    return comparisons
+
+
+def _score_branch_pairs(branches, train, swap_prediction):
+    references = _training_contrasts(train,{k for k,_,_,_ in branches}) if branches else {}
+    peers = defaultdict(list)
+    for key,a,b,panel in branches:
+        if len(a["schedule"]) > 1:
+            peers[key,a["context"],a["panel"].tobytes(),b["panel"].tobytes()].append((a,b))
+    pairs,rows = [],[]
+    for key,a,b,panel in branches:
+        first_difference = next(i for i,(left,right) in enumerate(zip(a["schedule"],b["schedule"]),1) if left != right)
+        same_prestep = len(a["schedule"]) > 1 and a["prestep_id"] == b["prestep_id"]
+        row = dict(group=a["group"], start_id=a["start_id"], trajectories=[a["trajectory"],b["trajectory"]],
+                   target_ids=[a["target_id"],b["target_id"]], measured_genes=int(panel.sum()),
+                   first_differing_step=first_difference, shared_prefix_steps=first_difference-1,
+                   shared_recorded_prestep_id=a["prestep_id"] if same_prestep else None,
+                   supported_genes=0, training_groups=0, swap_groups=0)
+        rows.append(row)
+        truth = a["truth"] - b["truth"]
+        prediction = a["prediction"] - b["prediction"]
+        raw = dict(group=a["group"], open=_rmse(prediction,truth,panel),zero=_rmse(np.zeros_like(truth),truth,panel))
+        pairs.append(raw)
+        # Compare every computable control even on cold schedules with no
+        # training reference. Compare it a second time on reference support.
+        panels = [(raw,panel,[])]
+        if key not in references:
+            row["status"] = "no_matching_training_contrast"
+        else:
+            mean, support = references[key]
+            use = panel & np.isfinite(mean)
+            if use.any():
+                row.update(status="scored", supported_genes=int(use.sum()), training_groups=int(support[:,use].any(1).sum()),
+                           min_training_groups_per_gene=int(support[:,use].sum(0).min()),
+                           train_mean_contrast_rms=float(np.sqrt(np.square(mean[use]).mean())),
+                           observed_residual_rms=_rmse(truth,mean,use), predicted_residual_rms=_rmse(prediction,mean,use),
+                           open=_rmse(prediction,truth,use))
+                panels.append((row,use,[]))
+            else:
+                row["status"] = "no_shared_training_genes"
+        for method,field in (("direct","direct_vector"),("measured_restart","restart_vector")):
+            if field in a and field in b:
+                estimate = a[field] - b[field]
+                for scores,mask,_ in panels:
+                    if np.isfinite(estimate[mask]).all():
+                        scores[method] = _rmse(estimate,truth,mask)
+        # Preserve the original uncentered direct baseline's endpoint coverage.
+        if "direct" not in a or "direct" not in b:
+            raw.pop("direct",None)
+        wrong_groups = set()
+        for other_a,other_b in peers[key,a["context"],a["panel"].tobytes(),b["panel"].tobytes()]:
+            if other_a["group"] != a["group"]:
+                # The same wrong origin supplies both predicted prestep displacements.
+                estimate = swap_prediction(a,other_a) - swap_prediction(b,other_b)
+                wrong_groups.add(other_a["group"])
+                for _,mask,wrong in panels:
+                    wrong.append(dict(group=other_a["group"], loss=_rmse(estimate,truth,mask)))
+        for scores,_,wrong in panels:
+            scores["predicted_state_swap"] = _macro(wrong,"loss")
+        row["swap_groups"] = len(wrong_groups)
+
+    return pairs,dict(unit="group_id", comparisons=_branch_comparisons(rows,residual=True), rows=rows)
+
+
+def _raw_branch_summary(pairs):
     return dict(pairs=len(pairs), groups=len({r["group"] for r in pairs}), direct_pairs=sum("direct" in r for r in pairs),
-                **{k:_macro(pairs,k) for k in ("open","zero","direct")})
+                **{k:_macro(pairs,k) for k in ("open","zero","direct")}, controls=_branch_comparisons(pairs,residual=False))
+
+
+def _branch_scores(rows, train, swap_prediction):
+    branches = list(_branch_pairs(rows))
+    pairs,residual = _score_branch_pairs(branches,train,swap_prediction)
+    # A pair that differed earlier tests whole schedules. Only the matched
+    # nonempty prefix isolates changing the final recorded action.
+    selected = [i for i,(_,a,_,_) in enumerate(branches)
+                if 1 < len(a["schedule"]) == residual["rows"][i]["first_differing_step"]]
+    final_rows = [residual["rows"][i] for i in selected]
+    final_action = _raw_branch_summary([pairs[i] for i in selected])
+    final_action.update(shared_recorded_prestep_pairs=sum(r["shared_recorded_prestep_id"] is not None for r in final_rows),
+                        comparisons=_branch_comparisons(final_rows,residual=True))
+    return dict(**_raw_branch_summary(pairs), residual=residual, last_action_after_shared_prefix=final_action,
+                candidate_paths=len(rows), candidate_groups=len({r["group"] for r in rows}))
 
 
 @torch.no_grad()
@@ -156,6 +262,12 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
 
     def readout(state):
         return _numpy(masked_mean(world.decode(state["z"]),state["valid"]))[0]
+
+    def swap_prediction(recipient, donor):
+        before = recipient["before"]
+        z = before["z"]+(donor["change"]-recipient["change"])[:,None]
+        swapped = {**before,"z":z.masked_fill(~before["valid"][...,None],0)}
+        return readout(world.step(swapped,*recipient["args"],**recipient["kwargs"]))
 
     def collect(role, forecast):
         by = defaultdict(list)
@@ -200,6 +312,7 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                 r = dict(group=str(archive.groups[first]),trajectory=str(d["trajectory_id"][first]),horizon=h,
                          start_id=str(archive.sources[first]),target_id=str(archive.target_ids[i]),start_signature=sig.digest(),
                          durations=tuple(durations),schedule=tuple(schedule),backgrounds=tuple(backgrounds),context=background_inputs,
+                         origin_clock=origin_clock,prestep_id=str(archive.sources[i]),
                          panel=panel0 & mask,features=np.concatenate(features).astype(float),truth=truth,start_rna=_numpy(x)[0])
                 if forecast:
                     a,ref = model.action(condition),model.reference(condition)
@@ -209,7 +322,10 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                     prediction = readout(current)
                     restart = prediction if h==1 else readout(world.step(world.initial_state(obs),a,ref,**kw))
                     r.update(prediction=prediction,open=_rmse(prediction,truth,r["panel"]),
-                             restart=_rmse(restart,truth,r["panel"]),persistence=_rmse(r["start_rna"],truth,r["panel"]))
+                             restart=_rmse(restart,truth,r["panel"]),
+                             persistence=_rmse(r["start_rna"],truth,r["panel"]))
+                    if h>1:
+                        r["restart_vector"] = restart
                 # Alternative schedules often share an identical measured
                 # prefix. Keep its training label and score only once.
                 key = (r["start_id"],r["start_signature"],tuple(archive.target_ids[indices[:h]]),
@@ -232,16 +348,20 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                     donor = next((o for o in group[j+1:]+group[:j] if o["start_id"]!=r["start_id"]),None)
                     if donor is None:
                         continue
-                    before = r["before"]
-                    z = before["z"]+(donor["change"]-r["change"])[:,None]
-                    swapped = {**before,"z":z.masked_fill(~before["valid"][...,None],0)}
-                    pred = readout(world.step(swapped,*r["args"],**r["kwargs"]))
+                    pred = swap_prediction(r,donor)
                     r["swap"] = _rmse(pred,r["truth"],r["panel"])
                     r["swap_matched_open"] = r["open"]
-        output[str(h)] = dict(scores=_scores_by_horizon(rows), direct_alpha=alpha, branches=_branch_scores(rows))
+        output[str(h)] = dict(scores=_scores_by_horizon(rows), direct_alpha=alpha,
+                              branches=_branch_scores(rows,train[h],swap_prediction))
         for r in rows:
             details.append({k:r[k] for k in ("group","trajectory","horizon","open","direct","restart","persistence","swap") if k in r})
     return dict(split=split, units="population mean, training-standardized RNA", horizons=output, rows=details,
                 aggregation="RMSE on shared measured genes, equal trajectories within each group and equal groups",
                 swap="exchange only prior population-mean latent displacement, holding own start and within-population deviations",
-                direct="train-only whole-sequence ridge per horizon, held-out validation selects alpha")
+                direct="train-only whole-sequence ridge per horizon, held-out validation selects alpha",
+                branch_residual="Subtract the equal-group training mean A-minus-B contrast at the same background, "
+                                "origin clock, durations and action schedules. Rows list arms in subtraction order. "
+                                "Compare methods on identical supported pairs and genes, averaging pairs within group_id. "
+                                "The swap uses both predicted prior displacements of another matching origin and averages "
+                                "over eligible other groups. Measured restart uses the observed prestep RNA. "
+                                "A shared recorded prestep ID identifies the same declared population observation.")

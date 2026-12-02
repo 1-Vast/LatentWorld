@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from dataclasses import replace
 import numpy as np
+from src import __version__
 from src.world.training import TrainConfig,pretrain,fit_endpoint,model_config,read,load_world
 from src.world.evaluation import evaluate
 from src.world.inference import predict,predict_spatial
@@ -16,7 +17,8 @@ def write_json(path,value):
 
 
 def parser():
-    p=argparse.ArgumentParser(description='LatentCellWorld v5: observed-state + action-conditioned endpoint world model')
+    p=argparse.ArgumentParser(description=f'LatentCellWorld v{__version__}: population state transitions and intervention endpoints')
+    p.add_argument('--version',action='version',version=f'LatentCellWorld {__version__}')
     sp=p.add_subparsers(dest='command',required=True)
     def runtime(q):
         q.add_argument('--device',default='cpu'); q.add_argument('--seed',type=int,default=7)
@@ -176,7 +178,8 @@ def main():
     elif cmd=='inspect':
         from src.world import LatentWorld,WorldConfig
         if a.checkpoint:
-            p=read(a.checkpoint); world=load_world(p,'cpu'); result={'stage':p['stage'],'schema':p['schema'],'data_status':p.get('data_status')}
+            p=read(a.checkpoint); world=load_world(p,'cpu'); result={'stage':p['stage'],'schema':p['schema'],'data_status':p.get('data_status'),
+                'format':p['format'],'software_version':p.get('software_version')}
         else:
             world=LatentWorld(getattr(WorldConfig,a.preset)(a.genes)); result={}
         result.update(config=world.config.to_dict(),parameters=world.parameter_counts())

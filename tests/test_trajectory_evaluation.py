@@ -9,7 +9,7 @@ from src.world import LatentWorld, WorldConfig
 from src.world.data import Archive, GeneStats
 from src.world.training import FORMAT, endpoint_partitions, file_hash
 from src.world.trajectory import audit_calibration
-from src.world.trajectory_evaluation import _audit, evaluate_rollout
+from src.world.trajectory_evaluation import _audit, _branch_scores, evaluate_rollout
 
 
 def archive_data():
@@ -110,6 +110,17 @@ def test_rollout_scoring_respects_future_isolation_and_comparability(tmp_path):
     by = result["horizons"]["2"]
     assert by["scores"]["swap"]["paths"] == 4 and by["scores"]["direct"]["groups"]==2
     assert by["branches"]["pairs"] == 2 and by["branches"]["zero"] > 0
+    residual = by["branches"]["residual"]
+    for method in ("open","direct","predicted_state_swap","measured_restart"):
+        comparison = residual["comparisons"][method]
+        assert comparison["groups"] == comparison["pairs"] == 2
+        assert comparison["open_rmse"] == pytest.approx(by["branches"]["open"])
+        assert comparison["train_mean_rmse"] < 1e-6
+    assert [(r["training_groups"],r["swap_groups"]) for r in residual["rows"]] == [(2,1),(2,1)]
+    final = by["branches"]["last_action_after_shared_prefix"]
+    assert final["comparisons"] == residual["comparisons"]
+    assert final["pairs"] == final["shared_recorded_prestep_pairs"] == final["groups"] == 2
+    assert all(r["shared_prefix_steps"] == 1 for r in residual["rows"])
     assert result["horizons"]["1"]["scores"]["swap"]["group_macro_rmse"] is None
     # Perturb only measured test middle populations. An oracle restart sees
     # the alteration, open and direct forecasts at the second endpoint cannot.
@@ -121,9 +132,12 @@ def test_rollout_scoring_respects_future_isolation_and_comparability(tmp_path):
         evaluate_rollout(checkpoint,data)
     cp["archive_hash"] = file_hash(data)
     torch.save(cp,checkpoint)
-    altered = evaluate_rollout(checkpoint,data)["horizons"]["2"]["scores"]
+    altered_horizon = evaluate_rollout(checkpoint,data)["horizons"]["2"]
+    altered = altered_horizon["scores"]
     for name in ("open","direct","swap"):
         assert altered[name]==by["scores"][name]
+    for name in ("open","direct","predicted_state_swap"):
+        assert altered_horizon["branches"]["residual"]["comparisons"][name] == residual["comparisons"][name]
     assert altered["restart"]!=by["scores"]["restart"]
     # No valid branch comparison when second intervals differ.
     pack["elapsed_hours"][test & (pack["event"]==3)] = 72.
@@ -139,3 +153,68 @@ def test_rollout_scoring_respects_future_isolation_and_comparability(tmp_path):
     torch.save(cp,checkpoint)
     with pytest.raises(ValueError,match="schema"):
         evaluate_rollout(checkpoint,data)
+
+
+def test_training_contrast_orientation_replicates_gene_support_and_swap_units():
+    def pair(group, origin, measured, mask, reverse=False, clock=0):
+        measured = np.array(measured, float)
+        arms = []
+        for arm in ("A","B"):
+            value = measured if arm == "A" else np.zeros_like(measured)
+            prediction = np.array([6.,2.,0.]) if arm == "A" else np.zeros_like(measured)
+            arms.append(dict(group=group, start_id=origin, start_signature=origin, prestep_id=origin+"mid", target_id=origin+arm,
+                             trajectory=origin+arm, durations=(12.,24.), backgrounds=("b","b"),
+                             origin_clock=(clock,), context=(clock,), schedule=("first",arm),
+                             panel=np.array(mask,bool), truth=value, prediction=prediction))
+        return arms[::-1] if reverse else arms
+
+    # Group t1 has two origins, t2 only one. The reference is [5,4,unmeasured].
+    train = pair("t1","x",[1,2,0],[1,1,0]) + pair("t1","y",[3,900,0],[1,0,0])
+    train += pair("t2","z",[8,6,0],[1,1,0], reverse=True)
+    held = pair("u","a",[8,4,999],[1,1,1], reverse=True) + pair("u","b",[6,4,0],[1,1,1])
+    held += pair("v","c",[8,4,0],[1,1,1]) + pair("w","d",[8,4,0],[1,1,1])
+    held += pair("other-clock","e",[6,4,0],[1,1,1],clock=24) + pair("other-panel","f",[0,0,6],[0,0,1])
+    swaps = []
+
+    def exchange(recipient, donor):
+        swaps.append((recipient["start_id"],donor["start_id"],donor["schedule"][-1]))
+        return donor["prediction"]
+
+    report = _branch_scores(held,train,exchange)["residual"]
+    row = report["rows"][0]
+    assert row["target_ids"] == ["aA","aB"]
+    assert row["measured_genes"] == 3 and row["supported_genes"] == 2
+    assert row["training_groups"] == 2 and row["min_training_groups_per_gene"] == 2
+    assert row["observed_residual_rms"] == pytest.approx(3/np.sqrt(2))
+    assert row["predicted_residual_rms"] == pytest.approx(np.sqrt(2.5))
+    assert row["open"] == pytest.approx(2.)
+    assert row["swap_groups"] == 2
+    assert [s[1:] for s in swaps if s[0]=="a"] == [("c","A"),("c","B"),("d","A"),("d","B")]
+    assert [r["status"] for r in report["rows"][-2:]] == ["no_matching_training_contrast","no_shared_training_genes"]
+    expected = (((3+1)/2+3+3)/3)/np.sqrt(2)
+    assert report["comparisons"]["open"]["train_mean_rmse"] == pytest.approx(expected)
+    assert report["comparisons"]["open"]["pairs"] == 4 and report["comparisons"]["open"]["groups"] == 3
+    assert report["comparisons"]["direct"]["method_rmse"] is None
+
+    # Both arms still share an origin and durations. An earlier action
+    # change disqualifies the pair from a test specific to the last step.
+    early = pair("early","g",[8,4,0],[1,1,0])
+    early[1]["schedule"] = ("different-first","B")
+    separate = pair("late","h",[8,4,0],[1,1,0])
+    separate[1]["prestep_id"] = "independent-well"
+    mixed = _branch_scores(early+separate,train,exchange)
+    assert mixed["pairs"] == 2 and [r["first_differing_step"] for r in mixed["residual"]["rows"]] == [1,2]
+    final = mixed["last_action_after_shared_prefix"]
+    assert final["pairs"] == final["comparisons"]["open"]["groups"] == 1
+    assert final["shared_recorded_prestep_pairs"] == 0
+    empty = _branch_scores(early,train,exchange)["last_action_after_shared_prefix"]
+    assert empty["pairs"] == 0 and empty["comparisons"]["open"]["method_rmse"] is None
+
+    # A cold schedule can still compare measured restart and predicted swaps.
+    cold = pair("u","u",[1,2,0],[1,1,0],clock=48) + pair("v","v",[4,1,0],[1,1,0],clock=48)
+    for r in cold:
+        r["restart_vector"] = r["prediction"]
+    final = _branch_scores(cold,train,exchange)["last_action_after_shared_prefix"]
+    for name in ("predicted_state_swap","measured_restart"):
+        assert final["controls"][name]["groups"] == 2 and final["controls"][name]["method_minus_open"] == 0
+        assert final["comparisons"][name]["groups"] == 0 and final["comparisons"][name]["train_mean_rmse"] is None

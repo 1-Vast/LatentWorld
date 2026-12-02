@@ -1,0 +1,379 @@
+{
+  "input_sha256": "8e95e6616463798f9c9b14e04ba7f550671494e3311d17425a41f656f96752ea",
+  "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100521",
+  "protocol_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451869/",
+  "scope": "Statistical layer only. Donor ID and common LPS protocol identify the matching origin. The archive contains four measured terminal arms per donor. Both documented treatment intervals are 24 h. No source or prestep RNA is supplied, and no measured restart is scored.",
+  "predictions": "Frozen v4 trial contrast heads. Predicted arm coordinates have zero four-arm mean. Every original signed contrast is verified. Stage is the predicted terminal-response proxy from cohort; swap substitutes the other same-cohort donor's proxy.",
+  "units": 12,
+  "pairs": 72,
+  "folds": [
+    {
+      "fold": 0,
+      "training": [
+        "C1",
+        "C2",
+        "C5",
+        "C6",
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "held": [
+        "C3",
+        "C4",
+        "H1",
+        "H6"
+      ],
+      "controls": {
+        "pairs": 24,
+        "groups": 4,
+        "direct_pairs": 24,
+        "open": 0.46379701794683903,
+        "zero": 1.0687751150746416,
+        "direct": 0.46379701794683903,
+        "controls": {
+          "open": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.46379701794683903,
+            "method_rmse": 0.46379701794683903,
+            "method_minus_open": 0.0
+          },
+          "direct": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.46379701794683903,
+            "method_rmse": 0.46379701794683903,
+            "method_minus_open": 0.0
+          },
+          "predicted_state_swap": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.46379701794683903,
+            "method_rmse": 0.46379701794683903,
+            "method_minus_open": 0.0
+          },
+          "measured_restart": {
+            "pairs": 0,
+            "groups": 0,
+            "open_rmse": null,
+            "method_rmse": null,
+            "method_minus_open": null
+          }
+        },
+        "shared_recorded_prestep_pairs": 0,
+        "comparisons": {
+          "open": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.46379701794683903,
+            "method_rmse": 0.46379701794683903,
+            "method_minus_open": 0.0,
+            "train_mean_rmse": 0.46379701794683903,
+            "method_minus_train_mean": 0.0
+          },
+          "direct": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.46379701794683903,
+            "method_rmse": 0.46379701794683903,
+            "method_minus_open": 0.0,
+            "train_mean_rmse": 0.46379701794683903,
+            "method_minus_train_mean": 0.0
+          },
+          "predicted_state_swap": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.46379701794683903,
+            "method_rmse": 0.46379701794683903,
+            "method_minus_open": 0.0,
+            "train_mean_rmse": 0.46379701794683903,
+            "method_minus_train_mean": 0.0
+          },
+          "measured_restart": {
+            "pairs": 0,
+            "groups": 0,
+            "open_rmse": null,
+            "method_rmse": null,
+            "method_minus_open": null,
+            "train_mean_rmse": null,
+            "method_minus_train_mean": null
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "training": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "H1",
+        "H3",
+        "H4",
+        "H6"
+      ],
+      "held": [
+        "C2",
+        "C5",
+        "H2",
+        "H5"
+      ],
+      "controls": {
+        "pairs": 24,
+        "groups": 4,
+        "direct_pairs": 24,
+        "open": 0.5204359307227858,
+        "zero": 1.2398940601119186,
+        "direct": 0.5204359307227858,
+        "controls": {
+          "open": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.5204359307227858,
+            "method_rmse": 0.5204359307227858,
+            "method_minus_open": 0.0
+          },
+          "direct": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.5204359307227858,
+            "method_rmse": 0.5204359307227858,
+            "method_minus_open": 0.0
+          },
+          "predicted_state_swap": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.5204359307227858,
+            "method_rmse": 0.5204359307227858,
+            "method_minus_open": 0.0
+          },
+          "measured_restart": {
+            "pairs": 0,
+            "groups": 0,
+            "open_rmse": null,
+            "method_rmse": null,
+            "method_minus_open": null
+          }
+        },
+        "shared_recorded_prestep_pairs": 0,
+        "comparisons": {
+          "open": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.5204359307227858,
+            "method_rmse": 0.5204359307227858,
+            "method_minus_open": 0.0,
+            "train_mean_rmse": 0.5204359307227858,
+            "method_minus_train_mean": 0.0
+          },
+          "direct": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.5204359307227858,
+            "method_rmse": 0.5204359307227858,
+            "method_minus_open": 0.0,
+            "train_mean_rmse": 0.5204359307227858,
+            "method_minus_train_mean": 0.0
+          },
+          "predicted_state_swap": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.5204359307227858,
+            "method_rmse": 0.5204359307227858,
+            "method_minus_open": 0.0,
+            "train_mean_rmse": 0.5204359307227858,
+            "method_minus_train_mean": 0.0
+          },
+          "measured_restart": {
+            "pairs": 0,
+            "groups": 0,
+            "open_rmse": null,
+            "method_rmse": null,
+            "method_minus_open": null,
+            "train_mean_rmse": null,
+            "method_minus_train_mean": null
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "training": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "H1",
+        "H2",
+        "H5",
+        "H6"
+      ],
+      "held": [
+        "C1",
+        "C6",
+        "H3",
+        "H4"
+      ],
+      "controls": {
+        "pairs": 24,
+        "groups": 4,
+        "direct_pairs": 24,
+        "open": 0.519651776180333,
+        "zero": 1.049308897532847,
+        "direct": 0.5133003253819953,
+        "controls": {
+          "open": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.519651776180333,
+            "method_rmse": 0.519651776180333,
+            "method_minus_open": 0.0
+          },
+          "direct": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.519651776180333,
+            "method_rmse": 0.5133003253819953,
+            "method_minus_open": -0.0063514507983376545
+          },
+          "predicted_state_swap": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.519651776180333,
+            "method_rmse": 0.519651776180333,
+            "method_minus_open": 0.0
+          },
+          "measured_restart": {
+            "pairs": 0,
+            "groups": 0,
+            "open_rmse": null,
+            "method_rmse": null,
+            "method_minus_open": null
+          }
+        },
+        "shared_recorded_prestep_pairs": 0,
+        "comparisons": {
+          "open": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.519651776180333,
+            "method_rmse": 0.519651776180333,
+            "method_minus_open": 0.0,
+            "train_mean_rmse": 0.48773716414668106,
+            "method_minus_train_mean": 0.03191461203365192
+          },
+          "direct": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.519651776180333,
+            "method_rmse": 0.5133003253819953,
+            "method_minus_open": -0.0063514507983376545,
+            "train_mean_rmse": 0.48773716414668106,
+            "method_minus_train_mean": 0.02556316123531427
+          },
+          "predicted_state_swap": {
+            "pairs": 24,
+            "groups": 4,
+            "open_rmse": 0.519651776180333,
+            "method_rmse": 0.519651776180333,
+            "method_minus_open": 0.0,
+            "train_mean_rmse": 0.48773716414668106,
+            "method_minus_train_mean": 0.03191461203365192
+          },
+          "measured_restart": {
+            "pairs": 0,
+            "groups": 0,
+            "open_rmse": null,
+            "method_rmse": null,
+            "method_minus_open": null,
+            "train_mean_rmse": null,
+            "method_minus_train_mean": null
+          }
+        }
+      }
+    }
+  ],
+  "by_donor": {
+    "C3": {
+      "mean": 0.46215385490709276,
+      "stage": 0.46215385490709276,
+      "direct": 0.46215385490709276,
+      "swap": 0.46215385490709276
+    },
+    "C4": {
+      "mean": 0.526723909107594,
+      "stage": 0.526723909107594,
+      "direct": 0.526723909107594,
+      "swap": 0.526723909107594
+    },
+    "H1": {
+      "mean": 0.4216064891913602,
+      "stage": 0.4216064891913602,
+      "direct": 0.4216064891913602,
+      "swap": 0.4216064891913602
+    },
+    "H6": {
+      "mean": 0.444703818581309,
+      "stage": 0.444703818581309,
+      "direct": 0.444703818581309,
+      "swap": 0.444703818581309
+    },
+    "C2": {
+      "mean": 0.479410021468096,
+      "stage": 0.479410021468096,
+      "direct": 0.479410021468096,
+      "swap": 0.479410021468096
+    },
+    "C5": {
+      "mean": 0.6161320170557393,
+      "stage": 0.6161320170557393,
+      "direct": 0.6161320170557393,
+      "swap": 0.6161320170557393
+    },
+    "H2": {
+      "mean": 0.6058209781925776,
+      "stage": 0.6058209781925776,
+      "direct": 0.6058209781925776,
+      "swap": 0.6058209781925776
+    },
+    "H5": {
+      "mean": 0.38038070617473035,
+      "stage": 0.38038070617473035,
+      "direct": 0.38038070617473035,
+      "swap": 0.38038070617473035
+    },
+    "C1": {
+      "mean": 0.595510888696492,
+      "stage": 0.6382800588443008,
+      "direct": 0.6341676339802409,
+      "swap": 0.6382800588443008
+    },
+    "C6": {
+      "mean": 0.3989348019958873,
+      "stage": 0.3696316745646584,
+      "direct": 0.3644636436183604,
+      "swap": 0.3696316745646584
+    },
+    "H3": {
+      "mean": 0.5746177354798992,
+      "stage": 0.6362341140474891,
+      "direct": 0.6305830893113892,
+      "swap": 0.6362341140474891
+    },
+    "H4": {
+      "mean": 0.3818852304144456,
+      "stage": 0.4344612572648832,
+      "direct": 0.4239869346179907,
+      "swap": 0.4344612572648832
+    }
+  },
+  "group_macro_rmse": {
+    "mean": 0.49065670427210195,
+    "stage": 0.5012949082833192,
+    "direct": 0.4991777580172067,
+    "swap": 0.5012949082833192
+  }
+}

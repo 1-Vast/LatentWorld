@@ -5,6 +5,7 @@ from tempfile import NamedTemporaryFile
 
 import torch
 from torch import nn
+from src import __version__
 
 
 def save_checkpoint(path, payload):
@@ -14,7 +15,7 @@ def save_checkpoint(path, payload):
     temp = Path(stream.name)
     try:
         with stream:
-            torch.save(payload, stream)
+            torch.save({**payload, 'software_version': __version__}, stream)
         temp.replace(path)
     finally:
         temp.unlink(missing_ok=True)
@@ -216,7 +217,7 @@ class CompactPopulationPredictor(nn.Module):
         if d.get("format") == "lcwm.physical-time.v1":
             from .physical_time import PhysicalTimeTransition
             return PhysicalTimeTransition.from_checkpoint(d)
-        if d["version"] != 1:
+        if "format" in d or d.get("version") != 1:
             raise ValueError("Unsupported compact population checkpoint version")
         model = cls(
             d["feature_names"], d["rank"], d["stages"], phase_means=d["phase_means"], shrink=d["shrink"]

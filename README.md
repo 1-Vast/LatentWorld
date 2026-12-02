@@ -1,4 +1,8 @@
-# LatentCellWorld
+# LatentCellWorld v4.0.0
+
+v4 用起点 RNA 表示群体状态，按实际时长和给定处理复用同一转移。`evaluate-rollout` 单列共享前段、仅末动作不同的实测分支，并在相同留出群体上比较训练平均响应、直达、错换与实测重启。十轮外折实验仍由平均响应领先，个体化下一动作选择处于研究阶段。[v4 结果与 Stage 1、Stage 2 能力清单](research/2026-12-02-v4-integration/REPORT.md)
+
+`lcwm --version` 显示软件版本。新写入权重另存软件版本号，原有 `lcwm.world.v5` 格式的权重可以直接加载。
 
 LatentCellWorld 在隐空间中建模固定实验协议下的细胞群体干预终点分布，支持非配对群体观测。核心代码位于 `src/world/`，药物 action 接口位于 `src/drug/`。
 

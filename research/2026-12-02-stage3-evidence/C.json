@@ -1,0 +1,528 @@
+{
+  "fac": {
+    "trace": [
+      {
+        "round": 1,
+        "change": [
+          "time",
+          true
+        ],
+        "prior": 8.030571620670827,
+        "loss": 7.391136530539513,
+        "accept": true
+      },
+      {
+        "round": 2,
+        "change": [
+          "order",
+          true
+        ],
+        "prior": 7.391136530539513,
+        "loss": 7.476393940591649,
+        "accept": false
+      },
+      {
+        "round": 3,
+        "change": [
+          "ridge",
+          1.0
+        ],
+        "prior": 7.391136530539513,
+        "loss": 7.715452752249111,
+        "accept": false
+      },
+      {
+        "round": 4,
+        "change": [
+          "curve",
+          true
+        ],
+        "prior": 7.391136530539513,
+        "loss": 7.371650321034613,
+        "accept": true
+      },
+      {
+        "round": 5,
+        "change": [
+          "interaction",
+          true
+        ],
+        "prior": 7.371650321034613,
+        "loss": 7.371650321034613,
+        "accept": false
+      },
+      {
+        "round": 6,
+        "change": [
+          "balance",
+          true
+        ],
+        "prior": 7.371650321034613,
+        "loss": 8.559457152857856,
+        "accept": false
+      },
+      {
+        "round": 7,
+        "change": [
+          "ridge",
+          0.2
+        ],
+        "prior": 7.371650321034613,
+        "loss": 10.69701576961679,
+        "accept": false
+      },
+      {
+        "round": 8,
+        "change": [
+          "ridge",
+          2.0
+        ],
+        "prior": 7.371650321034613,
+        "loss": 7.538539567244407,
+        "accept": false
+      },
+      {
+        "round": 9,
+        "change": [
+          "ridge",
+          0.6
+        ],
+        "prior": 7.371650321034613,
+        "loss": 8.575155459141165,
+        "accept": false
+      },
+      {
+        "round": 10,
+        "change": [
+          "ridge",
+          12.0
+        ],
+        "prior": 7.371650321034613,
+        "loss": 7.546625120594497,
+        "accept": false
+      }
+    ],
+    "selected": {
+      "time": true,
+      "order": false,
+      "curve": true,
+      "balance": false,
+      "interaction": false,
+      "ridge": 4.0
+    },
+    "result": {
+      "fac2": {
+        "selected": {
+          "n": 8,
+          "rmse": 9.50303415611523,
+          "contrast": 6.731669333832297,
+          "pairacc": 0.7321428571428571,
+          "regret": 0.0,
+          "random_regret": 7.625823670000017
+        },
+        "mean": {
+          "n": 8,
+          "rmse": 9.923470344341375,
+          "contrast": 7.487197629258128,
+          "pairacc": 0.5,
+          "regret": 7.625823670000017,
+          "random_regret": 7.625823670000017
+        },
+        "order": {
+          "n": 8,
+          "rmse": 10.609007664997172,
+          "contrast": 11.50787658982569,
+          "pairacc": 0.44642857142857145,
+          "regret": 7.749144970000003,
+          "random_regret": 7.625823670000017
+        },
+        "direct": {
+          "n": 8,
+          "rmse": 11.706591571417029,
+          "contrast": 14.790398503753199,
+          "pairacc": 0.42857142857142855,
+          "regret": 7.749144970000003,
+          "random_regret": 7.625823670000017
+        }
+      },
+      "fac3": {
+        "selected": {
+          "n": 8,
+          "rmse": 10.870040022251985,
+          "contrast": 10.109943413541616,
+          "pairacc": 0.21428571428571427,
+          "regret": 13.412975180000004,
+          "random_regret": 7.138863420000007
+        },
+        "mean": {
+          "n": 8,
+          "rmse": 10.096496159296972,
+          "contrast": 7.107970321466156,
+          "pairacc": 0.5,
+          "regret": 7.138863420000007,
+          "random_regret": 7.138863420000007
+        },
+        "order": {
+          "n": 8,
+          "rmse": 8.091323353567924,
+          "contrast": 7.438057384742967,
+          "pairacc": 0.5178571428571429,
+          "regret": 7.700535289999991,
+          "random_regret": 7.138863420000007
+        },
+        "direct": {
+          "n": 8,
+          "rmse": 8.265776279646706,
+          "contrast": 9.729880813062312,
+          "pairacc": 0.4642857142857143,
+          "regret": 13.964440330000002,
+          "random_regret": 7.138863420000007
+        }
+      },
+      "pdo2": {
+        "selected": {
+          "n": 9,
+          "rmse": 19.970387668550984,
+          "contrast": 10.172723345081392,
+          "pairacc": 0.4166666666666667,
+          "regret": 10.368092289999993,
+          "random_regret": 12.702303213333337
+        },
+        "mean": {
+          "n": 9,
+          "rmse": 21.084474087615867,
+          "contrast": 10.015618325218815,
+          "pairacc": 0.5,
+          "regret": 12.702303213333337,
+          "random_regret": 12.702303213333337
+        },
+        "order": {
+          "n": 9,
+          "rmse": 21.084474087615867,
+          "contrast": 10.015618325218815,
+          "pairacc": 0.5,
+          "regret": 12.702303213333337,
+          "random_regret": 12.702303213333337
+        },
+        "direct": {
+          "n": 9,
+          "rmse": 21.367675182702598,
+          "contrast": 9.937600135959682,
+          "pairacc": 0.5,
+          "regret": 10.368092289999993,
+          "random_regret": 12.702303213333337
+        }
+      }
+    },
+    "prefix": [
+      {
+        "generation": 2,
+        "first_units": 2,
+        "second_units": [
+          12,
+          12
+        ],
+        "truth": -10.887164720000001,
+        "prediction": {
+          "selected": 0.0,
+          "mean": 0.0,
+          "order": 11.154365908098413,
+          "direct": 18.456801191869914
+        }
+      },
+      {
+        "generation": 2,
+        "first_units": 4,
+        "second_units": [
+          12,
+          2
+        ],
+        "truth": -2.900275040000011,
+        "prediction": {
+          "selected": -2.1545007595359067,
+          "mean": 0.0,
+          "order": 11.154365908098413,
+          "direct": 16.046119813280384
+        }
+      },
+      {
+        "generation": 2,
+        "first_units": 4,
+        "second_units": [
+          12,
+          16
+        ],
+        "truth": 9.844664690000002,
+        "prediction": {
+          "selected": 1.4682155108580588,
+          "mean": 0.0,
+          "order": 11.154365908098413,
+          "direct": 19.421073743305712
+        }
+      }
+    ]
+  },
+  "pdo": {
+    "trace": [
+      {
+        "round": 1,
+        "change": [
+          "time",
+          true
+        ],
+        "prior": 7.913092852264151,
+        "loss": 7.919267725683821,
+        "accept": false
+      },
+      {
+        "round": 2,
+        "change": [
+          "order",
+          true
+        ],
+        "prior": 7.913092852264151,
+        "loss": 9.664486408150362,
+        "accept": false
+      },
+      {
+        "round": 3,
+        "change": [
+          "ridge",
+          1.0
+        ],
+        "prior": 7.913092852264151,
+        "loss": 7.913092852264151,
+        "accept": false
+      },
+      {
+        "round": 4,
+        "change": [
+          "curve",
+          true
+        ],
+        "prior": 7.913092852264151,
+        "loss": 8.129845580143455,
+        "accept": false
+      },
+      {
+        "round": 5,
+        "change": [
+          "interaction",
+          true
+        ],
+        "prior": 7.913092852264151,
+        "loss": 7.913092852264151,
+        "accept": false
+      },
+      {
+        "round": 6,
+        "change": [
+          "balance",
+          true
+        ],
+        "prior": 7.913092852264151,
+        "loss": 8.242715965564246,
+        "accept": false
+      },
+      {
+        "round": 7,
+        "change": [
+          "ridge",
+          0.2
+        ],
+        "prior": 7.913092852264151,
+        "loss": 7.913092852264151,
+        "accept": false
+      },
+      {
+        "round": 8,
+        "change": [
+          "ridge",
+          2.0
+        ],
+        "prior": 7.913092852264151,
+        "loss": 7.913092852264151,
+        "accept": false
+      },
+      {
+        "round": 9,
+        "change": [
+          "ridge",
+          0.6
+        ],
+        "prior": 7.913092852264151,
+        "loss": 7.913092852264151,
+        "accept": false
+      },
+      {
+        "round": 10,
+        "change": [
+          "ridge",
+          12.0
+        ],
+        "prior": 7.913092852264151,
+        "loss": 7.913092852264151,
+        "accept": false
+      }
+    ],
+    "selected": {
+      "time": false,
+      "order": false,
+      "curve": false,
+      "balance": false,
+      "interaction": false,
+      "ridge": 4.0
+    },
+    "result": {
+      "fac2": {
+        "selected": {
+          "n": 8,
+          "rmse": 37.54081037093564,
+          "contrast": 7.487197629258128,
+          "pairacc": 0.5,
+          "regret": 7.625823670000017,
+          "random_regret": 7.625823670000017
+        },
+        "mean": {
+          "n": 8,
+          "rmse": 37.54081037093564,
+          "contrast": 7.487197629258128,
+          "pairacc": 0.5,
+          "regret": 7.625823670000017,
+          "random_regret": 7.625823670000017
+        },
+        "order": {
+          "n": 8,
+          "rmse": 37.54081037093564,
+          "contrast": 7.487197629258128,
+          "pairacc": 0.5,
+          "regret": 7.625823670000017,
+          "random_regret": 7.625823670000017
+        },
+        "direct": {
+          "n": 8,
+          "rmse": 37.57414198007085,
+          "contrast": 7.52650499228161,
+          "pairacc": 0.35714285714285715,
+          "regret": 7.862494495000007,
+          "random_regret": 7.625823670000017
+        }
+      },
+      "fac3": {
+        "selected": {
+          "n": 8,
+          "rmse": 37.84157319003529,
+          "contrast": 7.107970321466156,
+          "pairacc": 0.5,
+          "regret": 7.138863420000007,
+          "random_regret": 7.138863420000007
+        },
+        "mean": {
+          "n": 8,
+          "rmse": 37.84157319003529,
+          "contrast": 7.107970321466156,
+          "pairacc": 0.5,
+          "regret": 7.138863420000007,
+          "random_regret": 7.138863420000007
+        },
+        "order": {
+          "n": 8,
+          "rmse": 37.84157319003529,
+          "contrast": 7.107970321466156,
+          "pairacc": 0.5,
+          "regret": 7.138863420000007,
+          "random_regret": 7.138863420000007
+        },
+        "direct": {
+          "n": 8,
+          "rmse": 37.82584880825341,
+          "contrast": 7.001542707398391,
+          "pairacc": 0.5714285714285714,
+          "regret": 10.992273819999994,
+          "random_regret": 7.138863420000007
+        }
+      },
+      "pdo2": {
+        "selected": {
+          "n": 9,
+          "rmse": 10.898845198054529,
+          "contrast": 10.015618325218815,
+          "pairacc": 0.5,
+          "regret": 12.702303213333337,
+          "random_regret": 12.702303213333337
+        },
+        "mean": {
+          "n": 9,
+          "rmse": 10.898845198054529,
+          "contrast": 10.015618325218815,
+          "pairacc": 0.5,
+          "regret": 12.702303213333337,
+          "random_regret": 12.702303213333337
+        },
+        "order": {
+          "n": 9,
+          "rmse": 11.21144592111765,
+          "contrast": 10.358206393532997,
+          "pairacc": 0.3888888888888889,
+          "regret": 14.41502531333333,
+          "random_regret": 12.702303213333337
+        },
+        "direct": {
+          "n": 9,
+          "rmse": 11.363138377477286,
+          "contrast": 10.560703785649354,
+          "pairacc": 0.3888888888888889,
+          "regret": 11.896294279999992,
+          "random_regret": 12.702303213333337
+        }
+      }
+    },
+    "prefix": [
+      {
+        "generation": 2,
+        "first_units": 2,
+        "second_units": [
+          12,
+          12
+        ],
+        "truth": -10.887164720000001,
+        "prediction": {
+          "selected": 0.0,
+          "mean": 0.0,
+          "order": 0.0,
+          "direct": 0.0
+        }
+      },
+      {
+        "generation": 2,
+        "first_units": 4,
+        "second_units": [
+          12,
+          2
+        ],
+        "truth": -2.900275040000011,
+        "prediction": {
+          "selected": 0.0,
+          "mean": 0.0,
+          "order": 0.0,
+          "direct": 0.10644377663027171
+        }
+      },
+      {
+        "generation": 2,
+        "first_units": 4,
+        "second_units": [
+          12,
+          16
+        ],
+        "truth": 9.844664690000002,
+        "prediction": {
+          "selected": 0.0,
+          "mean": 0.0,
+          "order": 0.0,
+          "direct": -0.042577510652108685
+        }
+      }
+    ]
+  }
+}
