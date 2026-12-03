@@ -1,5 +1,9 @@
 # LatentCellWorld v4.0.0
 
+`fit-transition --path-batching group` 默认按轨迹长度和首段语义组批。冻结编码器、使用 FP32 且细胞预算覆盖整批时，可选 `--path-batching cache` 复用起点编码和终态监督；随机抽取细胞或使用混合精度时，训练使用逐条计算。可显式指定 `--path-batching serial` 复现逐条对照。
+
+`evaluate-rollout` 的 `skip_first_specific` 用相同首段条件下训练群体的平均预测隐位移替换第一段个体更新，保留本群体的起点、实验时钟和后续动作。用 `skip_first_matched_open` 在相同覆盖上比较普通开环。`shrunk_common` 用训练群体的实测分支差估计共同响应，在独立开发数据上选择收缩系数后评分。报告同时给出系数、校准样本数和可比较的留出分支数。
+
 `evaluate-rollout` 在实测分支差上另给出训练组几何中位数参照（`train_geometric_median`），按独立训练组等权，并报告覆盖当前基因面板的组数。44 个留出姐妹克隆上，三十轮研究原型开环 RMSE 为 0.70125，几何中位数为 0.69987。当所有克隆都进入相同中态时，错换首段增量也能使误差上升，判断群体特异响应还要对照完整中态和同信息直达预测。[三十轮结果与可运行样例](https://github.com/1-Vast/LatentWorld/blob/research/research/2026-12-02-world30/REPORT.md)
 
 LatentCellWorld 从起点 RNA 编码群体状态，用共享转移按实际经过的小时数和处理条件逐段推演，输出各步的群体 RNA。固定终点模型还可生成处理条件下的群体分布。软件版本可用 `lcwm --version` 查询，既有 `lcwm.world.v5` 格式的权重可直接加载。

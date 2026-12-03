@@ -1,4 +1,5 @@
 """Learn and reuse the same latent transition on linked population observations."""
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,7 @@ from .blocks import masked_mean
 from .data import Archive, GeneStats
 from .multimodal import validate_query_schema
 from .objectives import require_endpoint_program_support
+from .path_batch import _path_loss, advance, frozen_rows, path_objective, supports_batching
 from .training import (TrainConfig, _autocast, _cpu_state, _optimizer_step, _physical_registry,
                        audit_endpoint_programs, audit_parent, endpoint_partitions, file_hash, load_experiment,
                        load_world, read, save)
@@ -89,36 +91,12 @@ def audit_calibration(parent,archive,data,partitions):
     return merged,sorted(protocols),uncertain
 
 
-def advance(model,state,batch,kind):
-    cond=batch['condition']
-    meta=batch['source']
-    return model.world.step(state,model.action(cond),model.reference(cond),
-                            elapsed_hours=meta.get('elapsed_hours'),event=meta['event'],source_kind=kind)
-
-
-def _path_loss(model,archive,ix,stats,config,device,rng):
-    """Only the first observation initializes an open path. Targets have no gradient."""
-    loss=0.
-    for h,row in enumerate(ix):
-        batch=archive.batch([row],stats,device,config.cap,rng)
-        src,target=batch['source'],batch['target']
-        require_endpoint_program_support(model.world,src,target)
-        if h==0:
-            state=model.world.initial_state(src)
-        state=advance(model,state,batch,archive.source_kind if archive.data['step_index'][row]==0 else 'pretreatment')
-        with torch.no_grad():
-            z=masked_mean(model.world.normalize(model.world.encode(target)),target['valid'])
-            y=masked_mean(target['x'],target['valid'])
-        yhat=masked_mean(model.world.decode(state['z']),state['valid'])
-        observed=target['observed'].any(1)
-        loss=loss+(model.world.state_mean(state)-z).square().mean()+(yhat-y).square()[observed].mean()
-    return loss/len(ix)
-
-
-def fit_transition(data,parent,out,config=TrainConfig(),*,horizon=2):
+def fit_transition(data,parent,out,config=TrainConfig(),*,horizon=2,path_batching='group'):
     """Fit real untreated edges (1B), or calibrate a fitted drug model on real sequences (2B)."""
     if type(horizon)!=int or horizon<1:
         raise ValueError('positive integer horizon required')
+    if path_batching not in ('serial','group','cache'):
+        raise ValueError('path_batching must be serial, group or cache')
     a=Archive(data,'endpoint')
     train,valid=paths(a,'train'),paths(a,'val')
     if 'elapsed_hours' not in a.data:
@@ -155,27 +133,32 @@ def fit_transition(data,parent,out,config=TrainConfig(),*,horizon=2):
     opt=torch.optim.AdamW([v for v in model.parameters() if v.requires_grad],lr=config.lr)
     scaler=torch.amp.GradScaler('cuda',enabled=config.precision=='fp16')
     rng=np.random.default_rng(config.seed)
-    history=[];best=float('inf');chosen=None
-    for i in range(1,config.steps+1):
-        opt.zero_grad(set_to_none=True)
-        for _ in range(config.accumulation_steps):
-            samples=[]
-            for j in rng.choice(len(train),size=min(len(train),config.batch),replace=False):
-                chain=train[j]
-                start=rng.integers(len(chain))
-                samples.append(chain[start:start+horizon])
-            with _autocast(config,device):
-                loss=torch.stack([_path_loss(model,a,s,stats,config,device,rng) for s in samples]).mean()
-            if not torch.isfinite(loss): raise ValueError('nonfinite trajectory objective')
-            scaler.scale(loss/config.accumulation_steps).backward()
-        _optimizer_step(model,opt,scaler)
-        if i==config.steps or i%config.eval_every==0:
-            vrng=np.random.default_rng(config.seed+1)
-            with torch.no_grad():
-                value=float(torch.stack([_path_loss(model,a,s,stats,config,device,vrng) for s in valid]).mean())
-            history.append(dict(step=i,train=float(loss.detach()),validation=value))
-            if value<best:
-                best=value;chosen=_cpu_state(model)
+    mode = path_batching if supports_batching(model,a,config) else 'serial'
+    with (frozen_rows(model,a,stats,config,device) if mode=='cache' else nullcontext()) as cache:
+        def objective(chains, generator):
+            return path_objective(model,a,chains,stats,config,device,generator,mode,cache)
+
+        history=[];best=float('inf');chosen=None
+        for i in range(1,config.steps+1):
+            opt.zero_grad(set_to_none=True)
+            for _ in range(config.accumulation_steps):
+                samples=[]
+                for j in rng.choice(len(train),size=min(len(train),config.batch),replace=False):
+                    chain=train[j]
+                    start=rng.integers(len(chain))
+                    samples.append(chain[start:start+horizon])
+                with _autocast(config,device):
+                    loss=objective(samples,rng)
+                if not torch.isfinite(loss): raise ValueError('nonfinite trajectory objective')
+                scaler.scale(loss/config.accumulation_steps).backward()
+            _optimizer_step(model,opt,scaler)
+            if i==config.steps or i%config.eval_every==0:
+                vrng=np.random.default_rng(config.seed+1)
+                with torch.no_grad():
+                    value=float(objective(valid,vrng))
+                history.append(dict(step=i,train=float(loss.detach()),validation=value))
+                if value<best:
+                    best=value;chosen=_cpu_state(model)
     if chosen is None: raise ValueError('no finite validation trajectory')
     model.load_state_dict(chosen)
     info=dict(parent_info)

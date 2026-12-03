@@ -35,7 +35,10 @@ def parser():
     for command in ('fit','fit-transition'):
         q=sp.add_parser(command); training(q); q.add_argument('--data',required=True); q.add_argument('--parent',required=True); q.add_argument('--out',required=True)
         if command=='fit': q.add_argument('--transfer',choices=('inherit','reset','freeze'),default='inherit')
-        else: q.add_argument('--horizon',type=int,default=2)
+        else:
+            q.add_argument('--horizon',type=int,default=2)
+            q.add_argument('--path-batching',choices=('serial','group','cache'),default='group',
+                           help='Group compatible paths by default; cache deterministic frozen encodings for one fit.')
     q=sp.add_parser('evaluate-rollout'); runtime(q); q.add_argument('--data',required=True); q.add_argument('--checkpoint',required=True); q.add_argument('--out',required=True)
     q.add_argument('--cap',type=int,default=64); q.add_argument('--split',choices=('val','test'),default='test')
     q=sp.add_parser('evaluate'); runtime(q); q.add_argument('--data',required=True); q.add_argument('--checkpoint',required=True); q.add_argument('--out',required=True)
@@ -156,7 +159,7 @@ def main():
         elif cmd=='fit': result=fit_endpoint(a.data,a.parent,a.out,cfg,transfer=a.transfer)
         else:
             from src.world.trajectory import fit_transition
-            result=fit_transition(a.data,a.parent,a.out,cfg,horizon=a.horizon)
+            result=fit_transition(a.data,a.parent,a.out,cfg,horizon=a.horizon,path_batching=a.path_batching)
     elif cmd=='evaluate':
         result=evaluate(a.checkpoint,a.data,a.device,a.seed,a.cap,a.draws,a.steps,a.split,reference_data=a.reference_data)
         write_json(a.out,result); result={k:v for k,v in result.items() if k!='records'}

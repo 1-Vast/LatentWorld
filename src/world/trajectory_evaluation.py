@@ -105,9 +105,25 @@ def _direct(train, val, test):
 
 
 def _scores_by_horizon(rows):
-    metrics = ("open","restart","persistence","direct","direct_matched_open","swap","swap_matched_open")
+    metrics = ("open","restart","persistence","direct","direct_matched_open","swap","swap_matched_open",
+               "skip_first_specific","skip_first_matched_open")
     return {k:{"group_macro_rmse":_macro(rows,k), "paths":sum(r.get(k) is not None for r in rows),
+               "origins":len({r["start_id"] for r in rows if r.get(k) is not None}),
                "groups":len({r["group"] for r in rows if r.get(k) is not None})} for k in metrics}
+
+
+def _first_references(first_steps):
+    """Each distinct origin votes once within group, then each training group votes once."""
+    changes = defaultdict(lambda: defaultdict(list))
+    seen = set()
+    for row in first_steps:
+        key = row["first_key"]
+        origin = (key,row["group"],row["start_id"],row["start_signature"])
+        if origin not in seen:
+            seen.add(origin)
+            changes[key][row["group"]].append(row["first_change"])
+    return {key:(torch.stack([torch.stack(group).mean(0) for group in groups.values()]).mean(0),len(groups))
+            for key,groups in changes.items()}
 
 
 def _branch_pairs(rows):
@@ -144,6 +160,40 @@ def _training_contrasts(train, needed):
         means = np.ma.stack([np.ma.stack(v).mean(0) for v in groups.values()])
         references[key] = (means.mean(0).filled(np.nan), ~np.ma.getmaskarray(means), groups)
     return references
+
+
+def _calibrate_common(train, development, *, leave_group_out):
+    """Select a single multiplier per horizon by equal-group development RMSE."""
+    branches = list(_branch_pairs(development))
+    references = _training_contrasts(train, {key for key,_,_,_ in branches})
+    grid = np.linspace(0., 1., 11)
+    errors = defaultdict(list)
+    loo = {}
+    for key,a,b,panel in branches:
+        if key not in references:
+            continue
+        mean, support, grouped = references[key]
+        if leave_group_out:
+            # All origins and replicate arms of this group leave the reference together.
+            cache_key = (key,a["group"])
+            if cache_key not in loo:
+                own = np.ma.stack(grouped[a["group"]]).mean(0)
+                count = support.sum(0)
+                remain = count - (~np.ma.getmaskarray(own))
+                total = np.nan_to_num(mean) * count - own.filled(0.)
+                loo[cache_key] = np.divide(total, remain, out=np.full_like(mean,np.nan), where=remain>0)
+            mean = loo[cache_key]
+        use = panel & np.isfinite(mean)
+        if use.any():
+            truth = (a["truth"]-b["truth"])[use]
+            delta = grid[:,None]*mean[use] - truth
+            errors[a["group"]].append(np.sqrt(np.mean(delta**2,axis=1)))
+    coefficient = None
+    if errors:
+        score = np.mean([np.mean(group,axis=0) for group in errors.values()],axis=0)
+        coefficient = float(grid[np.argmin(score)])
+    return dict(coefficient=coefficient,calibration_pairs=sum(map(len,errors.values())),
+                calibration_groups=len(errors),source="train_leave_group_out" if leave_group_out else "val")
 
 
 def _geometric_median(contrasts, weights):
@@ -203,10 +253,12 @@ def _complete_contrast_median(groups, panel):
 
 def _branch_comparisons(rows, *, residual):
     comparisons = {}
-    for method in ("open","direct","predicted_state_swap","measured_restart","train_geometric_median"):
+    for method in ("open","direct","predicted_state_swap","measured_restart","train_geometric_median",
+                   "skip_first_specific","shrunk_common"):
         matched = [r for r in rows if r.get(method) is not None]
         opened,score = _macro(matched,"open"),_macro(matched,method)
         comparison = dict(pairs=len(matched), groups=len({r["group"] for r in matched}),
+                          origins=len({r["start_id"] for r in matched}),
                           open_rmse=opened, method_rmse=score, method_minus_open=None if score is None else score-opened)
         if residual:
             common = _macro(matched,"observed_residual_rms")
@@ -215,7 +267,7 @@ def _branch_comparisons(rows, *, residual):
     return comparisons
 
 
-def _score_branch_pairs(branches, train, swap_prediction):
+def _score_branch_pairs(branches, train, swap_prediction, coefficient):
     references = _training_contrasts(train,{k for k,_,_,_ in branches}) if branches else {}
     medians = {}
     peers = defaultdict(list)
@@ -235,7 +287,7 @@ def _score_branch_pairs(branches, train, swap_prediction):
         rows.append(row)
         truth = a["truth"] - b["truth"]
         prediction = a["prediction"] - b["prediction"]
-        raw = dict(group=a["group"], open=_rmse(prediction,truth,panel),zero=_rmse(np.zeros_like(truth),truth,panel))
+        raw = dict(group=a["group"], start_id=a["start_id"], open=_rmse(prediction,truth,panel),zero=_rmse(np.zeros_like(truth),truth,panel))
         pairs.append(raw)
         # Compare every computable control even on cold schedules with no
         # training reference. Compare it a second time on reference support.
@@ -259,10 +311,15 @@ def _score_branch_pairs(branches, train, swap_prediction):
                            train_mean_contrast_rms=float(np.sqrt(np.square(mean[use]).mean())),
                            observed_residual_rms=_rmse(truth,mean,use), predicted_residual_rms=_rmse(prediction,mean,use),
                            open=_rmse(prediction,truth,use))
+                if coefficient is not None:
+                    row["shrunk_common"] = _rmse(coefficient*mean,truth,use)
+                    if np.array_equal(use,panel):
+                        raw["shrunk_common"] = row["shrunk_common"]
                 panels.append((row,use,[]))
             else:
                 row["status"] = "no_shared_training_genes"
-        for method,field in (("direct","direct_vector"),("measured_restart","restart_vector")):
+        for method,field in (("direct","direct_vector"),("measured_restart","restart_vector"),
+                             ("skip_first_specific","skip_first_vector")):
             if field in a and field in b:
                 estimate = a[field] - b[field]
                 for scores,mask,_ in panels:
@@ -291,9 +348,9 @@ def _raw_branch_summary(pairs):
                 **{k:_macro(pairs,k) for k in ("open","zero","direct")}, controls=_branch_comparisons(pairs,residual=False))
 
 
-def _branch_scores(rows, train, swap_prediction):
+def _branch_scores(rows, train, swap_prediction, coefficient=None):
     branches = list(_branch_pairs(rows))
-    pairs,residual = _score_branch_pairs(branches,train,swap_prediction)
+    pairs,residual = _score_branch_pairs(branches,train,swap_prediction,coefficient)
     # A pair that differed earlier tests whole schedules. Only the matched
     # nonempty prefix isolates changing the final recorded action.
     selected = [i for i,(_,a,_,_) in enumerate(branches)
@@ -334,7 +391,7 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
         swapped = {**before,"z":z.masked_fill(~before["valid"][...,None],0)}
         return readout(world.step(swapped,*recipient["args"],**recipient["kwargs"]))
 
-    def collect(role, forecast):
+    def collect(role, forecast, first_references=None):
         by = defaultdict(list)
         visited = set()
         for indices in paths(archive,role):
@@ -360,6 +417,8 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
             panel0 = _numpy(src["observed"].any(1))[0]
             z0 = world.state_mean(init)
             current = init
+            skipped = None
+            first_groups = 0
             schedule, durations, backgrounds = [], [], []
             for h,i in enumerate(indices,1):
                 edge = origin_batch if h==1 else batch(i)
@@ -379,11 +438,26 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                          durations=tuple(durations),schedule=tuple(schedule),backgrounds=tuple(backgrounds),context=background_inputs,
                          origin_clock=origin_clock,prestep_id=str(archive.sources[i]),
                          panel=panel0 & mask,features=np.concatenate(features).astype(float),truth=truth,start_rna=_numpy(x)[0])
-                if forecast:
+                if forecast or (role=="train" and h==1):
                     a,ref = model.action(condition),model.reference(condition)
                     kw = dict(event=event,elapsed_hours=dt,source_kind=archive.source_kind if h==1 else "pretreatment")
-                    r.update(before=current,change=world.state_mean(current)-z0,args=(a,ref),kwargs=kw)
+                    if forecast:
+                        r.update(before=current,change=world.state_mean(current)-z0,args=(a,ref),kwargs=kw)
                     current = world.step(current,a,ref,**kw)
+                    if h==1:
+                        key = (backgrounds[0],background_inputs,t,schedule[0],panel0.tobytes())
+                        if role=="train":
+                            r.update(first_key=key,first_change=world.state_mean(current)-z0)
+                        elif first_references is not None and t is not None and key in first_references:
+                            displacement, first_groups = first_references[key]
+                            # Keep the advanced clock but reset every cell to its own origin plus the common change.
+                            z = (init["z"] + displacement[:,None]).masked_fill(~init["valid"][...,None],0)
+                            skipped = {**current,"z":z}
+                    elif skipped is not None:
+                        skipped = world.step(skipped,a,ref,**kw)
+                        r["skip_first_vector"] = readout(skipped)
+                        r["skip_first_specific"] = _rmse(r["skip_first_vector"],truth,r["panel"])
+                if forecast:
                     prediction = readout(current)
                     restart = prediction if h==1 else readout(world.step(world.initial_state(obs),a,ref,**kw))
                     r.update(prediction=prediction,open=_rmse(prediction,truth,r["panel"]),
@@ -391,6 +465,9 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                              persistence=_rmse(r["start_rna"],truth,r["panel"]))
                     if h>1:
                         r["restart_vector"] = restart
+                        r["first_reference_groups"] = first_groups
+                        if r.get("skip_first_specific") is not None:
+                            r["skip_first_matched_open"] = r["open"]
                 # Alternative schedules often share an identical measured
                 # prefix. Keep its training label and score only once.
                 key = (r["start_id"],r["start_signature"],tuple(archive.target_ids[indices[:h]]),
@@ -400,10 +477,13 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                     by[h].append(r)
         return by
 
-    train, val, held = collect("train",False), collect("val",False), collect(split,True)
+    train = collect("train",False)
+    held = collect(split,True,_first_references(train[1]))
+    val = held if split=="val" else collect("val",False)
     output, details = {}, []
     for h, rows in held.items():
         alpha = _direct(train[h],val[h],rows)
+        calibration = _calibrate_common(train[h],train[h] if split=="val" else val[h],leave_group_out=split=="val")
         strata = defaultdict(list)
         for r in rows:
             strata[r["schedule"], r["durations"], r["backgrounds"], r["context"], r["panel"].tobytes()].append(r)
@@ -416,13 +496,20 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                     pred = swap_prediction(r,donor)
                     r["swap"] = _rmse(pred,r["truth"],r["panel"])
                     r["swap_matched_open"] = r["open"]
-        output[str(h)] = dict(scores=_scores_by_horizon(rows), direct_alpha=alpha,
-                              branches=_branch_scores(rows,train[h],swap_prediction))
+        branches = _branch_scores(rows,train[h],swap_prediction,calibration["coefficient"])
+        branches["common_shrinkage"] = calibration
+        output[str(h)] = dict(scores=_scores_by_horizon(rows), direct_alpha=alpha, branches=branches)
         for r in rows:
-            details.append({k:r[k] for k in ("group","trajectory","horizon","open","direct","restart","persistence","swap") if k in r})
+            details.append({k:r[k] for k in ("group","trajectory","horizon","open","direct","restart","persistence","swap",
+                                              "skip_first_specific","first_reference_groups") if k in r})
     return dict(split=split, units="population mean, training-standardized RNA", horizons=output, rows=details,
                 aggregation="RMSE on shared measured genes, equal trajectories within each group and equal groups",
                 swap="exchange only prior population-mean latent displacement, holding own start and within-population deviations",
+                skip_first_specific="Replace the first update of each origin cell with the mean predicted training-group "
+                                    "displacement at the same first event, action, hours, panel and background. Carry "
+                                    "the advanced clock and roll out the remaining actions without measured intermediates.",
+                shrunk_common="Scale equal-group training branch differences by a multiplier in {0,.1,...,1}, selected "
+                              "per horizon by group-macro branch RMSE. Full-panel and supported-gene scores are separate.",
                 direct="train-only whole-sequence ridge per horizon, held-out validation selects alpha",
                 branch_residual="Subtract the equal-group training mean A-minus-B contrast at the same background, "
                                 "origin clock, durations and action schedules. Rows list arms in subtraction order. "
