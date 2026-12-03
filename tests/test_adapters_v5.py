@@ -60,6 +60,19 @@ def fixture_manifest(tmp_path):
     return manifest, path
 
 
+def test_evaluation_strata_are_preserved_as_endpoint_metadata(fixture_manifest,tmp_path):
+    manifest, _ = fixture_manifest
+    manifest["rows"][0].update(evaluation_plate_id="plate-one", evaluation_arm_id="observed arm")
+    archive = tmp_path / "plate.npz"
+    prepare_archive(manifest, archive)
+    with np.load(archive) as data:
+        assert data["evaluation_plate_id"].tolist() == ["plate-one", "", ""]
+        assert data["evaluation_arm_id"].tolist() == ["observed arm", "", ""]
+    del manifest["rows"][0]["evaluation_plate_id"]
+    with pytest.raises(ValueError, match="explicit evaluation_plate_id"):
+        prepare_archive(manifest, tmp_path / "missing_plate.npz")
+
+
 def test_static_unpaired_stratum_manifest(fixture_manifest,tmp_path):
     manifest,_=fixture_manifest
     manifest=dict(manifest,kind="static",protocol="group",group_aux_names=["peak1","peak2"])

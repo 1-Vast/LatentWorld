@@ -2,7 +2,7 @@
 
 本文件对应当前 `src/world/data.py`、`adapters.py`、`provenance.py` 与训练入口的实际行为。数据准备操作、H5AD manifest、Tahoe 行解析和化学特征生成见 [PREPARATION.md](PREPARATION.md)。两份文档的分工是：本文规定进入模型的数组与阶段约束；PREPARATION 说明如何从本地观测文件构建这些数组。
 
-**一个 record 是一个有明确实验来源的细胞或 spot 群体。** Endpoint 的 source 与 target 是独立观测群体，不要求细胞数相等，不构造逐细胞纵向配对。模型学习指定 `endpoint_label` 下的条件分布；本契约不包含物理时钟、任意未来时刻查询或连续时间轨迹。
+**一个 record 是一个有明确实验来源的细胞或 spot 群体。** Endpoint 的 source 与 target 是独立观测群体，不要求细胞数相等，不构造逐细胞纵向配对。模型学习指定 `endpoint_label` 下的条件分布；固定终点记录按 endpoint_label 解释。用于共享转移的时间信息由轨迹记录按实际小时及其可用性另行提供。
 
 ## 1. 文件格式、维度与身份层级
 
@@ -277,3 +277,11 @@ python main.py fit --data prepared/endpoint --parent runs/representation.pt --ou
 NPY 目录使训练时可 mmap，cloud 验证按小块读取，统计量与训练按行/批处理；NPZ 会在读取时加载其数组。当前 H5AD 转换器先对 population 设 cap，但会在写出前把全部转换结果数组保存在内存。项目不交付全 atlas 的 sparse streaming、跨 shard 全局调度或分布式加载；千万级数据应先制定外部存储/分片与跨片审计方案。不能把现有分片单独验证等同于整个数据集的独立性验证。
 
 上述契约保证可检查的数据格式、mask、单位和阶段边界。它不保证任意跨 panel、跨物种、跨组织或跨平台迁移有效，也不替代真实数据的效果、误差和支持域验证。
+
+## 轨迹评价用的物理板与处理臂
+
+在 endpoint manifest 的每个观测行可提供字符串 `evaluation_plate_id`，代表真实物理培养板；同板有多个处理臂时，可同时提供 `evaluation_arm_id`。转换器将它们保存为逐行文本数组。行里缺省的标签存为空串。时长从被评估的首段读取。两个字段仅供离线评分，训练或预测不读取这些标签。
+
+`evaluate-rollout` 的 `first_leg_change` 用同背景、同条件、同动作和相同已知时长的训练观测估计首段共同位移。提供物理板号时，还能在板、处理臂（如已提供）、首段协议和观测面板内分别中心化实测及预测变化。报告列出可比较的分层和物理起点数。缺少板号、分层内不足两个不同起点或实测方差为零时，板内 R² 为空。其他有覆盖的首段指标仍可计算。
+
+两步及更长轨迹还会得到 `measured_restart_control`。它在其他独立来源中寻找能匹配前段协议、时长、背景、测量面板和中态几何条件的实测群体，固定第二段模型评分。只有两个动作在同一实测中态处分支时，才对它们的差单独计分。每项报告包含匹配数。独立功能终点的输入与指标见[功能决策评价](DECISION_EVALUATION.md)。

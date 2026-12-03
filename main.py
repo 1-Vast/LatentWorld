@@ -41,6 +41,8 @@ def parser():
                            help='Group compatible paths by default; cache deterministic frozen encodings for one fit.')
     q=sp.add_parser('evaluate-rollout'); runtime(q); q.add_argument('--data',required=True); q.add_argument('--checkpoint',required=True); q.add_argument('--out',required=True)
     q.add_argument('--cap',type=int,default=64); q.add_argument('--split',choices=('val','test'),default='test')
+    q=sp.add_parser('evaluate-decisions',help='Score functional predictions on measured held-out action menus')
+    q.add_argument('--data',required=True); q.add_argument('--out',required=True)
     q=sp.add_parser('evaluate'); runtime(q); q.add_argument('--data',required=True); q.add_argument('--checkpoint',required=True); q.add_argument('--out',required=True)
     q.add_argument('--reference-data'); q.add_argument('--split',choices=['val','test'],default='test'); q.add_argument('--cap',type=int,default=64)
     q.add_argument('--draws',type=int,default=64); q.add_argument('--steps',type=int,default=12)
@@ -166,6 +168,10 @@ def main():
     elif cmd=='evaluate-rollout':
         from src.world.trajectory_evaluation import evaluate_rollout
         result=evaluate_rollout(a.checkpoint,a.data,a.device,a.seed,a.cap,a.split)
+        write_json(a.out,result); result={k:v for k,v in result.items() if k!='records'}
+    elif cmd=='evaluate-decisions':
+        from src.drug.decision_evaluation import evaluate_decisions
+        result=evaluate_decisions(json.loads(Path(a.data).read_text(encoding='utf8')))
         write_json(a.out,result); result={k:v for k,v in result.items() if k!='records'}
     elif cmd=='rollout':
         from src.world.trajectory import predict_rollout

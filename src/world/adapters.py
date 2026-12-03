@@ -436,6 +436,17 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
     if not math.isfinite(normalize_to) or normalize_to <= 0:
         raise ValueError("normalization_target_sum must be positive and finite")
     rows, inputs = manifest["rows"], manifest["inputs"]
+    evaluation_labels = {}
+    for field in ("evaluation_plate_id", "evaluation_arm_id"):
+        if any(field in row for row in rows):
+            if manifest["kind"] != "endpoint":
+                raise ValueError(f"{field} is only defined for an endpoint archive")
+            values = [row.get(field, "") for row in rows]
+            if not all(isinstance(value, str) for value in values):
+                raise ValueError(f"{field} must contain text labels")
+            evaluation_labels[field] = np.asarray(values, dtype="U")
+    if "evaluation_arm_id" in evaluation_labels and "evaluation_plate_id" not in evaluation_labels:
+        raise ValueError("evaluation_arm_id needs an explicit evaluation_plate_id")
     source_times = _source_times(manifest,rows) if manifest["kind"] in {"endpoint", "query"} else {}
     opened, populations, provenance = {}, [], []
     try:
@@ -583,6 +594,7 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
     if manifest["kind"] in {"endpoint", "query"}:
         data.update(_actions(manifest, rows, base))
         data.update(source_times)
+        data.update(evaluation_labels)
         from .data import EVENTS
         for key in ("elapsed_hours","event","trajectory_id","step_index"):
             if any(key in row for row in rows):
