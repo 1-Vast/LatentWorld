@@ -1,0 +1,6 @@
+from pathlib import Path
+p=Path('functional.py')
+s=p.read_text().replace('vals=np.asarray(row[1:16],float).reshape(5,3)','vals=np.array([np.nan if isinstance(v,str) and "*" in v else float(v) for v in row[1:16]]).reshape(5,3)').replace('if not np.isfinite(vals).all() or vals.min()<=0: raise ValueError(row[0])','if np.min(np.isfinite(vals).sum(1))<2 or vals[0].mean()<=0: raise ValueError(row[0])').replace('y=np.log2(vals.mean(1)/vals[0].mean())','y=np.nanmean(vals,axis=1)/vals[0].mean()-1.0').replace('log2(geometric comparison based on arithmetic-mean CTG relative to same-schedule vehicle)','mean unflagged CTG divided by mean vehicle CTG minus one')
+p.write_text(s)
+p=Path('FUNCTIONAL-PROTOCOL.md')
+p.write_text(p.read_text()+'\nData-type amendment before any score succeeded: the archive contains true all-zero triples and asterisk-marked extreme/negative readings. Use arithmetic mean of unflagged readings divided by arithmetic mean of contemporaneous vehicle, minus one, as the primary finite score, with at least two unflagged replicates per arm. No imputed floor or logarithm. Raw triples stay archived.\n')
