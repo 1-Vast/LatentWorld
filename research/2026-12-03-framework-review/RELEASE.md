@@ -33,3 +33,5 @@ cd /root/autodl-tmp/lcw_core_release_20261203
 - [Stage 2 状态依赖的响应](../2026-12-03-stage2-core100/REPORT.md)
 - [首段、克隆功能与同输入下界](../2026-12-03-midpoint-diagnosis100/REPORT.md)
 - [首药前生长轨迹与跨批新增变化](../2026-12-03-origin30/REPORT.md)
+
+另用同一批留出群体比较了六种 RNA 预测，并按克隆核对了功能策略相对共同响应减少和增加的遗憾。[相同样本上的结果及复算入口](MATCHED-CHECKS.md)
