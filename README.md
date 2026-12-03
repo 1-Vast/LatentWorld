@@ -14,7 +14,12 @@ LatentCellWorld 从起点 RNA 编码群体状态，用共享转移按实际经�
 
 ## 时间、状态与干预
 
-起点 RNA 保留为整组细胞的隐状态。已知起始小时可直接传入；起点阶段缺失且同一培养过程有带日期的参照时，可显式使用 `StageClock`，对各个可行起点分别推演再汇总。普通 `rollout --progress-head` 会附加起点进度读数。[状态与共享转移](src/world/model.py) · [阶段后验与实际时长](src/world/physical_time.py)
+| 核心模块 | 输入、输出与证据范围 |
+|---|---|
+| 群体状态初始化 | `GeneEncoder` 和 `LatentWorld.initial_state` 从起点的细胞 × 基因 RNA 矩阵保留各有效细胞的隐状态。可直接指定起始小时。阶段缺失时，`StageClock` 可用同一过程的训练参照估计多个候选起点，`rollout --progress-head` 可附加起点进度读数。 |
+| 可承接下一动作的共享转移 | `ProgramAnchoredTransition` 经 `LatentWorld.step` 接收当前状态、动作及参照、处理事件和实际时长。`rollout` 从预测中态继续开环推演。实测重启则在下一段前读取新观测的群体 RNA。 |
+
+相同亲本 RNA 和相同首段协议只能支持对这组克隆共同作出的预测。若要判断中态能否帮助选药，应在相同留出群体上分别比较终点 RNA、动作差以及选错动作的实测损失。[状态与转移实现](src/world/model.py) · [实验时钟](src/world/physical_time.py) · [同样本比较与服务器复核](https://github.com/1-Vast/LatentWorld/blob/5405bb55b30f88d6cf582af9262a734ddf66a1a9/research/2026-12-03-framework-review/MATCHED-CHECKS.md)
 
 Stage 1 先用 `pretrain` 学习 RNA 表示，再用 `fit-transition` 从实测先后快照学习自然转移。Stage 2 用 `fit` 学单药响应，再用 `fit-transition` 和真实多段路径校准同一转移。开环推演从第一段的预测状态执行第二段动作。对应数据格式和运行命令见[分阶段训练示例](https://github.com/1-Vast/LatentWorld/blob/b5fae52198ad5aa68650d35f8c70ec43fca979ca/research/2026-12-02-core-integration/USAGE.md)。
 
