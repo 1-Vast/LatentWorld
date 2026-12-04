@@ -4,6 +4,8 @@ from itertools import combinations
 
 import numpy as np
 
+from .decision_reversals import decision_reversals
+from .decision_risk import decision_risk
 
 TIE_ATOL = 1e-9
 
@@ -190,10 +192,15 @@ def evaluate_decisions(panel):
                                  method=summarize(matched, name), train_common=summarize(matched, 'train_common'),
                                  regret_changes=_regret_changes(matched, name)))
     shared = [r for r in complete if all(name in r['scores'] for name in names)]
-    return dict(unit_label=unit_label, outcome_unit=outcome_unit, direction=direction, test_cases=len(test),
+    result = dict(unit_label=unit_label, outcome_unit=outcome_unit, direction=direction, test_cases=len(test),
                 test_units=len({r['unit'] for r in test}), measured_complete_cases=len(complete),
                 hindsight_floor=_floor(complete), methods=metrics, records=details,
                 all_methods_matched=dict(cases=len(shared), units=len({r['unit'] for r in shared}),
                     scores={name:summarize(shared, name) for name in names}, hindsight_floor=_floor(shared)),
                 repeat_reliability=dict(cases=len(repeats), units=len({unit for unit,_ in repeats}),
                                         scores=_macro(repeats)))
+    if 'reversal_pairs' in panel:
+        result['reversal_pairs'] = decision_reversals(test, panel['reversal_pairs'], names, TIE_ATOL)
+    if 'severe_regret_threshold' in panel:
+        result['decision_risk'] = decision_risk(shared, names, panel['severe_regret_threshold'], TIE_ATOL)
+    return result

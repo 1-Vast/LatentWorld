@@ -5,9 +5,9 @@ within-node and between-node associations, not its Gibbs model or a causal
 identifiability theorem. The first ``groups`` latent coordinates must already be
 fixed gene-program scores. Free neural residual heads cannot overwrite them.
 
-The spatial graph is observed source geometry. A transition is one experimental
-endpoint, not a physical time step. Independent source/target populations never
-establish a correspondence between their cells.
+The spatial graph uses observed source geometry. A trajectory reuses this
+transition for each recorded action and physical interval. Fixed endpoint
+protocols may lack timing. Source and target populations are sampled independently.
 """
 from __future__ import annotations
 

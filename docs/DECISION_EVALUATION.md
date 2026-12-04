@@ -43,3 +43,22 @@ Within a row, vectors follow the listed actions. For an ensemble used as a singl
 ## Comparing the same six methods on RNA
 
 `lcwm evaluate-rollout` reports `all_methods_matched` under both `measured_restart_control.endpoints` and `measured_restart_control.last_action_after_shared_measured_state` for each horizon after the first. Each table scores open rollout, direct prediction, skipping the first specific update, swapping predicted changes, measured restart and swapping measured states on the same recipients and full shared gene panel. The two swap controls use their own eligible independent donors. A natural trajectory can contribute an endpoint with no measured alternative action. Check the group and case counts before interpreting an RMSE.
+
+## Repeat-supported reversals and tail loss
+
+For a pair held out together, the following optional top-level fields select two diagnostics. Each case reference identifies a test row by `[unit, case]`.
+
+```json
+{
+  "reversal_pairs": [[["held-1", "menu"], ["held-2", "menu"]]],
+  "severe_regret_threshold": 0.25
+}
+```
+
+Declare pairs before scoring. Use one fold, assay, units of outcome and information budget per panel. Both rows of each pair must have the same first protocol, visible common context and set of actions, including dose. Keep third-culture functional measurements and menus with selectable doses in separate panels. For a repeat-supported pair, each group needs a unique winner on its observed full menu and the same winner on every supplied repeat (at least two complete repeats), with a different winner in the other group. The example above with only one repeated case therefore has zero qualifying pairs. Record when repeats share the same plate. Counts of pairs sharing lineages should be accompanied by the count of distinct units.
+
+The `reversal_pairs` output reports exclusions, winners, and three success counts for each method. `contrast_direction_correct` asks whether the predicted advantage of the left group's preferred action over the right group's preferred action is greater on the left. `strict_reversals` requires the predicted advantage to be positive on the left and negative on the right. `both_menu_winners` additionally requires both actions to be unique predicted winners across their full menus. Ties earn no strict success. Each method reports its scored pair count. `all_methods_matched` uses the intersection of all methods including the training reference. Supply one score vector per case and method for this joint diagnostic. If a swap control has multiple realizations, evaluate each specified joint swap separately; marginal lists of replacements do not identify a joint swap.
+
+The reported reversal `units` counts distinct populations across all repeat-supported pairs. For a method with missing scores, use its scored records to identify the populations represented in its denominator.
+
+`decision_risk` uses the common complete coverage of all methods, equal weights for independent units and equal weights for cases within each unit. Each alternative prediction draw gets equal weight, as does each tied choice within a draw. The tail is the mean realized menu regret over the worst 20% of this probability mass, splitting a boundary weight if necessary. It also reports the maximum regret among choices the policy makes, the mean regret and the probability of a regret **strictly greater** than the supplied threshold in the original outcome units. For a stage-balanced or fold-balanced study, reproduce that weighting explicitly before comparing absolute risk estimates. A measured restart has additional decision-time information. Compare to a direct predictor with access to the same measurements, and report an origin-only direct baseline separately.

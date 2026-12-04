@@ -2,6 +2,7 @@ import pytest
 import torch
 
 from src.world import LatentWorld, WorldConfig
+from src.world.model import decoded_rna_mean
 
 
 @pytest.fixture
@@ -14,6 +15,14 @@ def sample():
     source = {"x": expr, "valid": valid, "observed": valid[..., None].expand_as(expr),
               "context": torch.randn(2, 2), "context_mask": torch.ones(2, 2, dtype=torch.bool)}
     return world, source, torch.randn(2, 1, 4), torch.zeros(2, 1, 4)
+
+
+def test_rna_readout_decodes_valid_cells_before_averaging(sample, monkeypatch):
+    world, _, _, _ = sample
+    monkeypatch.setattr(world, "decode", torch.square)
+    z = torch.tensor([[[1.], [-3.], [7.]], [[2.], [5.], [-4.]]])
+    state = {"z": z, "valid": torch.tensor([[True, True, False], [False, True, False]])}
+    torch.testing.assert_close(decoded_rna_mean(world, state), torch.tensor([[5.], [25.]]))
 
 
 def test_rollout_reuses_prediction_without_reencoding_or_target(sample):

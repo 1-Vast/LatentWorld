@@ -7,7 +7,7 @@ import torch
 
 from src.drug.model import ConditionedExperiment
 from src.runtime import setup
-from .blocks import masked_mean
+from .model import decoded_rna_mean
 from .data import Archive, GeneStats
 from .multimodal import validate_query_schema
 from .objectives import require_endpoint_program_support
@@ -232,7 +232,7 @@ def predict_rollout(checkpoint,query,out,device='cpu',seed=7,progress_head=None,
             if 'source_time_hours' in state:
                 values['predicted_time_hours'][row]=float(state['source_time_hours'][0])
             values['latent_mean'][row]=model.world.state_mean(state)[0].cpu().numpy()
-            values['expression_mean'][row]=stats.inverse(masked_mean(model.world.decode(state['z']),state['valid']))[0].cpu().numpy()
+            values['expression_mean'][row]=stats.inverse(decoded_rna_mean(model.world,state))[0].cpu().numpy()
     destination=Path(out);destination.parent.mkdir(parents=True,exist_ok=True)
     np.savez_compressed(destination,**{k:np.stack(v) for k,v in values.items()},
                         trajectory_id=a.data['trajectory_id'],step_index=a.data['step_index'],feature_names=a.features)

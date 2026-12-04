@@ -11,6 +11,7 @@ from .blocks import masked_mean
 from .data import Archive, observed_rows
 from .evaluation import baseline_features, _physical_sets
 from .first_leg_evaluation import first_leg_change_scores
+from .model import decoded_rna_mean
 from .multimodal import validate_query_schema
 from .training import file_hash, _physical_registry
 
@@ -105,12 +106,46 @@ def _direct(train, val, test):
     return best[1]
 
 
+def _metric_summary(rows, metric, value_name):
+    eligible = [r for r in rows if r.get(metric) is not None]
+    return {value_name:_macro(eligible,metric), "paths":len(eligible),
+            "origins":len({r["start_id"] for r in eligible}), "groups":len({r["group"] for r in eligible})}
+
+
 def _scores_by_horizon(rows):
     metrics = ("open","restart","persistence","direct","direct_matched_open","swap","swap_matched_open",
                "skip_first_specific","skip_first_matched_open")
-    return {k:{"group_macro_rmse":_macro(rows,k), "paths":sum(r.get(k) is not None for r in rows),
-               "origins":len({r["start_id"] for r in rows if r.get(k) is not None}),
-               "groups":len({r["group"] for r in rows if r.get(k) is not None})} for k in metrics}
+    return {k:_metric_summary(rows,k,"group_macro_rmse") for k in metrics}
+
+
+def _measured_population(d, side, i, stats):
+    valid = d[side+"_valid"][i]
+    panel = observed_rows(d,side,i)[valid][0]  # Endpoint archives require a uniform panel within each cloud.
+    raw = d[side+"_x"][i,valid][:,panel]
+    mean = np.zeros_like(stats.mean)
+    mean[panel] = (raw.mean(0)-stats.mean[panel])/stats.std[panel]
+    return mean, panel
+
+
+_DYNAMICS_METRICS = ("start_rmse","endpoint_rmse","displacement_rmse","direction_cosine","amplitude_ratio")
+
+
+def _observed_dynamics(decoded_start, decoded_end, measured_start, measured_end, panel):
+    scores = dict.fromkeys(_DYNAMICS_METRICS)
+    scores["genes"] = int(panel.sum())
+    if panel.any():
+        start, end, left, right = (a[panel].astype(float,copy=False) for a in
+                                   (decoded_start,decoded_end,measured_start,measured_end))
+        predicted, observed = end-start, right-left
+        amplitude, reference = np.linalg.norm(predicted), np.linalg.norm(observed)
+        scores.update(start_rmse=float(np.sqrt(np.mean((start-left)**2))),
+                      endpoint_rmse=float(np.sqrt(np.mean((end-right)**2))),
+                      displacement_rmse=float(np.sqrt(np.mean((predicted-observed)**2))))
+        if reference:
+            scores["amplitude_ratio"] = float(amplitude/reference)
+            if amplitude:
+                scores["direction_cosine"] = float(np.clip(predicted @ observed/(amplitude*reference),-1.,1.))
+    return scores
 
 
 def _first_references(first_steps):
@@ -464,7 +499,7 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
         return archive.batch([i],stats,device,cap,np.random.default_rng(int.from_bytes(digest[:8],"big")))
 
     def readout(state):
-        return _numpy(masked_mean(world.decode(state["z"]),state["valid"]))[0]
+        return _numpy(decoded_rna_mean(world,state))[0]
 
     def swap_prediction(recipient, donor):
         before = recipient["before"]
@@ -507,6 +542,9 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
             panel0 = _numpy(src["observed"].any(1))[0]
             z0 = world.state_mean(init)
             current = init
+            if forecast:
+                measured_origin, origin_panel = _measured_population(d,"source",first,stats)
+                decoded_origin = previous_prediction = readout(init)
             skipped = None
             first_groups = 0
             schedule, durations, backgrounds, observed_contexts = [], [], [], []
@@ -523,9 +561,7 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                 if forecast:
                     observed_contexts.append(tuple(_numpy(obs[k]).tobytes() for k in
                                                    ("source_time_hours","context","context_mask") if k in obs))
-                mask = observed_rows(d,"target",i)[d["target_valid"][i]][0]
-                raw = d["target_x"][i,d["target_valid"][i]][:,mask]
-                truth = np.zeros_like(stats.mean); truth[mask] = (raw.mean(0)-stats.mean[mask])/stats.std[mask]
+                truth, mask = _measured_population(d,"target",i,stats)
                 r = dict(group=str(archive.groups[first]),trajectory=str(d["trajectory_id"][first]),horizon=h,
                          start_id=str(archive.sources[first]),target_id=str(archive.target_ids[i]),start_signature=sig.digest(),
                          durations=tuple(durations),schedule=tuple(schedule),backgrounds=tuple(backgrounds),context=background_inputs,
@@ -552,6 +588,13 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                         r["skip_first_specific"] = _rmse(r["skip_first_vector"],truth,r["panel"])
                 if forecast:
                     prediction = readout(current)
+                    cumulative = _observed_dynamics(decoded_origin,prediction,measured_origin,truth,origin_panel & mask)
+                    interval = cumulative
+                    if h > 1:
+                        left, left_panel = _measured_population(d,"source",i,stats)
+                        interval = _observed_dynamics(previous_prediction,prediction,left,truth,left_panel & mask)
+                    r["observed_dynamics"] = dict(interval=interval, from_origin=cumulative)
+                    previous_prediction = prediction
                     measured = world.initial_state(obs) if h>1 else None
                     restart = prediction if h==1 else readout(world.step(measured,a,ref,**kw))
                     r.update(prediction=prediction,open=_rmse(prediction,truth,r["panel"]),
@@ -615,14 +658,26 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
         branches = _branch_scores(rows,train[h],swap_prediction,calibration["coefficient"],full_panel_controls=full_panel_controls)
         branches["common_shrinkage"] = calibration
         output[str(h)] = dict(scores=_scores_by_horizon(rows), direct_alpha=alpha, branches=branches)
+        dynamics = {}
+        for span in ("interval","from_origin"):
+            measurements = [dict(group=r["group"], start_id=r["start_id"], **r["observed_dynamics"][span]) for r in rows]
+            dynamics[span] = {k:_metric_summary(measurements,k,"group_macro") for k in _DYNAMICS_METRICS}
+        output[str(h)]["observed_dynamics"] = dynamics
         if h>1:
             output[str(h)]["measured_restart_control"] = _measured_restart_control(rows, replay_measured, full_panel_controls)
         for r in rows:
             details.append({k:r[k] for k in ("group","trajectory","horizon","open","direct","restart","persistence","swap",
-                                              "skip_first_specific","first_reference_groups") if k in r})
+                                              "skip_first_specific","first_reference_groups","observed_dynamics") if k in r})
     return dict(split=split, units="population mean, training-standardized RNA", horizons=output, rows=details,
                 first_leg_change=first_leg_change_scores(train[1], held[1]),
                 aggregation="RMSE on shared measured genes, equal trajectories within each group and equal groups",
+                observed_dynamics="For each recorded interval and each prefix from origin, compare successive decoded "
+                                  "open-loop population means with all valid cells of the matching measured endpoints "
+                                  "on their shared genes. The prediction uses the capped origin. Start and endpoint RMSE "
+                                  "are absolute. Displacement RMSE, direction cosine and predicted/observed amplitude "
+                                  "ratio concern finite changes. Zero measured amplitude excludes ratios and cosines; "
+                                  "zero predicted amplitude excludes cosines. Each metric counts eligible paths, "
+                                  "distinct original trajectory starts and independent groups.",
                 swap="exchange only prior population-mean latent displacement, holding own start and within-population deviations",
                 skip_first_specific="Replace the first update of each origin cell with the mean predicted training-group "
                                     "displacement at the same first event, action, hours, panel and background. Carry "

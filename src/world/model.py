@@ -10,6 +10,11 @@ from .blocks import masked_mean
 from .transition import ProgramAnchoredTransition
 
 
+def decoded_rna_mean(world, state):
+    """Decode each latent support point, then average valid cells in model RNA units."""
+    return masked_mean(world.decode(state["z"]), state["valid"])
+
+
 class LatentWorld(nn.Module):
     def __init__(self, c: WorldConfig, gene_groups=None, program_matrix=None):
         super().__init__()
@@ -48,12 +53,13 @@ class LatentWorld(nn.Module):
     def decode(self, z):
         return self.decoder(z * self.latent_std + self.latent_mean)
 
-    def initial_state(self, source):
-        """Encode the observed starting RNA once. Optional source geometry stays fixed."""
+    def _encode_source(self, source):
+        """Keep raw encoder features for endpoint memory and calibrated features for transitions."""
         valid = source["valid"]
         if valid.dtype != torch.bool or valid.ndim != 2 or not valid.any(1).all():
             raise ValueError("nonempty source sets required")
-        z = self.normalize(self.encode(source)).masked_fill(~valid[..., None], 0)
+        raw = self.encode(source)
+        z = self.normalize(raw).masked_fill(~valid[..., None], 0)
         context = self.population.context(source.get("context"), source.get("context_mask"),
                                           (len(z), self.config.width), z)
         state = {"z": z, "valid": valid, "context": context}
@@ -62,12 +68,23 @@ class LatentWorld(nn.Module):
                 state[name] = source[name]
         if source.get("source_time_hours") is not None:
             state["source_time_hours"] = source["source_time_hours"]
+        return raw, state
+
+    def initial_state(self, source):
+        """Encode the observed starting RNA once. Optional source geometry stays fixed."""
+        _, state = self._encode_source(source)
         return state
 
     @staticmethod
     def state_mean(state):
         """Mean of valid population members in the calibrated latent coordinates."""
         return masked_mean(state["z"], state["valid"])
+
+    def _transition_field(self, state, action, null_action, source_kind, elapsed_hours, event):
+        return self.transition(state["z"], state["valid"], action, null_action,
+                               coords=state.get("coords"), coord_valid=state.get("coord_valid"),
+                               context=state.get("context"), source_kind=source_kind, elapsed_hours=elapsed_hours,
+                               event=event, source_time_hours=state.get("source_time_hours"))
 
     def step(self, state, action, null_action, *, elapsed_hours, event, source_kind="pretreatment"):
         """Advance latent support points by one recorded interval, preserving source context.
@@ -79,10 +96,7 @@ class LatentWorld(nn.Module):
         """
         if event is None:
             raise ValueError("each transition requires an event code")
-        out = self.transition(state["z"], state["valid"], action, null_action,
-                              coords=state.get("coords"), coord_valid=state.get("coord_valid"),
-                              context=state.get("context"), source_kind=source_kind,
-                              elapsed_hours=elapsed_hours, event=event, source_time_hours=state.get("source_time_hours"))
+        out = self._transition_field(state, action, null_action, source_kind, elapsed_hours, event)
         result = {**state, "z": out["node_mean"]}
         if "source_time_hours" in state:
             if elapsed_hours is None:
@@ -125,17 +139,12 @@ class LatentWorld(nn.Module):
         return masked_mean(self.normalize(self.encode(source)), valid)
 
     def _condition(self, source, action, null_action=None, source_kind='contemporaneous_control', spatial_mode='real'):
-        valid = source['valid']
-        if valid.dtype != torch.bool or not valid.any(1).all():
-            raise ValueError('nonempty source sets required')
-        if action.ndim != 3 or action.shape[0] != valid.shape[0] or action.shape[-1] != self.config.action_dim or not torch.isfinite(action).all():
-            raise ValueError('action must be finite [B,A,action_dim]')
+        raw, state = self._encode_source(source)
+        valid = state['valid']
         if null_action is None:
             # Low-level fallback only. Drug wrapper supplies its vehicle token.
             null_action = torch.zeros_like(action)
-        raw = self.encode(source)
-        z = self.normalize(raw).masked_fill(~valid[..., None], 0)
-        coords, cv = source.get('coords'), source.get('coord_valid')
+        coords, cv = state.get('coords'), state.get('coord_valid')
         if spatial_mode not in ('real', 'shuffle', 'off'):
             raise ValueError('spatial_mode')
         if spatial_mode == 'off':
@@ -148,14 +157,9 @@ class LatentWorld(nn.Module):
                 coords[b, ids] = coords[b, ids[torch.randperm(len(ids), device=coords.device)]]
         slots, _ = self.population(raw, valid, coords, source.get('paired'), source.get('paired_mask'),
                                    source.get('context'), source.get('context_mask'), cv)
-        # Direct/self branch never sees pooled spatial messages. The external
-        # sample context is allowed; the flow memory can still use observed niche.
-        direct_context = self.population.context(source.get('context'), source.get('context_mask'),
-                                                 (len(valid), self.config.width), raw)
-        info = self.transition(z, valid, action, null_action, coords=coords, coord_valid=cv,
-                               context=direct_context, source_kind=source_kind, spatial_mode='real',
-                               elapsed_hours=source.get('elapsed_hours'), event=source.get('event'),
-                               source_time_hours=source.get('source_time_hours'))
+        state.update(coords=coords, coord_valid=cv)
+        info = self._transition_field(state, action, null_action, source_kind,
+                                      source.get('elapsed_hours'), source.get('event'))
         memory = torch.cat([slots, self.action(action) + self.action_type], 1)
         return info, memory
 

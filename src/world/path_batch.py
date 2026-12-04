@@ -8,6 +8,7 @@ import numpy as np
 import torch
 
 from .blocks import masked_mean
+from .model import decoded_rna_mean
 from .objectives import require_endpoint_program_support
 
 
@@ -92,7 +93,7 @@ def _batch_loss(model, archive, paths, stats, config, device, rng, cache=None):
             labels = cache.gather(cache.labels, rows, device)
         kind = archive.source_kind if archive.data['step_index'][rows[0]] == 0 else 'pretreatment'
         state = advance(model, state, batch, kind)
-        pred = masked_mean(model.world.decode(state['z']), state['valid'])
+        pred = decoded_rna_mean(model.world, state)
         observed = labels['observed']
         error = (pred - labels['target_y']).masked_fill(~observed, 0.)
         rna = error.square().sum(-1) / observed.sum(-1)

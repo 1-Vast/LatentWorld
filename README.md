@@ -1,4 +1,14 @@
-# LatentCellWorld v4.0.0
+# LatentCellWorld v4.1.0
+
+LatentCellWorld 从起点细胞群的 RNA 编码隐状态。每一段按实际经过的时间和本段动作调用同一转移，预测出的群体可以继续接受下一个动作，也可解码成群体 RNA。另有固定终点的条件生成与转录目标筛选。软件版本为 4.1.0，权重格式沿用 `lcwm.world.v5`。
+
+## v4.1 决策验收
+
+共享转移既用于固定终点，也用于按实际时长和处理事件连续推演。群体 RNA 统一按有效细胞逐一解码后取均值；`evaluate-rollout` 在实测 RNA 空间同时检查最近一段和起点至当前的变化方向、幅度与误差。功能评价沿用 `lcwm evaluate-decisions`，可检验同首段后两个群体是否分别选对各自的第二动作，并度量完整菜单上最差五分之一选择的损失。[实测 RNA 评价](docs/DATA_CONTRACT.md#在实测-rna-空间检查每一步) · [成对决策与风险评价](docs/DECISION_EVALUATION.md#repeat-supported-reversals-and-tail-loss)
+
+在 CHLA-9 两个已知有分歧的阶段，提供另一培养的两药补测后，实测中态降低了固定剂量菜单的平均损失。扩大到六个阶段、关闭补测时，起点直接岭领先。预测中态尚未在独立培养上稳定保住第二动作的选择收益。研究模型、相同预算对照、剂量菜单与发布验证可从[本版资料入口](research/2026-12-04-stage2-release/README.md)查阅。
+
+## 训练与验证入口
 
 `fit-transition --path-batching group` 默认按轨迹长度和首段语义组批。冻结编码器、使用 FP32 且细胞预算覆盖整批时，可选 `--path-batching cache` 复用起点编码和终态监督；随机抽取细胞或使用混合精度时，训练使用逐条计算。可显式指定 `--path-batching serial` 复现逐条对照。
 
@@ -9,8 +19,6 @@
 `lcwm evaluate-decisions` 用留出培养或克隆的实测功能终点评分，分别报告响应差、两动作选择损失、完整菜单选择损失与技术重复一致性。新留出培养板上的首段特异变化仍未稳定优于共同响应，按起点预测的中态选择第二动作仍待验证。[功能评价命令](docs/DECISION_EVALUATION.md) · [真实数据复核](https://github.com/1-Vast/LatentWorld/blob/60210830b293a8bc54fd07854b910618958ad8a2/research/2026-12-03-framework-review/RELEASE.md)
 
 `evaluate-rollout` 在实测分支差上另给出训练组几何中位数参照（`train_geometric_median`），按独立训练组等权，并报告覆盖当前基因面板的组数。44 个留出姐妹克隆上，三十轮研究原型开环 RMSE 为 0.70125，几何中位数为 0.69987。当所有克隆都进入相同中态时，错换首段增量也能使误差上升，判断群体特异响应还要对照完整中态和同信息直达预测。[三十轮结果与可运行样例](https://github.com/1-Vast/LatentWorld/blob/research/research/2026-12-02-world30/REPORT.md)
-
-LatentCellWorld 从起点 RNA 编码群体状态，用共享转移按实际经过的小时数和处理条件逐段推演，输出各步的群体 RNA。固定终点模型还可生成处理条件下的群体分布。软件版本可用 `lcwm --version` 查询，既有 `lcwm.world.v5` 格式的权重可直接加载。
 
 ## 时间、状态与干预
 
