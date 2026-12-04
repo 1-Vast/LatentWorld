@@ -1,0 +1,538 @@
+{
+  "static": {
+    "cells": {
+      "test": 2376,
+      "train": 5939,
+      "val": 1685
+    },
+    "donors": {
+      "test": 2,
+      "train": 5,
+      "val": 2
+    }
+  },
+  "source_sha256": {
+    "static.npz": "5848efedac1594a5a2212434b09bee5ff49d6b31f7050c701e5a79253163f613",
+    "cuomo/x.npy": "f3f6c862b0612e17993c92180a6d5af1d76de8375ac36d87e9369d9db2269e56",
+    "cuomo/observed.npy": "7446c2023681ac0ae68863a60dc238e46f2a4b67deb6bff9fa832ab7282356a7",
+    "cuomo/donor.npy": "2f0cf43ca3e7c76f2e103ba9a405fa101816c8bb63256279a75b02c41cdb4c85",
+    "cuomo/group.npy": "addce675dd0ff915707314b722aeb873817d84fc7523515779bef0c639fec442",
+    "cuomo/stage.npy": "d8f56ca24ab28f4a841342872d5c4eba478a549a4e69ec7f5349a9d051430d37",
+    "cuomo/genes.npy": "7d4114f2729bd583778d60ae7984c929f2b906d23ddbf7990946d04739639970",
+    "jerber_cp10k/x.npy": "a40d932098db3232fe919fe234831094765ad820c495241e035385102251f8e4",
+    "jerber_cp10k/observed.npy": "a76fa5a34fe0332f4844fd85951cf445751594fde95f10bae015002d3a17a80c",
+    "jerber_cp10k/donor.npy": "06b4a9e443affa65384c7773505a51085265a4cc11799d964cb21dc15d733edc",
+    "jerber_cp10k/group.npy": "5ded25bf2ea88374ef6de87fbdd7804597830dab57a510aed245b619700b53a0",
+    "jerber_cp10k/stage.npy": "9aaeb4a0ee13f63694b216975aefeaf5222a6141bb0b783eb0d5f032aaee8cc5",
+    "jerber_cp10k/genes.npy": "7d4114f2729bd583778d60ae7984c929f2b906d23ddbf7990946d04739639970"
+  },
+  "genes": [
+    "ENSG00000171863",
+    "ENSG00000064419",
+    "ENSG00000101493",
+    "ENSG00000168610",
+    "ENSG00000160908",
+    "ENSG00000111669",
+    "ENSG00000104408",
+    "ENSG00000188612",
+    "ENSG00000171988",
+    "ENSG00000157540",
+    "ENSG00000196531",
+    "ENSG00000198815",
+    "ENSG00000135838",
+    "ENSG00000141551",
+    "ENSG00000182774",
+    "ENSG00000170832",
+    "ENSG00000079950",
+    "ENSG00000164543",
+    "ENSG00000111640",
+    "ENSG00000132510",
+    "ENSG00000150459",
+    "ENSG00000083799",
+    "ENSG00000143190",
+    "ENSG00000118564",
+    "ENSG00000129518",
+    "ENSG00000007168",
+    "ENSG00000105372",
+    "ENSG00000156026",
+    "ENSG00000095564",
+    "ENSG00000228253",
+    "ENSG00000189180",
+    "ENSG00000124151",
+    "ENSG00000167526",
+    "ENSG00000254999",
+    "ENSG00000143384",
+    "ENSG00000196924",
+    "ENSG00000166794",
+    "ENSG00000169895",
+    "ENSG00000105355",
+    "ENSG00000170242",
+    "ENSG00000162923",
+    "ENSG00000072401",
+    "ENSG00000123636",
+    "ENSG00000058668",
+    "ENSG00000160551",
+    "ENSG00000115935",
+    "ENSG00000151893",
+    "ENSG00000114942",
+    "ENSG00000074603",
+    "ENSG00000114416",
+    "ENSG00000148303",
+    "ENSG00000143376",
+    "ENSG00000182117",
+    "ENSG00000067992",
+    "ENSG00000008294",
+    "ENSG00000170759",
+    "ENSG00000005483",
+    "ENSG00000142669",
+    "ENSG00000121749",
+    "ENSG00000121892",
+    "ENSG00000116017",
+    "ENSG00000113732",
+    "ENSG00000163162",
+    "ENSG00000140941",
+    "ENSG00000156052",
+    "ENSG00000173757",
+    "ENSG00000122705",
+    "ENSG00000144713",
+    "ENSG00000011275",
+    "ENSG00000108219",
+    "ENSG00000127481",
+    "ENSG00000120616",
+    "ENSG00000131724",
+    "ENSG00000143420",
+    "ENSG00000059804",
+    "ENSG00000105939",
+    "ENSG00000163393",
+    "ENSG00000034152",
+    "ENSG00000198840",
+    "ENSG00000113448",
+    "ENSG00000151726",
+    "ENSG00000130313",
+    "ENSG00000125691",
+    "ENSG00000083845",
+    "ENSG00000135486",
+    "ENSG00000005810",
+    "ENSG00000135837",
+    "ENSG00000169567",
+    "ENSG00000155903",
+    "ENSG00000171940",
+    "ENSG00000196549",
+    "ENSG00000068366",
+    "ENSG00000035403",
+    "ENSG00000176095",
+    "ENSG00000068831",
+    "ENSG00000134825",
+    "ENSG00000100811",
+    "ENSG00000122482",
+    "ENSG00000102317",
+    "ENSG00000132589",
+    "ENSG00000100991",
+    "ENSG00000174444",
+    "ENSG00000171475",
+    "ENSG00000117523",
+    "ENSG00000119820",
+    "ENSG00000107372",
+    "ENSG00000057608",
+    "ENSG00000087365",
+    "ENSG00000144744",
+    "ENSG00000177674",
+    "ENSG00000186432",
+    "ENSG00000117151",
+    "ENSG00000167978",
+    "ENSG00000072818",
+    "ENSG00000153250",
+    "ENSG00000064999",
+    "ENSG00000108599",
+    "ENSG00000120742",
+    "ENSG00000126432",
+    "ENSG00000185651",
+    "ENSG00000100644",
+    "ENSG00000115756",
+    "ENSG00000164111",
+    "ENSG00000197746",
+    "ENSG00000172809",
+    "ENSG00000176463",
+    "ENSG00000090686",
+    "ENSG00000139132"
+  ],
+  "studies": {
+    "cuomo": {
+      "days": [
+        "day0",
+        "day1",
+        "day2"
+      ],
+      "hours": [
+        0,
+        24,
+        48
+      ],
+      "n_trajectories": 92,
+      "n_cells": 22371,
+      "folds": [
+        {
+          "train": {
+            "histories": 58,
+            "donors": 57,
+            "groups": [
+              "expt_22",
+              "expt_31",
+              "expt_32",
+              "expt_34",
+              "expt_35",
+              "expt_37",
+              "expt_38",
+              "expt_39",
+              "expt_41",
+              "expt_44",
+              "expt_45"
+            ]
+          },
+          "val": {
+            "histories": 6,
+            "donors": 6,
+            "groups": [
+              "expt_36"
+            ]
+          },
+          "test": {
+            "histories": 24,
+            "donors": 23,
+            "groups": [
+              "expt_28",
+              "expt_29",
+              "expt_33",
+              "expt_43"
+            ]
+          }
+        },
+        {
+          "train": {
+            "histories": 64,
+            "donors": 62,
+            "groups": [
+              "expt_28",
+              "expt_29",
+              "expt_31",
+              "expt_32",
+              "expt_34",
+              "expt_35",
+              "expt_38",
+              "expt_39",
+              "expt_41",
+              "expt_43",
+              "expt_44",
+              "expt_45"
+            ]
+          },
+          "val": {
+            "histories": 6,
+            "donors": 6,
+            "groups": [
+              "expt_33"
+            ]
+          },
+          "test": {
+            "histories": 18,
+            "donors": 18,
+            "groups": [
+              "expt_22",
+              "expt_36",
+              "expt_37"
+            ]
+          }
+        },
+        {
+          "train": {
+            "histories": 68,
+            "donors": 66,
+            "groups": [
+              "expt_22",
+              "expt_28",
+              "expt_31",
+              "expt_33",
+              "expt_34",
+              "expt_36",
+              "expt_37",
+              "expt_38",
+              "expt_41",
+              "expt_43",
+              "expt_44",
+              "expt_45"
+            ]
+          },
+          "val": {
+            "histories": 6,
+            "donors": 6,
+            "groups": [
+              "expt_29"
+            ]
+          },
+          "test": {
+            "histories": 15,
+            "donors": 14,
+            "groups": [
+              "expt_32",
+              "expt_35",
+              "expt_39"
+            ]
+          }
+        },
+        {
+          "train": {
+            "histories": 67,
+            "donors": 62,
+            "groups": [
+              "expt_22",
+              "expt_29",
+              "expt_31",
+              "expt_32",
+              "expt_33",
+              "expt_34",
+              "expt_35",
+              "expt_36",
+              "expt_37",
+              "expt_38",
+              "expt_39",
+              "expt_43"
+            ]
+          },
+          "val": {
+            "histories": 6,
+            "donors": 6,
+            "groups": [
+              "expt_28"
+            ]
+          },
+          "test": {
+            "histories": 18,
+            "donors": 18,
+            "groups": [
+              "expt_41",
+              "expt_44",
+              "expt_45"
+            ]
+          }
+        },
+        {
+          "train": {
+            "histories": 65,
+            "donors": 63,
+            "groups": [
+              "expt_22",
+              "expt_28",
+              "expt_29",
+              "expt_32",
+              "expt_33",
+              "expt_35",
+              "expt_37",
+              "expt_39",
+              "expt_41",
+              "expt_43",
+              "expt_44",
+              "expt_45"
+            ]
+          },
+          "val": {
+            "histories": 6,
+            "donors": 6,
+            "groups": [
+              "expt_36"
+            ]
+          },
+          "test": {
+            "histories": 17,
+            "donors": 17,
+            "groups": [
+              "expt_31",
+              "expt_34",
+              "expt_38"
+            ]
+          }
+        }
+      ]
+    },
+    "jerber": {
+      "days": [
+        "D11",
+        "D30",
+        "D52"
+      ],
+      "hours": [
+        264,
+        720,
+        1248
+      ],
+      "n_trajectories": 150,
+      "n_cells": 141833,
+      "folds": [
+        {
+          "train": {
+            "histories": 96,
+            "donors": 84,
+            "groups": [
+              "pool11",
+              "pool2",
+              "pool3",
+              "pool4",
+              "pool5",
+              "pool8",
+              "pool9"
+            ]
+          },
+          "val": {
+            "histories": 7,
+            "donors": 7,
+            "groups": [
+              "pool1"
+            ]
+          },
+          "test": {
+            "histories": 42,
+            "donors": 39,
+            "groups": [
+              "pool6",
+              "pool7"
+            ]
+          }
+        },
+        {
+          "train": {
+            "histories": 105,
+            "donors": 90,
+            "groups": [
+              "pool2",
+              "pool3",
+              "pool4",
+              "pool5",
+              "pool7",
+              "pool8",
+              "pool9"
+            ]
+          },
+          "val": {
+            "histories": 21,
+            "donors": 21,
+            "groups": [
+              "pool6"
+            ]
+          },
+          "test": {
+            "histories": 19,
+            "donors": 19,
+            "groups": [
+              "pool1",
+              "pool11"
+            ]
+          }
+        },
+        {
+          "train": {
+            "histories": 105,
+            "donors": 93,
+            "groups": [
+              "pool11",
+              "pool2",
+              "pool3",
+              "pool6",
+              "pool7",
+              "pool8",
+              "pool9"
+            ]
+          },
+          "val": {
+            "histories": 7,
+            "donors": 7,
+            "groups": [
+              "pool1"
+            ]
+          },
+          "test": {
+            "histories": 34,
+            "donors": 30,
+            "groups": [
+              "pool4",
+              "pool5"
+            ]
+          }
+        },
+        {
+          "train": {
+            "histories": 118,
+            "donors": 104,
+            "groups": [
+              "pool1",
+              "pool4",
+              "pool5",
+              "pool6",
+              "pool7",
+              "pool8",
+              "pool9"
+            ]
+          },
+          "val": {
+            "histories": 12,
+            "donors": 12,
+            "groups": [
+              "pool11"
+            ]
+          },
+          "test": {
+            "histories": 18,
+            "donors": 14,
+            "groups": [
+              "pool2",
+              "pool3"
+            ]
+          }
+        },
+        {
+          "train": {
+            "histories": 88,
+            "donors": 79,
+            "groups": [
+              "pool1",
+              "pool11",
+              "pool2",
+              "pool3",
+              "pool4",
+              "pool6",
+              "pool7"
+            ]
+          },
+          "val": {
+            "histories": 16,
+            "donors": 16,
+            "groups": [
+              "pool5"
+            ]
+          },
+          "test": {
+            "histories": 37,
+            "donors": 35,
+            "groups": [
+              "pool8",
+              "pool9"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "archive_sha256": {
+    "cuomo-0.npz": "89176afe2898cf080ac0d38e9d28b5fbe046bd32b8ea6c1a5f129f0b637f8f00",
+    "cuomo-1.npz": "7655e3ae5391f3d31b67009f6cf46d051c6a3900d7c0b0ceaf5d70b9cd172b94",
+    "cuomo-2.npz": "824ae4963a7b314ab83c85a51790d366f27ce99c11860c91b208011719a94d4f",
+    "cuomo-3.npz": "5f5f6400cb12e6f744fdb3b46982cd6190592353f489a07cfaed949d2c4da791",
+    "cuomo-4.npz": "7d24f61918e8307d47e85a329e1675ac55eda1b5c2ced839c9aa0d506684ddce",
+    "cuomo.npz": "f9d78fd256da937a71dfd1e1dc8d46328b6038f3c7d5f954ad244fb656b72315",
+    "jerber-0.npz": "3c2cc67cc8de5c88ea5d2dfe0420ddd6210a6b23ef72e76a9ea0e6ab61977359",
+    "jerber-1.npz": "625a1f84d5dc40b853224e6db0717dcbe80d0782c33bf8a437b57a06dc379f67",
+    "jerber-2.npz": "e979ddd72ceb8dc32d44697e8a8cfa0d84962b4e5f283cdef3c04a91d88ce740",
+    "jerber-3.npz": "a21c3bf1a5c09506f2b63892964f1409def73cb2010cbabcb906c6358c3e9a0d",
+    "jerber-4.npz": "4104ebb2a8b1eb80d6fec4847f7ef3d50b251227dba6f7cd3d805359f0cbb176",
+    "jerber.npz": "18bdbd72b3ca9ebf3557f16374cab5d69156fdd6f236130485c2e15665537a89",
+    "static.npz": "b3155db9b3a7686ab3294ca9e660b06dd65a0597255265d74a67634e36e26327"
+  }
+}
