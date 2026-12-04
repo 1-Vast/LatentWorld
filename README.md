@@ -8,6 +8,20 @@ LatentCellWorld 从起点细胞群的 RNA 编码隐状态。每一段按实际�
 
 在 CHLA-9 两个已知有分歧的阶段，提供另一培养的两药补测后，实测中态降低了固定剂量菜单的平均损失。扩大到六个阶段、关闭补测时，起点直接岭领先。预测中态尚未在独立培养上稳定保住第二动作的选择收益。研究模型、相同预算对照、剂量菜单与发布验证可从[本版资料入口](research/2026-12-04-stage2-release/README.md)查阅。
 
+### 有谱系观测时生成同一克隆的多个后代
+
+`CloneFateReference` 在训练克隆中估计后代命运的共现结构。对新克隆，输入在相同培养方案和时间窗下预测的单后代命运概率，即可生成多个相关后代或计算两后代的联合概率。每种命运的边际概率与上游预测一致。该接口适用于共同祖先已知、终态类别顺序一致的谱系实验。[独立培养及原生模型验证](https://github.com/1-Vast/LatentWorld/blob/research/research/2026-12-04-core-confirm/REPORT.md)
+
+```python
+import numpy as np
+from src.world import CloneFateReference
+
+reference = CloneFateReference.fit(training_clone_fate_counts)
+state = reference.condition(predicted_fate_probabilities)
+joint = state.pair()
+simulated_counts = state.sample_counts(descendants=8, draws=1000, rng=np.random.default_rng(7))
+```
+
 ## 训练与验证入口
 
 Stage 1A 使用单个 RNA 编码器，用实测表达监督重建和被遮盖的基因组。Stage 1B 冻结表征，在真实有先后关系的群体快照上训练共享转移。历史 EMA 教师检查点可从原入口载入，活跃参数仍按原模型严格校验。
