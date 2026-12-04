@@ -218,7 +218,7 @@ def pretrain(data,out,config=TrainConfig(),small=False,world_config=None):
             with _autocast(config,device): loss,parts=representation_objective(model,src,config)
             if not torch.isfinite(loss): raise RuntimeError('nonfinite pretrain loss')
             scaler.scale(loss/config.accumulation_steps).backward()
-        _optimizer_step(model,opt,scaler); model.ema()
+        _optimizer_step(model,opt,scaler)
         if step%config.eval_every==0 or step==config.steps:
             val=repr_val(model,a,stats,config,device)
             hist.append(dict(step=step,train=float(loss.detach()),val=val,**{k:float(v.detach()) for k,v in parts.items()}))

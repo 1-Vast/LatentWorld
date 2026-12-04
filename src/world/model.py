@@ -1,5 +1,4 @@
 """Latent population model with endpoint generation and reusable state transitions."""
-import copy
 import math
 import torch
 from torch import nn
@@ -20,10 +19,8 @@ class LatentWorld(nn.Module):
         super().__init__()
         self.config = c
         self.encoder = GeneEncoder(c, gene_groups, program_matrix)
-        self.teacher = copy.deepcopy(self.encoder).requires_grad_(False)
         self.decoder = RepresentationDecoder(c)
         self.population = PopulationEncoder(c)
-        self.mask_predictor = nn.Sequential(nn.Linear(c.width, c.width), nn.GELU(), nn.Linear(c.width, c.width))
         self.action = nn.Linear(c.action_dim, c.width)
         self.action_type = nn.Parameter(torch.zeros(1, 1, c.width))
         self.transition = ProgramAnchoredTransition(c)
@@ -33,15 +30,16 @@ class LatentWorld(nn.Module):
         self.register_buffer('calibrated', torch.tensor(False))
         self.register_buffer('spatial_endpoint_fitted', torch.tensor(False))
 
-    def train(self, mode=True):
-        super().train(mode)
-        self.teacher.eval()
-        return self
-
-    @torch.no_grad()
-    def ema(self, decay=.99):
-        for teacher, student in zip(self.teacher.parameters(), self.encoder.parameters()):
-            teacher.lerp_(student, 1 - decay)
+    def _load_from_state_dict(self, state_dict, prefix, local_metadata, strict,
+                              missing_keys, unexpected_keys, error_msgs):
+        # Older checkpoints included two pretraining-only modules. Leave all
+        # active model parameters and unrecognized keys to PyTorch's loader.
+        for key in self.encoder.state_dict():
+            state_dict.pop(prefix + "teacher." + key, None)
+        for key in ("0.weight", "0.bias", "2.weight", "2.bias"):
+            state_dict.pop(prefix + "mask_predictor." + key, None)
+        super()._load_from_state_dict(state_dict, prefix, local_metadata, strict,
+                                      missing_keys, unexpected_keys, error_msgs)
 
     def encode(self, source):
         z, _ = self.encoder(source['x'], source['observed'])
@@ -199,11 +197,11 @@ class LatentWorld(nn.Module):
                 'experimental': not bool(self.spatial_endpoint_fitted), 'topology': 'fixed_source'}
 
     def freeze_representation(self):
-        for mod in (self.encoder, self.teacher, self.decoder, self.mask_predictor):
+        for mod in (self.encoder, self.decoder):
             mod.requires_grad_(False)
             mod.eval()
 
     def parameter_counts(self):
         return {'total': sum(p.numel() for p in self.parameters()),
                 'trainable': sum(p.numel() for p in self.parameters() if p.requires_grad),
-                'teacher': sum(p.numel() for p in self.teacher.parameters())}
+                'teacher': 0}

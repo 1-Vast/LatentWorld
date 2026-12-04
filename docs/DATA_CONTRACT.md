@@ -250,7 +250,7 @@ dose_unit
 1. 准备静态 archive，固定 splits、gene/context/paired/program schema；在 static train 的已测 source 表达上拟合 `GeneStats`。
 2. 运行 `pretrain`，用 train 优化、val 选 checkpoint，并在静态训练数据上校准 latent。只可通过这种 representation 阶段生成 endpoint 的 parent。
 3. 准备 endpoint，复用完全相同的 schema。`fit` 加载 parent 的 GeneStats，不在 endpoint target 或 val/test 上重新拟合均值和标准差。
-4. Endpoint 阶段冻结 RNA encoder、EMA teacher、decoder 和 mask predictor，训练 action encoder、transition 与生成模块；维持预训练坐标的定义。
+4. Endpoint 阶段冻结 RNA encoder 和 decoder，沿用预训练坐标，训练 action encoder、transition 与生成模块。加载历史 `lcwm.world.v5` 权重时自动跳过已退役的 EMA 教师和掩码 token 预测头，严格校验在用模块的参数。
 5. 使用相同 schema 的 query 做预测；用独立 endpoint test 做效果评估。不能通过 query 的目标缺失来替代独立测试。
 
 任何 downstream 已观测基因都必须在 static train 的 GeneStats 中至少出现一次；否则 transform 报错。固定 feature_names 里留一个从未训练过的基因不能获得预测能力。静态 train **及用于选模型的 val** 群体/分组不得与 endpoint val/test 的 source 或 target 交叉；训练入口也比较已保存的物理 sample/donor/section 身份。预训练没有用目标标签不代表可以忽略这种严格 inductive 协议。

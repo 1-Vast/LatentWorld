@@ -55,10 +55,37 @@ def test_active_condition_is_connected(example):
     assert a['features']['structure'].grad.abs().sum()>0
     assert any(p.grad is not None and p.grad.abs().sum()>0 for p in m.world.flow.parameters())
     assert all(p.grad is None for p in m.world.encoder.parameters()); assert all(p.grad is None for p in m.world.decoder.parameters())
-    assert all(p.grad is None for p in m.world.teacher.parameters())
 
 def test_static_masked_prediction(example):
-    m,s,a,t=example; loss,parts=representation_loss(m.world,s,mask_rate=.5); loss.backward(); assert torch.isfinite(loss); assert all(torch.isfinite(v) for v in parts.values()); assert any(p.grad is not None for p in m.world.encoder.parameters()); assert all(p.grad is None for p in m.world.teacher.parameters())
+    m,s,a,t=example
+    loss,parts=representation_loss(m.world,s,mask_rate=.5)
+    loss.backward()
+    assert torch.isfinite(loss) and all(torch.isfinite(v) for v in parts.values())
+    assert parts['denoise']>0 and 'jepa' not in parts
+    assert any(p.grad is not None for p in m.world.encoder.parameters())
+    assert not any(k.startswith(('teacher.', 'mask_predictor.')) for k in m.world.state_dict())
+
+
+def test_legacy_teacher_checkpoint_loads_strictly_inside_experiment(example):
+    model,source,_,_=example
+    model.eval()
+    with torch.no_grad():
+        expected=model.world.encode(source)
+    legacy=model.state_dict()
+    for key,value in model.world.encoder.state_dict().items():
+        legacy['world.teacher.'+key]=torch.zeros_like(value)
+    width=model.world.config.width
+    for index in (0,2):
+        legacy[f'world.mask_predictor.{index}.weight']=torch.zeros(width,width)
+        legacy[f'world.mask_predictor.{index}.bias']=torch.zeros(width)
+    model.load_state_dict(legacy,strict=True)
+    with torch.no_grad():
+        torch.testing.assert_close(model.world.encode(source),expected,rtol=0,atol=0)
+    del legacy['world.encoder.cls']
+    legacy['world.encoder.typo']=torch.tensor(0.)
+    with pytest.raises(RuntimeError) as error:
+        model.load_state_dict(legacy,strict=True)
+    assert 'world.encoder.cls' in str(error.value) and 'world.encoder.typo' in str(error.value)
 
 def test_energy_permutation_and_unequal_count(example):
     _,s,_,t=example; x=s['x'][0,:3]; y=t['x'][0]; torch.testing.assert_close(energy(x,y),energy(x.flip(0),y.flip(0)))

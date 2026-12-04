@@ -10,6 +10,8 @@ LatentCellWorld 从起点细胞群的 RNA 编码隐状态。每一段按实际�
 
 ## 训练与验证入口
 
+Stage 1A 使用单个 RNA 编码器，用实测表达监督重建和被遮盖的基因组。Stage 1B 冻结表征，在真实有先后关系的群体快照上训练共享转移。历史 EMA 教师检查点可从原入口载入，活跃参数仍按原模型严格校验。
+
 `fit-transition --path-batching group` 默认按轨迹长度和首段语义组批。冻结编码器、使用 FP32 且细胞预算覆盖整批时，可选 `--path-batching cache` 复用起点编码和终态监督；随机抽取细胞或使用混合精度时，训练使用逐条计算。可显式指定 `--path-batching serial` 复现逐条对照。
 
 `evaluate-rollout` 的 `skip_first_specific` 用相同首段条件下训练群体的平均预测隐位移替换第一段个体更新，保留本群体的起点、实验时钟和后续动作。用 `skip_first_matched_open` 在相同覆盖上比较普通开环。`shrunk_common` 用训练群体的实测分支差估计共同响应，在独立开发数据上选择收缩系数后评分。报告同时给出系数、校准样本数和可比较的留出分支数。

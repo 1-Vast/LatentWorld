@@ -54,7 +54,6 @@ def test_relation_loss_backward_and_no_spatial_loss():
     l,parts=representation_loss(m,src,mask_rate=.5); l.backward()
     assert parts['spatial_cells']>0 and torch.isfinite(l)
     assert m.population.relations.to_modules.weight.grad.abs().sum()>0
-    assert all(p.grad is None for p in m.teacher.parameters())
     _,p=representation_loss(m,{k:v for k,v in src.items() if k not in ('coords','coord_valid')}); assert p['module']==p['relation']==p['spatial']==0
 
 

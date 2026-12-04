@@ -93,7 +93,9 @@ def test_paired_fusion_receives_static_training_gradient():
     gradient=model.population.modalities.attn.in_proj_weight.grad
     assert gradient is not None and gradient.abs().sum()>0
     assert torch.isfinite(parts['paired'])
-    assert all(p.grad is None for p in model.teacher.parameters())
+    target_gradient=torch.autograd.grad(
+        representation_loss(model,source)[1]['paired'], model.encoder.cls,allow_unused=True)
+    assert target_gradient==(None,)
 
 
 def test_spatial_calibration_is_unpaired_and_explicit(experiment):

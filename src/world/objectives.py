@@ -40,11 +40,8 @@ def representation_loss(model,source,mask_rate=.35,spatial_weight=.5,relation_we
     keep=group_observed.to(torch.int64).argmax(-1)
     all_hidden=(hide==group_observed).all(-1)&v
     hide.scatter_(-1,keep[...,None],hide.gather(-1,keep[...,None])&~all_hidden[...,None])
-    z,full=model.encoder(x,o)
-    zm,masked=model.encoder(x,o,hide)
-    with torch.no_grad(): _,target=model.teacher(x,o)
-    # Masked token predictor uses only corrupted student input, not full student tokens.
-    jepa=mse_mask(model.mask_predictor(masked),target,hide&v[...,None])
+    z,_=model.encoder(x,o)
+    zm,_=model.encoder(x,o,hide)
     hidden_genes=hide[...,model.encoder.gene_groups]&o
     reconstruction=mse_mask(model.decoder(z,noise_std=c.latent_noise),x,o&v[...,None])
     denoise=mse_mask(model.decoder(zm),x,hidden_genes&v[...,None])
@@ -65,8 +62,7 @@ def representation_loss(model,source,mask_rate=.35,spatial_weight=.5,relation_we
         selected=hidden&has
         eligible=selected.sum().to(x.dtype)
         if selected.any():
-            with torch.no_grad(): tz,_=model.teacher(x,o)
-            spatial=mse_mask(pred,tz,selected)
+            spatial=mse_mask(pred,z.detach(),selected)
             mv,mo=module_values(x,o,model.encoder.index,model.encoder.exists)
             module=mse_mask(mp,mv,mo&selected[...,None])
             relation=cross_moment_error(mp,mv,mo,visible,selected,w)
@@ -74,12 +70,11 @@ def representation_loss(model,source,mask_rate=.35,spatial_weight=.5,relation_we
         # Only genuine within-cell paired observations; no matching of independent cells.
         pm=source['paired_mask']&v[...,None]
         hp=model.population.paired(source['paired'],pm,(*v.shape,c.width),z)
-        with torch.no_grad(): tz,_=model.teacher(x,o)
         # Pretrain the actual fusion route. No RNA query or sample context is
         # provided here, so the paired view cannot be bypassed by full RNA.
         zero=torch.zeros_like(hp)
         fused=model.population.modalities(zero,hp,zero,pm.any(-1),torch.zeros_like(v),drop_modalities=False)
-        paired=mse_mask(model.population.paired_readout(fused),tz,pm.any(-1))
+        paired=mse_mask(model.population.paired_readout(fused),z.detach(),pm.any(-1))
     programs,pmask,_=model.encoder.programs(x,o)
     decoded_programs,_,_=model.encoder.programs(model.decoder(z),o)
     program_cycle=mse_mask(decoded_programs,programs,pmask&v[...,None])
@@ -89,8 +84,8 @@ def representation_loss(model,source,mask_rate=.35,spatial_weight=.5,relation_we
         cv=source.get('coord_valid') if sc is not None else None
         if sc is not None and spatial_mode=='shuffle': sc=coords
         structure,_=model.transition.structural_loss(programs,pmask,v,coords=sc,coord_valid=cv)
-    loss=jepa+reconstruction+.5*denoise+.1*reg+.2*program_cycle+spatial_weight*spatial+relation_weight*(module+relation)+paired_weight*paired+structure_weight*structure
-    metrics=dict(jepa=jepa,reconstruction=reconstruction,denoise=denoise,regularizer=reg,spatial=spatial,module=module,relation=relation,paired=paired,program_cycle=program_cycle,structure=structure,spatial_cells=eligible)
+    loss=reconstruction+.5*denoise+.1*reg+.2*program_cycle+spatial_weight*spatial+relation_weight*(module+relation)+paired_weight*paired+structure_weight*structure
+    metrics=dict(reconstruction=reconstruction,denoise=denoise,regularizer=reg,spatial=spatial,module=module,relation=relation,paired=paired,program_cycle=program_cycle,structure=structure,spatial_cells=eligible)
     if c.paired_prediction_weight:
         prediction=model.population.rna_to_paired(z)
         if c.paired_dim and 'paired' in source:
