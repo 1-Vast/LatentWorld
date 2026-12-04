@@ -1,0 +1,352 @@
+{
+  "full": {
+    "train": 217,
+    "test": 55,
+    "classes": [
+      "Ba",
+      "Eos",
+      "Er",
+      "Ma",
+      "Mk",
+      "Mo",
+      "Neu",
+      "Undifferentiated",
+      "cDC",
+      "pDC1",
+      "pDC2"
+    ],
+    "config": {
+      "marginal": "rbf1-1-0.25",
+      "direct": "rbf4-1-0.25",
+      "rho": 0.58,
+      "pen": 1.0,
+      "s": [
+        0.7508899853131943,
+        0.560617721068941,
+        0.5727548117770828,
+        0.6192424153820207,
+        0.6563003178885136,
+        0.7318605794302468,
+        0.5419526518850526,
+        0.40067749735712843,
+        0.41866967022714857,
+        0.4742566084068085,
+        0.5727548117770828
+      ],
+      "balanced fate cloud": [
+        0.1,
+        0.005
+      ],
+      "balanced empirical pairs": [
+        0.0,
+        0.1
+      ]
+    },
+    "NLL": {
+      "RNA direct joint": 2.449360725854256,
+      "common": 2.6718256120819173,
+      "independent": 2.740934805288356,
+      "uniform share": 2.521119745560135,
+      "fate-specific share": 2.4479159542890097,
+      "balanced fate cloud": 2.4554824146469523,
+      "balanced empirical pairs": 2.426429521250802
+    },
+    "paired": {
+      "fate-specific share minus RNA direct joint": [
+        -0.0014447715652454144,
+        -0.107233028770044,
+        0.09648795962791108
+      ],
+      "fate-specific share minus common": [
+        -0.22390965779290758,
+        -0.32711605102848096,
+        -0.12589784826554512
+      ],
+      "fate-specific share minus independent": [
+        -0.29301885099934694,
+        -0.47364157260053225,
+        -0.12183621567830569
+      ],
+      "fate-specific share minus uniform share": [
+        -0.07320379127112463,
+        -0.12261437091522728,
+        -0.02967735124030834
+      ],
+      "fate-specific share minus fate-specific share": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fate-specific share minus balanced fate cloud": [
+        -0.007566460357942544,
+        -0.04639147031999413,
+        0.031656053593735696
+      ],
+      "fate-specific share minus balanced empirical pairs": [
+        0.02148643303820834,
+        -0.023090564386053558,
+        0.06859331022076817
+      ],
+      "fate-specific share minus swapped origin": [
+        -0.40108797955402425,
+        -0.5056739852557404,
+        -0.30063233547502416
+      ],
+      "balanced fate cloud minus RNA direct joint": [
+        0.006121688792697136,
+        -0.09193125159379431,
+        0.1002172335552401
+      ],
+      "balanced fate cloud minus common": [
+        -0.21634319743496497,
+        -0.3061874648050467,
+        -0.12803199174613844
+      ],
+      "balanced fate cloud minus independent": [
+        -0.2854523906414044,
+        -0.46547855466780014,
+        -0.11668734463231892
+      ],
+      "balanced fate cloud minus uniform share": [
+        -0.06563733091318207,
+        -0.1184060929682266,
+        -0.018646589603605573
+      ],
+      "balanced fate cloud minus fate-specific share": [
+        0.007566460357942544,
+        -0.0316560535937357,
+        0.04639147031999413
+      ],
+      "balanced fate cloud minus balanced fate cloud": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balanced fate cloud minus balanced empirical pairs": [
+        0.029052893396150883,
+        0.0019023415451220505,
+        0.05841516829595687
+      ],
+      "balanced fate cloud minus swapped origin": [
+        -0.34876836965229446,
+        -0.44002121102670116,
+        -0.26167100313411246
+      ],
+      "balanced empirical pairs minus RNA direct joint": [
+        -0.022931204603453742,
+        -0.11007681249514822,
+        0.059016625270904614
+      ],
+      "balanced empirical pairs minus common": [
+        -0.24539609083111588,
+        -0.32993065155088824,
+        -0.16108529449884373
+      ],
+      "balanced empirical pairs minus independent": [
+        -0.3145052840375553,
+        -0.4827043806894292,
+        -0.1561885670266701
+      ],
+      "balanced empirical pairs minus uniform share": [
+        -0.09469022430933294,
+        -0.16844618885045282,
+        -0.027214461727681216
+      ],
+      "balanced empirical pairs minus fate-specific share": [
+        -0.02148643303820834,
+        -0.06859331022076819,
+        0.02309056438605355
+      ],
+      "balanced empirical pairs minus balanced fate cloud": [
+        -0.029052893396150883,
+        -0.058415168295956874,
+        -0.0019023415451220535
+      ],
+      "balanced empirical pairs minus balanced empirical pairs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balanced empirical pairs minus swapped origin": [
+        -0.35349084344565024,
+        -0.4467215428657661,
+        -0.26343927583933385
+      ]
+    }
+  },
+  "Epo": {
+    "train": 18,
+    "test": 7,
+    "classes": [
+      "Ba",
+      "Eos",
+      "Er",
+      "Ma",
+      "Mk",
+      "Mo",
+      "Neu",
+      "Undifferentiated",
+      "cDC",
+      "pDC1",
+      "pDC2"
+    ],
+    "config": {
+      "marginal": "rbf1-0.01-0.05",
+      "direct": "rbf1-0.01-0.05",
+      "rho": 0.58,
+      "pen": 1.0,
+      "s": [
+        0.9268369182429437,
+        0.5595069172421037,
+        0.578481414272139,
+        0.5595069172421037,
+        0.2778135621978585,
+        0.5595069172421037,
+        0.5595069172421037,
+        0.45489097195769573,
+        0.5595069172421037,
+        0.5595069172421037,
+        0.5595069172421037
+      ],
+      "balanced fate cloud": [
+        0.0,
+        0.1
+      ],
+      "balanced empirical pairs": [
+        0.0,
+        0.1
+      ]
+    },
+    "NLL": {
+      "RNA direct joint": 2.377336777452367,
+      "common": 2.346990581496448,
+      "independent": 2.6094483838191955,
+      "uniform share": 2.5749362339821746,
+      "fate-specific share": 2.3691295523060907,
+      "balanced fate cloud": 2.3514333293379868,
+      "balanced empirical pairs": 2.336255778386065
+    },
+    "paired": {
+      "fate-specific share minus RNA direct joint": [
+        -0.008207225146276174,
+        -0.11668733669706348,
+        0.08946956620509433
+      ],
+      "fate-specific share minus common": [
+        0.02213897080964314,
+        -0.15509605378363547,
+        0.21006430985880825
+      ],
+      "fate-specific share minus independent": [
+        -0.24031883151310499,
+        -0.35402435521782766,
+        -0.11980323431815713
+      ],
+      "fate-specific share minus uniform share": [
+        -0.2058066816760839,
+        -0.31477209586916227,
+        -0.09656955482679612
+      ],
+      "fate-specific share minus fate-specific share": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fate-specific share minus balanced fate cloud": [
+        0.017696222968103834,
+        -0.028562758119797232,
+        0.06806826464935523
+      ],
+      "fate-specific share minus balanced empirical pairs": [
+        0.03287377392002571,
+        -0.030067803346104167,
+        0.09753849951914093
+      ],
+      "fate-specific share minus swapped origin": [
+        -0.127052646489393,
+        -0.4100472000952376,
+        0.1074257815023626
+      ],
+      "balanced fate cloud minus RNA direct joint": [
+        -0.025903448114380008,
+        -0.13855247114271899,
+        0.06966385799730905
+      ],
+      "balanced fate cloud minus common": [
+        0.004442747841539307,
+        -0.18017812351939508,
+        0.16773574441261
+      ],
+      "balanced fate cloud minus independent": [
+        -0.2580150544812088,
+        -0.3802426147312093,
+        -0.12903421747401517
+      ],
+      "balanced fate cloud minus uniform share": [
+        -0.22350290464418773,
+        -0.3719224752110338,
+        -0.07707173359919346
+      ],
+      "balanced fate cloud minus fate-specific share": [
+        -0.017696222968103834,
+        -0.06806826464935523,
+        0.028562758119797232
+      ],
+      "balanced fate cloud minus balanced fate cloud": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balanced fate cloud minus balanced empirical pairs": [
+        0.015177550951921874,
+        -0.005368208735332994,
+        0.03604673073155123
+      ],
+      "balanced fate cloud minus swapped origin": [
+        -0.10032333153917208,
+        -0.30776784129451923,
+        0.08809189039598192
+      ],
+      "balanced empirical pairs minus RNA direct joint": [
+        -0.04108099906630188,
+        -0.15294889762329328,
+        0.050824346573236534
+      ],
+      "balanced empirical pairs minus common": [
+        -0.010734803110382567,
+        -0.20656221000287678,
+        0.1568086969772209
+      ],
+      "balanced empirical pairs minus independent": [
+        -0.2731926054331307,
+        -0.40267992036875466,
+        -0.14645621161549363
+      ],
+      "balanced empirical pairs minus uniform share": [
+        -0.2386804555961096,
+        -0.4075194664189712,
+        -0.07362852367534918
+      ],
+      "balanced empirical pairs minus fate-specific share": [
+        -0.03287377392002571,
+        -0.09753849951914093,
+        0.030067803346104167
+      ],
+      "balanced empirical pairs minus balanced fate cloud": [
+        -0.015177550951921874,
+        -0.03604673073155123,
+        0.005368208735332994
+      ],
+      "balanced empirical pairs minus balanced empirical pairs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balanced empirical pairs minus swapped origin": [
+        -0.10350051723507778,
+        -0.31403449280016843,
+        0.09234351065362709
+      ]
+    }
+  }
+}
