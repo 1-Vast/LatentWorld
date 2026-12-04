@@ -17,4 +17,4 @@ Cuomo 和 Jerber 的探索提示，用亚群比例与亚群表达贡献共同预
 
 这项独立研究中，亚群两步在四位供体都胜过跳过，普通分布两步又在其中三位胜过亚群两步。去掉重分配的同结构直达在四位都胜过学习路由的直达。只看「自身中态优于跳过」会高估专门路由的贡献。四位供体以及部分覆盖的归档行限制了精度，六个供体对共享供体。[逐方法和逐供体结果](result.json)
 
-独立脚本从 12 个来源 RNA 稀疏矩阵恢复全部留出终点，72 项分数及标签最大差为零。早期独立提取的各文库前 96 核也与本轮所用表达吻合。重新拟合后完整输出逐项相同。模型权重与完整预测分别在服务器 `/root/autodl-tmp/lcw_world_core_lineage.GRT0RB32/confirmation/weights.pkl` 和 `pred.npz`。[独立复核](../evidence/confirmation-verification.json) · [权重重放](weights-check.json)
+独立脚本从 12 个来源 RNA 稀疏矩阵恢复全部留出终点，72 项分数及标签最大差为零。随后从 GEO 的四份作者日 7 文件重读 768 个核的原始整数 UMI 与条码，从每核计数重新归一化，终点均值最大差为 3.02×10⁻⁸，72 项评分最大差为 1.44×10⁻⁹。重新拟合后完整输出逐项相同。模型权重与完整预测分别在服务器 `/root/autodl-tmp/lcw_world_core_lineage.GRT0RB32/confirmation/weights.pkl` 和 `pred.npz`。[独立复核](../evidence/confirmation-verification.json) · [公开原始计数重算](../evidence/public-endpoint-verification.json) · [权重重放](weights-check.json)
