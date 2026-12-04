@@ -1,0 +1,53 @@
+{
+  "runtime": {
+    "torch": "2.5.1+cu121",
+    "device": "cpu"
+  },
+  "a375": {
+    "studies": [
+      "GSE306207"
+    ],
+    "matched_groups": 2,
+    "branches": [
+      "withdraw",
+      "switch"
+    ],
+    "rna_genes": 64,
+    "step_hours": [
+      72,
+      72
+    ],
+    "historical_max_abs_delta": 7.152557373046875e-07,
+    "switch_withdraw_observed_difference_rmse": {
+      "open": 0.3784431219100952,
+      "skip": 0.4176570177078247,
+      "restart": 0.42030662298202515
+    },
+    "zero_difference_rmse": 0.31534892320632935,
+    "rollout_step_replay_max_delta": 0.0
+  },
+  "a549": {
+    "source_kind": "contemporaneous_control",
+    "test_paths": 10,
+    "test_drugs": 5,
+    "step_hours": [
+      24,
+      48
+    ],
+    "horizons": [
+      "1",
+      "2"
+    ],
+    "open_group_macro_rmse": {
+      "1": 1.03060884475708,
+      "2": 1.0251360416412354
+    }
+  },
+  "artifacts_sha256": {
+    "lcw_stage2_drug30_20261203.yqwShz/weights/C-inherit-19.pt": "aa18ab29d3af1b40df6746e97b18a4713f92e45f20d2c5ffcef13b993ef34704",
+    "lcw_time_core_ba8d2e46/project/research/2026-12-02-staged-world/drug/panel.npz": "c751a7291f85e63cfbc512773678c1548f9db56ef8b36aa03f68f1f818a18498",
+    "lcw_stage2_drug30_20261203.yqwShz/predictions/features-E-inherit-19-open.npz": "ad750a1c36eb476295d9f1038c0ed7f46a7e7456f7592dd5620469f3df98f23f",
+    "lcw_time_core_ba8d2e46/project/research/2026-12-02-core-integration/drug/chains.npz": "70e6c98a6ecfa64c5ef2b2bf4b78a0e2167f400121f218bb733284fba320f8fd",
+    "lcw_time_core_ba8d2e46/project/research/2026-12-02-core-integration/drug/b-19-inherit.pt": "b0f0de1377f4db0c22799b6584d5bdd9822a9a3bde6a74c097c8f98c82fc7a7b"
+  }
+}

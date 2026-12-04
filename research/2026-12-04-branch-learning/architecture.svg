@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840" role="img" aria-labelledby="t d"><title id="t">LatentWorld 的共享推演与分支监督实验</title><desc id="d">已有模型用群体RNA初始化，第一段和后续各分支复用一个转移。研究中在训练端加入分支差和群体交互损失，同时单独检验低秩转移。图底列出两项留出实验的结果。</desc><defs>
+<marker id="fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#506677"/></marker>
+<marker id="try" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#94702B"/></marker>
+</defs><style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#203747}.header{font-size:35px;font-weight:700}.title{font-size:23px;font-weight:700}.name{font-size:20px;font-weight:700}.body{font-size:17px}.minor{font-size:15px;fill:#4E6572}.teal{fill:#17675E}.amber{fill:#805E1F}.mono{font-family:Consolas,monospace}</style>
+<rect x="0" y="0" width="1280" height="840" rx="12" fill="#FBFCFC" stroke="none" stroke-width="1.6" />
+<text x="48" y="57" class="header">LatentWorld 如何学习可复用的群体状态</text>
+<text x="50" y="88" class="body">实线表示预测路径，虚线表示本次检验的训练目标或结构改动。</text>
+<path d="M48 109 H1232" fill="none" stroke="#CFDCDD" stroke-width="2.2" stroke-linecap="round"  />
+<text x="48" y="149" class="title">群体表示与共享推演</text>
+<rect x="48" y="197" width="215" height="115" rx="12" fill="#E9F5F2" stroke="#84B8AF" stroke-width="1.6" />
+<text x="67" y="229" class="name">起点群体 RNA</text>
+<text x="67" y="261" class="minor">逐细胞编码，保留群体差异</text>
+<text x="67" y="288" class="minor">起始阶段可选 StageClock</text>
+<rect x="312" y="197" width="237" height="115" rx="12" fill="#E9F5F2" stroke="#84B8AF" stroke-width="1.6" />
+<text x="330" y="229" class="name">共享转移 T · 首段</text>
+<text x="330" y="261" class="body">当前状态、动作 A、时长</text>
+<text x="330" y="289" class="minor">自然变化与动作效应</text>
+<rect x="608" y="207" width="168" height="92" rx="12" fill="#D5EDE7" stroke="#84B8AF" stroke-width="1.6" />
+<text x="631" y="246" class="name">预测中态 Ŝ₁</text>
+<text x="631" y="275" class="minor">直接交给下一步</text>
+<rect x="841" y="164" width="174" height="79" rx="12" fill="#E9F5F2" stroke="#84B8AF" stroke-width="1.6" />
+<rect x="841" y="258" width="174" height="79" rx="12" fill="#E9F5F2" stroke="#84B8AF" stroke-width="1.6" />
+<text x="861" y="194" class="name">同一 T · 动作 B</text>
+<text x="861" y="223" class="minor">第二段时长 Δt₂</text>
+<text x="861" y="288" class="name">同一 T · 动作 C</text>
+<text x="861" y="317" class="minor">第二段时长 Δt₂</text>
+<rect x="1062" y="201" width="169" height="100" rx="12" fill="#FFFFFF" stroke="#A6BAC5" stroke-width="1.6" />
+<text x="1080" y="229" class="name">分支读出</text>
+<text x="1080" y="255" class="minor">群体 RNA</text>
+<text x="1080" y="279" class="minor">或研究用功能读出</text>
+<path d="M263 253 H310" fill="none" stroke="#506677" stroke-width="2.2" stroke-linecap="round" marker-end="url(#fwd)" />
+<path d="M550 253 H605" fill="none" stroke="#506677" stroke-width="2.2" stroke-linecap="round" marker-end="url(#fwd)" />
+<path d="M776 253 H807 V203 H839" fill="none" stroke="#506677" stroke-width="2.2" stroke-linecap="round" marker-end="url(#fwd)" />
+<path d="M807 253 V298 H839" fill="none" stroke="#506677" stroke-width="2.2" stroke-linecap="round" marker-end="url(#fwd)" />
+<path d="M1016 203 H1038 V236 H1060" fill="none" stroke="#506677" stroke-width="2.2" stroke-linecap="round" marker-end="url(#fwd)" />
+<path d="M1016 298 H1038 V269 H1060" fill="none" stroke="#506677" stroke-width="2.2" stroke-linecap="round" marker-end="url(#fwd)" />
+<text x="48" y="378" class="title">本次算法改动与决定性对照</text>
+<rect x="48" y="407" width="503" height="191" rx="12" fill="#FFF7E8" stroke="#C8AB6D" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="70" y="443" class="name amber">算子实验 · 状态怎样改变动作效应？</text>
+<text x="70" y="481" class="body">当前状态投影 → 动作调节低秩方向 → 状态修正。</text>
+<text x="70" y="517" class="body">比较原生算子、同参数 MLP、低秩及注意力控制器。</text>
+<text x="70" y="552" class="minor">12 位供体的交互 RMSE：低秩 0.28873，MLP 0.27224。</text>
+<text x="70" y="579" class="minor">两个模型各 528 参数，均读取同期参照。</text>
+<path d="M430 406 V315" fill="none" stroke="#94702B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#try)" stroke-dasharray="7 6"/>
+<rect x="598" y="407" width="633" height="191" rx="12" fill="#FFF7E8" stroke="#C8AB6D" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="620" y="443" class="name amber">监督实验 · 首段变化是否有助于预报后续分支？</text>
+<text x="620" y="480" class="body">① 端点损失　拟合各臂的实测 RNA 或功能终点。</text>
+<text x="620" y="515" class="body">② 分支损失　拟合同一群体 B 与 C 的响应差。</text>
+<text x="620" y="550" class="body">③ 交互损失　拟合两个群体各自的 B−C 响应差之间的差。</text>
+<text x="620" y="579" class="minor">成对观测才计算对应项，后段误差可经预测中态传回首段。</text>
+<path d="M1125 405 V304" fill="none" stroke="#94702B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#try)" stroke-dasharray="7 6"/>
+<path d="M48 627 H1232" fill="none" stroke="#CFDCDD" stroke-width="2.2" stroke-linecap="round"  />
+<text x="48" y="669" class="title">已有证据支持什么</text>
+<rect x="48" y="692" width="576" height="105" rx="12" fill="#EDF2F5" stroke="none" stroke-width="1.6" />
+<text x="66" y="724" class="name">两项改动的独立贡献 · 44 个留出克隆</text>
+<text x="66" y="758" class="minor">D6 分支 RMSE：原生 0.71288，只加低秩 0.71298。</text>
+<text x="66" y="780" class="minor">只加分支与交互监督 0.75465，两项合用 0.75748。</text>
+<rect x="642" y="692" width="589" height="105" rx="12" fill="#EDF2F5" stroke="none" stroke-width="1.6" />
+<text x="662" y="724" class="name">真实第二动作 · CHLA-9，7 条谱系，48 种候选药</text>
+<text x="662" y="758" class="minor">本人中态、跳过更新、错换位移、同参数直达的遗憾均为 0.06025。</text>
+<text x="662" y="780" class="minor">两个种子逐项核对，换掉首段预测位移后改选 0 次。</text>
+</svg>

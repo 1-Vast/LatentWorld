@@ -1,0 +1,107 @@
+{
+  "masked_counts": {
+    "state": 135,
+    "branch": 116,
+    "interaction": 33
+  },
+  "historical": {
+    "checkpoints": 60,
+    "max_abs_prediction_difference": 0.0
+  },
+  "state_contract": {
+    "shared_prefix_identical": true,
+    "reference_max_abs": 0.0,
+    "cell_permutation_and_rollout": true,
+    "unmatched_durations_and_references_excluded": true,
+    "sibling_branch_count": 4224,
+    "all_paths_branch_count": 6528
+  },
+  "rank_contract": {
+    "lowrank_rank": 1,
+    "nonreference_residual_max": 0.12261223793029785,
+    "equal_reference_max_abs": 0.0,
+    "mlp_rank1_rejected": true
+  },
+  "folds": {
+    "0": {
+      "train": 114,
+      "test": 29,
+      "observed_arm_targets": [
+        48,
+        29
+      ],
+      "unpaired_arm_rows": [
+        2,
+        11
+      ]
+    },
+    "1": {
+      "train": 114,
+      "test": 29,
+      "observed_arm_targets": [
+        47,
+        33
+      ],
+      "unpaired_arm_rows": [
+        1,
+        15
+      ]
+    },
+    "2": {
+      "train": 114,
+      "test": 29,
+      "observed_arm_targets": [
+        51,
+        32
+      ],
+      "unpaired_arm_rows": [
+        5,
+        14
+      ]
+    },
+    "3": {
+      "train": 114,
+      "test": 29,
+      "observed_arm_targets": [
+        49,
+        33
+      ],
+      "unpaired_arm_rows": [
+        3,
+        15
+      ]
+    },
+    "4": {
+      "train": 116,
+      "test": 27,
+      "observed_arm_targets": [
+        48,
+        28
+      ],
+      "unpaired_arm_rows": [
+        4,
+        12
+      ]
+    }
+  },
+  "independent_scores": 90,
+  "max_abs_score_error": 9.319351979009127e-08,
+  "d6_macro_branch_rmse": {
+    "native/0": 0.7408784231766419,
+    "native/0.5": 0.737710257379717,
+    "lowrank/0": 0.7408896952337888,
+    "lowrank/0.5": 0.7376928352905735,
+    "mlp/0": 0.7406546098503338,
+    "mlp/0.5": 0.7371596699386839
+  },
+  "d6_clones": {
+    "native/0": 44,
+    "native/0.5": 44,
+    "lowrank/0": 44,
+    "lowrank/0.5": 44,
+    "mlp/0": 44,
+    "mlp/0.5": 44
+  },
+  "labels_removed_predict_exact": true,
+  "heldout_labels_replaced_refit_equal_weight_arrays": 190
+}
