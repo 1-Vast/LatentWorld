@@ -384,6 +384,49 @@ def _raw_branch_summary(pairs):
                 **{k:_macro(pairs,k) for k in ("open","zero","direct")}, controls=_branch_comparisons(pairs,residual=False))
 
 
+def _population_interaction(branches):
+    """Score between-group differences in the same measured two-schedule contrast."""
+    matched = defaultdict(lambda: defaultdict(list))
+    for key,a,b,panel in branches:
+        contrast = np.stack([a[field] - b[field] for field in ("truth","prediction")])
+        if not np.isfinite(contrast[:,panel]).all():
+            raise ValueError("nonfinite observed or predicted branch contrast on a measured gene")
+        masked = np.ma.array(contrast, mask=np.broadcast_to(~panel,contrast.shape))
+        observation = (a["group"],a["start_id"],a["target_id"],b["target_id"])
+        matched[key,a["context"]][observation].append(masked)
+
+    scores = defaultdict(list)
+    comparisons = 0
+    protocols = 0
+    for target_pairs in matched.values():
+        origins = defaultdict(list)
+        for (group,origin,_,_),copies in target_pairs.items():
+            origins[group,origin].append(np.ma.stack(copies).mean(0))
+        groups = defaultdict(list)
+        for (group,_),contrasts in origins.items():
+            groups[group].append(np.ma.stack(contrasts).mean(0))
+        means = {g:np.ma.stack(values).mean(0) for g,values in groups.items()}
+        peers = {}
+        for (g,left),(h,right) in combinations(means.items(),2):
+            delta = left - right
+            truth,prediction = delta
+            if not truth.count():
+                continue
+            errors = [float(np.sqrt(np.ma.mean(x*x))) for x in (prediction-truth,truth)]
+            for group in (g,h):
+                if group not in peers:
+                    peers[group] = np.zeros(3)
+                peers[group] += (*errors,1)
+            comparisons += 1
+        protocols += bool(peers)
+        for g,total in peers.items():
+            scores[g].append(total[:2]/total[2])
+    opened,zero = (np.mean([np.mean(v,axis=0) for v in scores.values()],axis=0).tolist()
+                   if scores else (None,None))
+    return dict(groups=len(scores), protocols=protocols, group_pair_protocols=comparisons,
+                open_rmse=opened, zero_interaction_rmse=zero)
+
+
 def _branch_scores(rows, train, swap_prediction, coefficient=None, *, full_panel_controls=None):
     branches = list(_branch_pairs(rows))
     pairs,residual = _score_branch_pairs(branches,train,swap_prediction,coefficient)
@@ -395,10 +438,15 @@ def _branch_scores(rows, train, swap_prediction, coefficient=None, *, full_panel
     selected = [i for i,(_,a,_,_) in enumerate(branches)
                 if 1 < len(a["schedule"]) == residual["rows"][i]["first_differing_step"]]
     final_rows = [residual["rows"][i] for i in selected]
+    interaction = _population_interaction(branches)
+    final_interaction = (interaction if len(selected)==len(branches)
+                         else _population_interaction([branches[i] for i in selected]))
     final_action = _raw_branch_summary([pairs[i] for i in selected])
     final_action.update(shared_recorded_prestep_pairs=sum(r["shared_recorded_prestep_id"] is not None for r in final_rows),
-                        comparisons=_branch_comparisons(final_rows,residual=True))
+                        comparisons=_branch_comparisons(final_rows,residual=True),
+                        population_interaction=final_interaction)
     return dict(**_raw_branch_summary(pairs), residual=residual, last_action_after_shared_prefix=final_action,
+                population_interaction=interaction,
                 candidate_paths=len(rows), candidate_groups=len({r["group"] for r in rows}))
 
 
@@ -496,7 +544,12 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
         # Repeated appearances of a biological starting population use the same
         # capped source sample, including across its alternative schedules.
         digest = sha256((str(seed)+"/"+str(archive.sources[i])).encode()).digest()
-        return archive.batch([i],stats,device,cap,np.random.default_rng(int.from_bytes(digest[:8],"big")))
+        edge = archive.batch([i],stats,device,cap,np.random.default_rng(int.from_bytes(digest[:8],"big")))
+        source = edge["source"]
+        if "context" in source:
+            # Signatures and protocol matching must see the same covariates as the encoder.
+            source["context"] = source["context"].masked_fill(~source["context_mask"],0)
+        return edge
 
     def readout(state):
         return _numpy(decoded_rna_mean(world,state))[0]

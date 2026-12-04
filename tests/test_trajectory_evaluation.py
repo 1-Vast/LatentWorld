@@ -9,7 +9,7 @@ from src.world import LatentWorld, WorldConfig
 from src.world.data import Archive, GeneStats
 from src.world.training import FORMAT, endpoint_partitions, file_hash
 from src.world.trajectory import audit_calibration
-from src.world.trajectory_evaluation import _audit, _branch_scores, _geometric_median, evaluate_rollout
+from src.world.trajectory_evaluation import _audit, _branch_scores, _geometric_median, _population_interaction, evaluate_rollout
 
 
 def archive_data():
@@ -95,10 +95,13 @@ def test_rollout_scoring_respects_future_isolation_and_comparability(tmp_path):
     torch.manual_seed(4)
     torch.set_num_threads(1)
     pack = archive_data()
+    n = len(pack["group_id"])
+    pack.update(context_x=np.tile(np.array([1.,0.],"f"),(n,1)),
+                context_mask=np.tile([True,False],(n,1)),context_names=np.array(["medium","unrecorded"]))
     data = tmp_path/"edges.npz"
     np.savez(data,**pack)
     a = Archive(data,"endpoint")
-    wc = WorldConfig.small(8,width=16,heads=2,groups=4,latent=8,action_dim=4,paired_dim=2)
+    wc = WorldConfig.small(8,width=16,heads=2,groups=4,latent=8,action_dim=4,paired_dim=2,context_dim=2)
     ac = ActionConfig({"structure":1},dim=4)
     model = ConditionedExperiment(LatentWorld(wc),ac,"pretreatment")
     cp = dict(format=FORMAT,stage="endpoint",schema={**a.schema(),"paired_names":["M1","M2"]},stats=GeneStats.fit(a).state(),archive_hash=file_hash(data),
@@ -118,6 +121,9 @@ def test_rollout_scoring_respects_future_isolation_and_comparability(tmp_path):
         assert comparison["train_mean_rmse"] < 1e-6
     assert [(r["training_groups"],r["swap_groups"]) for r in residual["rows"]] == [(2,1),(2,1)]
     final = by["branches"]["last_action_after_shared_prefix"]
+    interaction = final["population_interaction"]
+    assert interaction == by["branches"]["population_interaction"]
+    assert interaction["groups"] == 2 and interaction["group_pair_protocols"] == 1
     assert final["comparisons"] == residual["comparisons"]
     reference = final["controls"]["train_geometric_median"]
     assert reference["groups"] == 2 and reference["method_rmse"] < 1e-6
@@ -126,6 +132,25 @@ def test_rollout_scoring_respects_future_isolation_and_comparability(tmp_path):
     assert final["pairs"] == final["shared_recorded_prestep_pairs"] == final["groups"] == 2
     assert all(r["shared_prefix_steps"] == 1 for r in residual["rows"])
     assert result["horizons"]["1"]["scores"]["swap"]["group_macro_rmse"] is None
+    # Each copy of a source may use a different legal fill value for a missing
+    # context. Branch origins, cross-group matches and restart donors are unchanged.
+    pack["context_x"][:,1] = np.arange(n)
+    pack["context_x"][::3,1] = np.nan
+    np.savez(data,**pack)
+    cp["archive_hash"] = file_hash(data)
+    torch.save(cp,checkpoint)
+    filled = evaluate_rollout(checkpoint,data)["horizons"]["2"]
+    assert filled["branches"] == by["branches"]
+    assert filled["measured_restart_control"] == by["measured_restart_control"]
+    # A measured difference between groups still separates the protocols.
+    other_context = pack["group_id"]=="test-1"
+    pack["context_x"][other_context,0] = 2.
+    np.savez(data,**pack)
+    cp["archive_hash"] = file_hash(data)
+    torch.save(cp,checkpoint)
+    separated = evaluate_rollout(checkpoint,data)["horizons"]["2"]["branches"]
+    assert separated["pairs"] == 2 and separated["population_interaction"]["groups"] == 0
+    pack["context_x"][other_context,0] = 1.
     # Perturb only measured test middle populations. An oracle restart sees
     # the alteration, open and direct forecasts at the second endpoint cannot.
     test = pack["split"]=="test"
@@ -243,6 +268,32 @@ def test_training_contrast_orientation_replicates_gene_support_and_swap_units():
     assert matched["pairs"]==matched["groups"]==1
     assert matched["open_rmse"]==pytest.approx(np.sqrt(40.))
     assert scores["residual"]["comparisons"]["train_geometric_median"]["open_rmse"] == matched["open_rmse"]
+
+
+def test_population_interaction_origin_weights_matching_and_shared_panel():
+    def branch(group, origin, actual, predicted, panel, ctx="matched", target="arm"):
+        left = dict(group=group,start_id=origin,context=ctx,target_id=origin+target,truth=np.array(actual,float),prediction=np.array(predicted,float))
+        right = dict(target_id=origin+"ref",truth=np.zeros(3),prediction=np.zeros(3))
+        return ("same-schedules",left,right,np.array(panel,bool))
+
+    first = branch("g1","one",[1,500,0],[2,-999,0],[1,1,0])
+    second = branch("g1","two",[5,400,0],[8,888,0],[1,1,0])
+    other = branch("g2","three",[7,0,0],[6,0,0],[1,0,0])
+    separate = branch("g3","four",[30,0,0],[70,0,0],[1,0,0],ctx="other")
+    disjoint = branch("g4","five",[0,0,1],[0,0,1],[0,0,1])
+    empty = _population_interaction([first,second,separate,disjoint])
+    assert empty["groups"] == 0 and empty["open_rmse"] is None
+    scores = _population_interaction([first,first,first,second,other,separate,disjoint])
+    # Only gene 0 is shared. Group contrasts are (3,7) in truth and (5,6) in prediction.
+    assert scores == dict(groups=2,protocols=1,group_pair_protocols=1,open_rmse=3.,zero_interaction_rmse=4.)
+    another = branch("g1","one",[5,500,0],[8,-999,0],[1,1,0],target="different-sample")
+    assert _population_interaction([first,another,other]) == _population_interaction([first,first,another,other])
+    hidden = branch("g2","three",[7,0,np.nan],[6,np.nan,0],[1,0,0])
+    assert _population_interaction([first,other]) == _population_interaction([first,hidden])
+    for observed, predicted in ((np.nan,1.), (1.,np.inf)):
+        invalid = branch("g2","three",[observed,0,0],[predicted,0,0],[1,0,0])
+        with pytest.raises(ValueError, match="measured gene"):
+            _population_interaction([first,invalid])
 
 
 def test_geometric_median_coincident_and_extreme_contrasts():
