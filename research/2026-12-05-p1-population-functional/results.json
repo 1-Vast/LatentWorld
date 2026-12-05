@@ -1,0 +1,808 @@
+{
+  "shapes": {
+    "area": [
+      13,
+      20,
+      2
+    ],
+    "y": [
+      13,
+      20,
+      2
+    ]
+  },
+  "clone_ids": [
+    "A11",
+    "A2",
+    "C12",
+    "C14",
+    "C3",
+    "D13",
+    "D4",
+    "D5",
+    "E2",
+    "E8",
+    "F9",
+    "G12",
+    "I11"
+  ],
+  "n_drugs": 20,
+  "protocol": [
+    "DabTram",
+    "DabTram",
+    "Vemurafenib",
+    "Vemurafenib",
+    "DabTram",
+    "Vemurafenib",
+    "Vemurafenib",
+    "Vemurafenib",
+    "Vemurafenib",
+    "DabTram",
+    "Vemurafenib",
+    "Vemurafenib",
+    "Vemurafenib"
+  ],
+  "area": {
+    "technical_sd": 2.9276114638606576,
+    "between_clone_sd_mean": 7.684715234762452,
+    "between_over_technical": 2.6249095310716455,
+    "q=1.0": {
+      "partA": {
+        "subsets": 286,
+        "disagreement_rate": 0.4965034965034965,
+        "regret_mean_only": 0.0459993361796843,
+        "regret_mixture": 0.0020498530903480796,
+        "tau": 26.769069380550626
+      },
+      "partB": {
+        "n=2": {
+          "subsets": 10,
+          "R0_mean_only": {
+            "mean_regret": 3.63923564616897e-08,
+            "hit_rate": 0.6
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.19999999999999996
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.19999999999999996
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.19999999999999996
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 10,
+            "mean": -3.63923564616897e-08,
+            "sd": 4.698233016845602e-08,
+            "t": -2.4494897427831788,
+            "p_normal": 0.01430587843542952,
+            "wins_first_smaller": 4,
+            "ties": 6,
+            "p_sign": 0.75390625,
+            "mde": 3.360679935846899e-08
+          },
+          "paired_R1_minus_R3": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R2": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          }
+        },
+        "n=3": {
+          "subsets": 10,
+          "R0_mean_only": {
+            "mean_regret": 5.458853429285426e-08,
+            "hit_rate": 0.4
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.6
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.6
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.6
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 10,
+            "mean": -5.458853429285426e-08,
+            "sd": 4.698232982446601e-08,
+            "t": -3.674234614174767,
+            "p_normal": 0.00023856345402872847,
+            "wins_first_smaller": 6,
+            "ties": 4,
+            "p_sign": 0.75390625,
+            "mde": 3.3606799112410454e-08
+          },
+          "paired_R1_minus_R3": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R2": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          }
+        },
+        "n=5": {
+          "subsets": 1,
+          "R0_mean_only": {
+            "mean_regret": 9.098089026604583e-08,
+            "hit_rate": 0.0
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 1,
+            "mean": -9.098089026604583e-08,
+            "sd": NaN,
+            "t": Infinity,
+            "p_normal": 0.0,
+            "wins_first_smaller": 1,
+            "ties": 0,
+            "p_sign": 1.0,
+            "mde": NaN
+          },
+          "paired_R1_minus_R3": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          },
+          "paired_R1_minus_R2": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          }
+        }
+      },
+      "replicate_functional_sd": 0.2242449681148769
+    },
+    "q=0.5": {
+      "partA": {
+        "subsets": 286,
+        "disagreement_rate": 0.506993006993007,
+        "regret_mean_only": 0.015555219351872086,
+        "regret_mixture": 8.831107851098268e-05,
+        "tau": 26.769069380550626
+      },
+      "partB": {
+        "n=2": {
+          "subsets": 10,
+          "R0_mean_only": {
+            "mean_regret": 8.881784197001252e-16,
+            "hit_rate": 0.6
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.19999999999999996
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.19999999999999996
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.19999999999999996
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 10,
+            "mean": -8.881784197001252e-16,
+            "sd": 1.1466334093198022e-15,
+            "t": -2.4494897427831783,
+            "p_normal": 0.01430587843542952,
+            "wins_first_smaller": 4,
+            "ties": 6,
+            "p_sign": 0.75390625,
+            "mde": 8.201951411639446e-16
+          },
+          "paired_R1_minus_R3": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R2": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          }
+        },
+        "n=3": {
+          "subsets": 10,
+          "R0_mean_only": {
+            "mean_regret": 1.7319479184152442e-15,
+            "hit_rate": 0.4
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.30000000000000004
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.30000000000000004
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.30000000000000004
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 10,
+            "mean": -1.7319479184152442e-15,
+            "sd": 1.4906234321157428e-15,
+            "t": -3.6742346141747673,
+            "p_normal": 0.00023856345402872847,
+            "wins_first_smaller": 6,
+            "ties": 4,
+            "p_sign": 0.75390625,
+            "mde": 1.066253683513128e-15
+          },
+          "paired_R1_minus_R3": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R2": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          }
+        },
+        "n=5": {
+          "subsets": 1,
+          "R0_mean_only": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.0
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.0
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 0.0
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          },
+          "paired_R1_minus_R3": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          },
+          "paired_R1_minus_R2": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          }
+        }
+      },
+      "replicate_functional_sd": 0.2242449681148769
+    }
+  },
+  "y": {
+    "technical_sd": 8.306398490861461,
+    "between_clone_sd_mean": 10.420587018666676,
+    "between_over_technical": 1.2545252951843333,
+    "q=1.0": {
+      "partA": {
+        "subsets": 286,
+        "disagreement_rate": 0.0,
+        "regret_mean_only": 0.0,
+        "regret_mixture": 0.0,
+        "tau": 3.661566602276313
+      },
+      "partB": {
+        "n=2": {
+          "subsets": 10,
+          "R0_mean_only": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R3": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R2": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          }
+        },
+        "n=3": {
+          "subsets": 10,
+          "R0_mean_only": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R3": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R2": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          }
+        },
+        "n=5": {
+          "subsets": 1,
+          "R0_mean_only": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          },
+          "paired_R1_minus_R3": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          },
+          "paired_R1_minus_R2": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          }
+        }
+      },
+      "replicate_functional_sd": 0.27232953923304504
+    },
+    "q=0.5": {
+      "partA": {
+        "subsets": 286,
+        "disagreement_rate": 0.0,
+        "regret_mean_only": 0.0,
+        "regret_mixture": 0.0,
+        "tau": 3.661566602276313
+      },
+      "partB": {
+        "n=2": {
+          "subsets": 10,
+          "R0_mean_only": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R3": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R2": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          }
+        },
+        "n=3": {
+          "subsets": 10,
+          "R0_mean_only": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R3": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          },
+          "paired_R1_minus_R2": {
+            "n": 10,
+            "mean": 0.0,
+            "sd": 0.0,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 10,
+            "p_sign": 0.001953125,
+            "mde": 0.0
+          }
+        },
+        "n=5": {
+          "subsets": 1,
+          "R0_mean_only": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R1_mixture": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R2_direct_mean_order": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R3_permuted_dispersion": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "R4_oracle": {
+            "mean_regret": 0.0,
+            "hit_rate": 1.0
+          },
+          "paired_R1_minus_R0": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          },
+          "paired_R1_minus_R3": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          },
+          "paired_R1_minus_R2": {
+            "n": 1,
+            "mean": 0.0,
+            "sd": NaN,
+            "t": 0.0,
+            "p_normal": 1.0,
+            "wins_first_smaller": 0,
+            "ties": 1,
+            "p_sign": 1.0,
+            "mde": NaN
+          }
+        }
+      },
+      "replicate_functional_sd": 0.27232953923304504
+    }
+  },
+  "split": {
+    "train": [
+      "C12",
+      "C14",
+      "C3",
+      "D5",
+      "E8",
+      "F9",
+      "G12",
+      "I11"
+    ],
+    "held": [
+      "A11",
+      "A2",
+      "D13",
+      "D4",
+      "E2"
+    ]
+  },
+  "leak_check": {
+    "train_held_overlap": 0
+  },
+  "synthetic": false,
+  "data": {
+    "source": "Busch follow-up screen (follow.rds)",
+    "endpoint": [
+      "area",
+      "y"
+    ],
+    "n_clones": 13,
+    "n_drugs": 20,
+    "n_technical_replicates": 2
+  }
+}

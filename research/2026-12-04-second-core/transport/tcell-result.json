@@ -1,0 +1,388 @@
+{
+  "study": "tcell",
+  "times": [
+    0,
+    2,
+    4,
+    8,
+    12,
+    24,
+    48,
+    72
+  ],
+  "heldout_schedule": [
+    2,
+    12,
+    48
+  ],
+  "heldout_duration": 46,
+  "primary_n": 19,
+  "primary_groups": 19,
+  "features": 2037,
+  "outer_configs": [
+    {
+      "path": "0.0/2.0",
+      "end": "0.0/2.0",
+      "reference": "0.0/2.0",
+      "no rotation": "0.0/2.0",
+      "forced full rotation": "1/0",
+      "population mean": "zero",
+      "same schedule direct": "ridge/3.0/0.5",
+      "static donor plus stage": "diagonal/0.1/0.5",
+      "ordinary adjacent": "diagonal/0.1/0.5",
+      "other schedule direct": "ridge/0.1/0.5/3"
+    },
+    {
+      "path": "0.0/2.0",
+      "end": "0.0/2.0",
+      "reference": "0.0/2.0",
+      "no rotation": "0.0/2.0",
+      "forced full rotation": "1/0",
+      "population mean": "zero",
+      "same schedule direct": "diagonal/3.0/0.5",
+      "static donor plus stage": "diagonal/3.0/0.5",
+      "ordinary adjacent": "diagonal/0.1/1.0",
+      "other schedule direct": "diagonal/3.0/0.5/3"
+    },
+    {
+      "path": "0.5/2.0",
+      "end": "0.5/2.0",
+      "reference": "0.5/2.0",
+      "no rotation": "0.0/2.0",
+      "forced full rotation": "1/0",
+      "population mean": "zero",
+      "same schedule direct": "ridge/3.0/0.5",
+      "static donor plus stage": "diagonal/3.0/0.5",
+      "ordinary adjacent": "diagonal/0.1/0.5",
+      "other schedule direct": "diagonal/3.0/0.5/3"
+    },
+    {
+      "path": "0.5/2.0",
+      "end": "0.5/2.0",
+      "reference": "0.0/2.0",
+      "no rotation": "0.0/2.0",
+      "forced full rotation": "1/0",
+      "population mean": "zero",
+      "same schedule direct": "diagonal/3.0/0.5",
+      "static donor plus stage": "diagonal/0.1/0.5",
+      "ordinary adjacent": "diagonal/0.1/0.5",
+      "other schedule direct": "diagonal/3.0/0.5/3"
+    }
+  ],
+  "primary_RMSE": {
+    "path": 0.19377070041840289,
+    "end": 0.1961449262744063,
+    "reference": 0.19610061479462665,
+    "no rotation": 0.1944605724014577,
+    "forced full rotation": 0.28302031447051074,
+    "population mean": 0.20428974819924142,
+    "static donor plus stage": 0.18489159039436817,
+    "ordinary adjacent": 0.18448951883623343,
+    "other schedule direct": 0.1957305074742915,
+    "same schedule direct": 0.19262434603475398,
+    "skip first reorientation": 0.19350927626195158,
+    "measured restart": 0.18421384822560294,
+    "forced nonrotating identity": 0.28256924144170853,
+    "forced full end-only": 0.28314638377695667,
+    "matched strength end-only": 0.1961449262744063,
+    "matched strength no rotation": 0.1944605724014577,
+    "single swapped first reorientation": 0.19421932720857368
+  },
+  "actual_eligible_swaps": 19,
+  "n_extra_repeats": 2,
+  "calibration_candidates": [
+    102,
+    102,
+    102,
+    102
+  ],
+  "group_differences": {
+    "path": {
+      "win": 0,
+      "n": 19,
+      "delta": 0.0,
+      "paired95": [
+        0.0,
+        0.0
+      ]
+    },
+    "end": {
+      "win": 6,
+      "n": 19,
+      "delta": -0.0023742258560034307,
+      "paired95": [
+        -0.006305514321133009,
+        0.0003129448679846333
+      ]
+    },
+    "reference": {
+      "win": 6,
+      "n": 19,
+      "delta": -0.0023299143762237615,
+      "paired95": [
+        -0.0064167799004130445,
+        0.0003952520528182099
+      ]
+    },
+    "no rotation": {
+      "win": 5,
+      "n": 19,
+      "delta": -0.0006898719830547923,
+      "paired95": [
+        -0.0024801595115464536,
+        0.000764064452510947
+      ]
+    },
+    "forced full rotation": {
+      "win": 19,
+      "n": 19,
+      "delta": -0.08924961405210792,
+      "paired95": [
+        -0.11669066199511882,
+        -0.06359139384017667
+      ]
+    },
+    "population mean": {
+      "win": 18,
+      "n": 19,
+      "delta": -0.010519047780838533,
+      "paired95": [
+        -0.01461418726134514,
+        -0.0065954331283045314
+      ]
+    },
+    "static donor plus stage": {
+      "win": 2,
+      "n": 19,
+      "delta": 0.008879110024034716,
+      "paired95": [
+        0.005558613710316578,
+        0.012306394769419363
+      ]
+    },
+    "ordinary adjacent": {
+      "win": 0,
+      "n": 19,
+      "delta": 0.009281181582169425,
+      "paired95": [
+        0.006169671653492322,
+        0.012590118343243696
+      ]
+    },
+    "other schedule direct": {
+      "win": 9,
+      "n": 19,
+      "delta": -0.0019598070558886284,
+      "paired95": [
+        -0.008354984209039804,
+        0.004461376515582582
+      ]
+    },
+    "same schedule direct": {
+      "win": 9,
+      "n": 19,
+      "delta": 0.0011463543836488942,
+      "paired95": [
+        -0.00484445521181553,
+        0.007397073594213112
+      ]
+    },
+    "skip first reorientation": {
+      "win": 5,
+      "n": 19,
+      "delta": 0.00026142415645131963,
+      "paired95": [
+        -0.00024632369125119984,
+        0.000815346225979697
+      ]
+    },
+    "measured restart": {
+      "win": 1,
+      "n": 19,
+      "delta": 0.009556852192799942,
+      "paired95": [
+        0.005273140081986119,
+        0.01362918386361201
+      ]
+    },
+    "forced nonrotating identity": {
+      "win": 19,
+      "n": 19,
+      "delta": -0.08879854102330569,
+      "paired95": [
+        -0.11313143858037154,
+        -0.06429883666991841
+      ]
+    },
+    "forced full end-only": {
+      "win": 19,
+      "n": 19,
+      "delta": -0.08937568335855375,
+      "paired95": [
+        -0.11766164176511484,
+        -0.06320079183167972
+      ]
+    },
+    "matched strength end-only": {
+      "win": 6,
+      "n": 19,
+      "delta": -0.0023742258560034307,
+      "paired95": [
+        -0.006276729758092971,
+        0.000316933054147014
+      ]
+    },
+    "matched strength no rotation": {
+      "win": 5,
+      "n": 19,
+      "delta": -0.0006898719830547923,
+      "paired95": [
+        -0.0024429930491203667,
+        0.0008056858603649902
+      ]
+    },
+    "single swapped first reorientation": {
+      "win": 6,
+      "n": 19,
+      "delta": -0.0004486267901707814,
+      "paired95": [
+        -0.0011671783656985394,
+        0.00019622422774279502
+      ]
+    }
+  },
+  "repeat": [
+    {
+      "donor": "TB03072560",
+      "endpoint_repA_minus_repB_RMSE": 0.08231273997144477,
+      "test_A": {
+        "path": 0.15265190856723795,
+        "end": 0.15790015493019793,
+        "reference": 0.15747045706621082,
+        "no rotation": 0.150956609383491,
+        "forced full rotation": 0.25317865932027395,
+        "population mean": 0.15544907838561067,
+        "static donor plus stage": 0.14547789663389385,
+        "ordinary adjacent": 0.14511163902657276,
+        "other schedule direct": 0.1529404791892644,
+        "same schedule direct": 0.15364565559829443,
+        "skip first reorientation": 0.1496643474761976,
+        "measured restart": 0.1355864799931715,
+        "forced nonrotating identity": 0.2309656043430397,
+        "forced full end-only": 0.25315667236946066,
+        "matched strength end-only": 0.15790015493019793,
+        "matched strength no rotation": 0.150956609383491,
+        "single swapped first reorientation": 0.15301800244818828
+      },
+      "test_B": {
+        "path": 0.16598683968429498,
+        "end": 0.1709599260732239,
+        "reference": 0.17071940181117257,
+        "no rotation": 0.16454203677093382,
+        "forced full rotation": 0.2944771929747382,
+        "population mean": 0.15718207010029678,
+        "static donor plus stage": 0.16018257615190015,
+        "ordinary adjacent": 0.15274298192774186,
+        "other schedule direct": 0.17738095622237868,
+        "same schedule direct": 0.17050421641739316,
+        "skip first reorientation": 0.16358803928885532,
+        "measured restart": 0.15679585721018174,
+        "forced nonrotating identity": 0.2779172837559186,
+        "forced full end-only": 0.2940392423320406,
+        "matched strength end-only": 0.1709599260732239,
+        "matched strength no rotation": 0.16454203677093382
+      }
+    },
+    {
+      "donor": "TB03073798",
+      "endpoint_repA_minus_repB_RMSE": 0.0838863743417786,
+      "test_A": {
+        "path": 0.15620994767058033,
+        "end": 0.15620994767058033,
+        "reference": 0.15620994767058033,
+        "no rotation": 0.15620994767058033,
+        "forced full rotation": 0.2648326586778985,
+        "population mean": 0.16165306119001674,
+        "static donor plus stage": 0.14904049108756456,
+        "ordinary adjacent": 0.1436642698818235,
+        "other schedule direct": 0.17182068504388978,
+        "same schedule direct": 0.162691048448963,
+        "skip first reorientation": 0.15620994767058033,
+        "measured restart": 0.13881333777115318,
+        "forced nonrotating identity": 0.2889008178073755,
+        "forced full end-only": 0.2606796384436769,
+        "matched strength end-only": 0.15620994767058033,
+        "matched strength no rotation": 0.15620994767058033,
+        "single swapped first reorientation": 0.15620994767058033
+      },
+      "test_B": {
+        "path": 0.1674865493770422,
+        "end": 0.1674865493770422,
+        "reference": 0.1674865493770422,
+        "no rotation": 0.1674865493770422,
+        "forced full rotation": 0.21328108730214895,
+        "population mean": 0.17476351341006585,
+        "static donor plus stage": 0.16139993711576808,
+        "ordinary adjacent": 0.15933360918176392,
+        "other schedule direct": 0.17294279542071236,
+        "same schedule direct": 0.16830179316477503,
+        "skip first reorientation": 0.1674865493770422,
+        "measured restart": 0.15684144049023868,
+        "forced nonrotating identity": 0.2566116643253339,
+        "forced full end-only": 0.2161888908200655,
+        "matched strength end-only": 0.1674865493770422,
+        "matched strength no rotation": 0.1674865493770422
+      }
+    }
+  ],
+  "turn": [
+    {
+      "turn_degrees": [
+        33.94104135486295,
+        42.963015797640914,
+        60.69386403245853,
+        43.42304012391492,
+        56.08639508801182,
+        70.87110661065692,
+        31.429165021981344
+      ],
+      "difference_full_route_vs_end": 0.03499487137790439
+    },
+    {
+      "turn_degrees": [
+        33.10100548476427,
+        43.20188327551686,
+        59.93356981923701,
+        42.51144068472407,
+        55.806178899520106,
+        69.12330970436089,
+        30.101817903783488
+      ],
+      "difference_full_route_vs_end": 0.060181907489545654
+    },
+    {
+      "turn_degrees": [
+        32.78660629531289,
+        44.428965303704786,
+        59.75710363121462,
+        44.478643481209225,
+        54.25991694746065,
+        70.40301606247574,
+        30.865110156486214
+      ],
+      "difference_full_route_vs_end": 0.06543345782741507
+    },
+    {
+      "turn_degrees": [
+        34.105775780375424,
+        42.97909680125738,
+        60.20348983965398,
+        44.0714882522471,
+        54.48109492340901,
+        71.25468923350925,
+        30.656052519588282
+      ],
+      "difference_full_route_vs_end": 0.09406384340515728
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "study": "Jerber",
+  "train_test_rows": [
+    [
+      59,
+      25
+    ]
+  ],
+  "n_test": 25,
+  "n_groups": 2,
+  "groups": [
+    "Jerber/pool1",
+    "Jerber/pool4"
+  ],
+  "scores": {
+    "independent": 1.3539031849393366,
+    "direct joint": 1.4057028125712956,
+    "matched direct joint": 1.3998897301489017,
+    "persistent": 1.3554371645704983,
+    "Markov": 1.3554371645704983,
+    "static shared": 1.3444184898675524,
+    "shuffled training": 1.355318596620379,
+    "own adjacent Markov": 1.3554371645704983,
+    "swapped dependence": 1.3547441576868346
+  },
+  "group_scores": {
+    "independent": [
+      1.3399592459806422,
+      1.3678471238980312
+    ],
+    "direct joint": [
+      1.3055092530796146,
+      1.5058963720629766
+    ],
+    "matched direct joint": [
+      1.3044622168205209,
+      1.4953172434772828
+    ],
+    "persistent": [
+      1.2906328801032905,
+      1.4202414490377064
+    ],
+    "Markov": [
+      1.2906328801032905,
+      1.4202414490377064
+    ],
+    "static shared": [
+      1.2579609868830162,
+      1.4308759928520887
+    ],
+    "shuffled training": [
+      1.325380549051949,
+      1.3852566441888086
+    ],
+    "own adjacent Markov": [
+      1.2906328801032905,
+      1.4202414490377064
+    ],
+    "swapped dependence": [
+      1.2897934226222332,
+      1.4196948927514361
+    ]
+  },
+  "paired_ci": {
+    "independent": [
+      -0.04932636587735173,
+      0.052394325139675235
+    ],
+    "direct joint": [
+      -0.08565492302527011,
+      -0.01487637297632416
+    ],
+    "matched direct joint": [
+      -0.07507579443957635,
+      -0.013829336717230412
+    ],
+    "persistent": [
+      0.0,
+      0.0
+    ],
+    "Markov": [
+      0.0,
+      0.0
+    ],
+    "static shared": [
+      -0.010634543814382225,
+      0.032671893220274306
+    ],
+    "shuffled training": [
+      -0.03474766894865855,
+      0.03498480484889788
+    ],
+    "own adjacent Markov": [
+      0.0,
+      0.0
+    ],
+    "swapped dependence": [
+      0.0005465562862703166,
+      0.000839457481057293
+    ]
+  },
+  "configs": [
+    {
+      "marginal": "rbf10-0.05",
+      "joints": {
+        "independent": "fixed",
+        "direct joint": "rbf100.1",
+        "matched direct joint": "linear100.5",
+        "persistent": "common/0.08/inf",
+        "Markov": "common/0.08/inf",
+        "static shared": "common/0.2",
+        "shuffled training": "fixed"
+      }
+    }
+  ]
+}

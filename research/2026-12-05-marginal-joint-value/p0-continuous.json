@@ -1,0 +1,62 @@
+{
+  "synthetic": true,
+  "seed": 20261205,
+  "grid_points": 2001,
+  "results": {
+    "exact_responsibility": {
+      "max_abs_flux": 2.7755575615628914e-17,
+      "verdict": "pass"
+    },
+    "prior_centred": {
+      "max_abs_flux": 0.09622499139947321,
+      "argmax_x": 0.211500577,
+      "analytic_max_rho_sum_c_beta_c_g_c": 0.09622499139947319,
+      "verdict": "nonzero as predicted"
+    },
+    "with_reference_drift": {
+      "max_abs_flux_minus_rho_b0": 5.551115123125783e-17,
+      "verdict": "pass"
+    },
+    "estimated_responsibility": {
+      "grid": [
+        {
+          "eps": 0.0001,
+          "max_abs_flux": 4.805755456836758e-05,
+          "max_abs_formula_residual": 3.834179339041316e-17
+        },
+        {
+          "eps": 0.0003,
+          "max_abs_flux": 0.00014417364519445086,
+          "max_abs_formula_residual": 3.6266562669640123e-17
+        },
+        {
+          "eps": 0.001,
+          "max_abs_flux": 0.0004805902683753388,
+          "max_abs_formula_residual": 4.393729303997507e-17
+        },
+        {
+          "eps": 0.003,
+          "max_abs_flux": 0.0014418689660945783,
+          "max_abs_formula_residual": 3.7025504190379976e-17
+        },
+        {
+          "eps": 0.01,
+          "max_abs_flux": 0.004807375449230447,
+          "max_abs_formula_residual": 4.2500725161431774e-17
+        },
+        {
+          "eps": 0.03,
+          "max_abs_flux": 0.014431954486004456,
+          "max_abs_formula_residual": 3.903127820947816e-17
+        }
+      ],
+      "loglog_slope": 1.000152939827063,
+      "verdict": "pass"
+    },
+    "divergence_free_field": {
+      "max_abs_div_rho_w": 0.0,
+      "note": "rho*w has zero divergence, so adding w leaves every marginal unchanged",
+      "verdict": "pass"
+    }
+  }
+}

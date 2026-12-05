@@ -1,0 +1,880 @@
+{
+  "groups": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "rows": 102,
+  "independent_sources": 7,
+  "scored_pairs": 51,
+  "scores": {
+    "common": {
+      "interaction_RMSE": 0.14196855271915565,
+      "regret": 0.09236247609673849,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 0,
+      "both_restricted": 0,
+      "group_mse": [
+        0.023307069855642674,
+        0.02677933859617124,
+        0.017053509688419247,
+        0.021166854512232783,
+        0.01541462413432016,
+        0.0176484368544617,
+        0.019715656086953966
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.0325329410770352,
+        0.12024824083307215,
+        0.027622909705073,
+        0.07301632255004836,
+        0.02999822662379914
+      ],
+      "list_RMSE": 0.11135734006078918
+    },
+    "direct": {
+      "interaction_RMSE": 0.14464724494249773,
+      "regret": 0.09035189174051084,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 4,
+      "both_restricted": 4,
+      "group_mse": [
+        0.023639682590514768,
+        0.02703168032239232,
+        0.01750872623154066,
+        0.02376928124420404,
+        0.01777157348221571,
+        0.01727898194639276,
+        0.019459852468924302
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.055047943832700605,
+        0.12024824083307215,
+        0.029334589167056162,
+        0.049714663150705815,
+        0.01499911331189957
+      ],
+      "list_RMSE": 0.11320123812618084
+    },
+    "direct local": {
+      "interaction_RMSE": 0.14464724494249773,
+      "regret": 0.09035189174051084,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 4,
+      "both_restricted": 4,
+      "group_mse": [
+        0.023639682590514768,
+        0.02703168032239232,
+        0.01750872623154066,
+        0.02376928124420404,
+        0.01777157348221571,
+        0.01727898194639276,
+        0.019459852468924302
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.055047943832700605,
+        0.12024824083307215,
+        0.029334589167056162,
+        0.049714663150705815,
+        0.01499911331189957
+      ],
+      "list_RMSE": 0.11320123812618084
+    },
+    "direct measured": {
+      "interaction_RMSE": 0.14394353016901906,
+      "regret": 0.09395819938507624,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 1,
+      "both_restricted": 1,
+      "group_mse": [
+        0.02353342638448834,
+        0.027607690037024252,
+        0.017539810362190017,
+        0.02251202067595302,
+        0.0164417222573737,
+        0.017660296767124765,
+        0.019743212658481023
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.05838725660649054,
+        0.12024824083307215,
+        0.03624031659332441,
+        0.049714663150705815,
+        0.02999822662379914
+      ],
+      "list_RMSE": 0.11289675530335277
+    },
+    "read measured": {
+      "interaction_RMSE": 0.14697572821847218,
+      "regret": 0.10969817492336191,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 0,
+      "both_restricted": 0,
+      "group_mse": [
+        0.02396519163144998,
+        0.028869522484719554,
+        0.01869415689251403,
+        0.024292568360473592,
+        0.018085277175180457,
+        0.01758439372112962,
+        0.019721942531984157
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.05838725660649054,
+        0.12024824083307215,
+        0.08109804007490024,
+        0.0963179819493909,
+        0.04871701311153791
+      ],
+      "list_RMSE": 0.11530890503553917
+    },
+    "ordinary two step": {
+      "interaction_RMSE": 0.14380512410065643,
+      "regret": 0.09630047538122972,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 2,
+      "both_restricted": 2,
+      "group_mse": [
+        0.023568932461371164,
+        0.026828108944876836,
+        0.01784680906125622,
+        0.02276627416351798,
+        0.01693284427407564,
+        0.01724908768176008,
+        0.019567339436378447
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.05838725660649054,
+        0.12024824083307215,
+        0.029334589167056162,
+        0.07301632255004836,
+        0.02999822662379914
+      ],
+      "list_RMSE": 0.11356018604973239
+    },
+    "cache only": {
+      "interaction_RMSE": 0.14262543360333124,
+      "regret": 0.09728700787069662,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 1,
+      "both_restricted": 1,
+      "group_mse": [
+        0.02334717986886679,
+        0.0267319038058634,
+        0.01712768226968945,
+        0.021761810525716754,
+        0.016510763708388665,
+        0.017293752430668344,
+        0.019621007564574314
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.05838725660649054,
+        0.12024824083307215,
+        0.03624031659332441,
+        0.07301632255004836,
+        0.02999822662379914
+      ],
+      "list_RMSE": 0.11234102139147609
+    },
+    "predict update": {
+      "interaction_RMSE": 0.14443844641866982,
+      "regret": 0.09827354036016352,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 0,
+      "both_restricted": 0,
+      "group_mse": [
+        0.023631886029858596,
+        0.02696115651714868,
+        0.018409502981176037,
+        0.02293026359664677,
+        0.01726580475441214,
+        0.01728766526337817,
+        0.019550974484252272
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.05838725660649054,
+        0.12024824083307215,
+        0.04314604401959266,
+        0.07301632255004836,
+        0.02999822662379914
+      ],
+      "list_RMSE": 0.11385200015211662
+    },
+    "swapped update": {
+      "interaction_RMSE": 0.14176159852821277,
+      "regret": 0.09827354036016352,
+      "same_history_diff_top_pairs": 21,
+      "both_top": 0,
+      "both_restricted": 0,
+      "group_mse": [
+        0.02317732936553645,
+        0.02675535177240097,
+        0.016341695374070354,
+        0.02103658884290032,
+        0.016150326959584682,
+        0.017452711329337133,
+        0.019760452077089305
+      ],
+      "group_regret": [
+        0.09606918965291948,
+        0.26704950223522217,
+        0.05838725660649054,
+        0.12024824083307215,
+        0.04314604401959266,
+        0.07301632255004836,
+        0.02999822662379914
+      ],
+      "list_RMSE": 0.11272261516852232
+    }
+  },
+  "paired_difference": {
+    "direct": {
+      "wins": 4,
+      "n": 7,
+      "mean": -6.0360665615984826e-05
+    },
+    "direct local": {
+      "wins": 4,
+      "n": 7,
+      "mean": -6.0360665615984826e-05
+    },
+    "cache only": {
+      "wins": 2,
+      "n": 7,
+      "mean": 0.000520450493300707
+    },
+    "swapped update": {
+      "wins": 2,
+      "n": 7,
+      "mean": 0.0007661139865647791
+    },
+    "ordinary two step": {
+      "wins": 1,
+      "n": 7,
+      "mean": 0.00018255108623375728
+    },
+    "common": {
+      "wins": 2,
+      "n": 7,
+      "mean": 0.0007073948426672711
+    }
+  },
+  "choices": [
+    {
+      "held": [
+        "1",
+        "2"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-1.0",
+        "direct measured": "rbf-1.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-0.1/4/0.0",
+        "cache": "rbf-0.1/1/0.5",
+        "read measured": "rbf-4.0/1/1.0",
+        "ordinary two step": "rbf-1.0/1/0.5"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-1.0",
+        "direct measured": "rbf-1.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-0.1/4/0.0",
+        "cache": "rbf-0.1/1/0.5",
+        "read measured": "rbf-4.0/1/1.0",
+        "ordinary two step": "rbf-1.0/1/0.5"
+      }
+    },
+    {
+      "held": [
+        "1",
+        "3"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-1.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-1.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "1",
+        "4"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-0.1",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-1.0/2/0.5",
+        "cache": "rbf-0.1/1/0.5",
+        "read measured": "rbf-1.0/1/1.0",
+        "ordinary two step": "rbf-0.1/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-0.1",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-1.0/2/0.5",
+        "cache": "rbf-0.1/1/0.5",
+        "read measured": "rbf-1.0/1/1.0",
+        "ordinary two step": "rbf-0.1/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "1",
+        "5"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-1.0",
+        "direct measured": "rbf-1.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-0.1/1/0.0",
+        "cache": "rbf-1.0/1/1.0",
+        "read measured": "rbf-0.1/1/0.5",
+        "ordinary two step": "rbf-1.0/1/0.5"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-1.0",
+        "direct measured": "rbf-1.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-0.1/1/0.0",
+        "cache": "rbf-1.0/1/1.0",
+        "read measured": "rbf-0.1/1/0.5",
+        "ordinary two step": "rbf-1.0/1/0.5"
+      }
+    },
+    {
+      "held": [
+        "1",
+        "6"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/4/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/4/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "1",
+        "7"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/4/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/4/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/4/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/4/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "2",
+        "3"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-1.0/1/0.0",
+        "cache": "linear-4.0/1/0.5",
+        "read measured": "rbf-4.0/1/1.0",
+        "ordinary two step": "rbf-4.0/1/1.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-1.0/1/0.0",
+        "cache": "linear-4.0/1/0.5",
+        "read measured": "rbf-4.0/1/1.0",
+        "ordinary two step": "rbf-4.0/1/1.0"
+      }
+    },
+    {
+      "held": [
+        "2",
+        "4"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-0.1",
+        "direct measured": "rbf-0.1",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-0.1/4/0.5",
+        "cache": "rbf-0.1/1/1.0",
+        "read measured": "rbf-0.1/1/1.0",
+        "ordinary two step": "rbf-0.1/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-0.1",
+        "direct measured": "rbf-0.1",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-0.1/4/0.5",
+        "cache": "rbf-0.1/1/1.0",
+        "read measured": "rbf-0.1/1/1.0",
+        "ordinary two step": "rbf-0.1/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "2",
+        "5"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "linear-4.0",
+        "direct measured": "linear-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-0.1/1/0.0",
+        "cache": "linear-0.1/1/0.5",
+        "read measured": "rbf-4.0/2/1.0",
+        "ordinary two step": "rbf-0.1/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "linear-4.0",
+        "direct measured": "linear-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-0.1/1/0.0",
+        "cache": "linear-0.1/1/0.5",
+        "read measured": "rbf-4.0/2/1.0",
+        "ordinary two step": "rbf-0.1/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "2",
+        "6"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "2",
+        "7"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "3",
+        "4"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "linear-4.0",
+        "direct measured": "linear-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-0.1/2/0.0",
+        "cache": "linear-4.0/1/1.0",
+        "read measured": "linear-4.0/1/1.0",
+        "ordinary two step": "linear-4.0/1/1.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "linear-4.0",
+        "direct measured": "linear-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-0.1/2/0.0",
+        "cache": "linear-4.0/1/1.0",
+        "read measured": "linear-4.0/1/1.0",
+        "ordinary two step": "linear-4.0/1/1.0"
+      }
+    },
+    {
+      "held": [
+        "3",
+        "5"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-0.1",
+        "direct measured": "rbf-0.1",
+        "measured displacement": "linear-4.0",
+        "update": "rbf-0.1/2/1.0",
+        "cache": "rbf-0.1/1/1.0",
+        "read measured": "rbf-0.1/1/1.0",
+        "ordinary two step": "rbf-0.1/1/0.5"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-0.1",
+        "direct measured": "rbf-0.1",
+        "measured displacement": "linear-4.0",
+        "update": "rbf-0.1/2/1.0",
+        "cache": "rbf-0.1/1/1.0",
+        "read measured": "rbf-0.1/1/1.0",
+        "ordinary two step": "rbf-0.1/1/0.5"
+      }
+    },
+    {
+      "held": [
+        "3",
+        "6"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "3",
+        "7"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-4.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "4",
+        "5"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "linear-1.0",
+        "direct measured": "linear-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-4.0/2/1.0",
+        "cache": "linear-1.0/1/1.0",
+        "read measured": "linear-4.0/1/1.0",
+        "ordinary two step": "linear-4.0/1/1.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "linear-1.0",
+        "direct measured": "linear-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-4.0/2/1.0",
+        "cache": "linear-1.0/1/1.0",
+        "read measured": "linear-4.0/1/1.0",
+        "ordinary two step": "linear-4.0/1/1.0"
+      }
+    },
+    {
+      "held": [
+        "4",
+        "6"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "linear-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-4.0/2/1.0",
+        "cache": "linear-1.0/1/0.5",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "linear-4.0/1/1.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "linear-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-4.0/2/1.0",
+        "cache": "linear-1.0/1/0.5",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "linear-4.0/1/1.0"
+      }
+    },
+    {
+      "held": [
+        "4",
+        "7"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "linear-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-4.0/1/0.5",
+        "cache": "linear-4.0/1/1.0",
+        "read measured": "rbf-4.0/1/1.0",
+        "ordinary two step": "linear-4.0/1/0.5"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "linear-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-4.0/1/0.5",
+        "cache": "linear-4.0/1/1.0",
+        "read measured": "rbf-4.0/1/1.0",
+        "ordinary two step": "linear-4.0/1/0.5"
+      }
+    },
+    {
+      "held": [
+        "5",
+        "6"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-1.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-1.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "5",
+        "7"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-1.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "linear-1.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    },
+    {
+      "held": [
+        "6",
+        "7"
+      ],
+      "local": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-1.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      },
+      "frozen": {
+        "common": "stage",
+        "direct": "rbf-4.0",
+        "direct measured": "rbf-4.0",
+        "measured displacement": "rbf-4.0",
+        "update": "rbf-1.0/1/0.0",
+        "cache": "linear-0.1/1/0.0",
+        "read measured": "rbf-4.0/1/0.0",
+        "ordinary two step": "rbf-4.0/1/0.0"
+      }
+    }
+  ],
+  "actions": [
+    "(S)-Crizotinib",
+    "5-R-Rivaroxaban",
+    "ABBV-744",
+    "AdipoRon",
+    "Agomelatine",
+    "Autophinib",
+    "CK-869",
+    "Camptothecin",
+    "Canrenone",
+    "Cilengitide",
+    "Cinacalcet",
+    "Cyclophosphamide",
+    "Decitabine",
+    "Docetaxel",
+    "Doxorubicin (hydrochloride)",
+    "Enzastaurin",
+    "Erlotinib",
+    "Etoposide",
+    "FX-11",
+    "Floxuridine",
+    "GI254023X",
+    "Galanthamine",
+    "Gemcitabine",
+    "Genipin",
+    "Ibrutinib",
+    "Irinotecan",
+    "Lapatinib",
+    "Loxapine",
+    "ML-210",
+    "Midostaurin",
+    "Mycophenolate Mofetil",
+    "Na Thiosulfate",
+    "Olaparib",
+    "PFI-4",
+    "Paclitaxel",
+    "Paxilline",
+    "Pazopanib",
+    "Quizartinib",
+    "Ruxolitinib",
+    "SN-38",
+    "SP2509",
+    "Selumetinib",
+    "Temozolomide",
+    "Topotecan (Hydrochloride)",
+    "Trametinib",
+    "Triptolide",
+    "Vincristine (sulfate)",
+    "Vorinostat"
+  ]
+}

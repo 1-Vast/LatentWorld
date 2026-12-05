@@ -1,0 +1,142 @@
+{
+  "tier": "pilot",
+  "native_reader": "src.world.data.Archive(endpoint); Archive.batch CPU",
+  "genes": 2048,
+  "observed_genes": {
+    "Jerber": 1946,
+    "Cuomo": 1649
+  },
+  "unique_observed_cells": 1112,
+  "tier_cells_per_population_cap": 8,
+  "edges": 99,
+  "times": [
+    24.0,
+    456.0,
+    528.0
+  ],
+  "by_role": {
+    "train": {
+      "Cuomo": {
+        "histories": 12,
+        "donors": 12,
+        "cultures": 5,
+        "edges": 35
+      },
+      "Jerber": {
+        "histories": 12,
+        "donors": 12,
+        "cultures": 4,
+        "edges": 24
+      }
+    },
+    "val": {
+      "Cuomo": {
+        "histories": 4,
+        "donors": 4,
+        "cultures": 2,
+        "edges": 12
+      },
+      "Jerber": {
+        "histories": 4,
+        "donors": 4,
+        "cultures": 1,
+        "edges": 8
+      }
+    },
+    "test": {
+      "Cuomo": {
+        "histories": 4,
+        "donors": 4,
+        "cultures": 2,
+        "edges": 12
+      },
+      "Jerber": {
+        "histories": 4,
+        "donors": 4,
+        "cultures": 1,
+        "edges": 8
+      }
+    }
+  },
+  "excluded_cross_split_histories": 8,
+  "dropped_histories": [
+    [
+      "Cuomo",
+      "expt_33",
+      "HPSI0413i-nudd_1",
+      "nudd",
+      "val"
+    ],
+    [
+      "Jerber",
+      "pool3",
+      "HPSI0514i-uenn_3",
+      "uenn",
+      "train"
+    ],
+    [
+      "Jerber",
+      "pool3",
+      "HPSI0715i-meue_5",
+      "meue",
+      "train"
+    ],
+    [
+      "Jerber",
+      "pool6",
+      "HPSI1014i-sehl_6",
+      "sehl",
+      "train"
+    ],
+    [
+      "Jerber",
+      "pool8",
+      "HPSI0715i-aowh_2",
+      "aowh",
+      "train"
+    ],
+    [
+      "Cuomo",
+      "expt_32",
+      "HPSI0813i-guss_1",
+      "guss",
+      "train"
+    ],
+    [
+      "Cuomo",
+      "expt_37",
+      "HPSI0514i-uenn_3",
+      "uenn",
+      "train"
+    ],
+    [
+      "Cuomo",
+      "expt_37",
+      "HPSI0914i-iezw_2",
+      "iezw",
+      "train"
+    ]
+  ],
+  "native_provenance": {
+    "status": "passed",
+    "kind": "endpoint",
+    "protocol": "group",
+    "rows": 99,
+    "physical_samples": 71,
+    "donors": 40,
+    "sections": 0,
+    "unique_observed_cells": 0,
+    "reused_source_rows": 0,
+    "control_policy": "strict_disjoint_physical_samples"
+  },
+  "files": {
+    "edges.npz": {
+      "bytes": 6278236,
+      "sha256": "eb7bda6f0f98420ec8648cb8e6ac12219d325b6287d3d5ccf39dcb9faac0c5ee"
+    },
+    "cell_manifest.tsv.gz": {
+      "bytes": 11379,
+      "sha256": "4133a7be4a4ccd2a35ddd52a2d46c2ef698ddf17e6d9e5707dced6a87c715664"
+    }
+  }
+}
