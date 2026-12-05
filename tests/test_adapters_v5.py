@@ -223,7 +223,7 @@ def test_query_archive_has_no_future(fixture_manifest, tmp_path):
 
 
 def test_candidate_repeats_share_identical_source_sampling(fixture_manifest, tmp_path):
-    from src.drug.screening import _rank_groups
+    from src.tasks.drug_screening import _rank_groups
     manifest, _ = fixture_manifest
     source = copy.deepcopy(manifest["rows"][0]["source"])
     manifest.update(kind="query", max_cells=1, seed=7)
@@ -324,7 +324,7 @@ def test_tahoe_negative_counts_and_unknown_gene_rejected():
 
 def test_chemistry_identity_missing_targets_and_invalid_smiles():
     pytest.importorskip("rdkit")
-    from src.drug.chemistry import featurize_compounds, canonicalize_smiles
+    from src.world.action import featurize_compounds, canonicalize_smiles
     assert canonicalize_smiles("CCO")["compound_id"] == canonicalize_smiles("OCC")["compound_id"]
     assert canonicalize_smiles("CCO")["family_id"] == canonicalize_smiles("CCC")["family_id"] == "murcko:acyclic"
     arrays = featurize_compounds([

@@ -4,12 +4,12 @@ import numpy as np
 import pytest
 import torch
 
-from src.drug import ActionConfig, ConditionedExperiment
+from src.world.action import ActionConfig, ConditionedExperiment
 from src.world import LatentWorld, WorldConfig
 from src.world.data import Archive, GeneStats
 from src.world.training import FORMAT, endpoint_partitions, file_hash
 from src.world.trajectory import audit_calibration
-from src.world.trajectory_evaluation import _audit, _branch_scores, _geometric_median, _population_interaction, evaluate_rollout
+from src.tasks.rna_trajectory_evaluation import _audit, _branch_scores, _geometric_median, _population_interaction, evaluate_rollout
 
 
 def archive_data():

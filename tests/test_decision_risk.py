@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.drug.decision_risk import decision_risk
+from src.tasks.drug_screening import decision_risk
 
 
 def test_tail_uses_fractional_mass_equal_units_and_within_draw_ties():

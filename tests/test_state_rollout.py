@@ -2,7 +2,7 @@ import pytest
 import torch
 
 from src.world import LatentWorld, WorldConfig
-from src.world.model import decoded_rna_mean
+from src.tasks.rna_prediction import decoded_rna_mean
 
 
 @pytest.fixture

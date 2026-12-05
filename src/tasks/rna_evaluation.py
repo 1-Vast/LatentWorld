@@ -6,7 +6,7 @@ units follow the holdout protocol; crossed dependencies remain explicit limits.
 import hashlib
 import numpy as np
 import torch
-from .blocks import masked_mean
+from src.world.blocks import masked_mean
 
 METRICS = ('energy', 'mean_rmse', 'delta_rmse', 'delta_correlation', 'variance_rmse')
 
@@ -258,7 +258,7 @@ def _physical_sets(registry):
 
 def audit_external(p, a, reference, split):
     """Use original reference data only for identity checks and train baselines."""
-    from .training import _physical_registry
+    from src.world.training import _physical_registry
     selected = a.indices(split)
     seen = np.flatnonzero(reference.splits != 'test')
     groups = set(p.get('train_groups', [])) | set(p.get('val_groups', [])) | set(p.get('pretrain_used_groups', [])) | set(reference.groups[seen])
@@ -296,9 +296,9 @@ def _summary(records, keys, cluster):
 
 @torch.no_grad()
 def evaluate(checkpoint, data, device='cpu', seed=7, cap=64, draws=64, steps=12, split='test', reference_data=None):
-    from .training import load_experiment, file_hash
-    from .data import Archive
-    from .multimodal import validate_query_schema
+    from src.world.training import load_experiment, file_hash
+    from src.world.data import Archive
+    from src.world.encoder import validate_query_schema
     from src.runtime import setup
     if split not in ('val', 'test') or min(cap, draws, steps) < 1:
         raise ValueError('held-out split and positive evaluation budgets required')

@@ -6,7 +6,7 @@ from src.world import trajectory
 from src.world.blocks import masked_mean
 from src.world.data import Archive, GeneStats
 from src.world.training import file_hash
-from src.world.trajectory_evaluation import _calibrate_common, _branch_scores, _first_references, evaluate_rollout
+from src.tasks.rna_trajectory_evaluation import _calibrate_common, _branch_scores, _first_references, evaluate_rollout
 from test_trajectory_evaluation import archive_data
 
 

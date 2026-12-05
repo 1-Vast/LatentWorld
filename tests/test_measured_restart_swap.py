@@ -2,11 +2,11 @@ import numpy as np
 import pytest
 import torch
 
-from src.drug import ActionConfig, ConditionedExperiment
+from src.world.action import ActionConfig, ConditionedExperiment
 from src.world import LatentWorld, WorldConfig
 from src.world.data import Archive, GeneStats
 from src.world.training import FORMAT, file_hash
-from src.world.trajectory_evaluation import _measured_restart_control, evaluate_rollout
+from src.tasks.rna_trajectory_evaluation import _measured_restart_control, evaluate_rollout
 from test_trajectory_evaluation import archive_data
 
 

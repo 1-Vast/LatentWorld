@@ -25,6 +25,13 @@ simulated_counts = state.sample_counts(descendants=8, draws=1000, rng=np.random.
 remaining_fate_probabilities = state.observe(observed_sister_counts).marginal()
 ```
 
+## 代码结构
+
+- [世界模型](src/world) 编码起点和动作，通过共享转移推进到群体隐状态 $S_t$。轨迹组批与拟合由同一模块管理。
+- [下游任务](src/tasks) 将隐状态解码成未来 RNA、评价单步和多步结果、生成同源后代的联合命运，并执行候选药物排序与功能评价。
+
+`main.py` 的命令和参数沿用原版。直接导入历史模块的脚本需要更新路径，或使用相应的归档提交复现。
+
 ## 训练与验证入口
 
 Stage 1A 使用单个 RNA 编码器，用实测表达监督重建和被遮盖的基因组。Stage 1B 冻结表征，在真实有先后关系的群体快照上训练共享转移。历史 EMA 教师检查点可从原入口载入，活跃参数仍按原模型严格校验。
@@ -69,7 +76,7 @@ lcwm smoke --out runs/smoke --pretrain-steps 6 --fit-steps 12 --device cpu --see
 
 - `main.py` 提供命令行入口，使用 `lcwm --help` 查看命令。
 - `configs/` 提供模型配置，`examples/` 提供输入模板。
-- `cross_environment_estimability()` 位于 `src/world/evaluation.py`，返回剔除干扰方向后的训练设计秩与各目标查询的相对残差。
+- `cross_environment_estimability()` 位于 `src/tasks/rna_evaluation.py`，返回剔除干扰方向后的训练设计秩与各目标查询的相对残差。
 - 数据准备与字段说明见 [PREPARATION.md](docs/PREPARATION.md) 和 [DATA_CONTRACT.md](docs/DATA_CONTRACT.md)。
 - 来源与依赖说明见 [THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)。
 

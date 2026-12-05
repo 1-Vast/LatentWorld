@@ -1,22 +1,17 @@
-"""Latent population model with endpoint generation and reusable state transitions."""
-import math
+"""Encode observed populations and advance their latent states under actions."""
 import torch
 from torch import nn
 from .config import WorldConfig
 from .encoder import GeneEncoder, PopulationEncoder
-from .generative import RepresentationDecoder, LatentFlow
 from .blocks import masked_mean
 from .transition import ProgramAnchoredTransition
-
-
-def decoded_rna_mean(world, state):
-    """Decode each latent support point, then average valid cells in model RNA units."""
-    return masked_mean(world.decode(state["z"]), state["valid"])
 
 
 class LatentWorld(nn.Module):
     def __init__(self, c: WorldConfig, gene_groups=None, program_matrix=None):
         super().__init__()
+        from src.tasks.rna_prediction import LatentFlow, RepresentationDecoder
+
         self.config = c
         self.encoder = GeneEncoder(c, gene_groups, program_matrix)
         self.decoder = RepresentationDecoder(c)
@@ -167,34 +162,15 @@ class LatentWorld(nn.Module):
 
     def forward(self, source, action, n=64, steps=12, noise=None, null_action=None,
                 source_kind='contemporaneous_control', spatial_mode='real'):
-        info, memory = self._condition(source, action, null_action, source_kind, spatial_mode)
-        residual = self.flow.sample(memory, n, steps, noise)
-        if self.config.center_samples:
-            # Moment-constrained exchangeable population draws, NOT iid draws.
-            # A singleton is the deterministic latent-mean readout.
-            residual = residual - residual.mean(1, keepdim=True)
-            if n > 1:
-                residual = residual * math.sqrt(n / (n - 1))
-        z = info['mean'][:, None] + residual
-        return {'latent': z, 'expression': self.decode(z), 'anchor': info['mean'],
-                'baseline_anchor': masked_mean(info['baseline'], source['valid']),
-                'effect_self': masked_mean(info['delta_self'], source['valid']),
-                'effect_neighbor': masked_mean(info['delta_neighbor'], source['valid'])}
+        from src.tasks.rna_prediction import generate_endpoint
+
+        return generate_endpoint(self, source, action, n, steps, noise, null_action, source_kind, spatial_mode)
 
     def imagine_spatial(self, source, action, null_action=None, source_kind='contemporaneous_control',
                         allow_experimental=False, spatial_mode='real'):
-        """Fixed-source-topology scenario, without births/deaths/migration.
+        from src.tasks.rna_prediction import generate_spatial
 
-        The fitted flag denotes spatial endpoint supervision, NOT causal validation.
-        """
-        if source.get('coords') is None:
-            raise ValueError('real source coordinates required for a spatial scenario')
-        if not bool(self.spatial_endpoint_fitted) and not allow_experimental:
-            raise RuntimeError('spatial endpoint branch not fitted; allow_experimental=True is hypothesis generation only')
-        info, _ = self._condition(source, action, null_action, source_kind, spatial_mode)
-        return {**info, 'expression': self.decode(info['node_mean']),
-                'coords': source['coords'], 'valid': source['valid'],
-                'experimental': not bool(self.spatial_endpoint_fitted), 'topology': 'fixed_source'}
+        return generate_spatial(self, source, action, null_action, source_kind, allow_experimental, spatial_mode)
 
     def freeze_representation(self):
         for mod in (self.encoder, self.decoder):

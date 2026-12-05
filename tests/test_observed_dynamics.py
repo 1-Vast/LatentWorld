@@ -4,7 +4,7 @@ import pytest
 from src.world import trajectory
 from src.world.data import Archive, GeneStats
 from src.world.training import file_hash
-from src.world.trajectory_evaluation import _observed_dynamics, evaluate_rollout
+from src.tasks.rna_trajectory_evaluation import _observed_dynamics, evaluate_rollout
 from test_rollout_controls import ClockModel
 from test_trajectory_evaluation import archive_data
 

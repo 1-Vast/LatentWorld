@@ -6,10 +6,10 @@ import torch
 
 from src.world.config import WorldConfig
 from src.world.data import Archive
-from src.world.inference import predict
+from src.tasks.rna_prediction import predict
 from src.world.model import LatentWorld
 from src.world.objectives import representation_loss
-from src.world.progress import ProgressHead
+from src.world.physical_time import ProgressHead
 from src.world.training import TrainConfig, pretrain, fit_endpoint, model_config, read, save
 from validation.synthetic import make
 

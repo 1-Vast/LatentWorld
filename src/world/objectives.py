@@ -138,7 +138,7 @@ def spatial_endpoint_loss(model,source,target,action,null_action,source_kind='co
     trajectories or causal neighbor effects, even if the moment loss is small.
     """
     from .relations import spatial_weights
-    from .evaluation import energy
+    from src.tasks.rna_evaluation import energy
     require_endpoint_program_support(model,source,target)
     if 'coords' not in source or 'coords' not in target:
         raise ValueError('spatial endpoint supervision needs two observed graphs')

@@ -1,17 +1,19 @@
 """Learn and reuse the same latent transition on linked population observations."""
-from contextlib import nullcontext
+from collections import defaultdict
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
 
-from src.drug.model import ConditionedExperiment
+from src.world.action import ConditionedExperiment
 from src.runtime import setup
-from .model import decoded_rna_mean
-from .data import Archive, GeneStats, QUERY_SOURCE_IDS
-from .multimodal import validate_query_schema
+from .data import Archive, GeneStats
+from .encoder import validate_query_schema
+from .blocks import masked_mean
 from .objectives import require_endpoint_program_support
-from .path_batch import _path_loss, advance, frozen_rows, path_objective, supports_batching
+from src.tasks.rna_prediction import decoded_rna_mean
 from .training import (TrainConfig, _autocast, _cpu_state, _optimizer_step, _physical_registry,
                        audit_endpoint_programs, audit_parent, endpoint_partitions, file_hash, load_experiment,
                        load_world, read, save)
@@ -54,7 +56,7 @@ def check_partition_role(previous,current,role,protocols):
 
 def audit_calibration(parent,archive,data,partitions):
     """Carry exact split identities across stages, permitting overlap in the same role."""
-    from .evaluation import _physical_sets
+    from src.tasks.rna_evaluation import _physical_sets
     roles=("train","val","test")
     previous=parent.get("endpoint_partitions")
     uncertain=dict(parent.get("legacy_unassigned_partitions",{}))
@@ -190,50 +192,109 @@ def fit_transition(data,parent,out,config=TrainConfig(),*,horizon=2,path_batchin
     return history
 
 
+def advance(model, state, batch, kind):
+    cond, meta = batch['condition'], batch['source']
+    return model.world.step(state, model.action(cond), model.reference(cond),
+                            elapsed_hours=meta.get('elapsed_hours'), event=meta['event'], source_kind=kind)
+
+
+def supports_batching(model, archive, config):
+    full = config.cap is None or all(config.cap >= archive.data[k].shape[1] for k in ('source_x', 'target_x'))
+    modules = (model.world.encoder, model.world.population)
+    return (full and config.precision == 'fp32' and not model.training
+            and all(not p.requires_grad for module in modules for p in module.parameters()))
+
+
 @torch.no_grad()
-def predict_rollout(checkpoint,query,out,device='cpu',seed=7,progress_head=None,progress_level=None):
-    dev=setup(seed,device)
-    model,p,stats=load_stepper(checkpoint,dev)
-    a=Archive(query,'query')
-    validate_query_schema(a.schema(),p['schema'])
-    if not a.trajectories:raise ValueError('declare an ordered query schedule')
-    if (progress_head is None)!=(progress_level is None):raise ValueError('supply both progress head and level')
-    if progress_head is not None:
-        from .progress import ProgressHead
-        clock=ProgressHead.load(progress_head,level=progress_level)
-    values={k:[None]*a.n for k in ('expression_mean','latent_mean')}
-    if 'source_time_hours' in a.data:
-        values['predicted_time_hours']=[np.nan]*a.n
-    for chain in a.trajectories:
-        first=int(chain[0])
-        # Repeated query rows are condition records for one source, never future measurements.
-        for key in ('source_x','source_observed','source_valid',*QUERY_SOURCE_IDS,'coords','coord_valid','paired_x','paired_mask',
-                    'context_x','context_mask','background_id'):
-            if key in a.data:
-                v=a.data[key]
-                for row in chain[1:]:
-                    same=np.array_equal(v[first],v[row],equal_nan=True) if v.dtype.kind=='f' else np.array_equal(v[first],v[row])
-                    if not same:raise ValueError('a rollout query must repeat one starting population and background: '+key)
-        if progress_head is not None:
-            from .data import observed_rows
-            result=clock.summarize(a.data['source_x'][[first]],observed_rows(a.data,'source',[first]),
-                                   a.data['source_valid'][[first]],a.features)
-            for k,v in result.items():
-                field=values.setdefault('initial_progress_'+k,[None]*a.n)
-                for row in chain:field[row]=np.asarray(v)[0]
-        for h,row in enumerate(chain):
-            if h==0:
-                b=a.batch([row],stats,dev)
-                require_endpoint_program_support(model.world,b['source'],b['source'])
-                state=model.world.initial_state(b['source'])
-            else:
-                b=a.schedule_batch([row],dev)
-            state=advance(model,state,b,a.source_kind if h==0 else 'pretreatment')
-            if 'source_time_hours' in state:
-                values['predicted_time_hours'][row]=float(state['source_time_hours'][0])
-            values['latent_mean'][row]=model.world.state_mean(state)[0].cpu().numpy()
-            values['expression_mean'][row]=stats.inverse(decoded_rna_mean(model.world,state))[0].cpu().numpy()
-    destination=Path(out);destination.parent.mkdir(parents=True,exist_ok=True)
-    np.savez_compressed(destination,**{k:np.stack(v) for k,v in values.items()},
-                        trajectory_id=a.data['trajectory_id'],step_index=a.data['step_index'],feature_names=a.features)
-    return dict(trajectories=len(a.trajectories),steps=a.n,readout='unclipped population mean log-expression')
+def _labels(world, target):
+    return dict(target_z=masked_mean(world.normalize(world.encode(target)), target['valid']),
+                target_y=masked_mean(target['x'], target['valid']), observed=target['observed'].any(1))
+
+
+class _FrozenRows:
+    def __init__(self, rows):
+        self.position = {int(row): i for i, row in enumerate(rows)}
+        self.states = {}
+        self.labels = {}
+
+    def gather(self, fields, rows, device):
+        indices = [self.position[int(row)] for row in rows]
+        return {name: torch.as_tensor(array[indices], device=device) for name, array in fields.items()}
+
+    @torch.no_grad()
+    def write(self, folder, rows, model, archive, stats, config, device):
+        for start in range(0, len(rows), config.batch):
+            chunk = rows[start:start + config.batch]
+            batch = archive.batch(chunk, stats, device, config.cap)
+            src, target = batch['source'], batch['target']
+            require_endpoint_program_support(model.world, src, target)
+            values = ((self.states, model.world.initial_state(src)), (self.labels, _labels(model.world, target)))
+            for fields, tensors in values:
+                for name, tensor in tensors.items():
+                    data = tensor.cpu().numpy()
+                    if name not in fields:
+                        fields[name] = np.lib.format.open_memmap(
+                            Path(folder) / (name + '.npy'), mode='w+', dtype=data.dtype,
+                            shape=(len(rows), *data.shape[1:]))
+                    fields[name][start:start + len(chunk)] = data
+
+
+@contextmanager
+def frozen_rows(model, archive, stats, config, device):
+    """Cache training/validation observations for one fit, closing files before unlink on all exits."""
+    rows = np.flatnonzero(np.isin(archive.splits, ('train', 'val')))
+    cache = _FrozenRows(rows)
+    with TemporaryDirectory() as folder:
+        try:
+            cache.write(folder, rows, model, archive, stats, config, device)
+            yield cache
+        finally:
+            for fields in (cache.states, cache.labels):
+                for array in fields.values():
+                    array._mmap.close()
+                fields.clear()
+
+
+def _batch_loss(model, archive, paths, stats, config, device, rng, cache=None):
+    """Return one time-averaged loss per path. Only its first source initializes the state."""
+    total = 0.
+    for step, rows in enumerate(np.stack(paths, axis=1)):
+        if cache is None:
+            batch = archive.batch(rows, stats, device, config.cap, rng)
+            src, target = batch['source'], batch['target']
+            require_endpoint_program_support(model.world, src, target)
+            if step == 0:
+                state = model.world.initial_state(src)
+            labels = _labels(model.world, target)
+        else:
+            batch = archive.schedule_batch(rows, device)
+            if step == 0:
+                state = cache.gather(cache.states, rows, device)
+            labels = cache.gather(cache.labels, rows, device)
+        kind = archive.source_kind if archive.data['step_index'][rows[0]] == 0 else 'pretreatment'
+        state = advance(model, state, batch, kind)
+        pred = decoded_rna_mean(model.world, state)
+        observed = labels['observed']
+        error = (pred - labels['target_y']).masked_fill(~observed, 0.)
+        rna = error.square().sum(-1) / observed.sum(-1)
+        total = total + (model.world.state_mean(state) - labels['target_z']).square().mean(-1) + rna
+    return total / len(paths[0])
+
+
+def _path_loss(model, archive, ix, stats, config, device, rng):
+    return _batch_loss(model, archive, [ix], stats, config, device, rng).squeeze(0)
+
+
+def path_objective(model, archive, paths, stats, config, device, rng, mode, cache):
+    if mode == 'serial':
+        return torch.stack([_path_loss(model, archive, path, stats, config, device, rng) for path in paths]).mean()
+    buckets = defaultdict(list)
+    for path in paths:
+        kind = archive.source_kind if archive.data['step_index'][path[0]] == 0 else 'pretreatment'
+        buckets[len(path), kind].append(path)
+    losses = []
+    for bucket in buckets.values():
+        for offset in range(0, len(bucket), config.batch):
+            losses.append(_batch_loss(model, archive, bucket[offset:offset + config.batch],
+                                      stats, config, device, rng, cache))
+    return torch.cat(losses).mean()

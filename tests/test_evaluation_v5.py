@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 import torch
-from src.world.evaluation import (energy, distribution_metrics, fit_ridge, ridge_predict,
+from src.tasks.rna_evaluation import (energy, distribution_metrics, fit_ridge, ridge_predict,
                                   bootstrap, cluster_for_protocol, diagnostic_candidates,
                                   audit_external, evaluate, estimability_error,
                                   residual_rank_certificate, cross_environment_estimability)
@@ -105,8 +105,8 @@ def test_external_audit_rejects_cross_role_population_leak(tmp_path):
 def test_evaluate_returns_null_ineligible_diagnostics_and_requires_reference(tmp_path, monkeypatch):
     from src.world.config import WorldConfig
     from src.world.model import LatentWorld
-    from src.drug.action import ActionConfig
-    from src.drug.model import ConditionedExperiment
+    from src.world.action import ActionConfig
+    from src.world.action import ConditionedExperiment
     from src.world.training import file_hash
     make(tmp_path)
     data = tmp_path / 'endpoint.npz'

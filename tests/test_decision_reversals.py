@@ -3,7 +3,7 @@ import sys
 
 import pytest
 
-from src.drug.decision_evaluation import evaluate_decisions
+from src.tasks.drug_screening import evaluate_decisions
 
 
 def two_cultures():

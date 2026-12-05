@@ -6,8 +6,8 @@ from dataclasses import replace
 import numpy as np
 from src import __version__
 from src.world.training import TrainConfig,pretrain,fit_endpoint,model_config,read,load_world
-from src.world.evaluation import evaluate
-from src.world.inference import predict,predict_spatial
+from src.tasks.rna_evaluation import evaluate
+from src.tasks.rna_prediction import predict,predict_spatial
 from src.world.data import Archive
 
 
@@ -114,7 +114,7 @@ def compact_command(args):
             if args.progress_head:
                 if args.missing_phase:
                     raise ValueError('choose one missing-phase estimator')
-                from src.world.progress import ProgressHead
+                from src.world.physical_time import ProgressHead
                 clock = ProgressHead.load(args.progress_head, level='population')
             state = model.initial_state(panel['initial'], feature_names=names, condition_id=panel['condition_id'].item(),
                                         start_hours=origin, missing_phase=args.missing_phase or 'curve', progress_head=clock)
@@ -141,7 +141,7 @@ def main():
         from src.world.adapters import prepare_archive
         result=prepare_archive(a.manifest,a.out)
     elif cmd=='featurize':
-        from src.drug.chemistry import featurize_compounds
+        from src.world.action import featurize_compounds
         payload=json.loads(Path(a.compounds).read_text()); records=payload if isinstance(payload,list) else payload['compounds']
         vocab=None if isinstance(payload,list) else payload.get('target_vocabulary')
         arrays=featurize_compounds(records,n_bits=a.bits,radius=a.radius,target_vocabulary=vocab)
@@ -166,22 +166,22 @@ def main():
         result=evaluate(a.checkpoint,a.data,a.device,a.seed,a.cap,a.draws,a.steps,a.split,reference_data=a.reference_data)
         write_json(a.out,result); result={k:v for k,v in result.items() if k!='records'}
     elif cmd=='evaluate-rollout':
-        from src.world.trajectory_evaluation import evaluate_rollout
+        from src.tasks.rna_trajectory_evaluation import evaluate_rollout
         result=evaluate_rollout(a.checkpoint,a.data,a.device,a.seed,a.cap,a.split)
         write_json(a.out,result); result={k:v for k,v in result.items() if k!='records'}
     elif cmd=='evaluate-decisions':
-        from src.drug.decision_evaluation import evaluate_decisions
+        from src.tasks.drug_screening import evaluate_decisions
         result=evaluate_decisions(json.loads(Path(a.data).read_text(encoding='utf8')))
         write_json(a.out,result); result={k:v for k,v in result.items() if k!='records'}
     elif cmd=='rollout':
-        from src.world.trajectory import predict_rollout
+        from src.tasks.rna_prediction import predict_rollout
         result=predict_rollout(a.checkpoint,a.query,a.out,a.device,a.seed,a.progress_head,a.progress_level)
     elif cmd=='predict': result=predict(a.checkpoint,a.query,a.out,a.device,a.seed,a.draws,a.steps,progress_head=a.progress_head,progress_level=a.progress_level)
     elif cmd in ('fit-compact','predict-compact'):
         result=compact_command(a)
     elif cmd=='spatial': result=predict_spatial(a.checkpoint,a.query,a.out,a.device,a.seed,a.allow_experimental)
     elif cmd=='screen':
-        from src.drug.screening import screen
+        from src.tasks.drug_screening import screen
         result=screen(a.checkpoints,a.query,a.goal,a.out,a.device,a.seed,a.draws,a.steps,a.repeats,a.beta)
         result={k:v for k,v in result.items() if k!='records'}|{'rows':len(result['records'])}
     elif cmd=='inspect':
@@ -194,7 +194,7 @@ def main():
         result.update(config=world.config.to_dict(),parameters=world.parameter_counts())
     elif cmd=='smoke':
         from validation.synthetic import make
-        from src.drug.screening import screen
+        from src.tasks.drug_screening import screen
         directory=make(a.out,a.seed)
         cfg=TrainConfig(steps=a.pretrain_steps,batch=4,cap=24,lr=.001,seed=a.seed,device=a.device,eval_every=max(1,a.pretrain_steps//3),flow_steps=4)
         h1=pretrain(directory/'static.npz',directory/'representation.pt',cfg,small=True)

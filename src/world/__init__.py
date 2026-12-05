@@ -1,4 +1,4 @@
 from .config import WorldConfig
-from .lineage import CloneFateReference, CloneFateState
+from src.tasks.lineage_fate import CloneFateReference, CloneFateState
 from .model import LatentWorld
 from .transition import AffinePopulationTransition

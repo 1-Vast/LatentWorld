@@ -6,7 +6,8 @@ from src.world import LatentWorld, WorldConfig
 from src.world.adapters import _source_times, prepare_archive
 from src.world.data import Archive
 from src.world.training import TrainConfig, fit_endpoint, pretrain, read
-from src.world.trajectory import fit_transition, predict_rollout
+from src.tasks.rna_prediction import predict_rollout
+from src.world.trajectory import fit_transition
 from validation.synthetic import make
 
 

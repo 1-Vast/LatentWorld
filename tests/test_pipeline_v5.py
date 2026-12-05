@@ -10,8 +10,8 @@ from src.world import LatentWorld,WorldConfig
 from src.world.data import Archive
 from src.world.training import TrainConfig,pretrain,fit_endpoint,load_experiment,read,save,FORMAT
 from src.world.objectives import representation_loss
-from src.world.inference import predict,predict_spatial
-from src.drug.screening import screen,_rank_groups
+from src.tasks.rna_prediction import predict,predict_spatial
+from src.tasks.drug_screening import screen,_rank_groups
 
 
 @pytest.fixture(scope='module')

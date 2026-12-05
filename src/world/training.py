@@ -11,8 +11,7 @@ from .compact import save_checkpoint
 from .model import LatentWorld
 from .data import Archive, GeneStats
 from .objectives import representation_loss, endpoint_loss, spatial_endpoint_loss
-from src.drug.action import ActionConfig
-from src.drug.model import ConditionedExperiment
+from src.world.action import ActionConfig, ConditionedExperiment
 from src.runtime import setup
 
 FORMAT = 'lcwm.world.v5'
@@ -189,7 +188,7 @@ def _physical_registry(a,selected):
 
 def endpoint_partitions(a,roles=("train","val","test")):
     """Exact identities by endpoint split, including blind IDs without any test outcomes."""
-    from .evaluation import _descriptor_signature, _physical_sets
+    from src.tasks.rna_evaluation import _descriptor_signature, _physical_sets
     registry = {}
     for role in roles:
         rows = a.indices(role)
@@ -253,7 +252,7 @@ def load_experiment(path,device='cpu'):
 
 
 def audit_parent(p,a):
-    from .multimodal import validate_query_schema
+    from .encoder import validate_query_schema
     if p['stage'] not in ('representation','base_transition'):
         raise ValueError('representation checkpoint or input schema mismatch')
     validate_query_schema(schema_for_world(a),{k:p['schema'][k] for k in WORLD_KEYS})
@@ -271,7 +270,7 @@ def audit_parent(p,a):
 
 @torch.no_grad()
 def endpoint_val(m,a,stats,cfg,device):
-    from .evaluation import distribution_metrics
+    from src.tasks.rna_evaluation import distribution_metrics
     m.eval(); vals=[]
     with torch.random.fork_rng(devices=[device.index or 0] if device.type=='cuda' else []):
         torch.manual_seed(cfg.seed+203); rng=np.random.default_rng(cfg.seed+204)

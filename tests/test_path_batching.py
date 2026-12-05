@@ -6,12 +6,14 @@ import pytest
 import torch
 
 from test_trajectory_evaluation import archive_data
-from src.drug import ActionConfig, ConditionedExperiment
-from src.world import LatentWorld, WorldConfig, path_batch
+from src.world.action import ActionConfig, ConditionedExperiment
+from src.world import LatentWorld, WorldConfig
+from src.world import trajectory as path_batch
 from src.world.blocks import masked_mean
 from src.world.data import Archive, GeneStats
 from src.world.training import TrainConfig
-from src.world.trajectory import advance, paths
+from src.world.trajectory import advance
+from src.world.trajectory import paths
 
 
 @pytest.fixture

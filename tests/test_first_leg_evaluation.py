@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.world.first_leg_evaluation import first_leg_change_scores
+from src.tasks.rna_trajectory_evaluation import first_leg_change_scores
 
 
 def edge(group, origin, change, forecast=None, *, genes=(True,), action="a", hours=24,

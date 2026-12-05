@@ -5,15 +5,14 @@ import numpy as np
 import pytest
 import torch
 
-from src.drug.action import ActionConfig
-from src.drug.model import ConditionedExperiment
-from src.drug.screening import _rank_groups, screen
+from src.world.action import ActionConfig
+from src.world.action import ConditionedExperiment
+from src.tasks.drug_screening import _rank_groups, screen
 from src.world.config import WorldConfig
 from src.world.data import Archive, GeneStats
-from src.world.inference import predict, predict_spatial
+from src.tasks.rna_prediction import predict, predict_rollout, predict_spatial
 from src.world.model import LatentWorld
 from src.world.training import FORMAT, save
-from src.world.trajectory import predict_rollout
 
 
 def _checkpoint(path, schema, anchored=True):
@@ -120,7 +119,7 @@ def test_screen_mcse_retains_shared_noise_member_covariance(query_case, monkeypa
         sign = 1. if path == paths[0] else -1.
         return AntitheticMember(sign), {'schema': schema, 'data_status': 'numerical_fixture'}, stats
 
-    monkeypatch.setattr('src.drug.screening.load_experiment', load)
+    monkeypatch.setattr('src.tasks.drug_screening.load_experiment', load)
     result = screen(paths, directory / 'query.npz', {'mode': 'signed_effect', 'weights': {'g0': 1.}},
                     directory / 'ensemble.json', draws=4, steps=1, repeats=4)
     for record in result['records']:

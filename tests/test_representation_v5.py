@@ -3,9 +3,9 @@ from dataclasses import replace
 import pytest
 import torch
 from src.world.config import WorldConfig
-from src.world.programs import ProgramProjector
+from src.world.encoder import ProgramProjector
 from src.world.encoder import GeneEncoder, PopulationEncoder
-from src.world.generative import RepresentationDecoder, LatentFlow
+from src.tasks.rna_prediction import RepresentationDecoder, LatentFlow
 
 
 @pytest.fixture(autouse=True)

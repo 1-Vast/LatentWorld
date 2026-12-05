@@ -194,7 +194,7 @@ assert parsed["dose_um"] == 0.1
 
 ```python
 import numpy as np
-from src.drug.chemistry import featurize_compounds
+from src.world.action import featurize_compounds
 
 features = featurize_compounds(
     [

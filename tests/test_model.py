@@ -2,10 +2,10 @@ import numpy as np
 import torch
 import pytest
 from src.world import WorldConfig,LatentWorld
-from src.drug import ActionConfig,ConditionedExperiment
-from src.drug.action import ActionFeatures
+from src.world.action import ActionConfig,ConditionedExperiment
+from src.world.action import ActionFeatures
 from src.world.objectives import representation_loss,endpoint_loss
-from src.world.evaluation import energy
+from src.tasks.rna_evaluation import energy
 
 @pytest.fixture
 def example():
