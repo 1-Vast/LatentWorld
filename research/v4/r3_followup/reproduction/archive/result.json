@@ -1,0 +1,552 @@
+{
+  "status": "experimental_pilot_completed_not_promoted",
+  "summary_mean_rmse": {
+    "persistence": {
+      "raw": 0.08722954103751673,
+      "project_nonnegative": 0.08722954103751673
+    },
+    "global_training_mean_delta_weak": {
+      "raw": 0.08882282078693306,
+      "project_nonnegative": 0.08882282078693306
+    },
+    "seen_condition_training_mean_delta": {
+      "raw": null,
+      "project_nonnegative": null
+    },
+    "action_only_ridge": {
+      "raw": 0.08001366012897233,
+      "project_nonnegative": 0.08001366012897233
+    },
+    "rna_mean_action_ridge": {
+      "raw": 0.09036080239912418,
+      "project_nonnegative": 0.09036080239912418
+    },
+    "program_mean_action_ridge": {
+      "raw": 0.09159541401741451,
+      "project_nonnegative": 0.09159541401741451
+    },
+    "program_moments_action_ridge": {
+      "raw": 0.09398189865941249,
+      "project_nonnegative": 0.09398189865941249
+    },
+    "rna_contrast_krr": {
+      "raw": 0.08570089605496263,
+      "project_nonnegative": 0.08570089605496263
+    },
+    "moment_contrast_krr": {
+      "raw": 0.0873711475870211,
+      "project_nonnegative": 0.0873711475870211
+    },
+    "full_source_covariance": {
+      "raw": 0.06468205590287152,
+      "project_nonnegative": 0.06468205590287152
+    },
+    "diagonal_covariance": {
+      "raw": 0.07015728495222645,
+      "project_nonnegative": 0.07015728495222645
+    },
+    "pooled_train_covariance": {
+      "raw": 0.07999947288315365,
+      "project_nonnegative": 0.07999947288315365
+    },
+    "zero_mechanism_refit": {
+      "raw": 0.07997224087698997,
+      "project_nonnegative": 0.07997224087698997
+    },
+    "permuted_mechanism_refit_nuisance": {
+      "raw": 0.07501076505082885,
+      "project_nonnegative": 0.07501076505082885
+    },
+    "random_frozen_mechanism_refit_nuisance": {
+      "raw": 0.08019899687488806,
+      "project_nonnegative": 0.08019899687488806
+    },
+    "oracle_true_target_delta_readout_diagnostic": {
+      "raw": 8.42135414393159e-05,
+      "project_nonnegative": 8.42135414393159e-05
+    }
+  },
+  "data_audit": {
+    "status": "passed",
+    "n_components": 44,
+    "component_sizes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "conflicts": [],
+    "relations": [
+      "unit_id",
+      [
+        "source_sample_id",
+        "target_sample_id",
+        "control_id"
+      ]
+    ],
+    "manifest_sha256": "066600cc9c4ba258ed2126e301e73bb6a8e4d427998798a6ea1f5763efa7a946",
+    "npz_sha256": "dad982d33f07212e25743ea69f40c9902e5395368a46df91bec250115fd19f14",
+    "n_active_actions_train": 24,
+    "unseen_action_test_ids": [
+      "synthetic_action_32",
+      "synthetic_action_33",
+      "synthetic_action_34",
+      "synthetic_action_35",
+      "synthetic_action_36",
+      "synthetic_action_37",
+      "synthetic_action_38",
+      "synthetic_action_39",
+      "synthetic_action_40",
+      "synthetic_action_41",
+      "synthetic_action_42",
+      "synthetic_action_43"
+    ],
+    "biological_mechanism_validated": false
+  },
+  "rank_certificates": {
+    "full_source_covariance": {
+      "raw": {
+        "rank": 6,
+        "n_columns": 6,
+        "n_rows": 72,
+        "singular_values": [
+          5.7452019494024515,
+          5.231409282429724,
+          4.691041748280967,
+          4.098319724252886,
+          3.6111670328940195,
+          2.355788956702022
+        ],
+        "rank_tolerance": 5.7452019494024515e-08,
+        "condition_number_full_columns": 2.438759182166057,
+        "full_column_rank": true
+      },
+      "nuisance_rank": 6,
+      "residual_rank": 6,
+      "mechanism_parameters": 6,
+      "full_column_rank_after_nuisance": true,
+      "residual_singular_values": [
+        3.9470983858703135,
+        3.209402309229203,
+        2.9696458229397416,
+        2.843272503517829,
+        2.21999140220161,
+        1.5422772907537015
+      ],
+      "absolute_cutoff": 5.7452019494024515e-08,
+      "residual_condition_number": 2.559266358607531,
+      "status": "full_rank_in_declared_linear_model",
+      "ridge_restores_identifiability": false,
+      "causal_identification": "not_established",
+      "self_given_direct_and_neighbor": {
+        "raw": {
+          "rank": 6,
+          "n_columns": 6,
+          "n_rows": 72,
+          "singular_values": [
+            5.7452019494024515,
+            5.231409282429724,
+            4.691041748280967,
+            4.098319724252886,
+            3.6111670328940195,
+            2.355788956702022
+          ],
+          "rank_tolerance": 5.7452019494024515e-08,
+          "condition_number_full_columns": 2.438759182166057,
+          "full_column_rank": true
+        },
+        "nuisance_rank": 6,
+        "residual_rank": 6,
+        "mechanism_parameters": 6,
+        "full_column_rank_after_nuisance": true,
+        "residual_singular_values": [
+          3.9470983858703135,
+          3.209402309229203,
+          2.9696458229397416,
+          2.843272503517829,
+          2.21999140220161,
+          1.5422772907537015
+        ],
+        "absolute_cutoff": 5.7452019494024515e-08,
+        "residual_condition_number": 2.559266358607531,
+        "status": "full_rank_in_declared_linear_model",
+        "ridge_restores_identifiability": false,
+        "causal_identification": "not_established"
+      },
+      "n_populations": 24,
+      "n_biological_units": 24,
+      "action_rank": 2
+    },
+    "diagonal_covariance": {
+      "raw": {
+        "rank": 6,
+        "n_columns": 6,
+        "n_rows": 72,
+        "singular_values": [
+          5.0924021274000015,
+          4.42113924214288,
+          4.1005919770756165,
+          3.908345945820137,
+          3.2346465992472373,
+          2.3919901734701066
+        ],
+        "rank_tolerance": 5.0924021274000014e-08,
+        "condition_number_full_columns": 2.128939401123189,
+        "full_column_rank": true
+      },
+      "nuisance_rank": 6,
+      "residual_rank": 6,
+      "mechanism_parameters": 6,
+      "full_column_rank_after_nuisance": true,
+      "residual_singular_values": [
+        3.0842049771631075,
+        2.4350051007550046,
+        2.3394841778349216,
+        2.1032497429698944,
+        1.4211865823750018,
+        1.127965175762767
+      ],
+      "absolute_cutoff": 5.0924021274000014e-08,
+      "residual_condition_number": 2.734308685618301,
+      "status": "full_rank_in_declared_linear_model",
+      "ridge_restores_identifiability": false,
+      "causal_identification": "not_established",
+      "self_given_direct_and_neighbor": {
+        "raw": {
+          "rank": 6,
+          "n_columns": 6,
+          "n_rows": 72,
+          "singular_values": [
+            5.0924021274000015,
+            4.42113924214288,
+            4.1005919770756165,
+            3.908345945820137,
+            3.2346465992472373,
+            2.3919901734701066
+          ],
+          "rank_tolerance": 5.0924021274000014e-08,
+          "condition_number_full_columns": 2.128939401123189,
+          "full_column_rank": true
+        },
+        "nuisance_rank": 6,
+        "residual_rank": 6,
+        "mechanism_parameters": 6,
+        "full_column_rank_after_nuisance": true,
+        "residual_singular_values": [
+          3.0842049771631075,
+          2.4350051007550046,
+          2.3394841778349216,
+          2.1032497429698944,
+          1.4211865823750018,
+          1.127965175762767
+        ],
+        "absolute_cutoff": 5.0924021274000014e-08,
+        "residual_condition_number": 2.734308685618301,
+        "status": "full_rank_in_declared_linear_model",
+        "ridge_restores_identifiability": false,
+        "causal_identification": "not_established"
+      },
+      "n_populations": 24,
+      "n_biological_units": 24,
+      "action_rank": 2
+    },
+    "pooled_train_covariance": {
+      "raw": {
+        "rank": 6,
+        "n_columns": 6,
+        "n_rows": 72,
+        "singular_values": [
+          4.43058450239577,
+          3.7156560339495046,
+          3.4043684057488517,
+          2.8550323330404335,
+          2.3890854412694416,
+          2.003577571012044
+        ],
+        "rank_tolerance": 4.43058450239577e-08,
+        "condition_number_full_columns": 2.2113366442596982,
+        "full_column_rank": true
+      },
+      "nuisance_rank": 6,
+      "residual_rank": 0,
+      "mechanism_parameters": 6,
+      "full_column_rank_after_nuisance": false,
+      "residual_singular_values": [
+        1.3398359632758136e-15,
+        8.033692203570804e-16,
+        6.450594661545119e-16,
+        5.86118011556608e-16,
+        4.6827566514759625e-16,
+        2.9258793499369746e-17
+      ],
+      "absolute_cutoff": 4.43058450239577e-08,
+      "residual_condition_number": null,
+      "status": "rank_deficient",
+      "ridge_restores_identifiability": false,
+      "causal_identification": "not_established",
+      "self_given_direct_and_neighbor": {
+        "raw": {
+          "rank": 6,
+          "n_columns": 6,
+          "n_rows": 72,
+          "singular_values": [
+            4.43058450239577,
+            3.7156560339495046,
+            3.4043684057488517,
+            2.8550323330404335,
+            2.3890854412694416,
+            2.003577571012044
+          ],
+          "rank_tolerance": 4.43058450239577e-08,
+          "condition_number_full_columns": 2.2113366442596982,
+          "full_column_rank": true
+        },
+        "nuisance_rank": 6,
+        "residual_rank": 0,
+        "mechanism_parameters": 6,
+        "full_column_rank_after_nuisance": false,
+        "residual_singular_values": [
+          1.3398359632758136e-15,
+          8.033692203570804e-16,
+          6.450594661545119e-16,
+          5.86118011556608e-16,
+          4.6827566514759625e-16,
+          2.9258793499369746e-17
+        ],
+        "absolute_cutoff": 4.43058450239577e-08,
+        "residual_condition_number": null,
+        "status": "rank_deficient",
+        "ridge_restores_identifiability": false,
+        "causal_identification": "not_established"
+      },
+      "n_populations": 24,
+      "n_biological_units": 24,
+      "action_rank": 2
+    }
+  },
+  "selection": [
+    {
+      "arm": "target_delta_readout_diagnostic",
+      "validation_rmse": 9.16299111640625e-05,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "action_only_ridge",
+      "validation_rmse": 0.08341642722233714,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "rna_mean_action_ridge",
+      "validation_rmse": 0.08038584495425566,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "program_mean_action_ridge",
+      "validation_rmse": 0.0799736786894619,
+      "grid_index": 1,
+      "n_candidates": 3
+    },
+    {
+      "arm": "program_moments_action_ridge",
+      "validation_rmse": 0.0881485193726415,
+      "grid_index": 1,
+      "n_candidates": 3
+    },
+    {
+      "arm": "rna_contrast_krr",
+      "validation_rmse": 0.08390575553118795,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "moment_contrast_krr",
+      "validation_rmse": 0.08845408176526559,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "full_source_covariance",
+      "validation_rmse": 0.07122921303270044,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "diagonal_covariance",
+      "validation_rmse": 0.08224728991343877,
+      "grid_index": 1,
+      "n_candidates": 3
+    },
+    {
+      "arm": "pooled_train_covariance",
+      "validation_rmse": 0.08342474531540915,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "zero_mechanism_refit",
+      "validation_rmse": 0.08342569902865679,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "permuted_mechanism_refit_nuisance",
+      "validation_rmse": 0.09873545922965174,
+      "grid_index": 0,
+      "n_candidates": 3
+    },
+    {
+      "arm": "random_frozen_mechanism_refit_nuisance",
+      "validation_rmse": 0.07368775571055837,
+      "grid_index": 1,
+      "n_candidates": 3
+    }
+  ],
+  "alpha_grid": [
+    0.001,
+    0.1,
+    10.0
+  ],
+  "control_seed": 71,
+  "kernel_status": "run_with_independent_unit_weights",
+  "availability": {
+    "persistence": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "global_training_mean_delta_weak": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "seen_condition_training_mean_delta": {
+      "available_records": 0,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": true
+    },
+    "action_only_ridge": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "rna_mean_action_ridge": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "program_mean_action_ridge": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "program_moments_action_ridge": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "rna_contrast_krr": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "moment_contrast_krr": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "full_source_covariance": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "diagonal_covariance": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "pooled_train_covariance": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "zero_mechanism_refit": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "permuted_mechanism_refit_nuisance": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "random_frozen_mechanism_refit_nuisance": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    },
+    "oracle_true_target_delta_readout_diagnostic": {
+      "available_records": 12,
+      "total_records": 12,
+      "comparison_requires_same_available_subset": false
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.4.4"
+  },
+  "elapsed_seconds": 0.10140169999795035,
+  "readout": "train-fitted delta Ridge; oracle-delta validation selection",
+  "test_target_used_in_selection": false,
+  "readout_is_experimental": true,
+  "not_completed": [
+    "independent-dataset replication",
+    "response-operator transfer experiment",
+    "full-chain readout selection sensitivity",
+    "raw cell distribution evaluation",
+    "causal identification",
+    "v5 source integration and historical regression"
+  ]
+}

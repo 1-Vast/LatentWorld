@@ -1,0 +1,50 @@
+{
+  "schema": "lcwm.promotion.v1",
+  "claim": "mechanism_function",
+  "evaluation_axes": [
+    "ood_background"
+  ],
+  "minimum_counts": {
+    "n_independent_units": 4,
+    "n_datasets": 1,
+    "n_contexts": 2,
+    "minimum_training_seeds_per_unit_condition_axis": 1
+  },
+  "required_checks": [
+    "representation_readout",
+    "coordinate_provenance",
+    "design_rank"
+  ],
+  "max_negative_fraction": 0.0,
+  "require_calibration": false,
+  "comparisons": [
+    {
+      "id": "vs_same_information_krr",
+      "role": "strong_baseline",
+      "candidate_arm": "full_source_covariance",
+      "reference_arm": "moment_contrast_krr",
+      "metric": "population_mean_rmse",
+      "direction": "min",
+      "min_relative_gain": 0.05,
+      "min_winning_fraction": 0.75
+    },
+    {
+      "id": "necessity",
+      "role": "necessity_refit",
+      "candidate_arm": "full_source_covariance",
+      "reference_arm": "zero_mechanism_refit",
+      "metric": "population_mean_rmse",
+      "direction": "min",
+      "min_absolute_gain": 0.0
+    },
+    {
+      "id": "structure",
+      "role": "structure_intervention",
+      "candidate_arm": "full_source_covariance",
+      "reference_arm": "permuted_mechanism_refit_nuisance",
+      "metric": "population_mean_rmse",
+      "direction": "min",
+      "min_absolute_gain": 0.0
+    }
+  ]
+}

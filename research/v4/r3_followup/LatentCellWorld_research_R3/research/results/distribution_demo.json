@@ -1,0 +1,146 @@
+{
+  "synthetic_only": true,
+  "tilt": {
+    "weights": [
+      0.0296399200906433,
+      0.023719235170538245,
+      0.03077903799406836,
+      0.018155117118833948,
+      0.020186755760231365,
+      0.03662618539982588,
+      0.02053663507501371,
+      0.026691313992288558,
+      0.027304301224422782,
+      0.02552789527490764,
+      0.03320138216492409,
+      0.030744707867288855,
+      0.02194446361146713,
+      0.023916325149636684,
+      0.03555043364212324,
+      0.02511912410052274,
+      0.023033283385229086,
+      0.032513889792399754,
+      0.02852281052988092,
+      0.020767798300124603,
+      0.029647949647888534,
+      0.031486271307484374,
+      0.029706573795396818,
+      0.029585130407221365,
+      0.026776853041786626,
+      0.03040322587215303,
+      0.01758306416118475,
+      0.030718369781112774,
+      0.021450357770612112,
+      0.02740206719818188,
+      0.03023337601382956,
+      0.03383526649489621,
+      0.02652745568187826,
+      0.02380830252305833,
+      0.02421684743555605,
+      0.02301323296588317,
+      0.029125040257505126
+    ],
+    "mean": [
+      1.0015474800307156,
+      1.010772941327037,
+      0.9714837750740077
+    ],
+    "covariance": [
+      [
+        0.36287139091565207,
+        -0.04984450892965366,
+        -0.039284737266800616
+      ],
+      [
+        -0.04984450892965366,
+        0.43371880060832696,
+        -0.009189098291883928
+      ],
+      [
+        -0.039284737266800616,
+        -0.009189098291883928,
+        0.34730111959636817
+      ]
+    ],
+    "log_partition": 0.02816496956840675,
+    "effective_sample_size": 35.90156734592932,
+    "reference_effective_sample_size": 37.0,
+    "ess_fraction_of_support": 0.9703126309710628,
+    "importance_ess_fraction": 0.9703126309710632,
+    "maximum_weight": 0.03662618539982588,
+    "support_count": 37,
+    "affine_rank": 3,
+    "covariance_rank": 3,
+    "covariance_condition_number": 1.5220101284544212,
+    "covariance_eigenvalues": [
+      0.3025006180749421,
+      0.3809816884716208,
+      0.4604090045737844
+    ],
+    "field_identifiable": true,
+    "support_policy": "reweights_observed_reference_support_only"
+  },
+  "scores": {
+    "metrics": {
+      "mean_rmse": 0.055545040478733126,
+      "covariance_rmse": 0.06872665455712375,
+      "variance_rmse": 0.10487728950147528,
+      "energy_v": 0.01425404610131228,
+      "mmd2_v": 0.0075379909137920365,
+      "sliced_w1": 0.09745823585734248,
+      "centered_energy_v_diagnostic": 0.013679971820604786
+    },
+    "support": {
+      "prediction": {
+        "minimum": 0.07437877583917284,
+        "weighted_fraction_values_below_support": 0.0,
+        "weighted_fraction_cells_below_support": 0.0,
+        "within_support": true,
+        "lower_bound": 0.0,
+        "tolerance": 1e-08,
+        "clipped": false
+      },
+      "observed": {
+        "minimum": 0.13242473912040723,
+        "weighted_fraction_values_below_support": 0.0,
+        "weighted_fraction_cells_below_support": 0.0,
+        "within_support": true,
+        "lower_bound": 0.0,
+        "tolerance": 1e-08,
+        "clipped": false
+      }
+    },
+    "metadata": {
+      "n_prediction": 37,
+      "n_observed": 43,
+      "n_features": 3,
+      "prediction_weight_ess": 35.901567345929315,
+      "observed_weight_ess": 42.999999999999986,
+      "prediction_sampling": "deterministic",
+      "observed_sampling": "iid",
+      "statistical_status": "empirical_measure_comparison_only",
+      "biological_validity": "not_established_by_distribution_scores",
+      "unbiased_population_estimator": false,
+      "biological_replicates": 1,
+      "geometry_training_id": "synthetic_train71",
+      "centered_energy_is_secondary": true,
+      "notes": [
+        "Use paired independent biological-unit comparisons; cells and seeds are not biological replicates.",
+        "V-statistic finite-sample bias changes with N and with dependence among generated particles.",
+        "Feature panels, sample budgets, geometry and projection seeds must match across arms.",
+        "OT/empirical-distribution agreement does not establish true cell pairing or a causal mechanism."
+      ]
+    }
+  },
+  "transport": {
+    "max_marginal_error": 4.5341720655844853e-10,
+    "iterations": 110,
+    "interpretation": "cost_selected_coupling_not_observed_pairing"
+  },
+  "target_used_to_infer_field": false,
+  "notes": [
+    "Known artificial field supplied; this is not drug prediction evidence.",
+    "Finite-support tilt only reweights the source atoms.",
+    "An OT plan is not an observed cell pairing."
+  ]
+}

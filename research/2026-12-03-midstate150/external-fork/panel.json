@@ -1,0 +1,190 @@
+{
+  "inputs": {
+    "s7": "ab57f1ebc77f9f745ebd0c36780b7b94482d2cdfc29389064e4aef7e44ac53a4",
+    "ena": "e0deae53179b101389a53f90bce65169cc97223f157a2c30bee7d95f7f016678"
+  },
+  "flasks": 16,
+  "lines": [
+    "HCTbc",
+    "SW6bc"
+  ],
+  "statistics": "Equal-weight flask MSE then square root. Dose differences and regrets use table viability units.",
+  "doses": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100,
+    200
+  ],
+  "pairs_per_flask": 28,
+  "total_nonzero_dose_readouts": 768,
+  "per_dose_n": [
+    6
+  ],
+  "ena_runs": 115,
+  "p4_amplicon_titles": [
+    "QR_HCTbc_CO1_P4_ce1",
+    "QR_HCTbc_CO2_P4_ce1",
+    "QR_HCTbc_CO3_P4_ce1",
+    "QR_HCTbc_CO4_P4_ce1",
+    "QR_HCTbc_DT1_P4_ce1",
+    "QR_HCTbc_DT2_P4_ce1",
+    "QR_HCTbc_DT3_P4_ce1",
+    "QR_HCTbc_DT4_P4_ce1",
+    "QR_SW6bc_CO1_P4_ce1",
+    "QR_SW6bc_CO2_P4_ce1",
+    "QR_SW6bc_CO3_P4_ce1",
+    "QR_SW6bc_CO4_P4_ce1",
+    "QR_SW6bc_DT1_P4_ce1",
+    "QR_SW6bc_DT2_P4_ce1",
+    "QR_SW6bc_DT3_P4_ce1",
+    "QR_SW6bc_DT4_P4_ce1"
+  ],
+  "parent_amplicon_titles": [
+    "QR_HCTbc_POT1_ce1",
+    "QR_HCTbc_POT1_ce1_TR1",
+    "QR_HCTbc_POT1_ce1_TR2",
+    "QR_HCTbc_POT2_ce1",
+    "QR_HCTbc_POT2_ce1_TR1",
+    "QR_HCTbc_POT2_ce1_TR2",
+    "QR_HCTbc_POT3_ce1",
+    "QR_SW6bc_POT1_ce1",
+    "QR_SW6bc_POT1_ce1_TR1",
+    "QR_SW6bc_POT2_ce1",
+    "QR_SW6bc_POT2_ce1_TR1",
+    "QR_SW6bc_POT2_ce1_TR2",
+    "QR_SW6bc_POT3_ce1"
+  ],
+  "summary": {
+    "common": {
+      "hit": 1.0,
+      "regret": 0.0,
+      "pair_regret": 0.030299766512510776,
+      "diff_rmse": 6.016483033889168
+    },
+    "nested_direct": {
+      "hit": 1.0,
+      "regret": 0.0,
+      "pair_regret": 0.013795624051241002,
+      "diff_rmse": 5.980205806036198
+    },
+    "hindsight_common_bound": {
+      "hit": 1.0,
+      "regret": 0.0,
+      "pair_regret": 0.013795624051241002,
+      "diff_rmse": 4.512362275416875
+    }
+  },
+  "by_line_and_first": {
+    "HCTbc_CO": {
+      "common": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 4.226431213012498
+      },
+      "nested_direct": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 4.258026657028136
+      },
+      "hindsight_common_bound": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 3.1698234097593727
+      }
+    },
+    "HCTbc_DT": {
+      "common": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 7.2703532387490615
+      },
+      "nested_direct": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 7.2644461231111395
+      },
+      "hindsight_common_bound": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 5.452764929061794
+      }
+    },
+    "SW6bc_CO": {
+      "common": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 6.587760872957988
+      },
+      "nested_direct": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 6.511930739966338
+      },
+      "hindsight_common_bound": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.0,
+        "diff_rmse": 4.940820654718491
+      }
+    },
+    "SW6bc_DT": {
+      "common": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.1211990660500431,
+        "diff_rmse": 5.538314008298314
+      },
+      "nested_direct": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.05518249620496401,
+        "diff_rmse": 5.453735919581272
+      },
+      "hindsight_common_bound": {
+        "hit": 1.0,
+        "regret": 0.0,
+        "pair_regret": 0.05518249620496401,
+        "diff_rmse": 4.153735506223737
+      }
+    }
+  },
+  "direct_weights": {
+    "0.75": 8,
+    "0.5": 5,
+    "0.25": 3
+  },
+  "four_source_permutations": 24,
+  "derangements_per_group": 9,
+  "open_skip_shuffled_max_difference": 0.0,
+  "formal_gate": "same POT; midpoint technical repeat unverified; common fallback",
+  "order": [
+    "HCTbc_CO_1",
+    "HCTbc_CO_2",
+    "HCTbc_CO_3",
+    "HCTbc_CO_4",
+    "HCTbc_DT_1",
+    "HCTbc_DT_2",
+    "HCTbc_DT_3",
+    "HCTbc_DT_4",
+    "SW6bc_CO_1",
+    "SW6bc_CO_2",
+    "SW6bc_CO_3",
+    "SW6bc_CO_4",
+    "SW6bc_DT_1",
+    "SW6bc_DT_2",
+    "SW6bc_DT_3",
+    "SW6bc_DT_4"
+  ]
+}

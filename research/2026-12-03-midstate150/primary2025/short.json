@@ -1,0 +1,135 @@
+{
+  "source": "run",
+  "test_lines": [
+    "CVCL_1517",
+    "CVCL_1285"
+  ],
+  "train_lines": [
+    "CVCL_0459",
+    "CVCL_0131",
+    "CVCL_0546",
+    "CVCL_0480",
+    "CVCL_1056"
+  ],
+  "actions": [
+    "Quinestrol|0.05uM",
+    "Aliskiren|0.05uM",
+    "Radotinib|0.05uM",
+    "(R)-Verapamil (hydrochloride)|0.05uM",
+    "Tolcapone|0.05uM",
+    "Tucidinostat|0.05uM",
+    "Isocorydine|0.05uM",
+    "Palmatine (chloride)|0.05uM",
+    "Vinblastine (sulfate)|0.05uM",
+    "Trifluridine|0.05uM",
+    "Rapamycin|0.05uM"
+  ],
+  "retained_cells": 2686,
+  "scanned_unique_cells": 31282,
+  "endpoint_genes": 1023,
+  "metrics": {
+    "common": {
+      "mean_line_rmse": 0.2321509322231296,
+      "rmse_by_test_line": [
+        0.22826555543046195,
+        0.23603630901579728
+      ],
+      "mean_delta_pearson": 0.17674511593607892,
+      "pearson_by_test_line": [
+        0.1769846008927413,
+        0.17650563097941652
+      ]
+    },
+    "direct": {
+      "mean_line_rmse": 0.23214608989548022,
+      "rmse_by_test_line": [
+        0.22828297076826984,
+        0.2360092090226906
+      ],
+      "mean_delta_pearson": 0.17691535748938628,
+      "pearson_by_test_line": [
+        0.17708793422674599,
+        0.17674278075202657
+      ]
+    },
+    "absolute_training_drug_mean": {
+      "mean_line_rmse": 0.29675767230574523,
+      "rmse_by_test_line": [
+        0.3188053761103054,
+        0.2747099685011851
+      ],
+      "mean_delta_pearson": 0.25066477155195244,
+      "pearson_by_test_line": [
+        0.20498540762287243,
+        0.2963441354810325
+      ]
+    },
+    "control_only": {
+      "mean_line_rmse": 0.22516069023666038,
+      "rmse_by_test_line": [
+        0.22217034713721548,
+        0.22815103333610529
+      ],
+      "mean_delta_pearson": null,
+      "pearson_by_test_line": [
+        null,
+        null
+      ]
+    },
+    "initial-natural": {
+      "mean_line_rmse": 0.24309205133759054,
+      "rmse_by_test_line": [
+        0.24414245589010986,
+        0.24204164678507126
+      ],
+      "mean_delta_pearson": 0.15330792198508048,
+      "pearson_by_test_line": [
+        0.14397512312562033,
+        0.16264072084454062
+      ]
+    },
+    "paired-natural": {
+      "mean_line_rmse": 0.23767030075327605,
+      "rmse_by_test_line": [
+        0.237741968498377,
+        0.23759863300817513
+      ],
+      "mean_delta_pearson": 0.1675147431706237,
+      "pearson_by_test_line": [
+        0.15981292197032573,
+        0.1752165643709217
+      ]
+    },
+    "rna-natural": {
+      "mean_line_rmse": 0.23806606552378656,
+      "rmse_by_test_line": [
+        0.2384034684530584,
+        0.23772866259451475
+      ],
+      "mean_delta_pearson": 0.16709569837514915,
+      "pearson_by_test_line": [
+        0.15960059763599063,
+        0.17459079911430764
+      ]
+    }
+  },
+  "replay_max_abs": {
+    "initial-natural": [
+      0.0,
+      0.0
+    ],
+    "paired-natural": [
+      0.0,
+      0.0
+    ],
+    "rna-natural": [
+      0.0,
+      0.0
+    ]
+  },
+  "source_weights_sha256": {
+    "initial-natural": "0c71933ee38b68904cc14ab53fdcb8efb8a9f33a4da4532003f8dbc320c3a769",
+    "paired-natural": "3be797117ea0a05ac5341c9eb9af3ff52862fbfb9f776430ee40c36e6884bf26",
+    "rna-natural": "855c3c92fd97bc84eeef52e5f54198fc76a60e3a79869428439df5279e438c0e"
+  }
+}

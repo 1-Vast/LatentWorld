@@ -1,0 +1,490 @@
+{
+  "training_rows": [
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1
+    ]
+  ],
+  "ranks": [
+    2
+  ],
+  "parameters": [
+    "w0_2"
+  ],
+  "absolute_ranges": {
+    "(0, 0)": [
+      "0",
+      "oo"
+    ],
+    "(0, 1/2)": [
+      "-1/2",
+      "oo"
+    ],
+    "(0, 1)": [
+      "-1",
+      "-1"
+    ],
+    "(1/2, 0)": [
+      "-1/8",
+      "oo"
+    ],
+    "(1/2, 1/2)": [
+      "-9/16",
+      "oo"
+    ],
+    "(1/2, 1)": [
+      "-1",
+      "-1"
+    ],
+    "(1, 0)": [
+      "-oo",
+      "oo"
+    ],
+    "(1, 1/2)": [
+      "-oo",
+      "oo"
+    ],
+    "(1, 1)": [
+      "-1",
+      "-1"
+    ]
+  },
+  "pair_counts": {
+    "strict": 17,
+    "separate_strict": 12,
+    "can_reverse": 16,
+    "tied": 3
+  },
+  "pairs": [
+    {
+      "schedule_a": "(0, 0)",
+      "schedule_b": "(0, 1/2)",
+      "difference": "w0_2**2/2 + 1/2",
+      "sharp": [
+        "1/2",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 0)",
+      "schedule_b": "(0, 1)",
+      "difference": "w0_2**2 + 1",
+      "sharp": [
+        "1",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(0, 0)",
+      "schedule_b": "(1/2, 0)",
+      "difference": "w0_2**2/2 - w0_2/2",
+      "sharp": [
+        "-1/8",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 0)",
+      "schedule_b": "(1/2, 1/2)",
+      "difference": "3*w0_2**2/4 - w0_2/4 + 1/2",
+      "sharp": [
+        "23/48",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 0)",
+      "schedule_b": "(1/2, 1)",
+      "difference": "w0_2**2 + 1",
+      "sharp": [
+        "1",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(0, 0)",
+      "schedule_b": "(1, 0)",
+      "difference": "w0_2**2 - w0_2",
+      "sharp": [
+        "-1/4",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 0)",
+      "schedule_b": "(1, 1/2)",
+      "difference": "w0_2**2 - w0_2/2 + 1/2",
+      "sharp": [
+        "7/16",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 0)",
+      "schedule_b": "(1, 1)",
+      "difference": "w0_2**2 + 1",
+      "sharp": [
+        "1",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(0, 1/2)",
+      "schedule_b": "(0, 1)",
+      "difference": "w0_2**2/2 + 1/2",
+      "sharp": [
+        "1/2",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(0, 1/2)",
+      "schedule_b": "(1/2, 0)",
+      "difference": "-w0_2/2 - 1/2",
+      "sharp": [
+        "-oo",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 1/2)",
+      "schedule_b": "(1/2, 1/2)",
+      "difference": "w0_2**2/4 - w0_2/4",
+      "sharp": [
+        "-1/16",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 1/2)",
+      "schedule_b": "(1/2, 1)",
+      "difference": "w0_2**2/2 + 1/2",
+      "sharp": [
+        "1/2",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(0, 1/2)",
+      "schedule_b": "(1, 0)",
+      "difference": "w0_2**2/2 - w0_2 - 1/2",
+      "sharp": [
+        "-1",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 1/2)",
+      "schedule_b": "(1, 1/2)",
+      "difference": "w0_2**2/2 - w0_2/2",
+      "sharp": [
+        "-1/8",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 1/2)",
+      "schedule_b": "(1, 1)",
+      "difference": "w0_2**2/2 + 1/2",
+      "sharp": [
+        "1/2",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(0, 1)",
+      "schedule_b": "(1/2, 0)",
+      "difference": "-w0_2**2/2 - w0_2/2 - 1",
+      "sharp": [
+        "-oo",
+        "-7/8"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(0, 1)",
+      "schedule_b": "(1/2, 1/2)",
+      "difference": "-w0_2**2/4 - w0_2/4 - 1/2",
+      "sharp": [
+        "-oo",
+        "-7/16"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(0, 1)",
+      "schedule_b": "(1/2, 1)",
+      "difference": "0",
+      "sharp": [
+        "0",
+        "0"
+      ],
+      "verdict": "tied",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 1)",
+      "schedule_b": "(1, 0)",
+      "difference": "-w0_2 - 1",
+      "sharp": [
+        "-oo",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 1)",
+      "schedule_b": "(1, 1/2)",
+      "difference": "-w0_2/2 - 1/2",
+      "sharp": [
+        "-oo",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(0, 1)",
+      "schedule_b": "(1, 1)",
+      "difference": "0",
+      "sharp": [
+        "0",
+        "0"
+      ],
+      "verdict": "tied",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1/2, 0)",
+      "schedule_b": "(1/2, 1/2)",
+      "difference": "w0_2**2/4 + w0_2/4 + 1/2",
+      "sharp": [
+        "7/16",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1/2, 0)",
+      "schedule_b": "(1/2, 1)",
+      "difference": "w0_2**2/2 + w0_2/2 + 1",
+      "sharp": [
+        "7/8",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(1/2, 0)",
+      "schedule_b": "(1, 0)",
+      "difference": "w0_2**2/2 - w0_2/2",
+      "sharp": [
+        "-1/8",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1/2, 0)",
+      "schedule_b": "(1, 1/2)",
+      "difference": "w0_2**2/2 + 1/2",
+      "sharp": [
+        "1/2",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1/2, 0)",
+      "schedule_b": "(1, 1)",
+      "difference": "w0_2**2/2 + w0_2/2 + 1",
+      "sharp": [
+        "7/8",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(1/2, 1/2)",
+      "schedule_b": "(1/2, 1)",
+      "difference": "w0_2**2/4 + w0_2/4 + 1/2",
+      "sharp": [
+        "7/16",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(1/2, 1/2)",
+      "schedule_b": "(1, 0)",
+      "difference": "w0_2**2/4 - 3*w0_2/4 - 1/2",
+      "sharp": [
+        "-17/16",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1/2, 1/2)",
+      "schedule_b": "(1, 1/2)",
+      "difference": "w0_2**2/4 - w0_2/4",
+      "sharp": [
+        "-1/16",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1/2, 1/2)",
+      "schedule_b": "(1, 1)",
+      "difference": "w0_2**2/4 + w0_2/4 + 1/2",
+      "sharp": [
+        "7/16",
+        "oo"
+      ],
+      "verdict": "strict",
+      "separate_strict": true
+    },
+    {
+      "schedule_a": "(1/2, 1)",
+      "schedule_b": "(1, 0)",
+      "difference": "-w0_2 - 1",
+      "sharp": [
+        "-oo",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1/2, 1)",
+      "schedule_b": "(1, 1/2)",
+      "difference": "-w0_2/2 - 1/2",
+      "sharp": [
+        "-oo",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1/2, 1)",
+      "schedule_b": "(1, 1)",
+      "difference": "0",
+      "sharp": [
+        "0",
+        "0"
+      ],
+      "verdict": "tied",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1, 0)",
+      "schedule_b": "(1, 1/2)",
+      "difference": "w0_2/2 + 1/2",
+      "sharp": [
+        "-oo",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1, 0)",
+      "schedule_b": "(1, 1)",
+      "difference": "w0_2 + 1",
+      "sharp": [
+        "-oo",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    },
+    {
+      "schedule_a": "(1, 1/2)",
+      "schedule_b": "(1, 1)",
+      "difference": "w0_2/2 + 1/2",
+      "sharp": [
+        "-oo",
+        "oo"
+      ],
+      "verdict": "can_reverse",
+      "separate_strict": false
+    }
+  ],
+  "robust_example": {
+    "polynomial": "w0_2**2 - w0_2/2 + 1/2",
+    "sharp": [
+      "7/16",
+      "oo"
+    ],
+    "witness_values_in_free_parameter": {
+      "-2": "11/2",
+      "1/2": "1/2",
+      "2": "7/2"
+    }
+  },
+  "unknown_intercept": {
+    "expression": "w0_2*w0_3 - w0_2/2 + w0_3**2 + w0_3/2",
+    "sharp": [
+      "-oo",
+      "oo"
+    ]
+  },
+  "zero_state_control_repaired": [
+    "7/16",
+    "oo"
+  ],
+  "duplicate_control_sharp": [
+    "-oo",
+    "oo"
+  ],
+  "ill_conditioned_lower": -0.09999999999999998
+}

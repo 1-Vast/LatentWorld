@@ -1,0 +1,91 @@
+{
+  "scale": "train-gene standardized log1p RNA",
+  "stage": "representation",
+  "history": [
+    {
+      "step": 50,
+      "train": 1.713663935661316,
+      "val": 2.2608196205563016,
+      "jepa": 0.40670257806777954,
+      "reconstruction": 0.8306779265403748,
+      "denoise": 0.8522263765335083,
+      "regularizer": 0.05405789241194725,
+      "spatial": 0.0,
+      "module": 0.0,
+      "relation": 0.0,
+      "paired": 0.0,
+      "program_cycle": 0.08322857320308685,
+      "structure": 0.2811881899833679,
+      "spatial_cells": 0.0
+    },
+    {
+      "step": 100,
+      "train": 1.5450137853622437,
+      "val": 1.7127454810672336,
+      "jepa": 0.21243825554847717,
+      "reconstruction": 0.8624076247215271,
+      "denoise": 0.8817235231399536,
+      "regularizer": 0.1535574495792389,
+      "spatial": 0.0,
+      "module": 0.0,
+      "relation": 0.0,
+      "paired": 0.0,
+      "program_cycle": 0.02474929578602314,
+      "structure": 0.09000513702630997,
+      "spatial_cells": 0.0
+    },
+    {
+      "step": 150,
+      "train": 1.3889721632003784,
+      "val": 1.258342530992296,
+      "jepa": 0.1698141247034073,
+      "reconstruction": 0.8016321659088135,
+      "denoise": 0.7995926737785339,
+      "regularizer": 0.01809154823422432,
+      "spatial": 0.0,
+      "module": 0.0,
+      "relation": 0.0,
+      "paired": 0.0,
+      "program_cycle": 0.021531345322728157,
+      "structure": 0.11614090204238892,
+      "spatial_cells": 0.0
+    },
+    {
+      "step": 200,
+      "train": 0.9764460921287537,
+      "val": 1.053845961888631,
+      "jepa": 0.13870704174041748,
+      "reconstruction": 0.5423612594604492,
+      "denoise": 0.5516208410263062,
+      "regularizer": 0.01814812421798706,
+      "spatial": 0.0,
+      "module": 0.0,
+      "relation": 0.0,
+      "paired": 0.0,
+      "program_cycle": 0.014514921233057976,
+      "structure": 0.1484958529472351,
+      "spatial_cells": 0.0
+    }
+  ],
+  "program_semantics": "computational_groups_not_curated_pathways",
+  "test_donors": [
+    {
+      "donor": "TSP2",
+      "gene_cell_values": 131072,
+      "masked_gene_cell_values": 39424,
+      "recon_rmse": 0.7304754097527852,
+      "train_mean_rmse": 0.9161937282233326,
+      "masked_recon_rmse": 0.7314134232031113,
+      "masked_train_mean_rmse": 0.9020271365609757
+    },
+    {
+      "donor": "TSP7",
+      "gene_cell_values": 131072,
+      "masked_gene_cell_values": 41408,
+      "recon_rmse": 0.7140430372139991,
+      "train_mean_rmse": 1.1434112836798958,
+      "masked_recon_rmse": 0.7352248827581602,
+      "masked_train_mean_rmse": 1.1043556237624097
+    }
+  ]
+}

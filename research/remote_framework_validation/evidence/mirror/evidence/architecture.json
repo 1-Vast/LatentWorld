@@ -1,0 +1,216 @@
+{
+  "created_utc": "2026-11-30T04:05:24.430426+00:00",
+  "scope": "forward-only shape/numerics/invariant checks; randomly initialized untrained models; no accuracy, training stability, GPU memory or scaling-performance claim",
+  "data": "synthetic standard-normal input; all genes observed; coordinates are a tiny synthetic grid",
+  "normalization": "unfitted identity latent normalization; no dataset calibration or trained checkpoint",
+  "sample_semantics": "center_samples=True gives exchangeable, non-iid draws; equality of their latent mean to anchor is numerical within float32 tolerance",
+  "null_semantics": "only the structured treatment contrast is exactly zero; this does not require zero residual dispersion or exact expression-space mean preservation",
+  "configuration": {
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "batch": 1,
+    "genes": 2000,
+    "source_cells": 3,
+    "draws": 3,
+    "flow_steps": 2,
+    "seed": 7
+  },
+  "dependencies": {
+    "python": "3.10.8",
+    "torch": "2.5.1+cu121",
+    "numpy": "1.26.4",
+    "pytest": "8.3.5"
+  },
+  "all_passed": true,
+  "results": [
+    {
+      "preset": "base",
+      "seed": 7,
+      "world_config": {
+        "genes": 2000,
+        "groups": 48,
+        "width": 384,
+        "latent": 192,
+        "heads": 8,
+        "encoder_depth": 8,
+        "context_depth": 3,
+        "flow_depth": 8,
+        "decoder_depth": 3,
+        "action_dim": 128,
+        "context_dim": 0,
+        "paired_dim": 0,
+        "neighbors": 8,
+        "slots": 16,
+        "dropout": 0.0,
+        "anchor_programs": true,
+        "modality_dropout": 0.15,
+        "latent_noise": 0.03,
+        "spatial_effect": false,
+        "center_samples": true
+      },
+      "action_config": {
+        "blocks": {
+          "structure": 8
+        },
+        "dim": 128,
+        "heads": 4,
+        "depth": 2
+      },
+      "parameters": {
+        "total": 58304096,
+        "trainable": 43688048,
+        "teacher": 14375184,
+        "action_encoder": 432384,
+        "experiment_total": 58736480
+      },
+      "source_shape": [
+        1,
+        3,
+        2000
+      ],
+      "output_shapes": {
+        "latent": [
+          1,
+          3,
+          192
+        ],
+        "expression": [
+          1,
+          3,
+          2000
+        ],
+        "anchor": [
+          1,
+          192
+        ],
+        "baseline_anchor": [
+          1,
+          192
+        ],
+        "effect_self": [
+          1,
+          192
+        ],
+        "effect_neighbor": [
+          1,
+          192
+        ]
+      },
+      "all_outputs_finite": true,
+      "finite_by_output": {
+        "latent": true,
+        "expression": true,
+        "anchor": true,
+        "baseline_anchor": true,
+        "effect_self": true,
+        "effect_neighbor": true
+      },
+      "latent_sample_mean_max_abs_error": 2.0116567611694336e-07,
+      "latent_sample_mean_tolerance_atol": 1e-06,
+      "latent_sample_mean_matches_anchor": true,
+      "null_self_nonzero_elements": 0,
+      "null_neighbor_nonzero_elements": 0,
+      "null_node_mean_exactly_equals_baseline": true,
+      "active_self_effect_max_abs": 0.15505225956439972,
+      "active_neighbor_effect_max_abs": 0.0,
+      "complete_active_forward_calls": 1,
+      "null_transition_replay_calls": 1,
+      "passed": true
+    },
+    {
+      "preset": "large",
+      "seed": 7,
+      "world_config": {
+        "genes": 2000,
+        "groups": 64,
+        "width": 512,
+        "latent": 256,
+        "heads": 8,
+        "encoder_depth": 10,
+        "context_depth": 4,
+        "flow_depth": 10,
+        "decoder_depth": 4,
+        "action_dim": 256,
+        "context_dim": 0,
+        "paired_dim": 0,
+        "neighbors": 8,
+        "slots": 24,
+        "dropout": 0.0,
+        "anchor_programs": true,
+        "modality_dropout": 0.15,
+        "latent_noise": 0.03,
+        "spatial_effect": false,
+        "center_samples": true
+      },
+      "action_config": {
+        "blocks": {
+          "structure": 8
+        },
+        "dim": 256,
+        "heads": 4,
+        "depth": 2
+      },
+      "parameters": {
+        "total": 127331472,
+        "trainable": 95054672,
+        "teacher": 31805120,
+        "action_encoder": 1716736,
+        "experiment_total": 129048208
+      },
+      "source_shape": [
+        1,
+        3,
+        2000
+      ],
+      "output_shapes": {
+        "latent": [
+          1,
+          3,
+          256
+        ],
+        "expression": [
+          1,
+          3,
+          2000
+        ],
+        "anchor": [
+          1,
+          256
+        ],
+        "baseline_anchor": [
+          1,
+          256
+        ],
+        "effect_self": [
+          1,
+          256
+        ],
+        "effect_neighbor": [
+          1,
+          256
+        ]
+      },
+      "all_outputs_finite": true,
+      "finite_by_output": {
+        "latent": true,
+        "expression": true,
+        "anchor": true,
+        "baseline_anchor": true,
+        "effect_self": true,
+        "effect_neighbor": true
+      },
+      "latent_sample_mean_max_abs_error": 2.384185791015625e-07,
+      "latent_sample_mean_tolerance_atol": 1e-06,
+      "latent_sample_mean_matches_anchor": true,
+      "null_self_nonzero_elements": 0,
+      "null_neighbor_nonzero_elements": 0,
+      "null_node_mean_exactly_equals_baseline": true,
+      "active_self_effect_max_abs": 0.20332838594913483,
+      "active_neighbor_effect_max_abs": 0.0,
+      "complete_active_forward_calls": 1,
+      "null_transition_replay_calls": 1,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "experiment": "Exact finite-sample null for the archived R3 susceptibility estimator",
+  "source_archives_sha256": {
+    "LatentCellWorld_src_R3.zip": "54fb7e9e9e9d9e256c9d610b8e09371ed23fd7edcf810a2dd1ed2776eb94493d",
+    "LatentCellWorld_research_R3.zip": "f1871da0ed3b47f39fb293434ddbacc5ab8512aa46a7ea1eea1931106631b1cf"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.4.4"
+  },
+  "design": {
+    "bernoulli_p": 0.25,
+    "source_n_per_moment": 16,
+    "independent_endpoint_n": 16,
+    "nominal_action": 1.0,
+    "true_population_delta": 0.0,
+    "alpha_grid": [
+      0.001,
+      0.1,
+      10.0
+    ],
+    "scope": "Synthetic, one coordinate, one nominal condition and one common population law.",
+    "evaluation": "Exact probability-weighted risk of fresh units, including endpoint sampling noise.",
+    "independent_sources": "Two equal-size independent source samples supply covariance and baseline mean.",
+    "fits": "Squared-loss training integrates over the endpoint. Validation selects the lowest expected macro RMSE."
+  },
+  "oracle_delta_readout_selection": {
+    "alpha": 0.001,
+    "unit_macro_rmse": 0.00012042235992761418
+  },
+  "shared_source_sample": {
+    "distinct_source_observations": 16,
+    "enumerated_source_patterns": 17,
+    "covariance_of_source_variance_and_delta": -0.0054931640625,
+    "arms": {
+      "refit": {
+        "alpha": 0.001,
+        "unit_macro_rmse": 0.09304627571004816,
+        "H": -1.4218909278264833,
+        "mechanism_residual_rank": 1
+      },
+      "zero": {
+        "alpha": 0.001,
+        "unit_macro_rmse": 0.12054278228754062,
+        "H": 0.0,
+        "mechanism_residual_rank": 1
+      },
+      "mean_action_ridge": {
+        "alpha": 0.001,
+        "unit_macro_rmse": 0.08467466036206951
+      },
+      "moment_contrast_krr": {
+        "alpha": 0.001,
+        "unit_macro_rmse": 0.08462095993436483
+      },
+      "unregularized_identity_readout": {
+        "H": -1.9393939393939414,
+        "unit_macro_rmse": 0.09034706597585919
+      }
+    }
+  },
+  "independent_source_samples": {
+    "distinct_source_observations": 32,
+    "enumerated_source_patterns": 289,
+    "covariance_of_source_variance_and_delta": 6.135694911673338e-20,
+    "arms": {
+      "refit": {
+        "alpha": 0.001,
+        "unit_macro_rmse": 0.12054278228754062,
+        "H": 8.37285108419895e-17,
+        "mechanism_residual_rank": 1
+      },
+      "zero": {
+        "alpha": 0.001,
+        "unit_macro_rmse": 0.12054278228754062,
+        "H": 0.0,
+        "mechanism_residual_rank": 1
+      },
+      "mean_action_ridge": {
+        "alpha": 0.001,
+        "unit_macro_rmse": 0.0846746603620695
+      },
+      "moment_contrast_krr": {
+        "alpha": 0.001,
+        "unit_macro_rmse": 0.08487856274319809
+      },
+      "unregularized_identity_readout": {
+        "H": 3.2595075235234354e-17,
+        "unit_macro_rmse": 0.12054278228754062
+      }
+    }
+  },
+  "two_point_transport": {
+    "marginals": "Equal probability at -1 and +1 on both sides.",
+    "admissible_switch_fraction": [
+      0.0,
+      1.0
+    ],
+    "observed_endpoint_variance": 1.0,
+    "endpoint_energy_identity_vs_swap": 0.0,
+    "endpoint_mmd2_identity_vs_swap": 0.0,
+    "squared_cost_entropic_plans": [
+      {
+        "epsilon": 1.0,
+        "switch_fraction": 0.017986209962091562,
+        "barycentric_variance": 0.9293491751468356,
+        "max_marginal_error": 0.0
+      },
+      {
+        "epsilon": 4.0,
+        "switch_fraction": 0.26894142136999516,
+        "barycentric_variance": 0.21355226703407257,
+        "max_marginal_error": 1.1102230246251565e-16
+      }
+    ]
+  },
+  "interpretation": "Sharing source observations creates a covariance signal under this null. The same-information KRR outperforms the coupled mechanism. Across unknown real populations the size of this effect requires measurement."
+}

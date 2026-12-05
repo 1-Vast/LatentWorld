@@ -28,6 +28,8 @@
 - [4.1.1 服务器复核](2026-12-05-framework-convergence/verification.json) · [4.1 发布资料](2026-12-04-stage2-release/README.md)
 - [正式模型与训练阶段](2026-12-03-framework-review/REPORT.md)
 - [原有研究总入口和按日期排列的历史记录](README.md)
+- [全目录研究报告索引](CATALOG.md)
+- [研究分支的资料范围](PUBLICATION.md)
 - [v5 多步推演记录](v5/r7_identified_rollout/REPORT.md) · [实验协议](v5/r7_identified_rollout/PROTOCOL.md)
 
 原始数据、模型权重、完整预测及各次运行按各报告说明保管。研究分支中的报告、代码和摘要提供可公开的工作记录。

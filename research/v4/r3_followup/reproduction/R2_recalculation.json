@@ -1,0 +1,302 @@
+{
+  "scope": "Recalculation of uploaded CSV and report; model/data execution not verified",
+  "inputs": {
+    "csv_name": "R2_BASELINE_COMPARISON.csv",
+    "csv_sha256": "6606a6916ce5184941ec85ff5ac6b57eaf52167313acccbf3b1d12fb578d1b46",
+    "report_sha256": "5de98a818ba5b327f7cc2bb2ed0b87a1b701f699d333e9c4f0b8b8c1d47f092c"
+  },
+  "csv_row_count": 2897,
+  "stage_counts": {
+    "R2.1": 25,
+    "R2.1 optimization": 24,
+    "R2.2 Pilot-A": 9,
+    "R2.2 Reactome": 6,
+    "R2.2 Smoke": 15,
+    "R2.2 static diagnostic": 36,
+    "R2.3": 1900,
+    "R2.4": 145,
+    "R2.4 distribution": 148,
+    "R2.4 sampled frozen probe": 65,
+    "R2.4 sampled means": 185,
+    "R2.4 structured anchor replay": 222,
+    "R2.5": 54,
+    "R2.5 matched graph": 18,
+    "R2.5 simple graph aggregation": 18,
+    "R2.5 structured": 27
+  },
+  "R23_donor_resolved_rows": 0,
+  "parse_replay_donor_seed_arm_rows": 216,
+  "parse_replay_aggregate_max_abs_error": 0.0,
+  "parse_replay": {
+    "anchor": {
+      "energy_mean": 0.6731860742524818,
+      "centered_energy_mean": 0.4345970976131934,
+      "mmd2_mean": 0.16922935512330797,
+      "sliced_w1_mean": 0.6556177431786502,
+      "rmse_mean": 0.4275452718138695,
+      "variance_rmse_mean": 0.6517583164903853,
+      "negative_fraction_mean": 0.06820585692508353
+    },
+    "gaussian": {
+      "energy_mean": 0.45777386316546687,
+      "centered_energy_mean": 0.22932438166053207,
+      "mmd2_mean": 0.15850221779611376,
+      "sliced_w1_mean": 0.5186657624112235,
+      "rmse_mean": 0.42400125248564613,
+      "variance_rmse_mean": 0.6165489559924161,
+      "negative_fraction_mean": 0.07972074876090994
+    },
+    "empirical": {
+      "energy_mean": 0.4571204362092195,
+      "centered_energy_mean": 0.22957380833449187,
+      "mmd2_mean": 0.15770024171581976,
+      "sliced_w1_mean": 0.5193886522341657,
+      "rmse_mean": 0.4234741810295317,
+      "variance_rmse_mean": 0.6149834096431732,
+      "negative_fraction_mean": 0.08008939752148257
+    },
+    "flow": {
+      "energy_mean": 0.4260575197361134,
+      "centered_energy_mean": 0.2014596958955129,
+      "mmd2_mean": 0.15466751875700774,
+      "sliced_w1_mean": 0.4967872966770773,
+      "rmse_mean": 0.4225253156489796,
+      "variance_rmse_mean": 0.6047008103794522,
+      "negative_fraction_mean": 0.0846711158476494
+    },
+    "flow_train_mean_source": {
+      "energy_mean": 0.42583275503582424,
+      "centered_energy_mean": 0.2012364787084085,
+      "mmd2_mean": 0.154629232706847,
+      "sliced_w1_mean": 0.4965348759735072,
+      "rmse_mean": 0.42253809946554677,
+      "variance_rmse_mean": 0.6045829085288225,
+      "negative_fraction_mean": 0.08475693532576163
+    },
+    "rna_mean_shift_empirical": {
+      "energy_mean": 0.020112024413214788,
+      "centered_energy_mean": 0.009148008293575711,
+      "mmd2_mean": 0.007892082134882608,
+      "sliced_w1_mean": 0.1252441598723332,
+      "rmse_mean": 0.08927375036809179,
+      "variance_rmse_mean": 0.1494889429046048,
+      "negative_fraction_mean": 0.3101959187123511
+    }
+  },
+  "parse_sampled_means": {
+    "structured": 0.4275452685025003,
+    "latent_mean_shift": 0.43365467091401416,
+    "rna_mean_shift": 0.08927374985069036,
+    "oracle_decode_mean": 0.4328664301170243,
+    "oracle_mean_decode": 0.4279647179775768
+  },
+  "parse_paired_comparisons": [
+    {
+      "arm": "flow",
+      "reference": "empirical",
+      "metric": "energy_mean",
+      "n_donors": 12,
+      "arm_macro_mean": 0.4260575197361134,
+      "reference_macro_mean": 0.4571204362092195,
+      "difference_arm_minus_reference": -0.031062916473106095,
+      "relative_reduction": 0.06795346261633535,
+      "wins_lower_is_better": 12,
+      "losses_lower_is_better": 0,
+      "ties_exact": 0,
+      "donor_differences": {
+        "Donor1": -0.03066648377312553,
+        "Donor10": -0.026200546158684612,
+        "Donor11": -0.030189832051595034,
+        "Donor12": -0.026721954345703125,
+        "Donor2": -0.03434634208679199,
+        "Donor3": -0.034676737255520285,
+        "Donor4": -0.033482180701361774,
+        "Donor5": -0.02684152126312256,
+        "Donor6": -0.02724509769015837,
+        "Donor7": -0.029306199815538225,
+        "Donor8": -0.03250866466098362,
+        "Donor9": -0.04056943787468803
+      },
+      "inference": "descriptive paired differences; no cell/seed pseudoreplication or CI"
+    },
+    {
+      "arm": "flow",
+      "reference": "empirical",
+      "metric": "centered_energy_mean",
+      "n_donors": 12,
+      "arm_macro_mean": 0.2014596958955129,
+      "reference_macro_mean": 0.22957380833449187,
+      "difference_arm_minus_reference": -0.028114112438978968,
+      "relative_reduction": 0.1224621948075904,
+      "wins_lower_is_better": 12,
+      "losses_lower_is_better": 0,
+      "ties_exact": 0,
+      "donor_differences": {
+        "Donor1": -0.027322689692179353,
+        "Donor10": -0.02324161264631483,
+        "Donor11": -0.027207957373725056,
+        "Donor12": -0.024611247910393597,
+        "Donor2": -0.031658132870992006,
+        "Donor3": -0.03088646464877659,
+        "Donor4": -0.030121962229410798,
+        "Donor5": -0.024141907691955566,
+        "Donor6": -0.024700032340155692,
+        "Donor7": -0.02653295463985869,
+        "Donor8": -0.02985846996307373,
+        "Donor9": -0.037085917260911705
+      },
+      "inference": "descriptive paired differences; no cell/seed pseudoreplication or CI"
+    },
+    {
+      "arm": "flow",
+      "reference": "flow_train_mean_source",
+      "metric": "energy_mean",
+      "n_donors": 12,
+      "arm_macro_mean": 0.4260575197361134,
+      "reference_macro_mean": 0.42583275503582424,
+      "difference_arm_minus_reference": 0.00022476470028913453,
+      "relative_reduction": -0.0005278238877378973,
+      "wins_lower_is_better": 7,
+      "losses_lower_is_better": 5,
+      "ties_exact": 0,
+      "donor_differences": {
+        "Donor1": -2.9987759060323693e-05,
+        "Donor10": -0.0007672442330254325,
+        "Donor11": -0.0007936292224459685,
+        "Donor12": 0.00454980797237825,
+        "Donor2": 0.000510997242397726,
+        "Donor3": -0.0007107655207316266,
+        "Donor4": -0.0013155142466226843,
+        "Donor5": 0.0008295906914604911,
+        "Donor6": -0.0002086295021904716,
+        "Donor7": 0.0002336237165662669,
+        "Donor8": 0.0011350843641493302,
+        "Donor9": -0.000736157099405943
+      },
+      "inference": "descriptive paired differences; no cell/seed pseudoreplication or CI"
+    },
+    {
+      "arm": "flow",
+      "reference": "rna_mean_shift_empirical",
+      "metric": "energy_mean",
+      "n_donors": 12,
+      "arm_macro_mean": 0.4260575197361134,
+      "reference_macro_mean": 0.020112024413214788,
+      "difference_arm_minus_reference": 0.4059454953228986,
+      "relative_reduction": -20.184218504437,
+      "wins_lower_is_better": 0,
+      "losses_lower_is_better": 12,
+      "ties_exact": 0,
+      "donor_differences": {
+        "Donor1": 0.42290731271107995,
+        "Donor10": 0.4130313793818156,
+        "Donor11": 0.3918094899919298,
+        "Donor12": 0.40464033020867246,
+        "Donor2": 0.38035762310028076,
+        "Donor3": 0.41374101903703475,
+        "Donor4": 0.40772921509212917,
+        "Donor5": 0.41194195217556423,
+        "Donor6": 0.4174241622289022,
+        "Donor7": 0.404128975338406,
+        "Donor8": 0.4164865944120619,
+        "Donor9": 0.3871478901969062
+      },
+      "inference": "descriptive paired differences; no cell/seed pseudoreplication or CI"
+    }
+  ],
+  "R23_probes": [
+    {
+      "study": "cuomo",
+      "axis": "donor",
+      "rmse": {
+        "RNA_krr": 0.3100837580951238,
+        "SE600M_krr": 0.3062147428685883,
+        "reactome_biological_anchor_krr": 0.36678073127228256,
+        "reactome_random_anchor_krr": 0.3742446599309099
+      },
+      "SE_relative_reduction_vs_RNA": 0.012477323063624035,
+      "Reactome_relative_reduction_vs_matched_random": 0.01994398172576528
+    },
+    {
+      "study": "jerber",
+      "axis": "donor_only",
+      "rmse": {
+        "RNA_krr": 0.08345658874306246,
+        "SE600M_krr": 0.07635703045962691,
+        "reactome_biological_anchor_krr": 0.10019927068516479,
+        "reactome_random_anchor_krr": 0.10055306264773774
+      },
+      "SE_relative_reduction_vs_RNA": 0.0850688770097342,
+      "Reactome_relative_reduction_vs_matched_random": 0.0035184603358364708
+    },
+    {
+      "study": "jerber",
+      "axis": "pool_only",
+      "rmse": {
+        "RNA_krr": 0.1375499218304889,
+        "SE600M_krr": 0.13714545867168787,
+        "reactome_biological_anchor_krr": 0.1451562800191252,
+        "reactome_random_anchor_krr": 0.14612349710997707
+      },
+      "SE_relative_reduction_vs_RNA": 0.002940482651087706,
+      "Reactome_relative_reduction_vs_matched_random": 0.006619175628707508
+    },
+    {
+      "study": "jerber",
+      "axis": "strict_donor_pool",
+      "rmse": {
+        "RNA_krr": 0.14624305608913288,
+        "SE600M_krr": 0.1458750322791349,
+        "reactome_biological_anchor_krr": 0.1483055571296318,
+        "reactome_random_anchor_krr": 0.14889036673980907
+      },
+      "SE_relative_reduction_vs_RNA": 0.0025165216034166438,
+      "Reactome_relative_reduction_vs_matched_random": 0.003927786753317841
+    }
+  ],
+  "spatial_seed_means": {
+    "Alzheimers": {
+      "rna_only": 0.8115016222000122,
+      "structured": 0.8020236492156982,
+      "shuffled": 0.8120663563410441,
+      "degree_rewired": 0.8131336768468221,
+      "composition_matched": 0.8130461374918619,
+      "uniform": 0.8058280966416157,
+      "distance_weighted": 0.805491089892207
+    },
+    "Glioblastoma": {
+      "rna_only": 0.8523590366045634,
+      "structured": 0.8424270550409952,
+      "shuffled": 0.8494446078936259,
+      "degree_rewired": 0.848426620165507,
+      "composition_matched": 0.853287140528361,
+      "uniform": 0.8284683737340847,
+      "distance_weighted": 0.827679883061206
+    },
+    "healthy": {
+      "rna_only": 0.8652643362681071,
+      "structured": 0.8610779841740926,
+      "shuffled": 0.8695388038953146,
+      "degree_rewired": 0.8702136079470316,
+      "composition_matched": 0.8680481910705566,
+      "uniform": 0.851626993108772,
+      "distance_weighted": 0.8512499881599926
+    }
+  },
+  "abstract_oracle_rmse": {
+    "O1": 0.1569085735827684,
+    "O2": 0.2087630536407232,
+    "O3": 0.15690856923659638,
+    "O4": 0.4788790080282423,
+    "O5": 0.16866104470358953
+  },
+  "abstract_O1_O3_absolute_difference": 4.34617203337595e-09,
+  "unverified": [
+    "Original prediction matrices and cell-level scores",
+    "Raw dataset provenance, preprocessing, and exact split manifests",
+    "Original source, model checkpoints, training logs and SHA manifests",
+    "R2.3 per-donor win counts reported in REPORT(2).md",
+    "Three sampling repeats underlying each Parse donor/seed row",
+    "True intervention mechanism, parameter identifiability, unseen-action transfer"
+  ]
+}

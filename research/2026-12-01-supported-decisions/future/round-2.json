@@ -1,0 +1,214 @@
+{
+  "round": 2,
+  "inputs_sha256": {
+    "cuomo": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+    "jerber": "679fddfe15fbe2c1f4124f0188666259ae70af9c1a3e21dbe153730d061a03f5",
+    "donors": "6c6ce0b2d3f757b050eb02668e18a7a21871641d330b9421035e80be3cf85388"
+  },
+  "source_sha256": "ce4f93d829d2b1d921a3f8b4b070621f901b7c7b61ac9a705791438821c41543",
+  "numpy_version": "2.4.4",
+  "results": [
+    {
+      "study": "Cuomo",
+      "fold": "frozen",
+      "n_train": 62,
+      "n_test": 18,
+      "target_labels_poisoned": "all",
+      "poison_max_difference": 0.0,
+      "diagnostics": {
+        "global_rate": -0.1773190195617086,
+        "penalty": 9.266720253012373
+      },
+      "scores": {
+        "persistence": {
+          "macro": 0.3447944806896716,
+          "component": {
+            "Cuomo/expt_43": 0.320736289259911,
+            "Cuomo/expt_44": 0.33686632316823345,
+            "Cuomo/expt_45": 0.3767808296408703
+          }
+        },
+        "scalar": {
+          "macro": 0.33652201066157095,
+          "component": {
+            "Cuomo/expt_43": 0.3191441662864172,
+            "Cuomo/expt_44": 0.32759249074104885,
+            "Cuomo/expt_45": 0.36282937495724693
+          }
+        },
+        "diagonal": {
+          "macro": 0.33968980591879366,
+          "component": {
+            "Cuomo/expt_43": 0.33056853365764227,
+            "Cuomo/expt_44": 0.3265010303112455,
+            "Cuomo/expt_45": 0.3619998537874934
+          }
+        },
+        "offset_krr": {
+          "macro": 0.33988811895258747,
+          "component": {
+            "Cuomo/expt_43": 0.3251639697927468,
+            "Cuomo/expt_44": 0.3228300808108476,
+            "Cuomo/expt_45": 0.371670306254168
+          }
+        },
+        "persistence_latest_drift": {
+          "macro": 0.45024327566534345,
+          "component": {
+            "Cuomo/expt_43": 0.47300874042761437,
+            "Cuomo/expt_44": 0.4170241493040053,
+            "Cuomo/expt_45": 0.46069693726441074
+          }
+        },
+        "scalar_latest_drift": {
+          "macro": 0.43755783055885367,
+          "component": {
+            "Cuomo/expt_43": 0.45713074516762614,
+            "Cuomo/expt_44": 0.4068050195160513,
+            "Cuomo/expt_45": 0.4487377269928836
+          }
+        },
+        "diagonal_latest_drift": {
+          "macro": 0.4334749948656658,
+          "component": {
+            "Cuomo/expt_43": 0.44919447794217077,
+            "Cuomo/expt_44": 0.40257547488618856,
+            "Cuomo/expt_45": 0.44865503176863825
+          }
+        },
+        "offset_krr_latest_drift": {
+          "macro": 0.45283030672790986,
+          "component": {
+            "Cuomo/expt_43": 0.4644311834825703,
+            "Cuomo/expt_44": 0.4195356230363842,
+            "Cuomo/expt_45": 0.4745241136647751
+          }
+        }
+      }
+    },
+    {
+      "study": "Jerber",
+      "fold": "pool1",
+      "n_train": 94,
+      "n_test": 3,
+      "target_labels_poisoned": "all",
+      "poison_max_difference": 0.0,
+      "diagnostics": {
+        "global_rate": -0.048632855887447084,
+        "penalty": 0.5476641086508238
+      },
+      "scores": {
+        "persistence": {
+          "macro": 0.18680062329700822,
+          "component": {
+            "pool1": 0.18680062329700822
+          }
+        },
+        "scalar": {
+          "macro": 0.19630148728689623,
+          "component": {
+            "pool1": 0.19630148728689623
+          }
+        },
+        "diagonal": {
+          "macro": 0.19496842850591503,
+          "component": {
+            "pool1": 0.19496842850591503
+          }
+        },
+        "offset_krr": {
+          "macro": 0.24237704844434638,
+          "component": {
+            "pool1": 0.24237704844434638
+          }
+        },
+        "persistence_latest_drift": {
+          "macro": 0.46624471256137484,
+          "component": {
+            "pool1": 0.46624471256137484
+          }
+        },
+        "scalar_latest_drift": {
+          "macro": 0.4159353678824716,
+          "component": {
+            "pool1": 0.4159353678824716
+          }
+        },
+        "diagonal_latest_drift": {
+          "macro": 0.4190938651131559,
+          "component": {
+            "pool1": 0.4190938651131559
+          }
+        },
+        "offset_krr_latest_drift": {
+          "macro": 0.5203189831957177,
+          "component": {
+            "pool1": 0.5203189831957177
+          }
+        }
+      }
+    },
+    {
+      "study": "Jerber",
+      "fold": "pool10",
+      "n_train": 3,
+      "n_test": 94,
+      "target_labels_poisoned": "all",
+      "poison_max_difference": 0.0,
+      "diagnostics": {
+        "global_rate": -0.045368656331634186,
+        "penalty": 0.000587353414259178
+      },
+      "scores": {
+        "persistence": {
+          "macro": 0.22533677701064345,
+          "component": {
+            "pool10": 0.22533677701064345
+          }
+        },
+        "scalar": {
+          "macro": 0.2422061922305821,
+          "component": {
+            "pool10": 0.2422061922305821
+          }
+        },
+        "diagonal": {
+          "macro": 0.2422175916905018,
+          "component": {
+            "pool10": 0.2422175916905018
+          }
+        },
+        "offset_krr": {
+          "macro": 0.2251091031034999,
+          "component": {
+            "pool10": 0.2251091031034999
+          }
+        },
+        "persistence_latest_drift": {
+          "macro": 0.5348531265811716,
+          "component": {
+            "pool10": 0.5348531265811716
+          }
+        },
+        "scalar_latest_drift": {
+          "macro": 0.6059073781612164,
+          "component": {
+            "pool10": 0.6059073781612164
+          }
+        },
+        "diagonal_latest_drift": {
+          "macro": 0.5880729142519978,
+          "component": {
+            "pool10": 0.5880729142519978
+          }
+        },
+        "offset_krr_latest_drift": {
+          "macro": 0.5345792879451556,
+          "component": {
+            "pool10": 0.5345792879451556
+          }
+        }
+      }
+    }
+  ]
+}

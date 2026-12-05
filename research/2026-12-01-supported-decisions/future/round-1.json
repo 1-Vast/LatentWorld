@@ -1,0 +1,185 @@
+{
+  "round": 1,
+  "inputs_sha256": {
+    "cuomo": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+    "jerber": "679fddfe15fbe2c1f4124f0188666259ae70af9c1a3e21dbe153730d061a03f5",
+    "donors": "6c6ce0b2d3f757b050eb02668e18a7a21871641d330b9421035e80be3cf85388"
+  },
+  "source_sha256": "ce4f93d829d2b1d921a3f8b4b070621f901b7c7b61ac9a705791438821c41543",
+  "numpy_version": "2.4.4",
+  "results": [
+    {
+      "study": "Cuomo",
+      "fold": "frozen",
+      "n_train": 62,
+      "n_test": 18,
+      "target_labels_poisoned": "test",
+      "poison_max_difference": 0.0,
+      "diagnostics": {},
+      "scores": {
+        "persistence": {
+          "macro": 0.3447944806896716,
+          "component": {
+            "Cuomo/expt_43": 0.320736289259911,
+            "Cuomo/expt_44": 0.33686632316823345,
+            "Cuomo/expt_45": 0.3767808296408703
+          }
+        },
+        "phase_mean": {
+          "macro": 0.35312511504013405,
+          "component": {
+            "Cuomo/expt_43": 0.34575488902931245,
+            "Cuomo/expt_44": 0.3313319066560096,
+            "Cuomo/expt_45": 0.38228854943508006
+          }
+        },
+        "mean_shift": {
+          "macro": 0.2514467410546784,
+          "component": {
+            "Cuomo/expt_43": 0.23970497367303636,
+            "Cuomo/expt_44": 0.24405182536399028,
+            "Cuomo/expt_45": 0.27058342412700864
+          }
+        },
+        "rna_ridge": {
+          "macro": 0.29686330216711404,
+          "component": {
+            "Cuomo/expt_43": 0.2551713900433894,
+            "Cuomo/expt_44": 0.3054443179962555,
+            "Cuomo/expt_45": 0.32997419846169723
+          }
+        },
+        "rna_residual_ridge": {
+          "macro": 0.24817830478678057,
+          "component": {
+            "Cuomo/expt_43": 0.2288138819078481,
+            "Cuomo/expt_44": 0.24571094446676192,
+            "Cuomo/expt_45": 0.27001008798573173
+          }
+        },
+        "rna_krr": {
+          "macro": 0.31554214140368314,
+          "component": {
+            "Cuomo/expt_43": 0.271122724983268,
+            "Cuomo/expt_44": 0.3163859912356309,
+            "Cuomo/expt_45": 0.3591177079921504
+          }
+        },
+        "rna_residual_krr": {
+          "macro": 0.2449341358584635,
+          "component": {
+            "Cuomo/expt_43": 0.22372567963320636,
+            "Cuomo/expt_44": 0.2429256268336882,
+            "Cuomo/expt_45": 0.268151101108496
+          }
+        }
+      }
+    },
+    {
+      "study": "Jerber",
+      "fold": "pool1",
+      "n_train": 94,
+      "n_test": 3,
+      "target_labels_poisoned": "test",
+      "poison_max_difference": 0.0,
+      "diagnostics": {},
+      "scores": {
+        "persistence": {
+          "macro": 0.18680062329700822,
+          "component": {
+            "pool1": 0.18680062329700822
+          }
+        },
+        "phase_mean": {
+          "macro": 0.1170804520860634,
+          "component": {
+            "pool1": 0.1170804520860634
+          }
+        },
+        "mean_shift": {
+          "macro": 0.11027621403213865,
+          "component": {
+            "pool1": 0.11027621403213865
+          }
+        },
+        "rna_ridge": {
+          "macro": 0.09011230886197402,
+          "component": {
+            "pool1": 0.09011230886197402
+          }
+        },
+        "rna_residual_ridge": {
+          "macro": 0.10470383623306072,
+          "component": {
+            "pool1": 0.10470383623306072
+          }
+        },
+        "rna_krr": {
+          "macro": 0.08630457090304315,
+          "component": {
+            "pool1": 0.08630457090304315
+          }
+        },
+        "rna_residual_krr": {
+          "macro": 0.10403533458528648,
+          "component": {
+            "pool1": 0.10403533458528648
+          }
+        }
+      }
+    },
+    {
+      "study": "Jerber",
+      "fold": "pool10",
+      "n_train": 3,
+      "n_test": 94,
+      "target_labels_poisoned": "test",
+      "poison_max_difference": 0.0,
+      "diagnostics": {},
+      "scores": {
+        "persistence": {
+          "macro": 0.22533677701064345,
+          "component": {
+            "pool10": 0.22533677701064345
+          }
+        },
+        "phase_mean": {
+          "macro": 0.17521304315345512,
+          "component": {
+            "pool10": 0.17521304315345512
+          }
+        },
+        "mean_shift": {
+          "macro": 0.18455425072200402,
+          "component": {
+            "pool10": 0.18455425072200402
+          }
+        },
+        "rna_ridge": {
+          "macro": 0.1611210396596926,
+          "component": {
+            "pool10": 0.1611210396596926
+          }
+        },
+        "rna_residual_ridge": {
+          "macro": 0.18053274896253652,
+          "component": {
+            "pool10": 0.18053274896253652
+          }
+        },
+        "rna_krr": {
+          "macro": 0.17422660372303023,
+          "component": {
+            "pool10": 0.17422660372303023
+          }
+        },
+        "rna_residual_krr": {
+          "macro": 0.18414817308970408,
+          "component": {
+            "pool10": 0.18414817308970408
+          }
+        }
+      }
+    }
+  ]
+}

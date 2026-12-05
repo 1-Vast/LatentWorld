@@ -1,0 +1,71 @@
+test_connected_donors_cannot_be_counted_as_independent_units (test_archive_and_baselines.ArchiveIntegration.test_connected_donors_cannot_be_counted_as_independent_units) ... ok
+test_no_pickle_and_hash_binding (test_archive_and_baselines.ArchiveIntegration.test_no_pickle_and_hash_binding) ... ok
+test_physical_sample_leak_is_blocked (test_archive_and_baselines.ArchiveIntegration.test_physical_sample_leak_is_blocked) ... ok
+test_test_targets_do_not_change_predictions_or_selection (test_archive_and_baselines.ArchiveIntegration.test_test_targets_do_not_change_predictions_or_selection) ... ok
+test_unpaired_export_allows_different_cell_counts (test_archive_and_baselines.ArchiveIntegration.test_unpaired_export_allows_different_cell_counts) ... ok
+test_control_random_stream_does_not_recreate_truth (test_archive_and_baselines.BaselineContracts.test_control_random_stream_does_not_recreate_truth) ... ok
+test_kernel_reference_contrast_is_exact_zero (test_archive_and_baselines.BaselineContracts.test_kernel_reference_contrast_is_exact_zero) ... ok
+test_ridge_zero_reference_and_train_guard (test_archive_and_baselines.BaselineContracts.test_ridge_zero_reference_and_train_guard) ... ok
+test_shared_physical_control_forms_indivisible_component (test_archive_and_baselines.BaselineContracts.test_shared_physical_control_forms_indivisible_component) ... ok
+test_spatial_and_self_alias_rank_is_detected (test_archive_and_baselines.BaselineContracts.test_spatial_and_self_alias_rank_is_detected) ... ok
+test_weighted_ridge_and_kernel_ignore_split_duplicate_records (test_archive_and_baselines.BaselineContracts.test_weighted_ridge_and_kernel_ignore_split_duplicate_records) ... ok
+test_asymmetry_rejected_at_any_units (test_susceptibility.SusceptibilityReview.test_asymmetry_rejected_at_any_units) ... ok
+test_constant_covariance_not_independent_mechanism (test_susceptibility.SusceptibilityReview.test_constant_covariance_not_independent_mechanism) ... ok
+test_exact_null_action_despite_state_context_and_spatial_change (test_susceptibility.SusceptibilityReview.test_exact_null_action_despite_state_context_and_spatial_change) ... ok
+test_frozen_operator_and_different_same_mean_populations (test_susceptibility.SusceptibilityReview.test_frozen_operator_and_different_same_mean_populations) ... ok
+test_kronecker_parameter_order_matches_explicit_equations (test_susceptibility.SusceptibilityReview.test_kronecker_parameter_order_matches_explicit_equations) ... ok
+test_negative_covariance_cannot_hide_behind_other_population_scale (test_susceptibility.SusceptibilityReview.test_negative_covariance_cannot_hide_behind_other_population_scale) ... ok
+test_negative_covariance_rejected_at_any_units (test_susceptibility.SusceptibilityReview.test_negative_covariance_rejected_at_any_units) ... ok
+test_reference_is_copied_and_readonly (test_susceptibility.SusceptibilityReview.test_reference_is_copied_and_readonly) ... ok
+test_boundary_is_not_a_finite_moment_fit (test_tilt.ExponentialTiltTests.test_boundary_is_not_a_finite_moment_fit) ... ok
+test_constant_statistics_are_nonidentifiable (test_tilt.ExponentialTiltTests.test_constant_statistics_are_nonidentifiable) ... ok
+test_fit_recovers_training_field_inside_hull (test_tilt.ExponentialTiltTests.test_fit_recovers_training_field_inside_hull) ... ok
+test_gaussian_linear_and_zero_field (test_tilt.ExponentialTiltTests.test_gaussian_linear_and_zero_field) ... ok
+test_gaussian_quadratic_precision_constraint (test_tilt.ExponentialTiltTests.test_gaussian_quadratic_precision_constraint) ... ok
+test_hull_cap_does_not_subsample_then_claim_membership (test_tilt.ExponentialTiltTests.test_hull_cap_does_not_subsample_then_claim_membership) ... ok
+test_json_outputs_use_no_nonstandard_infinity (test_tilt.ExponentialTiltTests.test_json_outputs_use_no_nonstandard_infinity) ... ok
+test_outside_support_rejected_even_with_ridge (test_tilt.ExponentialTiltTests.test_outside_support_rejected_even_with_ridge) ... ok
+test_reduced_rank_is_not_original_parameter_identification (test_tilt.ExponentialTiltTests.test_reduced_rank_is_not_original_parameter_identification) ... ok
+test_regularized_field_reports_shifted_moment_equation (test_tilt.ExponentialTiltTests.test_regularized_field_reports_shifted_moment_equation) ... ok
+test_same_mean_different_heterogeneity_changes_response (test_tilt.ExponentialTiltTests.test_same_mean_different_heterogeneity_changes_response) ... ok
+test_test_targets_are_not_allowed (test_tilt.ExponentialTiltTests.test_test_targets_are_not_allowed) ... ok
+test_weighted_fluctuation_response_finite_difference (test_tilt.ExponentialTiltTests.test_weighted_fluctuation_response_finite_difference) ... ok
+test_zero_field_exact_identity_and_zero_base_support (test_tilt.ExponentialTiltTests.test_zero_field_exact_identity_and_zero_base_support) ... FAIL
+test_forbidden_edges_respected (test_transport.TransportTests.test_forbidden_edges_respected) ... ok
+test_independent_plan_when_cost_zero (test_transport.TransportTests.test_independent_plan_when_cost_zero) ... ok
+test_infeasible_support_fails_explicitly (test_transport.TransportTests.test_infeasible_support_fails_explicitly) ... ok
+test_invalid_costs (test_transport.TransportTests.test_invalid_costs) ... ok
+test_small_epsilon_log_stability (test_transport.TransportTests.test_small_epsilon_log_stability) ... ok
+test_unequal_weighted_marginals_and_zero_mass (test_transport.TransportTests.test_unequal_weighted_marginals_and_zero_mass) ... ok
+
+======================================================================
+FAIL: test_zero_field_exact_identity_and_zero_base_support (test_tilt.ExponentialTiltTests.test_zero_field_exact_identity_and_zero_base_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\cell\projects\LatentCellWorld\research\v4\r3_followup\LatentCellWorld_research_R3\research\tests\test_tilt.py", line 46, in test_zero_field_exact_identity_and_zero_base_support
+    np.testing.assert_allclose(out.mean, expected @ self.x, rtol=0, atol=2e-16)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\59964\AppData\Roaming\Python\Python314\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Users\59964\AppData\Roaming\Python\Python314\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=2e-16
+
+Mismatched elements: 1 / 2 (50%)
+Mismatch at index:
+ [1]: 0.7299999999999998 (ACTUAL), 0.73 (DESIRED)
+Max absolute difference among violations: 2.22044605e-16
+Max relative difference among violations: 3.04170692e-16
+ ACTUAL: array([-0.11,  0.73])
+ DESIRED: array([-0.11,  0.73])
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.561s
+
+FAILED (failures=1)

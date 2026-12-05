@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/latentcellworld_phase4_r2_20261130/scripts/synthetic_attribution.py", line 177, in <module>
+    if __name__=='__main__': main()
+  File "/root/autodl-tmp/latentcellworld_phase4_r2_20261130/scripts/synthetic_attribution.py", line 168, in main
+    archive,result=run(args.parent,args.out,seed); records.extend(result['records'])
+  File "/root/autodl-tmp/latentcellworld_phase4_r2_20261130/scripts/synthetic_attribution.py", line 79, in run
+    assert archive.species=='abstract' and payload['archive_hash']==sha(data)
+  File "/root/autodl-tmp/latentcellworld_phase4_r2_20261130/scripts/synthetic_attribution.py", line 18, in sha
+    return hashlib.file_digest(source, 'sha256').hexdigest()
+AttributeError: module 'hashlib' has no attribute 'file_digest'

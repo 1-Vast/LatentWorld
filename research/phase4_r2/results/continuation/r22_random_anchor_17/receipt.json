@@ -1,0 +1,280 @@
+{
+  "experiment": "r22_random_anchor_17",
+  "arm": "random_anchor",
+  "seed": 17,
+  "data": "latentcellworld_phase4_r2_20261130/continuation/static.npz",
+  "data_sha256": "5848efedac1594a5a2212434b09bee5ff49d6b31f7050c701e5a79253163f613",
+  "script_sha256": "a74f2b619b83482b3cfcb82e6f0c4f3dad74571401efb04399252dad3105b934",
+  "shape": [
+    10000,
+    2000
+  ],
+  "torch": "2.5.1+cu121",
+  "numpy": "1.26.4",
+  "device": "cuda",
+  "dtype": "torch.float32",
+  "model_config": {
+    "genes": 2000,
+    "groups": 8,
+    "width": 64,
+    "latent": 24,
+    "heads": 4,
+    "encoder_depth": 2,
+    "context_depth": 1,
+    "flow_depth": 2,
+    "decoder_depth": 2,
+    "action_dim": 32,
+    "context_dim": 0,
+    "paired_dim": 0,
+    "neighbors": 8,
+    "slots": 4,
+    "dropout": 0.0,
+    "anchor_programs": true,
+    "modality_dropout": 0.15,
+    "latent_noise": 0.03,
+    "spatial_effect": false,
+    "center_samples": true
+  },
+  "steps": 2000,
+  "batch": 64,
+  "lr": 0.0003,
+  "trainable_parameters": 687512,
+  "parameters_with_grad_at_last_step": 405856,
+  "best_step": 2000,
+  "val_rmse": 0.539772629737854,
+  "test_rmse": 0.5409401655197144,
+  "curve": [
+    {
+      "step": 1,
+      "batch_loss": 4.617809295654297,
+      "val_rmse": 1.2494726181030273,
+      "loss_terms": {
+        "jepa": 1.136906385421753,
+        "reconstruction": 2.203921318054199,
+        "denoise": 2.1354098320007324,
+        "regularizer": 0.39775270223617554,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.8475058078765869,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 200,
+      "batch_loss": 0.944908857345581,
+      "val_rmse": 0.6659272313117981,
+      "loss_terms": {
+        "jepa": 0.13980834186077118,
+        "reconstruction": 0.532240629196167,
+        "denoise": 0.5353659391403198,
+        "regularizer": 0.03423294425010681,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.008768042549490929,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 400,
+      "batch_loss": 0.7915736436843872,
+      "val_rmse": 0.6186683177947998,
+      "loss_terms": {
+        "jepa": 0.08687098324298859,
+        "reconstruction": 0.4622884690761566,
+        "denoise": 0.4802282452583313,
+        "regularizer": 0.017667734995484352,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.002666051499545574,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 600,
+      "batch_loss": 0.7525731921195984,
+      "val_rmse": 0.5956517457962036,
+      "loss_terms": {
+        "jepa": 0.07994496822357178,
+        "reconstruction": 0.4496038854122162,
+        "denoise": 0.4416317641735077,
+        "regularizer": 0.01751675084233284,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.002283712849020958,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 800,
+      "batch_loss": 0.7890681028366089,
+      "val_rmse": 0.5824822783470154,
+      "loss_terms": {
+        "jepa": 0.0818185806274414,
+        "reconstruction": 0.4703454077243805,
+        "denoise": 0.47027039527893066,
+        "regularizer": 0.012477600947022438,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.0026059600058943033,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 1000,
+      "batch_loss": 0.7153880596160889,
+      "val_rmse": 0.5752164125442505,
+      "loss_terms": {
+        "jepa": 0.09518221020698547,
+        "reconstruction": 0.41958722472190857,
+        "denoise": 0.39799362421035767,
+        "regularizer": 0.011349085718393326,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.002434580586850643,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 1200,
+      "batch_loss": 0.7323939204216003,
+      "val_rmse": 0.565386176109314,
+      "loss_terms": {
+        "jepa": 0.08565028011798859,
+        "reconstruction": 0.43036335706710815,
+        "denoise": 0.42921316623687744,
+        "regularizer": 0.013470239005982876,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.00213364465162158,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 1400,
+      "batch_loss": 0.7331632971763611,
+      "val_rmse": 0.5552052855491638,
+      "loss_terms": {
+        "jepa": 0.09490489959716797,
+        "reconstruction": 0.4286400377750397,
+        "denoise": 0.41639965772628784,
+        "regularizer": 0.009815346449613571,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.002185200806707144,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 1600,
+      "batch_loss": 0.7619657516479492,
+      "val_rmse": 0.5464507937431335,
+      "loss_terms": {
+        "jepa": 0.09851386398077011,
+        "reconstruction": 0.43424245715141296,
+        "denoise": 0.4546798765659332,
+        "regularizer": 0.014416560530662537,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.002139165997505188,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 1800,
+      "batch_loss": 0.7037026882171631,
+      "val_rmse": 0.5427019596099854,
+      "loss_terms": {
+        "jepa": 0.0855947881937027,
+        "reconstruction": 0.40644049644470215,
+        "denoise": 0.4197830259799957,
+        "regularizer": 0.0131284911185503,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.002315239980816841,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    },
+    {
+      "step": 2000,
+      "batch_loss": 0.7275669574737549,
+      "val_rmse": 0.539772629737854,
+      "loss_terms": {
+        "jepa": 0.09830116480588913,
+        "reconstruction": 0.41098421812057495,
+        "denoise": 0.4336351156234741,
+        "regularizer": 0.01058628037571907,
+        "spatial": 0.0,
+        "module": 0.0,
+        "relation": 0.0,
+        "paired": 0.0,
+        "program_cycle": 0.0020268773660063744,
+        "structure": 0.0,
+        "spatial_cells": 0.0
+      }
+    }
+  ],
+  "test_donor_rmse": {
+    "TSP2": 0.5630035996437073,
+    "TSP7": 0.5179377198219299
+  },
+  "latent_variances": [
+    0.10043968260288239,
+    0.10801848769187927,
+    0.1210644394159317,
+    0.1138991042971611,
+    0.10266584903001785,
+    0.10679937899112701,
+    0.12722335755825043,
+    0.0979522317647934,
+    0.7978148460388184,
+    0.47610974311828613,
+    0.2948943078517914,
+    0.10649473965167999,
+    0.09201131761074066,
+    0.055818963795900345,
+    0.06055907532572746,
+    0.09168511629104614,
+    0.19999291002750397,
+    0.0874008759856224,
+    0.2525648772716522,
+    0.2630023658275604,
+    0.09496106952428818,
+    0.2880200445652008,
+    0.31000158190727234,
+    0.1207563579082489
+  ],
+  "effective_rank": 2.475975275039673,
+  "input_seconds": 1.2059341147542,
+  "seconds": 89.76321837678552,
+  "peak_gpu_bytes": 177017344
+}

@@ -1,0 +1,446 @@
+{
+  "source_sha256": "9b87cf7ad47af83499263b30b4882b8c8035392595a3244c899c10b01fef8054",
+  "split_sha256": "f7855999be10f84d0eb0279dedb52040dfa3c734bc0081b88ecf36e1f144efb4",
+  "code_sha256": "e68a3ca95ed8db2543cbef7f64420c23ffc27390f78463d064cedde15bcfb46f",
+  "python": "3.10.8",
+  "torch": "2.1.2+cu118",
+  "numpy": "1.26.4",
+  "device": "NVIDIA GeForce RTX 4090",
+  "readout_alpha": 0.1,
+  "readout_values": 2304,
+  "protected_direction": [
+    0.14826325780234087,
+    0.6581374065723338,
+    0.19618038518471279,
+    -0.10371870208511365,
+    0.693007418779422,
+    -0.0652664474914744,
+    -0.0018508879168251274,
+    -0.10538705008245025
+  ],
+  "results": [
+    {
+      "arm": "persistence",
+      "seed": 0,
+      "choice": null,
+      "validation_rmse": 0.32431883237985476,
+      "test_rmse": 0.3447944806896716,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.320736289259911,
+        "Cuomo/expt_44": 0.33686632316823345,
+        "Cuomo/expt_45": 0.3767808296408703
+      },
+      "fit_seconds": 0,
+      "prediction_microseconds": {
+        "single": 7.337257266044617,
+        "batch18": 7.383041083812714
+      },
+      "head_values": 0
+    },
+    {
+      "arm": "target_mean",
+      "seed": 0,
+      "choice": null,
+      "validation_rmse": 0.40829508202383913,
+      "test_rmse": 0.36905231677736805,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.3594296776377827,
+        "Cuomo/expt_44": 0.35315716087958005,
+        "Cuomo/expt_45": 0.3945701118147414
+      },
+      "fit_seconds": 0,
+      "prediction_microseconds": {
+        "single": 1.6772374510765076,
+        "batch18": 1.7018988728523254
+      },
+      "head_values": 256
+    },
+    {
+      "arm": "rna_mean_shift",
+      "seed": 0,
+      "choice": null,
+      "validation_rmse": 0.2531650295522721,
+      "test_rmse": 0.2521223188177446,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.2363194445944887,
+        "Cuomo/expt_44": 0.2453039759355684,
+        "Cuomo/expt_45": 0.27474353592317674
+      },
+      "fit_seconds": 0,
+      "prediction_microseconds": {
+        "single": 12.436658143997192,
+        "batch18": 12.729428708553314
+      },
+      "head_values": 256
+    },
+    {
+      "arm": "latent_ridge",
+      "seed": 0,
+      "choice": 100.0,
+      "validation_rmse": 0.25521364716584743,
+      "test_rmse": 0.24355826979701814,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.21925150465594057,
+        "Cuomo/expt_44": 0.2501544131378867,
+        "Cuomo/expt_45": 0.2612688915972272
+      },
+      "fit_seconds": 0.017731990665197372,
+      "prediction_microseconds": {
+        "single": 48.684850335121155,
+        "batch18": 45.100413262844086
+      },
+      "head_values": 360
+    },
+    {
+      "arm": "latent_krr",
+      "seed": 0,
+      "choice": 10.0,
+      "validation_rmse": 0.2518888704209263,
+      "test_rmse": 0.24743247431336982,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.22609987535918694,
+        "Cuomo/expt_44": 0.24498820760513138,
+        "Cuomo/expt_45": 0.27120933997579116
+      },
+      "fit_seconds": 0.13736240193247795,
+      "prediction_microseconds": {
+        "single": 131.63484632968903,
+        "batch18": 127.40921229124069
+      },
+      "head_values": 3648
+    },
+    {
+      "arm": "direct_moment_ridge",
+      "seed": 0,
+      "choice": 100.0,
+      "validation_rmse": 0.2618457396913902,
+      "test_rmse": 0.2457079407942783,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.21881823821912436,
+        "Cuomo/expt_44": 0.25726113783844073,
+        "Cuomo/expt_45": 0.26104444632526985
+      },
+      "fit_seconds": 0.006754748523235321,
+      "prediction_microseconds": {
+        "single": 35.3047251701355,
+        "batch18": 31.489208340644836
+      },
+      "head_values": 11520
+    },
+    {
+      "arm": "direct_moment_krr",
+      "seed": 0,
+      "choice": 10.0,
+      "validation_rmse": 0.2516251648142696,
+      "test_rmse": 0.24531799817785113,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.22345526724745823,
+        "Cuomo/expt_44": 0.2445692674410759,
+        "Cuomo/expt_45": 0.2679294598450192
+      },
+      "fit_seconds": 0.004030290991067886,
+      "prediction_microseconds": {
+        "single": 115.34739285707474,
+        "batch18": 115.57471007108688
+      },
+      "head_values": 21256
+    },
+    {
+      "arm": "direct_rna_krr",
+      "seed": 0,
+      "choice": 10.0,
+      "validation_rmse": 0.25261319788788955,
+      "test_rmse": 0.24659890114282224,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.22076941180406065,
+        "Cuomo/expt_44": 0.24620108913749172,
+        "Cuomo/expt_45": 0.2728262024869144
+      },
+      "fit_seconds": 0.0042531490325927734,
+      "prediction_microseconds": {
+        "single": 116.8597862124443,
+        "batch18": 121.08836323022842
+      },
+      "head_values": 36096
+    },
+    {
+      "arm": "structured",
+      "seed": 0,
+      "choice": 100.0,
+      "validation_rmse": 0.26284103371153933,
+      "test_rmse": 0.24304949263987272,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.22387027828742975,
+        "Cuomo/expt_44": 0.24353542771734463,
+        "Cuomo/expt_45": 0.26174277191484374
+      },
+      "fit_seconds": 0.0014133639633655548,
+      "prediction_microseconds": {
+        "single": 43.327696621418,
+        "batch18": 39.389468729496
+      },
+      "head_values": 16
+    },
+    {
+      "arm": "attention",
+      "seed": 7,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.27537484641600524,
+      "test_rmse": 0.24367191685885206,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.23098998775616467,
+        "Cuomo/expt_44": 0.2449179612333462,
+        "Cuomo/expt_45": 0.25510780158704544
+      },
+      "fit_seconds": 1.1095887571573257,
+      "prediction_microseconds": {
+        "single": 280.3349122405052,
+        "batch18": 183.72904509305954
+      },
+      "head_values": 1425
+    },
+    {
+      "arm": "free_hybrid",
+      "seed": 7,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.2792796740521018,
+      "test_rmse": 0.24271667696321328,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.22806219116444945,
+        "Cuomo/expt_44": 0.24261971590465137,
+        "Cuomo/expt_45": 0.257468123820539
+      },
+      "fit_seconds": 0.8321375548839569,
+      "prediction_microseconds": {
+        "single": 240.61694741249084,
+        "batch18": 199.110247194767
+      },
+      "head_values": 1441
+    },
+    {
+      "arm": "protected_hybrid",
+      "seed": 7,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.27494609619289184,
+      "test_rmse": 0.24256757703900803,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.23087459769616392,
+        "Cuomo/expt_44": 0.24026533122357005,
+        "Cuomo/expt_45": 0.2565628021972901
+      },
+      "fit_seconds": 0.9038445092737675,
+      "prediction_microseconds": {
+        "single": 210.11043339967728,
+        "batch18": 196.45016640424728
+      },
+      "head_values": 1441
+    },
+    {
+      "arm": "masked_attention",
+      "seed": 7,
+      "choice": {
+        "step": 30,
+        "masked_loss": [
+          1.2934479800320609,
+          0.6932587950856418
+        ]
+      },
+      "validation_rmse": 0.27915574318240327,
+      "test_rmse": 0.24547672498475434,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.2331403397460627,
+        "Cuomo/expt_44": 0.24539743266857098,
+        "Cuomo/expt_45": 0.2578924025396293
+      },
+      "fit_seconds": 2.039899807423353,
+      "prediction_microseconds": {
+        "single": 260.0511163473129,
+        "batch18": 183.02664160728455
+      },
+      "head_values": 1425
+    },
+    {
+      "arm": "attention",
+      "seed": 17,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.28224635530256303,
+      "test_rmse": 0.24437214135427074,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.2230159344122149,
+        "Cuomo/expt_44": 0.2503640932944024,
+        "Cuomo/expt_45": 0.2597363963561949
+      },
+      "fit_seconds": 0.8350419700145721,
+      "prediction_microseconds": {
+        "single": 246.72389030456543,
+        "batch18": 183.03688615560532
+      },
+      "head_values": 1425
+    },
+    {
+      "arm": "free_hybrid",
+      "seed": 17,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.27725615757734284,
+      "test_rmse": 0.2406683374244917,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.2241003395938771,
+        "Cuomo/expt_44": 0.2408061049459397,
+        "Cuomo/expt_45": 0.2570985677336583
+      },
+      "fit_seconds": 0.8764181919395924,
+      "prediction_microseconds": {
+        "single": 243.7226101756096,
+        "batch18": 199.3785798549652
+      },
+      "head_values": 1441
+    },
+    {
+      "arm": "protected_hybrid",
+      "seed": 17,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.2716950863074184,
+      "test_rmse": 0.2405587577856989,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.22515549773750668,
+        "Cuomo/expt_44": 0.24032371991938728,
+        "Cuomo/expt_45": 0.25619705570020274
+      },
+      "fit_seconds": 0.8519907370209694,
+      "prediction_microseconds": {
+        "single": 230.52457720041275,
+        "batch18": 199.47566092014313
+      },
+      "head_values": 1441
+    },
+    {
+      "arm": "masked_attention",
+      "seed": 17,
+      "choice": {
+        "step": 30,
+        "masked_loss": [
+          1.1180203037495298,
+          0.6837798231285409
+        ]
+      },
+      "validation_rmse": 0.28284177498306057,
+      "test_rmse": 0.2421293515727291,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.2259602014214075,
+        "Cuomo/expt_44": 0.24535808210468105,
+        "Cuomo/expt_45": 0.25506977119209884
+      },
+      "fit_seconds": 1.7924487255513668,
+      "prediction_microseconds": {
+        "single": 245.28682231903076,
+        "batch18": 183.87392163276672
+      },
+      "head_values": 1425
+    },
+    {
+      "arm": "attention",
+      "seed": 29,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.27644234438452847,
+      "test_rmse": 0.243597319179653,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.23011776468156472,
+        "Cuomo/expt_44": 0.242202052052084,
+        "Cuomo/expt_45": 0.2584721408053103
+      },
+      "fit_seconds": 0.8595115840435028,
+      "prediction_microseconds": {
+        "single": 235.0170537829399,
+        "batch18": 184.47130918502808
+      },
+      "head_values": 1425
+    },
+    {
+      "arm": "free_hybrid",
+      "seed": 29,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.27617270700340574,
+      "test_rmse": 0.24407957044921993,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.22944646130097043,
+        "Cuomo/expt_44": 0.24356060946028113,
+        "Cuomo/expt_45": 0.25923164058640824
+      },
+      "fit_seconds": 0.774634413421154,
+      "prediction_microseconds": {
+        "single": 236.3058552145958,
+        "batch18": 200.66533237695694
+      },
+      "head_values": 1441
+    },
+    {
+      "arm": "protected_hybrid",
+      "seed": 29,
+      "choice": {
+        "step": 30,
+        "masked_loss": []
+      },
+      "validation_rmse": 0.2730323187281177,
+      "test_rmse": 0.24483754598750926,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.23228455056935912,
+        "Cuomo/expt_44": 0.24214258839499195,
+        "Cuomo/expt_45": 0.2600854989981767
+      },
+      "fit_seconds": 0.8299090191721916,
+      "prediction_microseconds": {
+        "single": 243.5106411576271,
+        "batch18": 199.05243068933487
+      },
+      "head_values": 1441
+    },
+    {
+      "arm": "masked_attention",
+      "seed": 29,
+      "choice": {
+        "step": 60,
+        "masked_loss": [
+          1.1925925586003807,
+          0.6491812269657811
+        ]
+      },
+      "validation_rmse": 0.2768997964367507,
+      "test_rmse": 0.24542527338176937,
+      "component_rmse": {
+        "Cuomo/expt_43": 0.23285508910669003,
+        "Cuomo/expt_44": 0.24409609303032753,
+        "Cuomo/expt_45": 0.25932463800829053
+      },
+      "fit_seconds": 1.8449865393340588,
+      "prediction_microseconds": {
+        "single": 242.73965507745743,
+        "batch18": 182.8249916434288
+      },
+      "head_values": 1425
+    }
+  ]
+}

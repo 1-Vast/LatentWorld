@@ -1,0 +1,307 @@
+{
+  "source_checkpoint_selection": {
+    "initial_wall_seconds": 447.73760899109766,
+    "continuation_budget": 6722,
+    "criterion": "mean of MA7 and 31800 masked RNA MSE",
+    "arms": {
+      "rna": {
+        "selected": "run",
+        "scores": {
+          "run": 0.9106943234808176,
+          "continued": 0.9108572210076795
+        }
+      },
+      "paired": {
+        "selected": "continued",
+        "scores": {
+          "run": 0.9095744215598625,
+          "continued": 0.9088306190963711
+        }
+      }
+    }
+  },
+  "short": {
+    "weights": {
+      "paired-natural": "3be797117ea0a05ac5341c9eb9af3ff52862fbfb9f776430ee40c36e6884bf26",
+      "rna-natural": "855c3c92fd97bc84eeef52e5f54198fc76a60e3a79869428439df5279e438c0e",
+      "initial-natural": "0c71933ee38b68904cc14ab53fdcb8efb8a9f33a4da4532003f8dbc320c3a769",
+      "paired": "ac9cb959253b42ec113047584a3e987f8ba0fc4f0629f4df04c1ce8dbfe0c96b"
+    },
+    "PBMC": {
+      "paired-natural": {
+        "condition": {
+          "n": 24,
+          "mse": 0.011680859310064429,
+          "pcc_delta": 0.45663726936205845,
+          "pcc_count": 24
+        },
+        "type": {
+          "mse": 0.013954263746494996,
+          "pcc_delta": 0.5199265355623712
+        }
+      },
+      "rna-natural": {
+        "condition": {
+          "n": 24,
+          "mse": 0.010011209508350398,
+          "pcc_delta": 0.4715308426961263,
+          "pcc_count": 24
+        },
+        "type": {
+          "mse": 0.01168432112181809,
+          "pcc_delta": 0.5456287407283203
+        }
+      },
+      "initial-natural": {
+        "condition": {
+          "n": 24,
+          "mse": 0.008670014490193547,
+          "pcc_delta": 0.4720699643844231,
+          "pcc_count": 24
+        },
+        "type": {
+          "mse": 0.010388471862977805,
+          "pcc_delta": 0.547009684758075
+        }
+      },
+      "paired": {
+        "condition": {
+          "n": 24,
+          "mse": 0.009502309042970222,
+          "pcc_delta": 0.4725988216479135,
+          "pcc_count": 24
+        },
+        "type": {
+          "mse": 0.011238160720146224,
+          "pcc_delta": 0.5451982852416931
+        }
+      }
+    },
+    "sciplex": {
+      "paired-natural": {
+        "pcc_delta": 0.25784139056522376,
+        "mse": 0.007846273607376773
+      },
+      "rna-natural": {
+        "pcc_delta": 0.25446515004763226,
+        "mse": 0.007625527813730128
+      },
+      "initial-natural": {
+        "pcc_delta": 0.26947003695883265,
+        "mse": 0.007399756877777838
+      },
+      "paired": {
+        "pcc_delta": 0.2587986967391843,
+        "mse": 0.0072640661926460836
+      }
+    },
+    "PBMC_verified": {
+      "paired-natural": {
+        "n": 24,
+        "mse": 0.01362039322245664,
+        "pcc_delta": 0.45193321374709194,
+        "pcc_count": 24
+      },
+      "rna-natural": {
+        "n": 24,
+        "mse": 0.011545647007979568,
+        "pcc_delta": 0.46688156242019785,
+        "pcc_count": 24
+      },
+      "initial-natural": {
+        "n": 24,
+        "mse": 0.010069103099944866,
+        "pcc_delta": 0.46933214563417797,
+        "pcc_count": 24
+      },
+      "paired": {
+        "n": 24,
+        "mse": 0.011042611248332874,
+        "pcc_delta": 0.46972259341204453,
+        "pcc_count": 24
+      }
+    },
+    "paired_vs_published_scgen": {
+      "paired_minus_scgen_by_type": {
+        "CD4": {
+          "conditions": 10,
+          "pcc_diff": 0.022497825503973834,
+          "mse_diff": -0.005955729112444994
+        },
+        "CD8": {
+          "conditions": 2,
+          "pcc_diff": -0.06894829537725655,
+          "mse_diff": 0.0027132216078614947
+        },
+        "Myeloid": {
+          "conditions": 5,
+          "pcc_diff": -0.054922956189182075,
+          "mse_diff": 0.014332428046210426
+        },
+        "NK": {
+          "conditions": 6,
+          "pcc_diff": 0.12748962882848663,
+          "mse_diff": -0.004355080080992045
+        },
+        "Treg": {
+          "conditions": 1,
+          "pcc_diff": -0.25931019162083246,
+          "mse_diff": 0.01743981160517343
+        }
+      },
+      "PCC_range_omitting_one_type": [
+        -0.02482462823786209,
+        0.031195223454490134
+      ]
+    },
+    "checks": {
+      "rows": 23653,
+      "models": 11,
+      "maximum_mse_diff": 6.683376074789749e-11,
+      "maximum_pcc_diff": 1.0067229272436862e-09,
+      "maximum_replay_diff": 0.0
+    }
+  },
+  "selected": {
+    "weights": {
+      "paired-natural": "cb112eeae273851f35a7be2325a19d43260f6f3c29d1e36383bc4e2880720ba7",
+      "rna-natural": "855c3c92fd97bc84eeef52e5f54198fc76a60e3a79869428439df5279e438c0e",
+      "initial-natural": "0c71933ee38b68904cc14ab53fdcb8efb8a9f33a4da4532003f8dbc320c3a769",
+      "paired": "78ace3b2b4a31bb33d279975ab255d7581e152eb1f46e7217f2c14c5654fd0c7"
+    },
+    "PBMC": {
+      "paired-natural": {
+        "condition": {
+          "n": 24,
+          "mse": 0.012793108264561542,
+          "pcc_delta": 0.45362741689797265,
+          "pcc_count": 24
+        },
+        "type": {
+          "mse": 0.014692713653842967,
+          "pcc_delta": 0.5183830380914686
+        }
+      },
+      "rna-natural": {
+        "condition": {
+          "n": 24,
+          "mse": 0.010011209508350398,
+          "pcc_delta": 0.4715308426961263,
+          "pcc_count": 24
+        },
+        "type": {
+          "mse": 0.01168432112181809,
+          "pcc_delta": 0.5456287407283203
+        }
+      },
+      "initial-natural": {
+        "condition": {
+          "n": 24,
+          "mse": 0.008670014490193547,
+          "pcc_delta": 0.4720699643844231,
+          "pcc_count": 24
+        },
+        "type": {
+          "mse": 0.010388471862977805,
+          "pcc_delta": 0.547009684758075
+        }
+      },
+      "paired": {
+        "condition": {
+          "n": 24,
+          "mse": 0.009840677957032612,
+          "pcc_delta": 0.46562991284074706,
+          "pcc_count": 24
+        },
+        "type": {
+          "mse": 0.011810076389386776,
+          "pcc_delta": 0.5358769787910875
+        }
+      }
+    },
+    "sciplex": {
+      "paired-natural": {
+        "pcc_delta": 0.25917736748786824,
+        "mse": 0.008100154052559483
+      },
+      "rna-natural": {
+        "pcc_delta": 0.25446515004763226,
+        "mse": 0.007625527813730128
+      },
+      "initial-natural": {
+        "pcc_delta": 0.26947003695883265,
+        "mse": 0.007399756877777838
+      },
+      "paired": {
+        "pcc_delta": 0.26028929193358363,
+        "mse": 0.007283765629137089
+      }
+    },
+    "PBMC_verified": {
+      "paired-natural": {
+        "n": 24,
+        "mse": 0.014976067480820162,
+        "pcc_delta": 0.44945207811496807,
+        "pcc_count": 24
+      },
+      "rna-natural": {
+        "n": 24,
+        "mse": 0.011545647007979568,
+        "pcc_delta": 0.46688156242019785,
+        "pcc_count": 24
+      },
+      "initial-natural": {
+        "n": 24,
+        "mse": 0.010069103099944866,
+        "pcc_delta": 0.46933214563417797,
+        "pcc_count": 24
+      },
+      "paired": {
+        "n": 24,
+        "mse": 0.011435156853936935,
+        "pcc_delta": 0.46263027810197627,
+        "pcc_count": 24
+      }
+    },
+    "paired_vs_published_scgen": {
+      "paired_minus_scgen_by_type": {
+        "CD4": {
+          "conditions": 10,
+          "pcc_diff": 0.023449322792172156,
+          "mse_diff": -0.004539316122786956
+        },
+        "CD8": {
+          "conditions": 2,
+          "pcc_diff": -0.06694388764136949,
+          "mse_diff": 0.002587724940795489
+        },
+        "Myeloid": {
+          "conditions": 5,
+          "pcc_diff": -0.05252570289022566,
+          "mse_diff": 0.016778261249702674
+        },
+        "NK": {
+          "conditions": 6,
+          "pcc_diff": 0.11055445516667811,
+          "mse_diff": -0.004235845617518946
+        },
+        "Treg": {
+          "conditions": 1,
+          "pcc_diff": -0.25544566363657883,
+          "mse_diff": 0.017276077152355917
+        }
+      },
+      "PCC_range_omitting_one_type": [
+        -0.023192706969373585,
+        0.02676244842118276
+      ]
+    },
+    "checks": {
+      "rows": 23653,
+      "models": 11,
+      "maximum_mse_diff": 6.683376074789749e-11,
+      "maximum_pcc_diff": 1.0067229272436862e-09,
+      "maximum_replay_diff": 0.0
+    }
+  }
+}

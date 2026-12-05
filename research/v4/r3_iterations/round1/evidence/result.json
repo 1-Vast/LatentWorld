@@ -1,0 +1,2123 @@
+{
+  "status": "completed_strict_observational_sampling_audit",
+  "provenance": {
+    "input_sha256": {
+      "datatset/Cuomo 2020/cell_metadata_cols.tsv": "35c6c5bc9306fe5982040c1bf9397a45fce8cc8a513f03bb3291dd282b63d294",
+      "datatset/Cuomo 2020/log_normalised_counts.csv.zip": "f62537dffa0b4fbd01f846bc63efa9d08a2f88d697d2a6fbdbb512020ae5e843",
+      "research/phase4_r2/results/continuation/cuomo/data_receipt.json": "1ed0a3ad4f60e56f5c20a7f9b8b21ab3776a89ec8cefbfe2ea6a984f95a4baf4"
+    },
+    "transform_sha256": "18e98cf72921c236ade734bff9fe70f8791b54780fb9ec1277e12bdff0168341",
+    "manifest_sha256": "6c6ce0b2d3f757b050eb02668e18a7a21871641d330b9421035e80be3cf85388",
+    "expression_rows": 11231,
+    "cell_rows": 36044,
+    "split_component_details": {
+      "Cuomo/expt_09": {
+        "sample": 28252,
+        "donor": 101,
+        "experiment": 24,
+        "plate": 114,
+        "eligible_pairs": 70,
+        "split": "train"
+      },
+      "Cuomo/expt_43": {
+        "sample": 2279,
+        "plate": 8,
+        "experiment": 1,
+        "donor": 6,
+        "eligible_pairs": 6,
+        "split": "test"
+      },
+      "Cuomo/expt_42": {
+        "sample": 1093,
+        "donor": 6,
+        "plate": 4,
+        "experiment": 1,
+        "eligible_pairs": 6,
+        "split": "validation"
+      },
+      "Cuomo/expt_45": {
+        "sample": 2114,
+        "plate": 8,
+        "donor": 6,
+        "experiment": 1,
+        "eligible_pairs": 6,
+        "split": "test"
+      },
+      "Cuomo/expt_44": {
+        "sample": 2306,
+        "donor": 6,
+        "plate": 8,
+        "experiment": 1,
+        "eligible_pairs": 6,
+        "split": "test"
+      }
+    },
+    "split_population_counts": {
+      "train": 70,
+      "validation": 6,
+      "test": 18
+    },
+    "source_cells_per_moment_by_split": {
+      "train": [
+        5,
+        158
+      ],
+      "validation": [
+        7,
+        111
+      ],
+      "test": [
+        17,
+        90
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1"
+  },
+  "score_units": "natural-log expression",
+  "seeds": [
+    71,
+    107,
+    173,
+    239,
+    307
+  ],
+  "alphas": [
+    0.001,
+    0.1,
+    10.0
+  ],
+  "test_label_invariance": true,
+  "results": {
+    "full_chain": {
+      "settings": {
+        "coupled": {
+          "component_rmse": {
+            "Cuomo/expt_43": {
+              "diagonal": 0.27706601571238193,
+              "full": 0.24808051233006148,
+              "moment_krr": 0.24027427925515216,
+              "persistence": 0.3339153145220475,
+              "pooled": 0.25361396510017725,
+              "rna_krr": 0.23505370287710026,
+              "training_mean_shift": 0.25421090932619655,
+              "zero_refit": 0.25367108053803394
+            },
+            "Cuomo/expt_44": {
+              "diagonal": 0.2757725979145012,
+              "full": 0.26790538508428413,
+              "moment_krr": 0.267634860886597,
+              "persistence": 0.3513035822267843,
+              "pooled": 0.26753955626588927,
+              "rna_krr": 0.26367610380307777,
+              "training_mean_shift": 0.2650098977411602,
+              "zero_refit": 0.26835333772680275
+            },
+            "Cuomo/expt_45": {
+              "diagonal": 0.3308635986112073,
+              "full": 0.30091465868519535,
+              "moment_krr": 0.28544791386528817,
+              "persistence": 0.3910245634888432,
+              "pooled": 0.2986378384206496,
+              "rna_krr": 0.29515690026132063,
+              "training_mean_shift": 0.2941878074747509,
+              "zero_refit": 0.3004831408556793
+            }
+          },
+          "macro_rmse": {
+            "diagonal": 0.2945674040793635,
+            "full": 0.2723001853665137,
+            "moment_krr": 0.2644523513356791,
+            "persistence": 0.35874782007922495,
+            "pooled": 0.27326378659557204,
+            "rna_krr": 0.2646289023138329,
+            "training_mean_shift": 0.27113620484736917,
+            "zero_refit": 0.27416918637350535
+          },
+          "full_vs": {
+            "zero_refit": {
+              "full_rmse_improvement": 0.0018690010069916663,
+              "improvement_pct": 0.6816962298766494,
+              "wins": 2,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.005590568207972463,
+                "Cuomo/expt_44": 0.0004479526425186231,
+                "Cuomo/expt_45": -0.0004315178295160593
+              },
+              "partition_effect_range": [
+                -0.0002911959442363869,
+                0.0036315492679136474
+              ],
+              "partition_wins": 9
+            },
+            "moment_krr": {
+              "full_rmse_improvement": -0.007847834030834555,
+              "improvement_pct": -2.9675796003314936,
+              "wins": 0,
+              "unit_effects": {
+                "Cuomo/expt_43": -0.0078062330749093245,
+                "Cuomo/expt_44": -0.00027052419768713865,
+                "Cuomo/expt_45": -0.015466744819907174
+              },
+              "partition_effect_range": [
+                -0.009660527679925266,
+                -0.00607972547831349
+              ],
+              "partition_wins": 0
+            },
+            "rna_krr": {
+              "full_rmse_improvement": -0.007671283052680777,
+              "improvement_pct": -2.898883298689392,
+              "wins": 0,
+              "unit_effects": {
+                "Cuomo/expt_43": -0.013026809452961224,
+                "Cuomo/expt_44": -0.004229281281206365,
+                "Cuomo/expt_45": -0.005757758423874715
+              },
+              "partition_effect_range": [
+                -0.009580197751233727,
+                -0.00617341737327758
+              ],
+              "partition_wins": 0
+            },
+            "diagonal": {
+              "full_rmse_improvement": 0.022267218712849812,
+              "improvement_pct": 7.559294886154644,
+              "wins": 3,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.02898550338232045,
+                "Cuomo/expt_44": 0.007867212830217074,
+                "Cuomo/expt_45": 0.02994893992601194
+              },
+              "partition_effect_range": [
+                0.005666307316665065,
+                0.026180092380939064
+              ],
+              "partition_wins": 10
+            },
+            "pooled": {
+              "full_rmse_improvement": 0.000963601229058364,
+              "improvement_pct": 0.3526267571211328,
+              "wins": 1,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.005533452770115771,
+                "Cuomo/expt_44": -0.00036582881839486436,
+                "Cuomo/expt_45": -0.0022768202645457314
+              },
+              "partition_effect_range": [
+                -0.0011145420891324846,
+                0.0025457712851512846
+              ],
+              "partition_wins": 8
+            }
+          }
+        },
+        "disjoint": {
+          "component_rmse": {
+            "Cuomo/expt_43": {
+              "diagonal": 0.27720276177950687,
+              "full": 0.24770452614600058,
+              "moment_krr": 0.24084523856692244,
+              "persistence": 0.3339153145220475,
+              "pooled": 0.25361459298100225,
+              "rna_krr": 0.23505370287710026,
+              "training_mean_shift": 0.25421090932619655,
+              "zero_refit": 0.25367108053803394
+            },
+            "Cuomo/expt_44": {
+              "diagonal": 0.27754078538040966,
+              "full": 0.26775811833967533,
+              "moment_krr": 0.2683398935051799,
+              "persistence": 0.3513035822267843,
+              "pooled": 0.26754280551615733,
+              "rna_krr": 0.26367610380307777,
+              "training_mean_shift": 0.2650098977411602,
+              "zero_refit": 0.26835333772680275
+            },
+            "Cuomo/expt_45": {
+              "diagonal": 0.33115117340092504,
+              "full": 0.30151967184829714,
+              "moment_krr": 0.28545721569699295,
+              "persistence": 0.3910245634888432,
+              "pooled": 0.29864287501500886,
+              "rna_krr": 0.29515690026132063,
+              "training_mean_shift": 0.2941878074747509,
+              "zero_refit": 0.3004831408556793
+            }
+          },
+          "macro_rmse": {
+            "diagonal": 0.29529824018694717,
+            "full": 0.27232743877799104,
+            "moment_krr": 0.26488078258969844,
+            "persistence": 0.35874782007922495,
+            "pooled": 0.27326675783738946,
+            "rna_krr": 0.2646289023138329,
+            "training_mean_shift": 0.27113620484736917,
+            "zero_refit": 0.27416918637350535
+          },
+          "full_vs": {
+            "zero_refit": {
+              "full_rmse_improvement": 0.0018417475955143092,
+              "improvement_pct": 0.6717558671984647,
+              "wins": 2,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.005966554392033363,
+                "Cuomo/expt_44": 0.0005952193871274214,
+                "Cuomo/expt_45": -0.0010365309926178568
+              },
+              "partition_effect_range": [
+                0.00011801437123661514,
+                0.0031689168957703775
+              ],
+              "partition_wins": 10
+            },
+            "moment_krr": {
+              "full_rmse_improvement": -0.0074466561882926,
+              "improvement_pct": -2.811323688901779,
+              "wins": 1,
+              "unit_effects": {
+                "Cuomo/expt_43": -0.006859287579078138,
+                "Cuomo/expt_44": 0.0005817751655045611,
+                "Cuomo/expt_45": -0.016062456151304194
+              },
+              "partition_effect_range": [
+                -0.009367352072243476,
+                -0.006020419154510894
+              ],
+              "partition_wins": 0
+            },
+            "rna_krr": {
+              "full_rmse_improvement": -0.007698536464158134,
+              "improvement_pct": -2.909182026923185,
+              "wins": 0,
+              "unit_effects": {
+                "Cuomo/expt_43": -0.012650823268900324,
+                "Cuomo/expt_44": -0.004082014536597567,
+                "Cuomo/expt_45": -0.006362771586976512
+              },
+              "partition_effect_range": [
+                -0.009996336188321011,
+                -0.006006173655925364
+              ],
+              "partition_wins": 0
+            },
+            "diagonal": {
+              "full_rmse_improvement": 0.022970801408956132,
+              "improvement_pct": 7.778848053552167,
+              "wins": 3,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.029498235633506287,
+                "Cuomo/expt_44": 0.009782667040734327,
+                "Cuomo/expt_45": 0.029631501552627892
+              },
+              "partition_effect_range": [
+                0.0038595932798183665,
+                0.02604207941552882
+              ],
+              "partition_wins": 10
+            },
+            "pooled": {
+              "full_rmse_improvement": 0.0009393190593984246,
+              "improvement_pct": 0.3437370380620419,
+              "wins": 1,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.0059100668350016705,
+                "Cuomo/expt_44": -0.00021531282351799907,
+                "Cuomo/expt_45": -0.0028767968332882865
+              },
+              "partition_effect_range": [
+                -0.00038257033851899863,
+                0.0020827821205174255
+              ],
+              "partition_wins": 9
+            }
+          }
+        }
+      },
+      "effect_change": {
+        "zero_refit": {
+          "disjoint_minus_coupled": -2.7253411477357048e-05,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.00037598618406090023,
+            "Cuomo/expt_44": 0.0001472667446087983,
+            "Cuomo/expt_45": -0.0006050131631017974
+          }
+        },
+        "moment_krr": {
+          "disjoint_minus_coupled": 0.00040117784254195543,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.0009469454958311863,
+            "Cuomo/expt_44": 0.0008522993631916997,
+            "Cuomo/expt_45": -0.0005957113313970197
+          }
+        },
+        "rna_krr": {
+          "disjoint_minus_coupled": -2.7253411477357048e-05,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.00037598618406090023,
+            "Cuomo/expt_44": 0.0001472667446087983,
+            "Cuomo/expt_45": -0.0006050131631017974
+          }
+        },
+        "diagonal": {
+          "disjoint_minus_coupled": 0.0007035826961063196,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.0005127322511858379,
+            "Cuomo/expt_44": 0.0019154542105172534,
+            "Cuomo/expt_45": -0.0003174383733840491
+          }
+        },
+        "pooled": {
+          "disjoint_minus_coupled": -2.4282169659939346e-05,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.00037661406488589955,
+            "Cuomo/expt_44": 0.0001505159948768653,
+            "Cuomo/expt_45": -0.0005999765687425551
+          }
+        }
+      }
+    },
+    "true_delta_validation": {
+      "settings": {
+        "coupled": {
+          "component_rmse": {
+            "Cuomo/expt_43": {
+              "diagonal": 0.27706601571238193,
+              "full": 0.24808051233006148,
+              "moment_krr": 0.24027427925515216,
+              "persistence": 0.3339153145220475,
+              "pooled": 0.25361396510017725,
+              "rna_krr": 0.23505370287710026,
+              "training_mean_shift": 0.25421090932619655,
+              "zero_refit": 0.25367108053803394
+            },
+            "Cuomo/expt_44": {
+              "diagonal": 0.2757725979145012,
+              "full": 0.26790538508428413,
+              "moment_krr": 0.267634860886597,
+              "persistence": 0.3513035822267843,
+              "pooled": 0.26753955626588927,
+              "rna_krr": 0.26367610380307777,
+              "training_mean_shift": 0.2650098977411602,
+              "zero_refit": 0.26835333772680275
+            },
+            "Cuomo/expt_45": {
+              "diagonal": 0.3308635986112073,
+              "full": 0.30091465868519535,
+              "moment_krr": 0.28544791386528817,
+              "persistence": 0.3910245634888432,
+              "pooled": 0.2986378384206496,
+              "rna_krr": 0.29515690026132063,
+              "training_mean_shift": 0.2941878074747509,
+              "zero_refit": 0.3004831408556793
+            }
+          },
+          "macro_rmse": {
+            "diagonal": 0.2945674040793635,
+            "full": 0.2723001853665137,
+            "moment_krr": 0.2644523513356791,
+            "persistence": 0.35874782007922495,
+            "pooled": 0.27326378659557204,
+            "rna_krr": 0.2646289023138329,
+            "training_mean_shift": 0.27113620484736917,
+            "zero_refit": 0.27416918637350535
+          },
+          "full_vs": {
+            "zero_refit": {
+              "full_rmse_improvement": 0.0018690010069916663,
+              "improvement_pct": 0.6816962298766494,
+              "wins": 2,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.005590568207972463,
+                "Cuomo/expt_44": 0.0004479526425186231,
+                "Cuomo/expt_45": -0.0004315178295160593
+              },
+              "partition_effect_range": [
+                -0.0002911959442363869,
+                0.0036315492679136474
+              ],
+              "partition_wins": 9
+            },
+            "moment_krr": {
+              "full_rmse_improvement": -0.007847834030834555,
+              "improvement_pct": -2.9675796003314936,
+              "wins": 0,
+              "unit_effects": {
+                "Cuomo/expt_43": -0.0078062330749093245,
+                "Cuomo/expt_44": -0.00027052419768713865,
+                "Cuomo/expt_45": -0.015466744819907174
+              },
+              "partition_effect_range": [
+                -0.009660527679925266,
+                -0.00607972547831349
+              ],
+              "partition_wins": 0
+            },
+            "rna_krr": {
+              "full_rmse_improvement": -0.007671283052680777,
+              "improvement_pct": -2.898883298689392,
+              "wins": 0,
+              "unit_effects": {
+                "Cuomo/expt_43": -0.013026809452961224,
+                "Cuomo/expt_44": -0.004229281281206365,
+                "Cuomo/expt_45": -0.005757758423874715
+              },
+              "partition_effect_range": [
+                -0.009580197751233727,
+                -0.00617341737327758
+              ],
+              "partition_wins": 0
+            },
+            "diagonal": {
+              "full_rmse_improvement": 0.022267218712849812,
+              "improvement_pct": 7.559294886154644,
+              "wins": 3,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.02898550338232045,
+                "Cuomo/expt_44": 0.007867212830217074,
+                "Cuomo/expt_45": 0.02994893992601194
+              },
+              "partition_effect_range": [
+                0.005666307316665065,
+                0.026180092380939064
+              ],
+              "partition_wins": 10
+            },
+            "pooled": {
+              "full_rmse_improvement": 0.000963601229058364,
+              "improvement_pct": 0.3526267571211328,
+              "wins": 1,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.005533452770115771,
+                "Cuomo/expt_44": -0.00036582881839486436,
+                "Cuomo/expt_45": -0.0022768202645457314
+              },
+              "partition_effect_range": [
+                -0.0011145420891324846,
+                0.0025457712851512846
+              ],
+              "partition_wins": 8
+            }
+          }
+        },
+        "disjoint": {
+          "component_rmse": {
+            "Cuomo/expt_43": {
+              "diagonal": 0.27720276177950687,
+              "full": 0.24770452614600058,
+              "moment_krr": 0.24084523856692244,
+              "persistence": 0.3339153145220475,
+              "pooled": 0.25361459298100225,
+              "rna_krr": 0.23505370287710026,
+              "training_mean_shift": 0.25421090932619655,
+              "zero_refit": 0.25367108053803394
+            },
+            "Cuomo/expt_44": {
+              "diagonal": 0.27754078538040966,
+              "full": 0.26775811833967533,
+              "moment_krr": 0.2683398935051799,
+              "persistence": 0.3513035822267843,
+              "pooled": 0.26754280551615733,
+              "rna_krr": 0.26367610380307777,
+              "training_mean_shift": 0.2650098977411602,
+              "zero_refit": 0.26835333772680275
+            },
+            "Cuomo/expt_45": {
+              "diagonal": 0.33115117340092504,
+              "full": 0.30151967184829714,
+              "moment_krr": 0.28545721569699295,
+              "persistence": 0.3910245634888432,
+              "pooled": 0.29864287501500886,
+              "rna_krr": 0.29515690026132063,
+              "training_mean_shift": 0.2941878074747509,
+              "zero_refit": 0.3004831408556793
+            }
+          },
+          "macro_rmse": {
+            "diagonal": 0.29529824018694717,
+            "full": 0.27232743877799104,
+            "moment_krr": 0.26488078258969844,
+            "persistence": 0.35874782007922495,
+            "pooled": 0.27326675783738946,
+            "rna_krr": 0.2646289023138329,
+            "training_mean_shift": 0.27113620484736917,
+            "zero_refit": 0.27416918637350535
+          },
+          "full_vs": {
+            "zero_refit": {
+              "full_rmse_improvement": 0.0018417475955143092,
+              "improvement_pct": 0.6717558671984647,
+              "wins": 2,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.005966554392033363,
+                "Cuomo/expt_44": 0.0005952193871274214,
+                "Cuomo/expt_45": -0.0010365309926178568
+              },
+              "partition_effect_range": [
+                0.00011801437123661514,
+                0.0031689168957703775
+              ],
+              "partition_wins": 10
+            },
+            "moment_krr": {
+              "full_rmse_improvement": -0.0074466561882926,
+              "improvement_pct": -2.811323688901779,
+              "wins": 1,
+              "unit_effects": {
+                "Cuomo/expt_43": -0.006859287579078138,
+                "Cuomo/expt_44": 0.0005817751655045611,
+                "Cuomo/expt_45": -0.016062456151304194
+              },
+              "partition_effect_range": [
+                -0.009367352072243476,
+                -0.006020419154510894
+              ],
+              "partition_wins": 0
+            },
+            "rna_krr": {
+              "full_rmse_improvement": -0.007698536464158134,
+              "improvement_pct": -2.909182026923185,
+              "wins": 0,
+              "unit_effects": {
+                "Cuomo/expt_43": -0.012650823268900324,
+                "Cuomo/expt_44": -0.004082014536597567,
+                "Cuomo/expt_45": -0.006362771586976512
+              },
+              "partition_effect_range": [
+                -0.009996336188321011,
+                -0.006006173655925364
+              ],
+              "partition_wins": 0
+            },
+            "diagonal": {
+              "full_rmse_improvement": 0.022970801408956132,
+              "improvement_pct": 7.778848053552167,
+              "wins": 3,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.029498235633506287,
+                "Cuomo/expt_44": 0.009782667040734327,
+                "Cuomo/expt_45": 0.029631501552627892
+              },
+              "partition_effect_range": [
+                0.0038595932798183665,
+                0.02604207941552882
+              ],
+              "partition_wins": 10
+            },
+            "pooled": {
+              "full_rmse_improvement": 0.0009393190593984246,
+              "improvement_pct": 0.3437370380620419,
+              "wins": 1,
+              "unit_effects": {
+                "Cuomo/expt_43": 0.0059100668350016705,
+                "Cuomo/expt_44": -0.00021531282351799907,
+                "Cuomo/expt_45": -0.0028767968332882865
+              },
+              "partition_effect_range": [
+                -0.00038257033851899863,
+                0.0020827821205174255
+              ],
+              "partition_wins": 9
+            }
+          }
+        }
+      },
+      "effect_change": {
+        "zero_refit": {
+          "disjoint_minus_coupled": -2.7253411477357048e-05,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.00037598618406090023,
+            "Cuomo/expt_44": 0.0001472667446087983,
+            "Cuomo/expt_45": -0.0006050131631017974
+          }
+        },
+        "moment_krr": {
+          "disjoint_minus_coupled": 0.00040117784254195543,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.0009469454958311863,
+            "Cuomo/expt_44": 0.0008522993631916997,
+            "Cuomo/expt_45": -0.0005957113313970197
+          }
+        },
+        "rna_krr": {
+          "disjoint_minus_coupled": -2.7253411477357048e-05,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.00037598618406090023,
+            "Cuomo/expt_44": 0.0001472667446087983,
+            "Cuomo/expt_45": -0.0006050131631017974
+          }
+        },
+        "diagonal": {
+          "disjoint_minus_coupled": 0.0007035826961063196,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.0005127322511858379,
+            "Cuomo/expt_44": 0.0019154542105172534,
+            "Cuomo/expt_45": -0.0003174383733840491
+          }
+        },
+        "pooled": {
+          "disjoint_minus_coupled": -2.4282169659939346e-05,
+          "unit_effects": {
+            "Cuomo/expt_43": 0.00037661406488589955,
+            "Cuomo/expt_44": 0.0001505159948768653,
+            "Cuomo/expt_45": -0.0005999765687425551
+          }
+        }
+      }
+    }
+  },
+  "selections": [
+    {
+      "seed": 71,
+      "orientation": "A",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.29963293204259767,
+                "operator_norm": 0.2887865998095384
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27633171676753465,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2922665747151636,
+                "operator_norm": 0.41129030167212555
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.276466671596312,
+                "operator_norm": 0.7952743959196703
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28423922143585156,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2784654944962967,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2802317633161198,
+                "operator_norm": 0.24439531595841607
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27633171676753465,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2838792985610406,
+                "operator_norm": 0.41349845577867367
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2764768314870382,
+                "operator_norm": 0.80849999814467
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2803794604616142,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2784654944962967,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.29963293204259767,
+                "operator_norm": 0.2887865998095384
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27633171676753465,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2922665747151636,
+                "operator_norm": 0.41129030167212555
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.276466671596312,
+                "operator_norm": 0.7952743959196703
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28423922143585156,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2784654944962967,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2802317633161198,
+                "operator_norm": 0.24439531595841607
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27633171676753465,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2838792985610406,
+                "operator_norm": 0.41349845577867367
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2764768314870382,
+                "operator_norm": 0.80849999814467
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2803794604616142,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2784654944962967,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 71,
+      "orientation": "B",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2990027373055997,
+                "operator_norm": 0.28472332907482634
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29301291988193007,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30317912316990586,
+                "operator_norm": 0.41550213795819596
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.293276389199501,
+                "operator_norm": 0.8353149769266452
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29205840956533496,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2926479620429206,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.3109096251912172,
+                "operator_norm": 0.33574552608895963
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29301291988193007,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30996758368532845,
+                "operator_norm": 0.40041340131255204
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2932740365714574,
+                "operator_norm": 0.8204701188488089
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2971866122688887,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2926479620429206,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2990027373055997,
+                "operator_norm": 0.28472332907482634
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29301291988193007,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30317912316990586,
+                "operator_norm": 0.41550213795819596
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.293276389199501,
+                "operator_norm": 0.8353149769266452
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29205840956533496,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2926479620429206,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.3109096251912172,
+                "operator_norm": 0.33574552608895963
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29301291988193007,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30996758368532845,
+                "operator_norm": 0.40041340131255204
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2932740365714574,
+                "operator_norm": 0.8204701188488089
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2971866122688887,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2926479620429206,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 107,
+      "orientation": "A",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28318773464573427,
+                "operator_norm": 0.2267072736953347
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2781861581361293,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2914054060621549,
+                "operator_norm": 0.39998783380989994
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27813208862494476,
+                "operator_norm": 0.7989538659173959
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2798334523609185,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2767492571719626,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.28744839830851365,
+                "operator_norm": 0.24818124162872893
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2781861581361293,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.28485007516763533,
+                "operator_norm": 0.4016285805528866
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27809643800958783,
+                "operator_norm": 0.8032047946680905
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2816109672143971,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2767492571719626,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28318773464573427,
+                "operator_norm": 0.2267072736953347
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2781861581361293,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2914054060621549,
+                "operator_norm": 0.39998783380989994
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27813208862494476,
+                "operator_norm": 0.7989538659173959
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2798334523609185,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2767492571719626,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.28744839830851365,
+                "operator_norm": 0.24818124162872893
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2781861581361293,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.28485007516763533,
+                "operator_norm": 0.4016285805528866
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27809643800958783,
+                "operator_norm": 0.8032047946680905
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2816109672143971,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2767492571719626,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 107,
+      "orientation": "B",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.298555648464782,
+                "operator_norm": 0.26150859815944005
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28987035805182937,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2960978610230707,
+                "operator_norm": 0.42027716987607866
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2903274002553161,
+                "operator_norm": 0.8390842881203817
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2936810512723611,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2912508629954547,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.30033746598423067,
+                "operator_norm": 0.24143388971527996
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28987035805182937,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.3050791963982145,
+                "operator_norm": 0.4145464609134697
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2903900821701442,
+                "operator_norm": 0.8331503809684243
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2931676611639322,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2912508629954547,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.298555648464782,
+                "operator_norm": 0.26150859815944005
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28987035805182937,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2960978610230707,
+                "operator_norm": 0.42027716987607866
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2903274002553161,
+                "operator_norm": 0.8390842881203817
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2936810512723611,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2912508629954547,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.30033746598423067,
+                "operator_norm": 0.24143388971527996
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28987035805182937,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.3050791963982145,
+                "operator_norm": 0.4145464609134697
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2903900821701442,
+                "operator_norm": 0.8331503809684243
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2931676611639322,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2912508629954547,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 173,
+      "orientation": "A",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.29590743654348106,
+                "operator_norm": 0.28785025054944385
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2875544100872418,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2957994191692473,
+                "operator_norm": 0.429837531259808
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28764533769173656,
+                "operator_norm": 0.8257298488641024
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2938165790770955,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2862186713042038,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2932512943896855,
+                "operator_norm": 0.2657722726925928
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2875544100872418,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30010800461093806,
+                "operator_norm": 0.41231088106457175
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2876097101823856,
+                "operator_norm": 0.8203221630441734
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28914024463426924,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2862186713042038,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.29590743654348106,
+                "operator_norm": 0.28785025054944385
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2875544100872418,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2957994191692473,
+                "operator_norm": 0.429837531259808
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28764533769173656,
+                "operator_norm": 0.8257298488641024
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2938165790770955,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2862186713042038,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2932512943896855,
+                "operator_norm": 0.2657722726925928
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2875544100872418,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30010800461093806,
+                "operator_norm": 0.41231088106457175
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2876097101823856,
+                "operator_norm": 0.8203221630441734
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28914024463426924,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2862186713042038,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 173,
+      "orientation": "B",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2839030433639235,
+                "operator_norm": 0.25244598261777274
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27813021585676373,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.28976014593452754,
+                "operator_norm": 0.39952540392297897
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.278342018119445,
+                "operator_norm": 0.803549487776196
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2801241950215499,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27969456881769944,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.29628325834768393,
+                "operator_norm": 0.2709793917998931
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27813021585676373,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.29603000187615464,
+                "operator_norm": 0.41195833026828627
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27838205019078116,
+                "operator_norm": 0.8077100548691831
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28118337989165426,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27969456881769944,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2839030433639235,
+                "operator_norm": 0.25244598261777274
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27813021585676373,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.28976014593452754,
+                "operator_norm": 0.39952540392297897
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.278342018119445,
+                "operator_norm": 0.803549487776196
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2801241950215499,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27969456881769944,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.29628325834768393,
+                "operator_norm": 0.2709793917998931
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27813021585676373,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.29603000187615464,
+                "operator_norm": 0.41195833026828627
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27838205019078116,
+                "operator_norm": 0.8077100548691831
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28118337989165426,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.27969456881769944,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 239,
+      "orientation": "A",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28673204961532867,
+                "operator_norm": 0.1890039573974851
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2833297286626087,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2851804617868543,
+                "operator_norm": 0.3738038021024731
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28375954900318784,
+                "operator_norm": 0.8110589393983044
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2836059745097536,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2826747470596147,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.31664269070954215,
+                "operator_norm": 0.3021830205065881
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2833297286626087,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.3109378499016126,
+                "operator_norm": 0.43313870593859655
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2837185081232001,
+                "operator_norm": 0.8175601113656539
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28950286604748193,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2826747470596147,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28673204961532867,
+                "operator_norm": 0.1890039573974851
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2833297286626087,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2851804617868543,
+                "operator_norm": 0.3738038021024731
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28375954900318784,
+                "operator_norm": 0.8110589393983044
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2836059745097536,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2826747470596147,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.31664269070954215,
+                "operator_norm": 0.3021830205065881
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2833297286626087,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.3109378499016126,
+                "operator_norm": 0.43313870593859655
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2837185081232001,
+                "operator_norm": 0.8175601113656539
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28950286604748193,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2826747470596147,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 239,
+      "orientation": "B",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.2980626378059515,
+                "operator_norm": 0.30825820030483875
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2818478009442527,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.29956525124227856,
+                "operator_norm": 0.4282246908719966
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2818437600086043,
+                "operator_norm": 0.8255624747951787
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28687072859511215,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2829265431888243,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28383631281735827,
+                "operator_norm": 0.2816568127690291
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2818478009442527,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2837850401053112,
+                "operator_norm": 0.3198128537929835
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28187394218118056,
+                "operator_norm": 0.816119147747865
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28321777468275044,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2829265431888243,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.001,
+                "validation_rmse": 0.2980626378059515,
+                "operator_norm": 0.30825820030483875
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2818478009442527,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.29956525124227856,
+                "operator_norm": 0.4282246908719966
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2818437600086043,
+                "operator_norm": 0.8255624747951787
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28687072859511215,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2829265431888243,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28383631281735827,
+                "operator_norm": 0.2816568127690291
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2818478009442527,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2837850401053112,
+                "operator_norm": 0.3198128537929835
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28187394218118056,
+                "operator_norm": 0.816119147747865
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28321777468275044,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2829265431888243,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 307,
+      "orientation": "A",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28300824367526317,
+                "operator_norm": 0.29849046633083576
+              },
+              "zero_refit": {
+                "alpha": 0.001,
+                "validation_rmse": 0.2783513225694166,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2820730410156356,
+                "operator_norm": 0.39388124218607473
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2779954813545698,
+                "operator_norm": 0.8128827254069809
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28448715999659757,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28082865050878664,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28110462190895225,
+                "operator_norm": 0.2688797499941321
+              },
+              "zero_refit": {
+                "alpha": 0.001,
+                "validation_rmse": 0.2783513225694166,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2847379448234144,
+                "operator_norm": 0.42215030971307443
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2780008735269567,
+                "operator_norm": 0.8336629409489638
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28133438640237424,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28082865050878664,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28300824367526317,
+                "operator_norm": 0.29849046633083576
+              },
+              "zero_refit": {
+                "alpha": 0.001,
+                "validation_rmse": 0.2783513225694166,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2820730410156356,
+                "operator_norm": 0.39388124218607473
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2779954813545698,
+                "operator_norm": 0.8128827254069809
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28448715999659757,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28082865050878664,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28110462190895225,
+                "operator_norm": 0.2688797499941321
+              },
+              "zero_refit": {
+                "alpha": 0.001,
+                "validation_rmse": 0.2783513225694166,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.2847379448234144,
+                "operator_norm": 0.42215030971307443
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2780008735269567,
+                "operator_norm": 0.8336629409489638
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28133438640237424,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.28082865050878664,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 307,
+      "orientation": "B",
+      "readouts": {
+        "full_chain": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.3060202079788335,
+                "operator_norm": 0.21055460948605487
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29429049964241766,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30644660276358104,
+                "operator_norm": 0.41622335212385314
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29497315968493376,
+                "operator_norm": 0.8264694611782084
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2977390351667634,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29192019143836306,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.3083480257801069,
+                "operator_norm": 0.2851221315930131
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29429049964241766,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30539182040026364,
+                "operator_norm": 0.3924575531337893
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2949548008112966,
+                "operator_norm": 0.8080366732836652
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29878593877823506,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29192019143836306,
+                "operator_norm": null
+              }
+            }
+          }
+        },
+        "true_delta_validation": {
+          "readout_alpha": 0.1,
+          "settings": {
+            "coupled": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.3060202079788335,
+                "operator_norm": 0.21055460948605487
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29429049964241766,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30644660276358104,
+                "operator_norm": 0.41622335212385314
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29497315968493376,
+                "operator_norm": 0.8264694611782084
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2977390351667634,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29192019143836306,
+                "operator_norm": null
+              }
+            },
+            "disjoint": {
+              "full": {
+                "alpha": 0.1,
+                "validation_rmse": 0.3083480257801069,
+                "operator_norm": 0.2851221315930131
+              },
+              "zero_refit": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29429049964241766,
+                "operator_norm": 0.0
+              },
+              "diagonal": {
+                "alpha": 10.0,
+                "validation_rmse": 0.30539182040026364,
+                "operator_norm": 0.3924575531337893
+              },
+              "pooled": {
+                "alpha": 0.1,
+                "validation_rmse": 0.2949548008112966,
+                "operator_norm": 0.8080366732836652
+              },
+              "moment_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29878593877823506,
+                "operator_norm": null
+              },
+              "rna_krr": {
+                "alpha": 0.1,
+                "validation_rmse": 0.29192019143836306,
+                "operator_norm": null
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unit_scores_sha256": "ca6d3e0f3c1057aa89b7a368b13c4c2b36c16ba0b263d5bf83aa9756a7828b3c",
+  "source_sha256": {
+    "run.py": "17f7e5b9e72a80a3d8e7c08ad6ebe3c63d3035bbcb151af57e61ade5174b4e1d",
+    "protocol.md": "aad9565cbfa3ac41f0d850048852a25270107c374343617dc9678b718abb328c",
+    "susceptibility.py": "cf3ca88082a09abea777d5f72076692556ef383e8323e40280d9c4d1fea7154a",
+    "baselines.py": "7b7bbe5581b512d039958ccecf795801049c86809357b9c8c57890a4a04d4bd3",
+    "run_archive.py": "1200d79bd776a81ae66343c7a780a66e98280d05ea0f9df9a57c97bc8d488034"
+  },
+  "pilot_source_sha256": "98a550bf74c8cbdbc10a6acec605ccbf0619213baf3fc0bb7679c2926f2709ce"
+}

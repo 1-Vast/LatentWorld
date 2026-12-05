@@ -1,0 +1,1405 @@
+[
+  {
+    "path": "BMMC CITE-seq/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad.gz",
+    "bytes": 615842052,
+    "hdf5_signature": "894844460d0a1a0a",
+    "status": "gzip payload signature only"
+  },
+  {
+    "path": "CELLxGENE Census/Tabula_Sapiens 2.0 _All Cells.h5ad",
+    "bytes": 45013733785,
+    "root": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "raw",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs_fields": [
+      "10X_run",
+      "_index",
+      "_scvi_batch",
+      "_scvi_labels",
+      "ambient_removal",
+      "anatomical_position",
+      "assay",
+      "assay_ontology_term_id",
+      "broad_cell_class",
+      "cdna_plate",
+      "cdna_well",
+      "cell_type",
+      "cell_type_ontology_term_id",
+      "compartment",
+      "development_stage",
+      "development_stage_ontology_term_id",
+      "disease",
+      "disease_ontology_term_id",
+      "donor_assay",
+      "donor_id",
+      "donor_method",
+      "donor_tissue",
+      "donor_tissue_assay",
+      "ethnicity_original",
+      "free_annotation",
+      "is_primary_data",
+      "library_plate",
+      "manually_annotated",
+      "method",
+      "n_genes_by_counts",
+      "notes",
+      "observation_joinid",
+      "pct_counts_ercc",
+      "pct_counts_mt",
+      "published_2022",
+      "replicate",
+      "sample_id",
+      "sample_number",
+      "scvi_leiden_donorassay_full",
+      "self_reported_ethnicity",
+      "self_reported_ethnicity_ontology_term_id",
+      "sex",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue",
+      "tissue_in_publication",
+      "tissue_ontology_term_id",
+      "tissue_type",
+      "total_counts",
+      "total_counts_ercc",
+      "total_counts_mt"
+    ],
+    "var_fields": [
+      "_index",
+      "ensembl_id",
+      "ercc",
+      "feature_biotype",
+      "feature_is_filtered",
+      "feature_length",
+      "feature_name",
+      "feature_reference",
+      "feature_type",
+      "genome",
+      "mean",
+      "mean_counts",
+      "mt",
+      "n_cells_by_counts",
+      "pct_dropout_by_counts",
+      "std",
+      "total_counts"
+    ],
+    "X": {
+      "shape": [
+        1136218,
+        60606
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "raw/X": {
+      "shape": [
+        1136218,
+        60606
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "layers_fields": [
+      "decontXcounts",
+      "scale_data"
+    ],
+    "obsm_fields": [
+      "X_pca",
+      "X_scvi",
+      "X_umap",
+      "X_umap_scvi_full_donorassay",
+      "X_uncorrected_alltissues_umap",
+      "X_uncorrected_umap"
+    ],
+    "uns_fields": [
+      "_scvi_manager_uuid",
+      "_scvi_uuid",
+      "_training_mode",
+      "assay_ontology_term_id_colors",
+      "citation",
+      "compartment_colors",
+      "donor_id_colors",
+      "is_pre_analysis",
+      "leiden",
+      "method_colors",
+      "neighbors",
+      "organism",
+      "organism_ontology_term_id",
+      "pca",
+      "schema_reference",
+      "schema_version",
+      "sex_ontology_term_id_colors",
+      "tissue_in_publication_colors",
+      "title",
+      "umap"
+    ],
+    "group_fields": {
+      "assay": {
+        "encoding": "categorical",
+        "cardinality": 4,
+        "missing": 0
+      },
+      "assay_ontology_term_id": {
+        "encoding": "categorical",
+        "cardinality": 4,
+        "missing": 0
+      },
+      "development_stage": {
+        "encoding": "categorical",
+        "cardinality": 19,
+        "missing": 0
+      },
+      "development_stage_ontology_term_id": {
+        "encoding": "categorical",
+        "cardinality": 19,
+        "missing": 0
+      },
+      "donor_assay": {
+        "encoding": "categorical",
+        "cardinality": 46,
+        "missing": 0
+      },
+      "donor_id": {
+        "encoding": "categorical",
+        "cardinality": 24,
+        "missing": 0
+      },
+      "donor_method": {
+        "encoding": "categorical",
+        "cardinality": 40,
+        "missing": 0
+      },
+      "donor_tissue": {
+        "encoding": "categorical",
+        "cardinality": 123,
+        "missing": 0
+      },
+      "donor_tissue_assay": {
+        "encoding": "categorical",
+        "cardinality": 196,
+        "missing": 0
+      },
+      "library_plate": {
+        "encoding": "categorical",
+        "cardinality": 242,
+        "missing": 0
+      },
+      "sample_id": {
+        "encoding": "categorical",
+        "cardinality": 658,
+        "missing": 0
+      },
+      "sample_number": {
+        "encoding": "array",
+        "cardinality": null
+      },
+      "scvi_leiden_donorassay_full": {
+        "encoding": "categorical",
+        "cardinality": 58,
+        "missing": 0
+      }
+    }
+  },
+  {
+    "path": "CELLxGENE Census/data.txt",
+    "bytes": 41
+  },
+  {
+    "path": "ChEMBL/chembl_34_sqlite.tar.gz",
+    "bytes": 4859330198
+  },
+  {
+    "path": "Cuomo 2020/cell_metadata_cols.tsv",
+    "bytes": 40856728,
+    "fields": [
+      "assigned",
+      "auxDir",
+      "cell_filter",
+      "cell_name",
+      "compatible_fragment_ratio",
+      "day",
+      "donor",
+      "expected_format",
+      "experiment",
+      "frag_dist_length",
+      "gc_bias_correct",
+      "is_cell_control",
+      "is_cell_control_bulk",
+      "is_cell_control_control",
+      "library_types",
+      "libType",
+      "log10_total_counts",
+      "log10_total_counts_endogenous",
+      "log10_total_counts_ERCC",
+      "log10_total_counts_feature_control",
+      "log10_total_counts_MT",
+      "log10_total_features",
+      "log10_total_features_endogenous",
+      "log10_total_features_ERCC",
+      "log10_total_features_feature_control",
+      "log10_total_features_MT",
+      "mapping_type",
+      "mates1",
+      "mates2",
+      "n_alt_reads",
+      "n_total_reads",
+      "num_assigned_fragments",
+      "num_bias_bins",
+      "num_bootstraps",
+      "num_compatible_fragments",
+      "num_consistent_mappings",
+      "num_inconsistent_mappings",
+      "num_libraries",
+      "num_mapped",
+      "num_processed",
+      "num_targets",
+      "nvars_used",
+      "pct_counts_endogenous",
+      "pct_counts_ERCC",
+      "pct_counts_feature_control",
+      "pct_counts_MT",
+      "pct_counts_top_100_features",
+      "pct_counts_top_100_features_endogenous",
+      "pct_counts_top_100_features_feature_control",
+      "pct_counts_top_200_features",
+      "pct_counts_top_200_features_endogenous",
+      "pct_counts_top_50_features",
+      "pct_counts_top_50_features_endogenous",
+      "pct_counts_top_50_features_ERCC",
+      "pct_counts_top_50_features_feature_control",
+      "pct_counts_top_500_features",
+      "pct_counts_top_500_features_endogenous",
+      "percent_mapped",
+      "plate_id",
+      "plate_well_id",
+      "post_prob",
+      "public_name",
+      "read_files",
+      "salmon_version",
+      "samp_type",
+      "sample_id",
+      "seq_bias_correct",
+      "size_factor",
+      "start_time",
+      "strand_mapping_bias",
+      "total_counts",
+      "total_counts_endogenous",
+      "total_counts_ERCC",
+      "total_counts_feature_control",
+      "total_counts_MT",
+      "total_features",
+      "total_features_endogenous",
+      "total_features_ERCC",
+      "total_features_feature_control",
+      "total_features_MT",
+      "used_in_expt",
+      "well_id",
+      "well_type",
+      "donor_short_id",
+      "donor_long_id",
+      "pseudo",
+      "PC1_top100hvgs",
+      "PC1_top200hvgs",
+      "PC1_top500hvgs",
+      "PC1_top1000hvgs",
+      "PC1_top2000hvgs",
+      "princ_curve",
+      "princ_curve_scaled01"
+    ],
+    "cardinality": {
+      "day": 36019,
+      "donor": 4,
+      "experiment": 1,
+      "donor_short_id": 1,
+      "donor_long_id": 126
+    }
+  },
+  {
+    "path": "Cuomo 2020/log_normalised_counts.csv.zip",
+    "bytes": 2484864847
+  },
+  {
+    "path": "Cuomo 2020/raw_counts.csv.zip",
+    "bytes": 2543502178
+  },
+  {
+    "path": "Human Cytokine Dictionary/Parse_100K_PBMC_cytokines.h5ad",
+    "bytes": 1547557020,
+    "root": [
+      "X",
+      "obs",
+      "obsp",
+      "uns",
+      "var",
+      "varp"
+    ],
+    "obs_fields": [
+      "_index",
+      "cell_type",
+      "cytokine",
+      "donor",
+      "sample",
+      "treatment"
+    ],
+    "var_fields": [
+      "_index",
+      "n_cells"
+    ],
+    "X": {
+      "shape": [
+        100000,
+        40352
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "uns_fields": [
+      "QCed",
+      "normalized"
+    ],
+    "group_fields": {
+      "donor": {
+        "encoding": "categorical",
+        "cardinality": 12,
+        "missing": 0
+      },
+      "sample": {
+        "encoding": "categorical",
+        "cardinality": 24,
+        "missing": 0
+      }
+    }
+  },
+  {
+    "path": "Human Cytokine Dictionary/Parse_10K_PBMC_cytokines.h5ad",
+    "bytes": 157726388,
+    "root": [
+      "X",
+      "obs",
+      "obsp",
+      "uns",
+      "var",
+      "varp"
+    ],
+    "obs_fields": [
+      "_index",
+      "cell_type",
+      "cytokine",
+      "donor",
+      "sample",
+      "treatment"
+    ],
+    "var_fields": [
+      "_index",
+      "n_cells"
+    ],
+    "X": {
+      "shape": [
+        10000,
+        40352
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "uns_fields": [
+      "QCed",
+      "normalized"
+    ],
+    "group_fields": {
+      "donor": {
+        "encoding": "categorical",
+        "cardinality": 12,
+        "missing": 0
+      },
+      "sample": {
+        "encoding": "categorical",
+        "cardinality": 24,
+        "missing": 0
+      }
+    }
+  },
+  {
+    "path": "Jerber 2021/all_timepoints_subsampled.h5",
+    "bytes": 4901022272,
+    "root": [
+      "X",
+      "obs",
+      "obsm",
+      "uns",
+      "var"
+    ],
+    "obs_fields": [
+      "index",
+      "sample_index",
+      "sample_id",
+      "donor_id",
+      "cluster_id",
+      "celltype",
+      "time_point",
+      "pool_id",
+      "treatment"
+    ],
+    "var_fields": [
+      "index"
+    ],
+    "X": {
+      "shape": null,
+      "encoding": "",
+      "dtype": "float32"
+    },
+    "obsm_fields": [
+      "X_umap"
+    ],
+    "uns_fields": [
+      "celltype_categories",
+      "donor_id_categories",
+      "pool_id_categories",
+      "sample_id_categories",
+      "sample_index_categories",
+      "time_point_categories",
+      "treatment_categories"
+    ]
+  },
+  {
+    "path": "LINCS L1000/GSE92742_Broad_LINCS_Level3_INF_mlr12k_n1319138x12328.gctx.gz",
+    "bytes": 31164998341
+  },
+  {
+    "path": "SpatialCorpus-110M/10xgenomics_xenium_colon.h5ad",
+    "bytes": 117692496,
+    "root": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs_fields": [
+      "assay",
+      "assay_ontology_term_id",
+      "cell_area",
+      "cell_id",
+      "condition_id",
+      "control_codeword_counts",
+      "control_probe_counts",
+      "dataset",
+      "deprecated_codeword_counts",
+      "donor_id",
+      "library_key",
+      "niche",
+      "nicheformer_split",
+      "nucleus_area",
+      "organism",
+      "organism_ontology_term_id",
+      "region",
+      "sex",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue",
+      "tissue_ontology_term_id",
+      "tissue_type",
+      "total_counts",
+      "transcript_counts",
+      "unassigned_codeword_counts",
+      "x",
+      "x_centroid",
+      "y",
+      "y_centroid"
+    ],
+    "var_fields": [
+      "_index",
+      "feature_biotype",
+      "feature_is_filtered",
+      "feature_name",
+      "feature_reference",
+      "feature_types",
+      "gene_name",
+      "genome"
+    ],
+    "X": {
+      "shape": [
+        270984,
+        325
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "layers_fields": [],
+    "obsm_fields": [],
+    "uns_fields": [
+      "nicheformer_version",
+      "schema_version",
+      "title"
+    ],
+    "group_fields": {
+      "assay": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "assay_ontology_term_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "donor_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "library_key": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      }
+    }
+  },
+  {
+    "path": "SpatialCorpus-110M/10xgenomics_xenium_human_brain.h5ad",
+    "bytes": 46270824,
+    "root": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs_fields": [
+      "assay",
+      "assay_ontology_term_id",
+      "cell_area",
+      "cell_id",
+      "condition_id",
+      "control_codeword_counts",
+      "control_probe_counts",
+      "dataset",
+      "donor_id",
+      "library_key",
+      "niche",
+      "nicheformer_split",
+      "nucleus_area",
+      "organism",
+      "organism_ontology_term_id",
+      "region",
+      "sex",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue",
+      "tissue_ontology_term_id",
+      "tissue_type",
+      "total_counts",
+      "transcript_counts",
+      "unassigned_codeword_counts",
+      "x",
+      "x_centroid",
+      "y",
+      "y_centroid"
+    ],
+    "var_fields": [
+      "_index",
+      "feature_biotype",
+      "feature_is_filtered",
+      "feature_name",
+      "feature_reference"
+    ],
+    "X": {
+      "shape": [
+        110248,
+        264
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "layers_fields": [],
+    "obsm_fields": [],
+    "uns_fields": [
+      "nicheformer_version",
+      "schema_version",
+      "title"
+    ],
+    "group_fields": {
+      "assay": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "assay_ontology_term_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "donor_id": {
+        "encoding": "categorical",
+        "cardinality": 3,
+        "missing": 0
+      },
+      "library_key": {
+        "encoding": "categorical",
+        "cardinality": 3,
+        "missing": 0
+      }
+    }
+  },
+  {
+    "path": "SpatialCorpus-110M/10xgenomics_xenium_kidney_nondiseased.h5ad",
+    "bytes": 37227576,
+    "root": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs_fields": [
+      "assay",
+      "assay_ontology_term_id",
+      "cell_area",
+      "cell_id",
+      "condition_id",
+      "control_codeword_counts",
+      "control_probe_counts",
+      "dataset",
+      "deprecated_codeword_counts",
+      "donor_id",
+      "library_key",
+      "niche",
+      "nicheformer_split",
+      "nucleus_area",
+      "organism",
+      "organism_ontology_term_id",
+      "region",
+      "sex",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue",
+      "tissue_ontology_term_id",
+      "tissue_type",
+      "total_counts",
+      "transcript_counts",
+      "unassigned_codeword_counts",
+      "x",
+      "x_centroid",
+      "y",
+      "y_centroid"
+    ],
+    "var_fields": [
+      "_index",
+      "feature_biotype",
+      "feature_is_filtered",
+      "feature_name",
+      "feature_reference",
+      "feature_types",
+      "gene_name",
+      "genome"
+    ],
+    "X": {
+      "shape": [
+        97560,
+        377
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "layers_fields": [],
+    "obsm_fields": [],
+    "uns_fields": [
+      "nicheformer_version",
+      "schema_version",
+      "title"
+    ],
+    "group_fields": {
+      "assay": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "assay_ontology_term_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "donor_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "library_key": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      }
+    }
+  },
+  {
+    "path": "SpatialCorpus-110M/10xgenomics_xenium_lymphnode.h5ad",
+    "bytes": 148016017,
+    "root": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs_fields": [
+      "assay",
+      "assay_ontology_term_id",
+      "cell_area",
+      "cell_id",
+      "condition_id",
+      "control_codeword_counts",
+      "control_probe_counts",
+      "dataset",
+      "deprecated_codeword_counts",
+      "donor_id",
+      "library_key",
+      "niche",
+      "nicheformer_split",
+      "nucleus_area",
+      "organism",
+      "organism_ontology_term_id",
+      "region",
+      "sex",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue",
+      "tissue_ontology_term_id",
+      "tissue_type",
+      "total_counts",
+      "transcript_counts",
+      "unassigned_codeword_counts",
+      "x",
+      "x_centroid",
+      "y",
+      "y_centroid"
+    ],
+    "var_fields": [
+      "_index",
+      "feature_biotype",
+      "feature_is_filtered",
+      "feature_name",
+      "feature_reference",
+      "feature_types",
+      "gene_name",
+      "genome"
+    ],
+    "X": {
+      "shape": [
+        377985,
+        377
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "layers_fields": [],
+    "obsm_fields": [],
+    "uns_fields": [
+      "nicheformer_version",
+      "schema_version",
+      "title"
+    ],
+    "group_fields": {
+      "assay": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "assay_ontology_term_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "donor_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "library_key": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      }
+    }
+  },
+  {
+    "path": "SpatialCorpus-110M/10xgenomics_xenium_pancreas_non_diseased.h5ad",
+    "bytes": 52214797,
+    "root": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs_fields": [
+      "assay",
+      "assay_ontology_term_id",
+      "cell_area",
+      "cell_id",
+      "condition_id",
+      "control_codeword_counts",
+      "control_probe_counts",
+      "dataset",
+      "deprecated_codeword_counts",
+      "donor_id",
+      "library_key",
+      "niche",
+      "nicheformer_split",
+      "nucleus_area",
+      "organism",
+      "organism_ontology_term_id",
+      "region",
+      "sex",
+      "sex_ontology_term_id",
+      "suspension_type",
+      "tissue",
+      "tissue_ontology_term_id",
+      "tissue_type",
+      "total_counts",
+      "transcript_counts",
+      "unassigned_codeword_counts",
+      "x",
+      "x_centroid",
+      "y",
+      "y_centroid"
+    ],
+    "var_fields": [
+      "_index",
+      "feature_biotype",
+      "feature_is_filtered",
+      "feature_name",
+      "feature_reference",
+      "feature_types",
+      "gene_name",
+      "genome"
+    ],
+    "X": {
+      "shape": [
+        103901,
+        377
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "layers_fields": [],
+    "obsm_fields": [],
+    "uns_fields": [
+      "nicheformer_version",
+      "schema_version",
+      "title"
+    ],
+    "group_fields": {
+      "assay": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "assay_ontology_term_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "donor_id": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      },
+      "library_key": {
+        "encoding": "categorical",
+        "cardinality": 1,
+        "missing": 0
+      }
+    }
+  },
+  {
+    "path": "Xenium Human Brain/Xenium_V1_FFPE_Human_Brain_Healthy_With_Addon_outs.zip.part",
+    "bytes": 23691093,
+    "status": "partial file excluded"
+  },
+  {
+    "path": "Xenium Human Brain/Xenium_V1_FFPE_Human_Brain_Healthy_With_Addon_outs.zip.part.json",
+    "bytes": 380
+  },
+  {
+    "path": "Xenium Human Brain/cell_boundaries.csv.gz",
+    "bytes": 3583810
+  },
+  {
+    "path": "Xenium Human Brain/cell_boundaries.csv.gz.receipt.json",
+    "bytes": 1150
+  },
+  {
+    "path": "Xenium Human Brain/cell_feature_matrix.h5",
+    "bytes": 1984934,
+    "root": [
+      "matrix"
+    ],
+    "obs_fields": [],
+    "var_fields": [],
+    "matrix": {
+      "shape": null,
+      "encoding": "",
+      "dtype": "int32"
+    }
+  },
+  {
+    "path": "Xenium Human Brain/cell_feature_matrix.h5.receipt.json",
+    "bytes": 1150
+  },
+  {
+    "path": "Xenium Human Brain/cells.csv.gz",
+    "bytes": 1258098
+  },
+  {
+    "path": "Xenium Human Brain/cells.csv.gz.receipt.json",
+    "bytes": 1120
+  },
+  {
+    "path": "Xenium Human Brain/gene_panel.json",
+    "bytes": 152134
+  },
+  {
+    "path": "Xenium Human Brain/gene_panel.json.receipt.json",
+    "bytes": 1125
+  },
+  {
+    "path": "cHSPCTrack/GSE334867_metacells.h5ad",
+    "bytes": 1117535482,
+    "root": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs_fields": [
+      "Basophils_pseudotime",
+      "Eosinophil_pseudotime",
+      "Ery_pseudotime",
+      "MK_pseudotime",
+      "Mast_pseudotime",
+      "Monocyte_pseudotime",
+      "Neutrophils_pseudotime",
+      "__zeros_downsample_umis",
+      "_index",
+      "avg_day",
+      "baso_dec_post_0_score",
+      "baso_dec_post_0_score_sum",
+      "baso_dec_post_1_score",
+      "baso_dec_post_1_score_sum",
+      "baso_dec_post_2_score",
+      "baso_dec_post_2_score_sum",
+      "baso_dec_post_3_score",
+      "baso_dec_post_3_score_sum",
+      "baso_dec_post_4_score",
+      "baso_dec_post_4_score_sum",
+      "baso_dec_post_5_score",
+      "baso_dec_post_5_score_sum",
+      "baso_dec_post_6_score",
+      "baso_dec_post_6_score_sum",
+      "baso_inc_post_0_score",
+      "baso_inc_post_0_score_sum",
+      "baso_inc_post_1_score",
+      "baso_inc_post_1_score_sum",
+      "baso_inc_post_2_score",
+      "baso_inc_post_2_score_sum",
+      "baso_inc_post_3_score",
+      "baso_inc_post_3_score_sum",
+      "baso_inc_post_4_score",
+      "baso_inc_post_4_score_sum",
+      "baso_inc_post_5_score",
+      "baso_inc_post_5_score_sum",
+      "baso_inc_post_6_score",
+      "baso_inc_post_6_score_sum",
+      "condition_I",
+      "condition_II",
+      "condition_III",
+      "condition_IV",
+      "condition_V",
+      "condition_VI",
+      "condition_VII",
+      "condition_unknown",
+      "eosinophil_dec_post_0_score",
+      "eosinophil_dec_post_0_score_sum",
+      "eosinophil_dec_post_1_score",
+      "eosinophil_dec_post_1_score_sum",
+      "eosinophil_dec_post_2_score",
+      "eosinophil_dec_post_2_score_sum",
+      "eosinophil_dec_post_3_score",
+      "eosinophil_dec_post_3_score_sum",
+      "eosinophil_dec_post_4_score",
+      "eosinophil_dec_post_4_score_sum",
+      "eosinophil_inc_post_0_score",
+      "eosinophil_inc_post_0_score_sum",
+      "eosinophil_inc_post_1_score",
+      "eosinophil_inc_post_1_score_sum",
+      "eosinophil_inc_post_2_score",
+      "eosinophil_inc_post_2_score_sum",
+      "eosinophil_inc_post_3_score",
+      "eosinophil_inc_post_3_score_sum",
+      "eosinophil_inc_post_4_score",
+      "eosinophil_inc_post_4_score_sum",
+      "ery_dec_post_0_score",
+      "ery_dec_post_0_score_sum",
+      "ery_dec_post_1_score",
+      "ery_dec_post_1_score_sum",
+      "ery_dec_post_2_score",
+      "ery_dec_post_2_score_sum",
+      "ery_dec_post_3_score",
+      "ery_dec_post_3_score_sum",
+      "ery_dec_post_4_score",
+      "ery_dec_post_4_score_sum",
+      "ery_dec_post_5_score",
+      "ery_dec_post_5_score_sum",
+      "ery_inc_post_0_score",
+      "ery_inc_post_0_score_sum",
+      "ery_inc_post_1_score",
+      "ery_inc_post_1_score_sum",
+      "ery_inc_post_2_score",
+      "ery_inc_post_2_score_sum",
+      "ery_inc_post_3_score",
+      "ery_inc_post_3_score_sum",
+      "ery_inc_post_4_score",
+      "ery_inc_post_4_score_sum",
+      "ery_inc_post_5_score",
+      "ery_inc_post_5_score_sum",
+      "exp_id_1",
+      "exp_id_2",
+      "exp_id_3",
+      "exp_id_4",
+      "exp_id_5",
+      "exp_id_6",
+      "exp_id_7",
+      "exp_id_8",
+      "female_score",
+      "gender_female",
+      "gender_male",
+      "grouped",
+      "m_phase_score",
+      "male_score",
+      "mast_dec_post_0_score",
+      "mast_dec_post_0_score_sum",
+      "mast_dec_post_1_score",
+      "mast_dec_post_1_score_sum",
+      "mast_dec_post_2_score",
+      "mast_dec_post_2_score_sum",
+      "mast_dec_post_3_score",
+      "mast_dec_post_3_score_sum",
+      "mast_inc_post_0_score",
+      "mast_inc_post_0_score_sum",
+      "mast_inc_post_1_score",
+      "mast_inc_post_1_score_sum",
+      "mast_inc_post_2_score",
+      "mast_inc_post_2_score_sum",
+      "mast_inc_post_3_score",
+      "mast_inc_post_3_score_sum",
+      "metacells_rare_gene_module",
+      "mk_dec_post_0_score",
+      "mk_dec_post_0_score_sum",
+      "mk_dec_post_1_score",
+      "mk_dec_post_1_score_sum",
+      "mk_dec_post_2_score",
+      "mk_dec_post_2_score_sum",
+      "mk_dec_post_3_score",
+      "mk_dec_post_3_score_sum",
+      "mk_inc_post_0_score",
+      "mk_inc_post_0_score_sum",
+      "mk_inc_post_1_score",
+      "mk_inc_post_1_score_sum",
+      "mk_inc_post_2_score",
+      "mk_inc_post_2_score_sum",
+      "mk_inc_post_3_score",
+      "mk_inc_post_3_score_sum",
+      "monocyte_dec_post_0_score",
+      "monocyte_dec_post_0_score_sum",
+      "monocyte_dec_post_1_score",
+      "monocyte_dec_post_1_score_sum",
+      "monocyte_dec_post_2_score",
+      "monocyte_dec_post_2_score_sum",
+      "monocyte_dec_post_3_score",
+      "monocyte_dec_post_3_score_sum",
+      "monocyte_inc_post_0_score",
+      "monocyte_inc_post_0_score_sum",
+      "monocyte_inc_post_1_score",
+      "monocyte_inc_post_1_score_sum",
+      "monocyte_inc_post_2_score",
+      "monocyte_inc_post_2_score_sum",
+      "monocyte_inc_post_3_score",
+      "monocyte_inc_post_3_score_sum",
+      "most_frequent_abs_day",
+      "neut_dec_post_0_score",
+      "neut_dec_post_0_score_sum",
+      "neut_dec_post_1_score",
+      "neut_dec_post_1_score_sum",
+      "neut_dec_post_2_score",
+      "neut_dec_post_2_score_sum",
+      "neut_inc_post_0_score",
+      "neut_inc_post_0_score_sum",
+      "neut_inc_post_1_score",
+      "neut_inc_post_1_score_sum",
+      "neut_inc_post_2_score",
+      "neut_inc_post_2_score_sum",
+      "projected_correlation",
+      "projected_secondary_type",
+      "projected_type",
+      "rare_metacell",
+      "removed_malat1_frac",
+      "removed_malat1_umis",
+      "removed_mitochondrial_frac",
+      "removed_mitochondrial_umis",
+      "removed_ribosomal_frac",
+      "removed_ribosomal_umis",
+      "s_phase_score",
+      "sample_day_d10",
+      "sample_day_d11",
+      "sample_day_d12",
+      "sample_day_d3",
+      "sample_day_d4",
+      "sample_day_d5",
+      "sample_day_d6",
+      "sample_day_d7",
+      "sample_day_d8",
+      "similar",
+      "top_level_cell_type",
+      "total_atlas_umis",
+      "total_umis",
+      "type",
+      "u",
+      "v",
+      "w",
+      "x",
+      "y"
+    ],
+    "var_fields": [
+      "_index",
+      "atlas_gene",
+      "atlas_lateral_gene",
+      "atlas_marker_gene",
+      "atlas_noisy_gene",
+      "bursty_lonely_gene",
+      "excluded_gene",
+      "feature_gene",
+      "fitted_gene_of_BEP",
+      "fitted_gene_of_BasoE",
+      "fitted_gene_of_BasoMast",
+      "fitted_gene_of_Basophils",
+      "fitted_gene_of_Eosinophil",
+      "fitted_gene_of_EryEnuc",
+      "fitted_gene_of_Ery_progenitors",
+      "fitted_gene_of_GMP",
+      "fitted_gene_of_MEBEMP",
+      "fitted_gene_of_MEP",
+      "fitted_gene_of_MK",
+      "fitted_gene_of_MKP",
+      "fitted_gene_of_Mast",
+      "fitted_gene_of_MastP",
+      "fitted_gene_of_MonoP",
+      "fitted_gene_of_Monocyte",
+      "fitted_gene_of_Neutrophils",
+      "fitted_gene_of_Neutrophils-L",
+      "fitted_gene_of_OrthoE",
+      "fitted_gene_of_PolyE",
+      "fitted_gene_of_ProE",
+      "fitted_gene_of_doublets",
+      "lateral_gene",
+      "marker_gene",
+      "noisy_gene",
+      "projected_correlation",
+      "projected_noisy_gene",
+      "properly_sampled_gene",
+      "rare_gene",
+      "rare_gene_module",
+      "selected_gene",
+      "significant_inner_folds_count"
+    ],
+    "X": {
+      "shape": [
+        1333,
+        36497
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "float32"
+    },
+    "layers_fields": [
+      "corrected_fraction",
+      "fitted",
+      "inner_fold",
+      "inner_stdev_log",
+      "misfit",
+      "projected_fold",
+      "projected_fraction",
+      "total_umis",
+      "zeros"
+    ],
+    "obsm_fields": [],
+    "uns_fields": [
+      "mcview_format",
+      "metacells_algorithm",
+      "outliers",
+      "project_max_misfit_genes",
+      "project_max_projection_fold_factor",
+      "project_max_projection_noisy_fold_factor",
+      "projection_algorithm"
+    ],
+    "group_fields": {
+      "Basophils_pseudotime": {
+        "encoding": "array",
+        "cardinality": 237
+      },
+      "Eosinophil_pseudotime": {
+        "encoding": "array",
+        "cardinality": 197
+      },
+      "Ery_pseudotime": {
+        "encoding": "array",
+        "cardinality": 668
+      },
+      "MK_pseudotime": {
+        "encoding": "array",
+        "cardinality": 112
+      },
+      "Mast_pseudotime": {
+        "encoding": "array",
+        "cardinality": 183
+      },
+      "Monocyte_pseudotime": {
+        "encoding": "array",
+        "cardinality": 57
+      },
+      "Neutrophils_pseudotime": {
+        "encoding": "array",
+        "cardinality": 125
+      },
+      "__zeros_downsample_umis": {
+        "encoding": "array",
+        "cardinality": 1036
+      },
+      "sample_day_d10": {
+        "encoding": "array",
+        "cardinality": 638
+      },
+      "sample_day_d11": {
+        "encoding": "array",
+        "cardinality": 364
+      },
+      "sample_day_d12": {
+        "encoding": "array",
+        "cardinality": 331
+      },
+      "sample_day_d3": {
+        "encoding": "array",
+        "cardinality": 284
+      },
+      "sample_day_d4": {
+        "encoding": "array",
+        "cardinality": 249
+      },
+      "sample_day_d5": {
+        "encoding": "array",
+        "cardinality": 475
+      },
+      "sample_day_d6": {
+        "encoding": "array",
+        "cardinality": 292
+      },
+      "sample_day_d7": {
+        "encoding": "array",
+        "cardinality": 586
+      },
+      "sample_day_d8": {
+        "encoding": "array",
+        "cardinality": 386
+      }
+    }
+  },
+  {
+    "path": "sci-Plex3/srivatsan_2020_sciplex3.h5ad",
+    "bytes": 2526631614,
+    "root": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs_fields": [
+      "_index",
+      "cancer",
+      "cell_line",
+      "celltype",
+      "disease",
+      "dose_unit",
+      "dose_value",
+      "ncounts",
+      "organism",
+      "pathway",
+      "pathway_level_1",
+      "pathway_level_2",
+      "perturbation",
+      "perturbation_type",
+      "plate",
+      "replicate",
+      "target",
+      "time",
+      "tissue_type",
+      "well"
+    ],
+    "var_fields": [
+      "ensembl_id",
+      "gene_symbol"
+    ],
+    "X": {
+      "shape": [
+        799317,
+        110983
+      ],
+      "encoding": "csr_matrix",
+      "dtype": "int64"
+    },
+    "layers_fields": [],
+    "obsm_fields": [],
+    "uns_fields": [],
+    "group_fields": {
+      "time": {
+        "encoding": "array",
+        "cardinality": null
+      }
+    }
+  }
+]
