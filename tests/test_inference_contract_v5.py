@@ -7,12 +7,13 @@ import torch
 
 from src.drug.action import ActionConfig
 from src.drug.model import ConditionedExperiment
-from src.drug.screening import screen
+from src.drug.screening import _rank_groups, screen
 from src.world.config import WorldConfig
 from src.world.data import Archive, GeneStats
 from src.world.inference import predict, predict_spatial
 from src.world.model import LatentWorld
 from src.world.training import FORMAT, save
+from src.world.trajectory import predict_rollout
 
 
 def _checkpoint(path, schema, anchored=True):
@@ -128,3 +129,72 @@ def test_screen_mcse_retains_shared_noise_member_covariance(query_case, monkeypa
         assert record['predicted_cell_score_sd'] > 0.
     assert 'common-noise coupling' in result['uncertainty_semantics']['predicted_cell_score_sd']
     assert 'not identified biological single-cell effect' in result['uncertainty_semantics']['predicted_cell_score_sd']
+
+
+@pytest.mark.parametrize('entry', ['predict', 'spatial', 'screen'])
+def test_endpoint_entry_requires_independent_query_steps(query_case, entry):
+    directory, data, _, checkpoint, _ = query_case
+    query = directory / 'schedule.npz'
+    out = directory / ('result.json' if entry == 'screen' else 'result.npz')
+    data.update(event=np.array([1, 1]), elapsed_hours=np.array([12., 12.]),
+                trajectory_id=np.array(['path', 'path']), step_index=np.array([0, 1]))
+
+    def invoke():
+        if entry == 'predict':
+            return predict(checkpoint, query, out, draws=3, steps=1)
+        if entry == 'spatial':
+            return predict_spatial(checkpoint, query, out, allow_experimental=True)
+        return screen(checkpoint, query, {'weights': {'g0': 1.}}, out, draws=3, steps=1, repeats=2)
+
+    np.savez(query, **data)
+    with pytest.raises(ValueError, match='use rollout'):
+        invoke()
+    assert not out.exists()
+    data.update(trajectory_id=np.array(['path-a', 'path-b']), step_index=np.array([0, 0]))
+    np.savez(query, **data)
+    assert invoke()
+
+
+@pytest.mark.parametrize(('changes', 'together'), [
+    ({'source_time_hours': [np.nan, np.nan]}, True),
+    ({'source_time_hours': [np.nan, 0.]}, False),
+    ({'elapsed_hours': [12., 24.]}, False),
+    ({'source_id': ['population-a', 'population-b']}, False),
+    ({'source_sample_id': ['sample-a', 'sample-b']}, False),
+    ({'dataset_id': ['study-a', 'study-b']}, False),
+])
+def test_screen_compares_same_source_and_clock(query_case, changes, together):
+    directory, data, _, _, _ = query_case
+    data.update(dataset_id=np.array('study'), source_id=np.array(['pop', 'pop']),
+                source_sample_id=np.array(['s', 's']), event=np.array([1, 1]),
+                elapsed_hours=np.array([12., 12.]), intensity=np.array([0.5, 1.], dtype='f'))
+    data.update({key: np.asarray(value) for key, value in changes.items()})
+    query = directory / 'comparison.npz'
+    np.savez(query, **data)
+    left, right = _rank_groups(Archive(query, 'query'))
+    assert (left == right) == together
+
+
+def test_screen_records_known_and_unknown_clock_hours(query_case):
+    directory, data, _, checkpoint, _ = query_case
+    data.update(source_time_hours=np.array([np.nan, 0.]), event=np.array([1, 1]), elapsed_hours=np.array([12., 24.]))
+    query = directory / 'timed.npz'
+    np.savez(query, **data)
+    result = screen(checkpoint, query, {'weights': {'g0': 1.}}, directory / 'timed.json', draws=3, steps=1, repeats=2)
+    times = {r['query_id']: (r['source_time_hours'], r['elapsed_hours']) for r in result['records']}
+    assert times == {'q0': (None, 12.), 'q1': (0., 24.)}
+
+
+def test_rollout_rejects_different_physical_sources_with_identical_rna(query_case):
+    directory, data, _, checkpoint, _ = query_case
+    query, out = directory / 'schedule.npz', directory / 'rollout.npz'
+    data.update(trajectory_id=np.array(['path', 'path']), step_index=np.array([0, 1]),
+                event=np.array([1, 1]), elapsed_hours=np.array([12., 12.]), dataset_id=np.array('study'),
+                source_id=np.array('start'), source_sample_id=np.array(['sample-a', 'sample-b']))
+    np.savez(query, **data)
+    with pytest.raises(ValueError, match='source_sample_id'):
+        predict_rollout(checkpoint, query, out)
+    assert not out.exists()
+    data['source_sample_id'] = np.array('sample-a')
+    np.savez(query, **data)
+    assert predict_rollout(checkpoint, query, out)['steps'] == 2

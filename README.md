@@ -1,6 +1,6 @@
-# LatentCellWorld v4.1.0
+# LatentCellWorld v4.1.1
 
-LatentCellWorld 从起点细胞群的 RNA 编码隐状态。每一段按实际经过的时间和本段动作调用同一转移，预测出的群体可以继续接受下一个动作，也可解码成群体 RNA。另有固定终点的条件生成与转录目标筛选。软件版本为 4.1.0，权重格式沿用 `lcwm.world.v5`。
+LatentCellWorld 从起点细胞群的 RNA 编码隐状态。每一段按实际经过的时间和本段动作调用同一转移，预测出的群体可以继续接受下一个动作，也可解码成群体 RNA。多段干预使用 `rollout`。固定终点生成使用 `predict` 或 `spatial`，按转录目标排序使用 `screen`。候选排名匹配起点观测、背景及已记录的时间条件。软件版本为 4.1.1，权重格式为 `lcwm.world.v5`。[查询与候选比较](docs/DATA_CONTRACT.md#8-query-archive-与候选比较)
 
 ## v4.1 决策验收
 
@@ -10,7 +10,7 @@ LatentCellWorld 从起点细胞群的 RNA 编码隐状态。每一段按实际�
 
 ### 有谱系观测时生成同一克隆的多个后代
 
-`CloneFateReference` 在训练克隆中估计后代命运的共现结构。对新克隆，输入在相同培养方案和时间窗下预测的单后代命运概率，即可生成多个相关后代或计算两后代的联合概率。每种命运的边际概率与上游预测一致。该接口适用于共同祖先已知、终态类别顺序一致的谱系实验。[独立培养及原生模型验证](https://github.com/1-Vast/LatentWorld/blob/research/research/2026-12-04-core-confirm/REPORT.md)
+`CloneFateReference` 在训练克隆中估计后代命运的共现结构。对新克隆，输入在相同培养方案和时间窗下预测的单后代命运概率，即可生成多个相关后代或计算两后代的联合概率。观测前，每种命运的边际概率与上游预测一致。若同一克隆已有部分后代在同一终态窗被实测，`observe` 用这些计数更新其余后代的预测。每个已测后代计入一次，各批观测须使用相同的终态类别顺序。[独立培养及原生模型验证](https://github.com/1-Vast/LatentWorld/blob/research/research/2026-12-04-core-confirm/REPORT.md) · [4.1.1 服务器复核](research/2026-12-05-framework-convergence/verification.json)
 
 ```python
 import numpy as np
@@ -20,6 +20,7 @@ reference = CloneFateReference.fit(training_clone_fate_counts)
 state = reference.condition(predicted_fate_probabilities)
 joint = state.pair()
 simulated_counts = state.sample_counts(descendants=8, draws=1000, rng=np.random.default_rng(7))
+remaining_fate_probabilities = state.observe(observed_sister_counts).marginal()
 ```
 
 ## 训练与验证入口

@@ -502,6 +502,10 @@ def prepare_archive(manifest: Mapping | str | Path, output: str | Path) -> dict:
                 data[key] = np.asarray([p.get(key, "") for p in provenance], dtype="U")
     else:
         data["query_id"] = np.asarray([r.get("query_id", f"query_{i}") for i, r in enumerate(rows)], dtype="U")
+        for key, field in (("dataset_id", "source_dataset_id"), ("source_sample_id", "source_sample_id"),
+                           ("source_id", "source_id")):
+            if any(field in record for record in provenance):
+                data[key] = np.asarray([record.get(field, "") for record in provenance], dtype="U")
         for key in ("condition_id", "family_id", "background_id"):
             if any(key in row for row in rows):
                 if not all(isinstance(row.get(key), str) and row[key] for row in rows):

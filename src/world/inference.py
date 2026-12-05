@@ -12,7 +12,9 @@ from src.runtime import setup
 
 @torch.no_grad()
 def predict(checkpoint,query,out,device='cpu',seed=7,draws=128,steps=12,batch_size=8,*,progress_head=None,progress_level=None):
-    dev=setup(seed,device); model,p,stats=load_experiment(checkpoint,dev); archive=Archive(query,'query')
+    archive=Archive(query,'query')
+    archive.require_single_step_query()
+    dev=setup(seed,device); model,p,stats=load_experiment(checkpoint,dev)
     validate_query_schema(archive.schema(),p['schema'])
     if (progress_head is None)!=(progress_level is None):
         raise ValueError('provide both progress_head and progress_level')
@@ -60,7 +62,9 @@ def predict(checkpoint,query,out,device='cpu',seed=7,draws=128,steps=12,batch_si
 
 @torch.no_grad()
 def predict_spatial(checkpoint,query,out,device='cpu',seed=7,allow_experimental=False):
-    dev=setup(seed,device); model,p,stats=load_experiment(checkpoint,dev); archive=Archive(query,'query')
+    archive=Archive(query,'query')
+    archive.require_single_step_query()
+    dev=setup(seed,device); model,p,stats=load_experiment(checkpoint,dev)
     validate_query_schema(archive.schema(),p['schema'])
     if 'coords' not in archive.data: raise ValueError('real observed source coordinates are required')
     b=archive.batch(np.arange(archive.n),stats,dev)

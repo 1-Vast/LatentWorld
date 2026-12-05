@@ -33,3 +33,20 @@ def test_zero_and_unseen_fates_and_equal_clone_weights():
         ref.condition([.2,.3,.9])
     with pytest.raises(ValueError):
         CloneFateReference.fit([[0, 0]])
+
+
+def test_partial_observations_agree_with_joint_and_update_in_any_order():
+    state = CloneFateReference.fit([[12, 2], [1, 9]]).condition([.6, .4])
+    after_a = state.observe([1, 0])
+    np.testing.assert_allclose(after_a.marginal(), state.pair()[0] / state.marginal()[0])
+    ab = after_a.observe([0, 1])
+    np.testing.assert_allclose(ab.pair(), state.observe([1, 1]).pair())
+    np.testing.assert_allclose(ab.pair(), state.observe([0, 1]).observe([1, 0]).pair())
+    assert state.observe([0, 0]) is state
+    assert np.isclose(state.observe([3000, 1000]).weights.sum(), 1)
+    np.testing.assert_allclose(state.observe([3000, 0]).observe([0, 3000]).pair(),
+                               state.observe([3000, 3000]).pair())
+    with pytest.raises(ValueError):
+        state.observe([0, .3])
+    with pytest.raises(ValueError):
+        CloneFateReference.fit([[1, 1]]).condition([1, 0]).observe([0, 1])

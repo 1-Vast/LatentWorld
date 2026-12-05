@@ -8,7 +8,7 @@ import torch
 from src.drug.model import ConditionedExperiment
 from src.runtime import setup
 from .model import decoded_rna_mean
-from .data import Archive, GeneStats
+from .data import Archive, GeneStats, QUERY_SOURCE_IDS
 from .multimodal import validate_query_schema
 from .objectives import require_endpoint_program_support
 from .path_batch import _path_loss, advance, frozen_rows, path_objective, supports_batching
@@ -207,7 +207,7 @@ def predict_rollout(checkpoint,query,out,device='cpu',seed=7,progress_head=None,
     for chain in a.trajectories:
         first=int(chain[0])
         # Repeated query rows are condition records for one source, never future measurements.
-        for key in ('source_x','source_observed','source_valid','source_id','coords','coord_valid','paired_x','paired_mask',
+        for key in ('source_x','source_observed','source_valid',*QUERY_SOURCE_IDS,'coords','coord_valid','paired_x','paired_mask',
                     'context_x','context_mask','background_id'):
             if key in a.data:
                 v=a.data[key]

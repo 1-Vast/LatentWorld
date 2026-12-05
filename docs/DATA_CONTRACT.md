@@ -185,12 +185,15 @@ Query 需要共用 source 字段、endpoint 的 action 字段、`source_kind` �
 - 空间和可选视图：`coords/coord_valid/coordinate_unit`、完整 `context_*` 和 `paired_*` 三字段组。
 - 固定先验：`program_matrix/program_names/program_source/gene_groups`。
 - Action：`source_kind/endpoint_label/active/intensity/dose_unit/action_version`，以及实际声明的各个 `action_<name>_x/mask/names`。
+- 日程可提供处理事件 `event`、本段实际时长 `elapsed_hours` 和起始时钟 `source_time_hours`。连续施用的动作以 `trajectory_id` 和从零开始的 `step_index` 标明顺序。
 - 可选识别与支持域元数据：`query_id/condition_id/family_id/background_id`。
 - 可选来源元数据：`source_sample_id/control_id/dataset_id/release/source_url/license/source_id/donor_id/section_id`。
 
-`target_x`、`target_id`、`target_coords`、`split`、`group_id` 和任意额外字段会被拒绝。不要照搬 endpoint 的全部 provenance arrays 到 query；例如角色化的 `source_dataset_id/source_donor_id/source_section_id` 当前不在 query 白名单内。Adapter 将详细 query provenance 保存在 sidecar。`query_id/condition_id/family_id/background_id` 若存在，须为 `[B]` 非空 Unicode；其他允许的来源元数据并不都具备完整的独立性验证逻辑。
+`target_x`、`target_id`、`target_coords`、`split`、`group_id` 和任意额外字段会被拒绝。准备 query 时，adapter 将起点的 `dataset_id`、`source_sample_id` 及显式声明的 `source_id` 写入归档，详细来源保存在 sidecar。直接提供这些标识时，可用整个归档共用的文本或每行一个的文本向量。`query_id/condition_id/family_id/background_id` 采用每行一个的非空 Unicode 向量。
 
-`condition_id` 和 `background_id` 用于训练支持域诊断；它们不是预测结果，也不是可训练的 ID 输入。筛选仅在相同 background 和完全相同源观测签名内排名，签名包含 RNA/mask、可选 paired/context 和坐标。重复候选必须共享同一个源群体，否则来源差异会混入药物效应。H5AD adapter 的 source 抽样种子依赖真实输入、sample、selector、panel、cap 与全局 seed，不依赖候选 action 或 manifest 行顺序。
+单段终点使用 `predict`、`spatial` 或 `screen`。如果一次查询中有任一条轨迹包含两段或更多动作，使用 `rollout` 和转移检查点。该入口只编码起点一次，并将第一段预测出的群体交给第二段。每条轨迹只有一步的查询仍可用于固定终点预测。
+
+`screen` 在共同背景、相同起点观测和时间条件内排名。观测签名包括 RNA 及其掩码、可选配对观测、背景协变量和坐标；提供来源标识时也用于分组。起始时钟未知和已知零小时分开，同一起点的 24 小时和 48 小时终点也分开。记录中的 `source_time_hours` 和 `elapsed_hours` 以小时表示，缺失为 JSON `null`。在同一组内可以比较不同药物或剂量。每一名次衡量预先指定的转录目标，功能效应另用实测终点评价。H5AD adapter 的 source 抽样种子依赖真实输入、sample、selector、panel、cap 与全局 seed，不依赖候选 action 或 manifest 行顺序。
 
 Archive 的 query provenance 状态为 `query_no_training_split`，它不证明 query 是独立 held-out 实验。合法推理可以使用已见背景；需要宣称泛化能力时，应使用 endpoint 的验证/测试协议及独立审计。输出是固定终点分布生成与候选排序；当前 predict/screen 把逆标准化的 log 表达裁剪到非负，不输出 raw count，也不把零裁剪视为真实计数似然建模。
 

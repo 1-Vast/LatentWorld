@@ -1,5 +1,5 @@
 """Joint terminal fates for recovered descendants of one known lineage."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -10,12 +10,37 @@ class CloneFateState:
 
     components: np.ndarray
     weights: np.ndarray
+    _log_weights: np.ndarray | None = field(default=None, repr=False, compare=False)
 
     def marginal(self):
         return self.weights @ self.components
 
     def pair(self):
         return (self.components.T * self.weights) @ self.components
+
+    def observe(self, counts):
+        """Update the shared composition with observed sisters from this clone and terminal window.
+
+        The returned state predicts additional descendants. Each observed cell should
+        be counted once, including when observations are supplied in successive calls.
+        """
+        n = np.asarray(counts)
+        if (n.shape != (self.components.shape[1],) or n.dtype.kind not in "iuf"
+                or not np.isfinite(n).all() or (n < 0).any() or (n != np.floor(n)).any()):
+            raise ValueError("provide one nonnegative integer count per fate")
+        seen = n > 0
+        if not seen.any():
+            return self
+        possible = self.weights > 0 if self._log_weights is None else np.isfinite(self._log_weights)
+        keep = possible & (self.components[:, seen] > 0).all(1)
+        if not keep.any():
+            raise ValueError("observed fates have zero joint probability under this clone state")
+        components = self.components[keep]
+        prior = np.log(self.weights[keep]) if self._log_weights is None else self._log_weights[keep]
+        log_weights = prior + np.log(components[:, seen]) @ n[seen]
+        log_weights -= log_weights.max()
+        weights = np.exp(log_weights)
+        return CloneFateState(components, weights / weights.sum(), log_weights)
 
     def sample_counts(self, descendants, draws, rng):
         """Draw clone compositions conditional on a given positive number of descendants."""

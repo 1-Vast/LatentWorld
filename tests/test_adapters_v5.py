@@ -217,6 +217,9 @@ def test_query_archive_has_no_future(fixture_manifest, tmp_path):
     archive = Archive(receipt["archive_path"], "query")
     assert not any(k.startswith("target_") for k in archive.data)
     assert archive.data["background_id"].tolist() == ["background_0", "background_1", "background_2"]
+    assert archive.data["dataset_id"].tolist() == ["fixture_study"] * 3
+    assert archive.data["source_sample_id"].tolist() == ["train_ctrl", "val_ctrl", "test_ctrl"]
+    assert archive.data["source_id"].tolist() == [r["source_id"] for r in manifest["rows"]]
 
 
 def test_candidate_repeats_share_identical_source_sampling(fixture_manifest, tmp_path):
@@ -227,7 +230,8 @@ def test_candidate_repeats_share_identical_source_sampling(fixture_manifest, tmp
     for i, row in enumerate(manifest["rows"]):
         for key in ("target", "target_id", "split", "group_id"):
             row.pop(key)
-        row.update(source=copy.deepcopy(source), background_id="same_background", query_id=f"candidate_{i}")
+        row.update(source=copy.deepcopy(source), source_id="same_population", background_id="same_background",
+                   query_id=f"candidate_{i}")
     receipt = prepare_archive(manifest, tmp_path / "candidate_query.npz")
     archive = Archive(receipt["archive_path"], "query")
     np.testing.assert_equal(archive.data["source_x"][0], archive.data["source_x"][1])

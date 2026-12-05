@@ -10,6 +10,7 @@ import torch
 
 ROLES=('train','val','test')
 EVENTS=('natural','apply','continue','withdraw')
+QUERY_SOURCE_IDS=('dataset_id','source_sample_id','source_id')
 
 
 def ordered_paths(d,n):
@@ -267,6 +268,12 @@ class Archive:
             if 'query_id' in d: textvec(d['query_id'],'query_id',self.n)
             for key in ('condition_id','family_id','background_id'):
                 if key in d: textvec(d[key],key,self.n)
+            for key in QUERY_SOURCE_IDS:
+                if key in d:
+                    values=d[key]
+                    if values.dtype.kind!='U' or values.shape not in ((),(self.n,)):
+                        raise ValueError(f'{key}: expected text shared by the archive or one identifier per query')
+                    d[key]=np.broadcast_to(values,(self.n,))
         if 'gene_groups' in d:
             a=d['gene_groups'];
             if a.shape!=(self.genes,) or a.dtype.kind not in 'iu' or a.min()<0: raise ValueError('gene_groups')
@@ -285,6 +292,9 @@ class Archive:
         if len(set(names))!=len(names): raise ValueError('duplicate view feature')
         return x.shape[-1]
     def indices(self,role): return np.flatnonzero(self.splits==role)
+    def require_single_step_query(self):
+        if any(len(path)>1 for path in self.trajectories):
+            raise ValueError('fixed-endpoint inference accepts independent single steps; use rollout for a multi-step schedule')
     def schema(self):
         d=self.data; out={'feature_names':self.features.tolist(),'expression_unit':self.expression_unit,'observation_unit':self.observation_unit,'species':self.species,'context_names':d.get('context_names',np.array([],dtype='U')).tolist(),'paired_names':d.get('paired_names',np.array([],dtype='U')).tolist(),'program_signature':hashlib.sha256(np.asarray(d['program_matrix'],np.float32).tobytes()+str(d['program_source']).encode()+str(d['program_names'].tolist()).encode()).hexdigest() if 'program_matrix' in d else None}
         if self.kind in ('endpoint','query'): out.update(action_names=self.action_names,action_version=self.action_version,source_kind=self.source_kind,endpoint_label=self.endpoint_label,dose_unit=self.dose_unit)

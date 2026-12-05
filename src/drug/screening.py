@@ -8,7 +8,7 @@ import json
 import math
 import numpy as np
 import torch
-from src.world.data import Archive
+from src.world.data import Archive, QUERY_SOURCE_IDS
 from src.world.training import load_experiment, file_hash
 from src.world.objectives import require_endpoint_program_support
 from src.world.multimodal import validate_query_schema
@@ -58,6 +58,12 @@ def descriptor_support(a,row,registry):
             'support_registry_truncated':bool(registry.get('truncated',False))}
 
 
+def _hours(data, field, row):
+    if field in data and np.isfinite(data[field][row]):
+        return float(data[field][row])
+    return None
+
+
 def _rank_groups(a):
     # Every candidate comparison conditions on exactly the same measured source.
     # A common background label alone does not establish that equivalence.
@@ -74,7 +80,8 @@ def _rank_groups(a):
                 elif key=='context_x': value=np.where(a.data['context_mask'][i],value,0)
                 h.update(key.encode()+str(value.shape).encode()+str(value.dtype).encode())
                 h.update(np.nan_to_num(value,nan=0.).tobytes())
-        signature=h.hexdigest()
+        source_ids=tuple(str(a.data[key][i]) for key in QUERY_SOURCE_IDS if key in a.data)
+        signature=(h.digest(),source_ids,_hours(a.data,'source_time_hours',i),_hours(a.data,'elapsed_hours',i))
         if signature not in seen: seen[signature]=f'source-{len(seen)+1}'
         background=str(a.data['background_id'][i]) if 'background_id' in a.data else 'unspecified-background'
         groups.append(background+'::'+seen[signature])
@@ -86,10 +93,12 @@ def screen(checkpoints,query,goal,out,device='cpu',seed=7,draws=64,steps=12,repe
     if isinstance(checkpoints,(str,Path)): checkpoints=[str(checkpoints)]
     if not checkpoints or len(set(map(str,checkpoints)))!=len(checkpoints): raise ValueError('distinct checkpoints required')
     if draws<2 or repeats<2 or steps<1 or beta<0 or not math.isfinite(beta): raise ValueError('draws>=2, repeats>=2, steps>=1 and finite beta>=0')
+    a=Archive(query,'query')
+    a.require_single_step_query()
     # Duplicate model bytes are not independent ensemble members.
     hashes=[file_hash(p) for p in checkpoints]
     if len(set(hashes))!=len(hashes): raise ValueError('duplicate checkpoint contents do not form an ensemble')
-    dev=setup(seed,device); a=Archive(query,'query'); goal_spec,mode,vector,selected=load_goal(goal,a.features)
+    dev=setup(seed,device); goal_spec,mode,vector,selected=load_goal(goal,a.features)
     panel=a.data['source_observed'] if a.data['source_observed'].ndim==2 else a.data['source_observed'].any(1)
     if (selected[None]&~panel).any(): raise ValueError('ranking goal includes unmeasured source-panel genes; imputation is not a validated goal')
     values=[]; spread=[]; supports=[]; statuses=[]; schema=None
@@ -137,6 +146,7 @@ def screen(checkpoints,query,goal,out,device='cpu',seed=7,draws=64,steps=12,repe
         records.append({'query_id':str(a.data.get('query_id',np.arange(a.n).astype(str))[i]),
                         'condition_id':str(a.data['condition_id'][i]) if 'condition_id' in a.data else None,
                         'rank_group':groups[i],'dose':float(a.data['intensity'][i]),'dose_unit':a.dose_unit,
+                        'source_time_hours':_hours(a.data,'source_time_hours',i),'elapsed_hours':_hours(a.data,'elapsed_hours',i),
                         'score_mean':float(means[i]),'priority_score':float(priority[i]),
                         'ensemble_std':None if ensemble_sd is None else float(ensemble_sd[i]),
                         'mc_standard_error':float(mc_se[i]),'predicted_cell_score_sd':float(np.mean(np.stack(spread)[:,:,i])),
