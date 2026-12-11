@@ -1,5 +1,11 @@
 # LatentWorld 研究资料
 
+**2026-12-11，可预测切点修正与实测更新。** 固定原共享流，较长的合法前史可恢复部分切点状态；真实新观测仍改善事实变化。动作差改善未跨实验日复现。[真实后缀、同孔错换、双剂量和复算](shared-hidden-state/2026-12-11-predictable-cut-innovation/REPORT.md)
+
+**2026-12-11，进程轴与真实后续动作。** LARRY 与 CHLA-9 的开环结果均未支持用进程轴旋转预测中态。实测 LARRY 切点的轴外差有局部后续信息，完整 RNA 同预算直达仍领先。[真实分支、第二动作和错换结果](pseudotime-ordering/2026-12-11-progress-frame-branches/REPORT.md)
+
+**2026-12-11，伪时间约束共享 Flow 生成元。** 在真实 RNA 时序上测量同一快照的局部排序对开环未来变化的贡献。主比较覆盖四个独立留出组，定向约束在三种训练预算下均未改善切后 RNA。 [有向与无向对照、远程复算](pseudotime-ordering/2026-12-11-ordered-local-flow/REPORT.md)
+
 **2026-12-11，伪时间与同阶段动作响应。** 六个 WM989 RNA FISH 培养中，定根进程秩可以复测，但给边际共享流增加这一坐标会提高换药分支误差。MCF10A 的三个 EKAR 留出日使用真实早期时间定根也未改善动作双差，且处理前已有较大的组间差。伪时间保留为可移除的训练辅助。[RNA 培养留出](pseudotime-ordering/2026-12-11-within-stage-fish/REPORT.md) · [真实早期时间检验](pseudotime-ordering/2026-12-11-within-stage-ekar/REPORT.md)
 
 **2026-12-11，换药顺序也留出时的共享状态。** A204 的第 14 天双差 RMSE 原拆分为 0.09727，反向路线一并封存后为 0.19909，零双差为 0.12021。仅评价第 7 天之后的实际变化时，保留正确前史也输给错换。收缩时钟通过区间回放，却违反实测后段幅度限制。[强对照与模型选择](multistep-intervention/2026-12-11-factorial-functional-state/A204_CLOCK_RESULTS.md)

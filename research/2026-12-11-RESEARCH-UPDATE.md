@@ -71,3 +71,12 @@
 
 - [CHLA-9 谱系留出、相反首选与实测中点校正](second-action-decisions/2026-12-11-choice-conditioned-state/REPORT.md)
 - [球体真实菜单、逐孔核验与多目标遗憾](second-action-decisions/2026-12-11-replicated-menu-state/REPORT.md)
+
+### 共享状态、真实后缀与动作顺序
+
+- [跨培养启动可提前预测的切点残差](shared-hidden-state/2026-12-11-recoverable-cut/REPORT.md)
+- [真实信号切换的有限时距景观](information/2026-12-11-landscape-finite-horizon/REPORT.md)
+- [培养背景与预测中态的动作分支归因](shared-hidden-state/2026-12-11-conditional-cut-value/REPORT.md)
+- [真实阻断的开环与实测切点](shared-hidden-state/2026-12-11-hartmann-blockade/REPORT.md)
+- [未见顺序下可保存的七维时间核](time-and-dynamics/2026-12-11-clocked-order-kernel/REPORT.md)
+- [有限时距首次到达查询（协议）](information/2026-12-11-landscape-first-entry/PROTOCOL.md)
