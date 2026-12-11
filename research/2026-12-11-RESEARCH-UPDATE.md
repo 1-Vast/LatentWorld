@@ -87,3 +87,16 @@
 - [AU565 的相位年龄与动作条件退出时钟](time-and-dynamics/2026-12-11-competing-phase-clock/REPORT.md)
 - [真实日程组合下的驻留阶段和 RNA 记忆](shared-hidden-state/2026-12-11-residence-route/REPORT.md)
 - [真实切点年龄留出（协议）](time-and-dynamics/2026-12-11-cut-age-transfer/PROTOCOL.md)
+
+### 2026-12-12 共享推进与真实第二动作
+
+- [预测中态参与训练的开环消融](information/2026-12-12-cut-rollin-flow/REPORT.md)
+- [实测响应约束与未见时距](information/2026-12-11-observation-constrained-transition/REPORT.md)
+- [多后缀查询保真与真实读出](information/2026-12-11-response-balanced-transition/REPORT.md)
+- [Waddington-OT 的切后生成元与未见时距](information/2026-12-11-wot-postcut-generator/REPORT.md)
+- [多时距首次到达与命运景观整合](information/2026-12-11-landscape-research-integration/REPORT.md)
+- [功能探针与第二动作选择](second-action-decisions/2026-12-11-sibling-probe-state/REPORT.md)
+- [真实换药的状态和动作对齐](second-action-decisions/2026-12-11-drug-action-alignment/REPORT.md)
+- [实测五标记联合分布的开环证据](shared-hidden-state/2026-12-11-marker-distribution-flow/REPORT.md)
+- [真实切点年龄留出结果](time-and-dynamics/2026-12-11-cut-age-transfer/REPORT.md)
+- [动作条件记忆（阶段性评分）](information/2026-12-12-conditioned-memory/RAM_RESULTS.csv)
