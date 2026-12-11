@@ -1,0 +1,1507 @@
+{
+  "source": {
+    "archive_sha256": "3d3c8635271629c9506838793c5027025107f5479cada3881f57f47bdfa92f93",
+    "actions": [
+      {
+        "name": "PFI-4",
+        "numeric_dose": 30.03003003003003
+      },
+      {
+        "name": "FX-11",
+        "numeric_dose": 30.03003003003003
+      }
+    ],
+    "native_dimensions": 8,
+    "measured_genes": 2033,
+    "technical_reads": 3,
+    "full_menu_size": 48
+  },
+  "paths": {
+    "ec2_vdc3": {
+      "stages": [
+        "ec2",
+        "vdc3"
+      ],
+      "support": {
+        "folds": 21,
+        "held_predictions": 42,
+        "full_menu_reversals": 8,
+        "full_menu_reversal_lineages": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "two_drug_reversals": 8,
+        "lineages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hindsight_uniform_regret": 0.08057169259617893
+      },
+      "scores": {
+        "common": {
+          "regret": 0.09929777828334001,
+          "margin_rmse": 0.32018759552434817,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.06894484141188091,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.06213775839824676,
+            "7": 0.0
+          }
+        },
+        "open": {
+          "regret": 0.1022481056089388,
+          "margin_rmse": 0.3611569656635493,
+          "regret_recovered_vs_common": 0.008876822628320966,
+          "regret_added_vs_common": 0.01182714995391974,
+          "changed_vs_common": 3,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.06894484141188091,
+            "4": 0.04732071463608908,
+            "5": 0.08279004967743818,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "skip": {
+          "regret": 0.09361623385418213,
+          "margin_rmse": 0.3328742038961949,
+          "regret_recovered_vs_common": 0.018726085687161095,
+          "regret_added_vs_common": 0.01304454125800321,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 4,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.04139502483871909,
+            "6": 0.0,
+            "7": 0.049916763967303386
+          }
+        },
+        "swap_open_displacement": {
+          "regret": 0.10233881323121062,
+          "margin_rmse": 0.33798366248948614,
+          "regret_recovered_vs_common": 0.010003506310132611,
+          "regret_added_vs_common": 0.01304454125800321,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 5,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.06894484141188091,
+            "4": 0.03943392886340757,
+            "5": 0.04139502483871909,
+            "6": 0.0,
+            "7": 0.049916763967303386
+          }
+        },
+        "fixed_terminal_axis_open": {
+          "regret": 0.09239884255009867,
+          "margin_rmse": 0.3162496234919206,
+          "regret_recovered_vs_common": 0.018726085687161095,
+          "regret_added_vs_common": 0.01182714995391974,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 4,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.08279004967743818,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "observed_cut": {
+          "regret": 0.14658629239074003,
+          "margin_rmse": 0.43002621754573517,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.047288514107399995,
+          "changed_vs_common": 6,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.27577936564752364,
+            "4": 0.04732071463608908,
+            "5": 0.12418507451615728,
+            "6": 0.06213775839824676,
+            "7": 0.0
+          }
+        },
+        "swap_measured_displacement": {
+          "regret": 0.11949346873172895,
+          "margin_rmse": 0.36563921202228594,
+          "regret_recovered_vs_common": 0.008611688845414293,
+          "regret_added_vs_common": 0.02880737929380321,
+          "changed_vs_common": 7,
+          "strict_full_supported": 1,
+          "direction_full_supported": 5,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.22254125186268514,
+            "3": 0.13788968282376182,
+            "4": 0.03154714309072605,
+            "5": 0.08279004967743818,
+            "6": 0.06213775839824676,
+            "7": 0.049916763967303386
+          }
+        },
+        "direct_origin": {
+          "regret": 0.11234231954134323,
+          "margin_rmse": 0.3362467476723924,
+          "regret_recovered_vs_common": 0.018726085687161095,
+          "regret_added_vs_common": 0.031770626945164304,
+          "changed_vs_common": 6,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.06894484141188091,
+            "4": 0.04732071463608908,
+            "5": 0.04139502483871909,
+            "6": 0.06213775839824676,
+            "7": 0.049916763967303386
+          }
+        },
+        "direct_origin_rna_fixed": {
+          "regret": 0.06661647928650972,
+          "margin_rmse": 0.2862036738155546,
+          "regret_recovered_vs_common": 0.0484441370326303,
+          "regret_added_vs_common": 0.0157628380358,
+          "changed_vs_common": 9,
+          "strict_full_supported": 4,
+          "direction_full_supported": 7,
+          "strict_two_drug_supported": 4,
+          "regret_by_lineage": {
+            "1": 0.04160527188365687,
+            "2": 0.26704950223522217,
+            "3": 0.06894484141188091,
+            "4": 0.04732071463608908,
+            "5": 0.04139502483871909,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_origin_native_fixed": {
+          "regret": 0.09039092036288508,
+          "margin_rmse": 0.3127521717280988,
+          "regret_recovered_vs_common": 0.02466969595625493,
+          "regret_added_vs_common": 0.0157628380358,
+          "changed_vs_common": 5,
+          "strict_full_supported": 1,
+          "direction_full_supported": 4,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.20802635941828437,
+            "2": 0.26704950223522217,
+            "3": 0.06894484141188091,
+            "4": 0.04732071463608908,
+            "5": 0.04139502483871909,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "measured_value_vdc3": {
+          "regret": 0.14658629239074003,
+          "margin_rmse": 0.43002621754573517,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.047288514107399995,
+          "changed_vs_common": 6,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.27577936564752364,
+            "4": 0.04732071463608908,
+            "5": 0.12418507451615728,
+            "6": 0.06213775839824676,
+            "7": 0.0
+          }
+        },
+        "origin_plus_innovation_vdc3": {
+          "regret": 0.1478036836948235,
+          "margin_rmse": 0.4261532081142006,
+          "regret_recovered_vs_common": 0.008876822628320966,
+          "regret_added_vs_common": 0.057382728039804445,
+          "changed_vs_common": 8,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.27577936564752364,
+            "4": 0.04732071463608908,
+            "5": 0.08279004967743818,
+            "6": 0.06213775839824676,
+            "7": 0.049916763967303386
+          }
+        },
+        "origin_plus_swapped_innovation_vdc3": {
+          "regret": 0.12062015241354059,
+          "margin_rmse": 0.3780941219010674,
+          "regret_recovered_vs_common": 0.016361827791923616,
+          "regret_added_vs_common": 0.037684201922124176,
+          "changed_vs_common": 8,
+          "strict_full_supported": 1,
+          "direction_full_supported": 5,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.22254125186268514,
+            "3": 0.13788968282376182,
+            "4": 0.03943392886340757,
+            "5": 0.08279004967743818,
+            "6": 0.06213775839824676,
+            "7": 0.049916763967303386
+          }
+        },
+        "open_plus_swapped_innovation_vdc3": {
+          "regret": 0.1123625024506856,
+          "margin_rmse": 0.3881077642464856,
+          "regret_recovered_vs_common": 0.008611688845414293,
+          "regret_added_vs_common": 0.02167641301275987,
+          "changed_vs_common": 6,
+          "strict_full_supported": 1,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.22254125186268514,
+            "3": 0.13788968282376182,
+            "4": 0.03154714309072605,
+            "5": 0.08279004967743818,
+            "6": 0.06213775839824676,
+            "7": 0.0
+          }
+        },
+        "direct_through_vdc3": {
+          "regret": 0.1133147599718624,
+          "margin_rmse": 0.35503081060689573,
+          "regret_recovered_vs_common": 0.008876822628320966,
+          "regret_added_vs_common": 0.02289380431684334,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.13788968282376182,
+            "4": 0.04732071463608908,
+            "5": 0.04139502483871909,
+            "6": 0.0,
+            "7": 0.049916763967303386
+          }
+        },
+        "direct_rna_fixed_through_vdc3": {
+          "regret": 0.11603305674965919,
+          "margin_rmse": 0.31819164742238426,
+          "regret_recovered_vs_common": 0.008876822628320966,
+          "regret_added_vs_common": 0.02561210109464013,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 6,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.20683452423564272,
+            "4": 0.04732071463608908,
+            "5": 0.04139502483871909,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_native_fixed_through_vdc3": {
+          "regret": 0.11603305674965919,
+          "margin_rmse": 0.3490789865723002,
+          "regret_recovered_vs_common": 0.008876822628320966,
+          "regret_added_vs_common": 0.02561210109464013,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.20683452423564272,
+            "4": 0.04732071463608908,
+            "5": 0.04139502483871909,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_cut_only": {
+          "regret": 0.12097419129609989,
+          "margin_rmse": 0.36880707461097983,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.02167641301275987,
+          "changed_vs_common": 3,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "2": 0.26704950223522217,
+            "3": 0.13788968282376182,
+            "4": 0.04732071463608908,
+            "5": 0.08279004967743818,
+            "6": 0.06213775839824676,
+            "7": 0.0
+          }
+        }
+      },
+      "checkpoints": {
+        "ec2": {
+          "rmse_to_observed_terminal_score": 0.13536335103833907
+        },
+        "vdc3": {
+          "rmse_to_observed_terminal_score": 0.0,
+          "innovation_rms": 0.13536335103833907,
+          "measured_update_changed_choice": 5
+        }
+      },
+      "prespecified_decision": {
+        "open": false,
+        "origin_preserving_update": false
+      }
+    },
+    "vdc2_ec2_vdc3": {
+      "stages": [
+        "vdc2",
+        "ec2",
+        "vdc3"
+      ],
+      "support": {
+        "folds": 15,
+        "held_predictions": 30,
+        "full_menu_reversals": 4,
+        "full_menu_reversal_lineages": [
+          1,
+          3,
+          5,
+          6,
+          7
+        ],
+        "two_drug_reversals": 4,
+        "lineages": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hindsight_uniform_regret": 0.04949205765633838
+      },
+      "scores": {
+        "common": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.2944036149742997,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "open": {
+          "regret": 0.06191960933598773,
+          "margin_rmse": 0.30640946356960497,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.012427551679649353,
+          "changed_vs_common": 1,
+          "strict_full_supported": 0,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.07456531007789612,
+            "7": 0.0
+          }
+        },
+        "skip": {
+          "regret": 0.07434716101563708,
+          "margin_rmse": 0.31851248059301057,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.024855103359298705,
+          "changed_vs_common": 2,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.14913062015579223,
+            "7": 0.0
+          }
+        },
+        "swap_open_displacement": {
+          "regret": 0.07434716101563708,
+          "margin_rmse": 0.3141472104541074,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.024855103359298705,
+          "changed_vs_common": 2,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.14913062015579223,
+            "7": 0.0
+          }
+        },
+        "fixed_terminal_axis_open": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.29366840536807404,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "observed_cut": {
+          "regret": 0.11359470974349975,
+          "margin_rmse": 0.4045567556394953,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.06410265208716134,
+          "changed_vs_common": 6,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.16546761938851418,
+            "4": 0.04732071463608908,
+            "5": 0.09934805961292582,
+            "6": 0.0,
+            "7": 0.11980023352152813
+          }
+        },
+        "swap_measured_displacement": {
+          "regret": 0.13708839650007162,
+          "margin_rmse": 0.35398245946490153,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.08759633884373323,
+          "changed_vs_common": 8,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.08273380969425709,
+            "4": 0.04732071463608908,
+            "5": 0.09934805961292582,
+            "6": 0.22369593023368836,
+            "7": 0.11980023352152813
+          }
+        },
+        "direct_origin": {
+          "regret": 0.06328102593871457,
+          "margin_rmse": 0.32096564527345617,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.013788968282376182,
+          "changed_vs_common": 1,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.08273380969425709,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_origin_rna_fixed": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.2814535883144615,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_origin_native_fixed": {
+          "regret": 0.02452889452614426,
+          "margin_rmse": 0.24340204123946568,
+          "regret_recovered_vs_common": 0.024963163130194123,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 3,
+          "strict_full_supported": 3,
+          "direction_full_supported": 4,
+          "strict_two_drug_supported": 3,
+          "regret_by_lineage": {
+            "1": 0.09985265252077649,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "measured_value_ec2": {
+          "regret": 0.06945876324325974,
+          "margin_rmse": 0.3029140548892871,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.019966705586921357,
+          "changed_vs_common": 2,
+          "strict_full_supported": 0,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.11980023352152813
+          }
+        },
+        "origin_plus_innovation_ec2": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.31143364611915236,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "origin_plus_swapped_innovation_ec2": {
+          "regret": 0.06191960933598773,
+          "margin_rmse": 0.33023018048427316,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.012427551679649353,
+          "changed_vs_common": 1,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.07456531007789612,
+            "7": 0.0
+          }
+        },
+        "open_plus_swapped_innovation_ec2": {
+          "regret": 0.06191960933598773,
+          "margin_rmse": 0.31233782326870263,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.012427551679649353,
+          "changed_vs_common": 1,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.07456531007789612,
+            "7": 0.0
+          }
+        },
+        "direct_through_ec2": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.2905964084233896,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_rna_fixed_through_ec2": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.26298000776378705,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 4,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_native_fixed_through_ec2": {
+          "regret": 0.04117100327960701,
+          "margin_rmse": 0.24201068816046728,
+          "regret_recovered_vs_common": 0.008321054376731373,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 1,
+          "strict_full_supported": 1,
+          "direction_full_supported": 4,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.19970530504155298,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "measured_value_vdc3": {
+          "regret": 0.11359470974349975,
+          "margin_rmse": 0.4045567556394953,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.06410265208716134,
+          "changed_vs_common": 6,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.16546761938851418,
+            "4": 0.04732071463608908,
+            "5": 0.09934805961292582,
+            "6": 0.0,
+            "7": 0.11980023352152813
+          }
+        },
+        "origin_plus_innovation_vdc3": {
+          "regret": 0.11292693575358692,
+          "margin_rmse": 0.4237803375581222,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.06343487809724854,
+          "changed_vs_common": 5,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.33093523877702835,
+            "4": 0.04732071463608908,
+            "5": 0.04967402980646291,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "origin_plus_swapped_innovation_vdc3": {
+          "regret": 0.11033109321931382,
+          "margin_rmse": 0.37973489982004444,
+          "regret_recovered_vs_common": 0.0015773571545363025,
+          "regret_added_vs_common": 0.062416392717511746,
+          "changed_vs_common": 6,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.16546761938851418,
+            "4": 0.03785657170887126,
+            "5": 0.0,
+            "6": 0.14913062015579223,
+            "7": 0.059900116760764066
+          }
+        },
+        "open_plus_swapped_innovation_vdc3": {
+          "regret": 0.14259835981470398,
+          "margin_rmse": 0.3578325910620774,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0931063021583656,
+          "changed_vs_common": 8,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.16546761938851418,
+            "4": 0.04732071463608908,
+            "5": 0.04967402980646291,
+            "6": 0.22369593023368836,
+            "7": 0.11980023352152813
+          }
+        },
+        "direct_through_vdc3": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.3001537718856401,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_rna_fixed_through_vdc3": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.2819572857306692,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_native_fixed_through_vdc3": {
+          "regret": 0.04949205765633838,
+          "margin_rmse": 0.28356110792990546,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_cut_only": {
+          "regret": 0.08154338369991906,
+          "margin_rmse": 0.3719665932864557,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.03205132604358067,
+          "changed_vs_common": 3,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194124,
+            "3": 0.08273380969425709,
+            "4": 0.04732071463608908,
+            "5": 0.04967402980646291,
+            "6": 0.0,
+            "7": 0.059900116760764066
+          }
+        }
+      },
+      "checkpoints": {
+        "vdc2": {
+          "rmse_to_observed_terminal_score": 0.1821321941032538
+        },
+        "ec2": {
+          "rmse_to_observed_terminal_score": 0.17581320977050613,
+          "innovation_rms": 0.09573912903158166,
+          "measured_update_changed_choice": 3
+        },
+        "vdc3": {
+          "rmse_to_observed_terminal_score": 0.0,
+          "innovation_rms": 0.17581320977050613,
+          "measured_update_changed_choice": 4
+        }
+      },
+      "prespecified_decision": {
+        "open": false,
+        "origin_preserving_update": false
+      }
+    },
+    "vdc1_vdc2_ec2_vdc3": {
+      "stages": [
+        "vdc1",
+        "vdc2",
+        "ec2",
+        "vdc3"
+      ],
+      "support": {
+        "folds": 10,
+        "held_predictions": 20,
+        "full_menu_reversals": 3,
+        "full_menu_reversal_lineages": [
+          1,
+          3,
+          6,
+          7
+        ],
+        "two_drug_reversals": 3,
+        "lineages": [
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "hindsight_uniform_regret": 0.05939046918760606
+      },
+      "scores": {
+        "common": {
+          "regret": 0.05939046918760604,
+          "margin_rmse": 0.3365805917172456,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "open": {
+          "regret": 0.05939046918760604,
+          "margin_rmse": 0.31021240100157826,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "skip": {
+          "regret": 0.07803179670708008,
+          "margin_rmse": 0.3914765490226972,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.01864132751947403,
+          "changed_vs_common": 1,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.09320663759737015,
+            "7": 0.0
+          }
+        },
+        "swap_open_displacement": {
+          "regret": 0.09871524913064436,
+          "margin_rmse": 0.41116507345463615,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.039324779943038304,
+          "changed_vs_common": 2,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.10341726211782136,
+            "4": 0.04732071463608908,
+            "6": 0.09320663759737015,
+            "7": 0.0
+          }
+        },
+        "fixed_terminal_axis_open": {
+          "regret": 0.06555021514198303,
+          "margin_rmse": 0.29231916484149567,
+          "regret_recovered_vs_common": 0.012481581565097061,
+          "regret_added_vs_common": 0.01864132751947403,
+          "changed_vs_common": 2,
+          "strict_full_supported": 1,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.1872237234764559,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.09320663759737015,
+            "7": 0.0
+          }
+        },
+        "observed_cut": {
+          "regret": 0.13437373074439965,
+          "margin_rmse": 0.4508762600398899,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.07498326155679359,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.20683452423564272,
+            "4": 0.04732071463608908,
+            "6": 0.09320663759737015,
+            "7": 0.07487514595095508
+          }
+        },
+        "swap_measured_displacement": {
+          "regret": 0.10928211768494067,
+          "margin_rmse": 0.4423397823999329,
+          "regret_recovered_vs_common": 0.0023660357318044537,
+          "regret_added_vs_common": 0.05225768422913908,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.035490535977066806,
+            "6": 0.1864132751947403,
+            "7": 0.07487514595095508
+          }
+        },
+        "direct_origin": {
+          "regret": 0.021945724492314873,
+          "margin_rmse": 0.27858785867042524,
+          "regret_recovered_vs_common": 0.03744474469529118,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 3,
+          "strict_full_supported": 3,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 3,
+          "regret_by_lineage": {
+            "1": 0.062407907825485304,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_origin_rna_fixed": {
+          "regret": 0.04690888762250899,
+          "margin_rmse": 0.28178781699047206,
+          "regret_recovered_vs_common": 0.012481581565097061,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 1,
+          "strict_full_supported": 1,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.1872237234764559,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_origin_native_fixed": {
+          "regret": 0.021945724492314873,
+          "margin_rmse": 0.2380845810037642,
+          "regret_recovered_vs_common": 0.03744474469529118,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 3,
+          "strict_full_supported": 3,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 3,
+          "regret_by_lineage": {
+            "1": 0.062407907825485304,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "measured_value_vdc2": {
+          "regret": 0.07803179670708008,
+          "margin_rmse": 0.33881938624845837,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.01864132751947403,
+          "changed_vs_common": 1,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.09320663759737015,
+            "7": 0.0
+          }
+        },
+        "origin_plus_innovation_vdc2": {
+          "regret": 0.042629176915879155,
+          "margin_rmse": 0.3135665184714386,
+          "regret_recovered_vs_common": 0.03744474469529118,
+          "regret_added_vs_common": 0.020683452423564272,
+          "changed_vs_common": 4,
+          "strict_full_supported": 3,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 3,
+          "regret_by_lineage": {
+            "1": 0.062407907825485304,
+            "3": 0.10341726211782136,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "origin_plus_swapped_innovation_vdc2": {
+          "regret": 0.042629176915879155,
+          "margin_rmse": 0.3138959040308257,
+          "regret_recovered_vs_common": 0.03744474469529118,
+          "regret_added_vs_common": 0.020683452423564272,
+          "changed_vs_common": 4,
+          "strict_full_supported": 2,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 2,
+          "regret_by_lineage": {
+            "1": 0.062407907825485304,
+            "3": 0.10341726211782136,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "open_plus_swapped_innovation_vdc2": {
+          "regret": 0.10798185508746212,
+          "margin_rmse": 0.3410690331238538,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.048591385899856065,
+          "changed_vs_common": 3,
+          "strict_full_supported": 0,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.09320663759737015,
+            "7": 0.14975029190191017
+          }
+        },
+        "direct_through_vdc2": {
+          "regret": 0.04690888762250899,
+          "margin_rmse": 0.3108731738297674,
+          "regret_recovered_vs_common": 0.012481581565097061,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 1,
+          "strict_full_supported": 1,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.1872237234764559,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_rna_fixed_through_vdc2": {
+          "regret": 0.05939046918760604,
+          "margin_rmse": 0.3025971377087462,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_native_fixed_through_vdc2": {
+          "regret": 0.021945724492314873,
+          "margin_rmse": 0.2544579996864891,
+          "regret_recovered_vs_common": 0.03744474469529118,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 3,
+          "strict_full_supported": 3,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 3,
+          "regret_by_lineage": {
+            "1": 0.062407907825485304,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "measured_value_ec2": {
+          "regret": 0.12499900918174338,
+          "margin_rmse": 0.33782934631401934,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.06560853999413732,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.10341726211782136,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.22462543785286526
+          }
+        },
+        "origin_plus_innovation_ec2": {
+          "regret": 0.06331262933944341,
+          "margin_rmse": 0.3066379629923261,
+          "regret_recovered_vs_common": 0.03744474469529118,
+          "regret_added_vs_common": 0.041366904847128544,
+          "changed_vs_common": 5,
+          "strict_full_supported": 2,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 2,
+          "regret_by_lineage": {
+            "1": 0.062407907825485304,
+            "3": 0.20683452423564272,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "origin_plus_swapped_innovation_ec2": {
+          "regret": 0.042629176915879155,
+          "margin_rmse": 0.3064395440857573,
+          "regret_recovered_vs_common": 0.03744474469529118,
+          "regret_added_vs_common": 0.020683452423564272,
+          "changed_vs_common": 4,
+          "strict_full_supported": 2,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 2,
+          "regret_by_lineage": {
+            "1": 0.062407907825485304,
+            "3": 0.10341726211782136,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "open_plus_swapped_innovation_ec2": {
+          "regret": 0.08419154266145705,
+          "margin_rmse": 0.3376046301230973,
+          "regret_recovered_vs_common": 0.012481581565097061,
+          "regret_added_vs_common": 0.03728265503894806,
+          "changed_vs_common": 3,
+          "strict_full_supported": 1,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.1872237234764559,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.1864132751947403,
+            "7": 0.0
+          }
+        },
+        "direct_through_ec2": {
+          "regret": 0.04690888762250899,
+          "margin_rmse": 0.3093032368414775,
+          "regret_recovered_vs_common": 0.012481581565097061,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 1,
+          "strict_full_supported": 1,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.1872237234764559,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_rna_fixed_through_ec2": {
+          "regret": 0.04690888762250899,
+          "margin_rmse": 0.3029716522445192,
+          "regret_recovered_vs_common": 0.012481581565097061,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 1,
+          "strict_full_supported": 1,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.1872237234764559,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_native_fixed_through_ec2": {
+          "regret": 0.03442730605741194,
+          "margin_rmse": 0.26733813408715545,
+          "regret_recovered_vs_common": 0.024963163130194123,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 2,
+          "strict_full_supported": 2,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 2,
+          "regret_by_lineage": {
+            "1": 0.12481581565097061,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "measured_value_vdc3": {
+          "regret": 0.13437373074439965,
+          "margin_rmse": 0.4508762600398899,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.07498326155679359,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.20683452423564272,
+            "4": 0.04732071463608908,
+            "6": 0.09320663759737015,
+            "7": 0.07487514595095508
+          }
+        },
+        "origin_plus_innovation_vdc3": {
+          "regret": 0.09076924009473149,
+          "margin_rmse": 0.37981350768802885,
+          "regret_recovered_vs_common": 0.024963163130194123,
+          "regret_added_vs_common": 0.05634193403731956,
+          "changed_vs_common": 5,
+          "strict_full_supported": 2,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 2,
+          "regret_by_lineage": {
+            "1": 0.12481581565097061,
+            "3": 0.20683452423564272,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.07487514595095508
+          }
+        },
+        "origin_plus_swapped_innovation_vdc3": {
+          "regret": 0.07754579622302274,
+          "margin_rmse": 0.33136777264644335,
+          "regret_recovered_vs_common": 0.03981078042709564,
+          "regret_added_vs_common": 0.05796610746251233,
+          "changed_vs_common": 7,
+          "strict_full_supported": 3,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 3,
+          "regret_by_lineage": {
+            "1": 0.062407907825485304,
+            "3": 0.10341726211782136,
+            "4": 0.035490535977066806,
+            "6": 0.1864132751947403,
+            "7": 0.0
+          }
+        },
+        "open_plus_swapped_innovation_vdc3": {
+          "regret": 0.10928211768494067,
+          "margin_rmse": 0.37275605825888564,
+          "regret_recovered_vs_common": 0.0023660357318044537,
+          "regret_added_vs_common": 0.05225768422913908,
+          "changed_vs_common": 4,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.035490535977066806,
+            "6": 0.1864132751947403,
+            "7": 0.07487514595095508
+          }
+        },
+        "direct_through_vdc3": {
+          "regret": 0.06759234004607326,
+          "margin_rmse": 0.32334124729831293,
+          "regret_recovered_vs_common": 0.012481581565097061,
+          "regret_added_vs_common": 0.020683452423564272,
+          "changed_vs_common": 2,
+          "strict_full_supported": 1,
+          "direction_full_supported": 1,
+          "strict_two_drug_supported": 1,
+          "regret_by_lineage": {
+            "1": 0.1872237234764559,
+            "3": 0.10341726211782136,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_rna_fixed_through_vdc3": {
+          "regret": 0.05939046918760604,
+          "margin_rmse": 0.3195472299518916,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 2,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_native_fixed_through_vdc3": {
+          "regret": 0.05939046918760604,
+          "margin_rmse": 0.310445280772675,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 3,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        },
+        "direct_cut_only": {
+          "regret": 0.05939046918760604,
+          "margin_rmse": 0.37982503891926195,
+          "regret_recovered_vs_common": 0.0,
+          "regret_added_vs_common": 0.0,
+          "changed_vs_common": 0,
+          "strict_full_supported": 0,
+          "direction_full_supported": 0,
+          "strict_two_drug_supported": 0,
+          "regret_by_lineage": {
+            "1": 0.24963163130194121,
+            "3": 0.0,
+            "4": 0.04732071463608908,
+            "6": 0.0,
+            "7": 0.0
+          }
+        }
+      },
+      "checkpoints": {
+        "vdc1": {
+          "rmse_to_observed_terminal_score": 0.19003000051925376
+        },
+        "vdc2": {
+          "rmse_to_observed_terminal_score": 0.21480755944522015,
+          "innovation_rms": 0.08924004513502962,
+          "measured_update_changed_choice": 1
+        },
+        "ec2": {
+          "rmse_to_observed_terminal_score": 0.23190351571161952,
+          "innovation_rms": 0.11283063869900464,
+          "measured_update_changed_choice": 5
+        },
+        "vdc3": {
+          "rmse_to_observed_terminal_score": 0.0,
+          "innovation_rms": 0.23190351571161952,
+          "measured_update_changed_choice": 6
+        }
+      },
+      "prespecified_decision": {
+        "open": false,
+        "origin_preserving_update": false
+      }
+    }
+  }
+}

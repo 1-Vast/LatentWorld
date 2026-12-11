@@ -150,8 +150,11 @@ def summary(rows):
                 study.append((lo,hi,any(flags)))
             # Different rotations reuse wells. The average of their marginal ranges is conservative.
             all_lo, all_hi = (np.stack([r[j] for r in study]) for j in (0,1))
+            better, worse = all_hi < -1e-12, all_lo > 1e-12
             comparison[f"{a}_vs_{b}"] = dict(changed_menus=sum(r[2] for r in study),
-                guaranteed_better=(all_hi < -1e-12).sum(axis=0), guaranteed_worse=(all_lo > 1e-12).sum(axis=0),
+                guaranteed_better=better.sum(axis=0), guaranteed_worse=worse.sum(axis=0),
+                robust_pareto_better=int(((all_hi <= 1e-12).all(axis=1)&better.any(axis=1)).sum()),
+                robust_conflict=int((better.any(axis=1)&worse.any(axis=1)).sum()),
                 macro_difference_bounds=[all_lo.mean(0),all_hi.mean(0)])
         report[line] = dict(n_menus=len(keys), rotations=len(subset), methods=metrics, comparisons=comparison)
     return report

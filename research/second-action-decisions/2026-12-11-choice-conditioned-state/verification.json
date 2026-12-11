@@ -1,0 +1,68 @@
+{
+  "archive_sha256": "3d3c8635271629c9506838793c5027025107f5479cada3881f57f47bdfa92f93",
+  "paths": {
+    "ec2_vdc3": {
+      "policy_rows_verified": 756,
+      "state_and_scoring_checks": 450,
+      "maximum_error": 3.0531133177191805e-16,
+      "direct_replay_checks": 63,
+      "maximum_direct_prediction_error": 6.106226635438361e-16,
+      "by_stage": {
+        "ec2": {
+          "value_gap_rms_relative_to_observed_cut": 0.6917560977039474,
+          "value_gap_cosine_to_observed_cut": 0.6090315889544436
+        },
+        "vdc3": {
+          "value_gap_rms_relative_to_observed_cut": 1.0,
+          "value_gap_cosine_to_observed_cut": 1.0000000000000002
+        }
+      }
+    },
+    "vdc2_ec2_vdc3": {
+      "policy_rows_verified": 750,
+      "state_and_scoring_checks": 460,
+      "maximum_error": 2.7755575615628914e-16,
+      "direct_replay_checks": 60,
+      "maximum_direct_prediction_error": 2.220446049250313e-16,
+      "by_stage": {
+        "vdc2": {
+          "value_gap_rms_relative_to_observed_cut": 0.36637396157040736,
+          "value_gap_cosine_to_observed_cut": -0.17508189192264212
+        },
+        "ec2": {
+          "value_gap_rms_relative_to_observed_cut": 0.5953913575442119,
+          "value_gap_cosine_to_observed_cut": -0.013456066097123734
+        },
+        "vdc3": {
+          "value_gap_rms_relative_to_observed_cut": 1.0,
+          "value_gap_cosine_to_observed_cut": 1.0
+        }
+      }
+    },
+    "vdc1_vdc2_ec2_vdc3": {
+      "policy_rows_verified": 640,
+      "state_and_scoring_checks": 448,
+      "maximum_error": 7.771561172376096e-16,
+      "direct_replay_checks": 50,
+      "maximum_direct_prediction_error": 4.440892098500626e-16,
+      "by_stage": {
+        "vdc1": {
+          "value_gap_rms_relative_to_observed_cut": 0.2914225761430858,
+          "value_gap_cosine_to_observed_cut": -0.47127399211232823
+        },
+        "vdc2": {
+          "value_gap_rms_relative_to_observed_cut": 0.35188611128305836,
+          "value_gap_cosine_to_observed_cut": -0.41233286457954277
+        },
+        "ec2": {
+          "value_gap_rms_relative_to_observed_cut": 0.5570530349243248,
+          "value_gap_cosine_to_observed_cut": 0.018646999154909378
+        },
+        "vdc3": {
+          "value_gap_rms_relative_to_observed_cut": 1.0,
+          "value_gap_cosine_to_observed_cut": 1.0000000000000002
+        }
+      }
+    }
+  }
+}

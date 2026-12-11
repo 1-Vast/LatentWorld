@@ -66,3 +66,8 @@
 - [序贯给药中的暴露记忆与真实后缀监督](multistep-intervention/2026-12-11-serial-dose-state/REPORT.md)
 - [后段动作预测与状态压缩误差归因](shared-hidden-state/2026-12-11-readout-identifiability/REPORT.md)
 - [预测隐状态、动作传播和实证边界](information/REPORT.md)
+
+### 第二动作的真实排序与目标冲突
+
+- [CHLA-9 谱系留出、相反首选与实测中点校正](second-action-decisions/2026-12-11-choice-conditioned-state/REPORT.md)
+- [球体真实菜单、逐孔核验与多目标遗憾](second-action-decisions/2026-12-11-replicated-menu-state/REPORT.md)
