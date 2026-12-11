@@ -5,6 +5,8 @@ import io
 import json
 from pathlib import Path
 import zipfile
+import hashlib
+import zlib
 
 import numpy as np
 import pandas as pd
@@ -34,19 +36,32 @@ def field(csv):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("out",type=Path)
+    p.add_argument("--staged",type=Path)
     a=p.parse_args()
     a.out.mkdir(exist_ok=True,parents=True)
-    tail=SIZE-65536
-    book=zipfile.ZipFile(io.BytesIO(get_bytes(tail,SIZE-1)))
+    if a.staged:
+        staged=json.loads((a.staged/"members.json").read_text(encoding="utf-8"))
+    else:
+        tail=SIZE-65536
+        book=zipfile.ZipFile(io.BytesIO(get_bytes(tail,SIZE-1)))
     summary={}
     for c in (20,25,30,35,40,50):
         name=f"min3_mean{c}"
-        info,=[i for i in book.infolist() if i.filename.endswith("/interval_encoding/"+name+".csv")]
-        path,digest=extract(info,tail,a.out)
+        if a.staged:
+            record=staged[name]
+            data=zlib.decompress((a.staged/(name+".deflate")).read_bytes(),-15)
+            assert len(data)==record["bytes"] and f"{zlib.crc32(data):08x}"==record["crc32"]
+            path=a.out/(name+".csv")
+            path.write_bytes(data)
+            digest=hashlib.sha256(data).hexdigest()
+        else:
+            info,=[i for i in book.infolist() if i.filename.endswith("/interval_encoding/"+name+".csv")]
+            path,digest=extract(info,tail,a.out)
+            record=dict(member=info.filename,crc32=f"{info.CRC:08x}",zip_datetime=list(info.date_time))
         seq=field(path)
         np.savez_compressed(a.out/(name+".npz"),**seq)
-        summary[name]=dict(member=info.filename,sha256=digest,crc32=f"{info.CRC:08x}",
+        summary[name]=dict(member=record["member"],sha256=digest,crc32=record["crc32"],
                            cells=seq["y"].shape[0],minutes=seq["y"].shape[1],
-                           pulses=int(seq["light"].sum()),zip_datetime=list(info.date_time))
+                           pulses=int(seq["light"].sum()),zip_datetime=record["zip_datetime"])
         print(name,summary[name],flush=True)
     (a.out/"source.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")

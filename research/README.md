@@ -1,5 +1,11 @@
 # LatentWorld 研究资料
 
+## 2026-12-12 共享隐状态转移
+
+- [更早观测与可推演动作状态](information/2026-12-12-recoverable-action-state/REPORT.md)。归档光脉冲顺序、Howard 继续或停止给药、RNA 与姐妹药筛。早期恢复改善部分状态代理量和事实预测，留出动作分支没有稳定收益。
+- [连续切点与慢历史](information/2026-12-12-conditioned-memory/REPORT.md)。归档 ERK 化学分支、六个光脉冲采集日及功能计数，分别评价后段事实预测与动作响应差。
+- [此前的共同转移对照](information/2026-12-12-cut-rollin-flow/REPORT.md) · [观测约束转移](information/2026-12-11-observation-constrained-transition/REPORT.md) · [响应平衡转移](information/2026-12-11-response-balanced-transition/REPORT.md)
+
 **2026-12-11，可预测切点修正与实测更新。** 固定原共享流，较长的合法前史可恢复部分切点状态；真实新观测仍改善事实变化。动作差改善未跨实验日复现。[真实后缀、同孔错换、双剂量和复算](shared-hidden-state/2026-12-11-predictable-cut-innovation/REPORT.md)
 
 **2026-12-11，进程轴与真实后续动作。** LARRY 与 CHLA-9 的开环结果均未支持用进程轴旋转预测中态。实测 LARRY 切点的轴外差有局部后续信息，完整 RNA 同预算直达仍领先。[真实分支、第二动作和错换结果](pseudotime-ordering/2026-12-11-progress-frame-branches/REPORT.md)

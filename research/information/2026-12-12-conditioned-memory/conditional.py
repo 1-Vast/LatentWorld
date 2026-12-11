@@ -82,6 +82,27 @@ def combine(train,name,scales,arm,ykey):
     return fit(x,y,w)
 
 
+def prepare_common(row,scales,arm):
+    a,b,h=scaled(row,scales)
+    core=forms(a,b,h)["view_A_B"]
+    return np.column_stack([(1-arm)*core,arm*core,h])
+
+
+def common_model(train,scales,ykey):
+    matrices=[]
+    outcomes=[]
+    weights=[]
+    for row in train:
+        a=row["arm"]
+        same=[r for r in train if r["arm"]==a]
+        dates={r["day"] for r in same}
+        count=sum(r["day"]==row["day"] for r in same)
+        matrices.append(prepare_common(row,scales,a))
+        outcomes.append(row["future"] if ykey=="next" else row["joint"][:,None])
+        weights.append(np.full(len(row["row"]),1/(len(dates)*count*len(row["row"]))))
+    return fit(np.concatenate(matrices),np.concatenate(outcomes),np.concatenate(weights))
+
+
 def judge(rows,pred,ykey):
     errors=[]
     for j,r in enumerate(rows):
@@ -95,7 +116,7 @@ def judge(rows,pred,ykey):
         else:
             centered=np.mean((error-error.mean(0))**2,axis=0)
         errors.append((r["arm"],centered))
-    return np.mean([np.mean([mse for a,mse in errors if a==arm],axis=0) for arm in (0,1)],axis=0)
+    return np.stack([np.mean([mse for a,mse in errors if a==arm],axis=0) for arm in (0,1)])
 
 
 def run(source,out):
@@ -110,19 +131,31 @@ def run(source,out):
             for pool in panels.values():
                 for row in pool:
                     row["joint"]=np.all(row["future"][:,[2,3]]>threshold,axis=1).astype(float)
-            menu=tuple(forms(*scaled(train[0],scales)))
+            menu=tuple(forms(*scaled(train[0],scales)))+("view_A_B_older_common",)
             for key in ("next","joint","other_view"):
                 for name in menu:
                     if key=="other_view" and "_B" in name:
                         continue
-                    arms=[combine(train,name,scales,a,key) for a in (0,1)]
+                    if name.endswith("_common"):
+                        common=common_model(train,scales,key)
+                        arms=[common,common]
+                    else:
+                        arms=[combine(train,name,scales,a,key) for a in (0,1)]
                     for dose,pool in panels.items():
                         test=[r for r in pool if r["day"]==day]
-                        pred=[np.stack([forms(*scaled(r,scales))[name]@v for v in arms]) for r in test]
+                        if name.endswith("_common"):
+                            pred=[np.stack([prepare_common(r,scales,a)@common for a in (0,1)]) for r in test]
+                        else:
+                            pred=[np.stack([forms(*scaled(r,scales))[name]@v for v in arms]) for r in test]
                         result=judge(test,pred,key)
-                        for i,v in enumerate(result,1):
+                        for i,v in enumerate(result.mean(0),1):
                             records.append(dict(period=period,day=day,dose=dose,query=key,hour=i,
                                                 model=name,mse=float(v),threshold=threshold))
+                            if key=="next":
+                                for arm in (0,1):
+                                    records.append(dict(period=period,day=day,dose=dose,query=f"{key}_arm{arm}",
+                                                        hour=i,model=name,mse=float(result[arm,i-1]),
+                                                        threshold=threshold))
                         if key=="next":
                             # Factual-branch check on a shared, equal-arm mixture of cut histories.
                             act=np.array([r["arm"] for r in test])
