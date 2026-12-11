@@ -79,4 +79,4 @@
 - [培养背景与预测中态的动作分支归因](shared-hidden-state/2026-12-11-conditional-cut-value/REPORT.md)
 - [真实阻断的开环与实测切点](shared-hidden-state/2026-12-11-hartmann-blockade/REPORT.md)
 - [未见顺序下可保存的七维时间核](time-and-dynamics/2026-12-11-clocked-order-kernel/REPORT.md)
-- [有限时距首次到达查询（协议）](information/2026-12-11-landscape-first-entry/PROTOCOL.md)
+- [有限时距首次到达查询（协议）](information/2026-12-11-landscape-first-entry/PROTOCOL.md) · [留出评分](information/2026-12-11-landscape-first-entry/scores.json) · [独立复算](information/2026-12-11-landscape-first-entry/verification.json)

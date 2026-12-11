@@ -143,11 +143,32 @@ def replay(path, panel, day, fold):
                       "predicted_difference": wellmean(persistence[:, 1] - persistence[:, 0])[score].tolist()}
     low = f["edges"][1]
     current = panel["y"][ids, 144:149].mean(axis=1)
+    below = current <= float(f["threshold"])
+    below_scores = {}
+    actual = f["hit"]
+    treated = f["arm"]
+    wells = f["well"]
+
+    def below_mean(values, arm=None):
+        subset = below if arm is None else (below & (treated == arm))
+        return np.mean([values[subset & (wells == w)].mean(axis=0)
+                        for w in np.unique(wells[subset])], axis=0)
+
+    real_difference = below_mean(actual, 1) - below_mean(actual, 0)
+    for model in ("open_level", "open_root", "open_neutral", "open_direct",
+                  "updated_level", "updated_root", "updated_neutral", "updated_direct"):
+        prediction = f[model]
+        factual = prediction[np.arange(len(rows)), treated]
+        below_scores[model] = {
+            "brier": below_mean((factual - actual) ** 2)[score].tolist(),
+            "predicted_difference": below_mean(prediction[:, 1] - prediction[:, 0])[score].tolist(),
+            "real_difference": real_difference[score].tolist(),
+        }
     neutral = (current > low) & (current <= float(f["threshold"]))
     audit, bounds_error = competing(report[neutral], low, float(f["threshold"]), f["well"][neutral], f["arm"][neutral])
     assert max_error < 2e-12 and bounds_error < 2e-10
     return {"numeric_checks": count, "maximum_absolute_error": float(max_error),
-            "skip_prefix": skip, "competing_events": audit,
+            "skip_prefix": skip, "retrospective_below_cut": below_scores, "competing_events": audit,
             "competing_bounds_lp_error": float(bounds_error)}
 
 
