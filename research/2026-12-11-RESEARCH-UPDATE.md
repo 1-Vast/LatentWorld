@@ -80,3 +80,10 @@
 - [真实阻断的开环与实测切点](shared-hidden-state/2026-12-11-hartmann-blockade/REPORT.md)
 - [未见顺序下可保存的七维时间核](time-and-dynamics/2026-12-11-clocked-order-kernel/REPORT.md)
 - [有限时距首次到达查询（协议）](information/2026-12-11-landscape-first-entry/PROTOCOL.md) · [留出评分](information/2026-12-11-landscape-first-entry/scores.json) · [独立复算](information/2026-12-11-landscape-first-entry/verification.json)
+
+### 到达、退出与撤去日程
+
+- [有限时距首次到达：正式报告与实测路径](information/2026-12-11-landscape-first-entry/REPORT.md)
+- [AU565 的相位年龄与动作条件退出时钟](time-and-dynamics/2026-12-11-competing-phase-clock/REPORT.md)
+- [真实日程组合下的驻留阶段和 RNA 记忆](shared-hidden-state/2026-12-11-residence-route/REPORT.md)
+- [真实切点年龄留出（协议）](time-and-dynamics/2026-12-11-cut-age-transfer/PROTOCOL.md)
