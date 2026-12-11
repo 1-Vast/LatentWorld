@@ -182,6 +182,62 @@ def _branch_pairs(rows):
                 yield key,a,b,panel
 
 
+def _rotate_latent_increment(origin, state):
+    """Rotate accumulated per-member increments without changing the population mean."""
+    valid = state["valid"]
+    z = state["z"].clone()
+    for i, mask in enumerate(valid):
+        increment = state["z"][i, mask] - origin["z"][i, mask]
+        z[i, mask] = origin["z"][i, mask] + increment.roll(1, dims=0)
+    return {**state, "z": z}
+
+
+def _increment_rotation_scores(rows):
+    levels = [(r["group"], r["prediction"], r["rotated_vector"], r.get("direct_vector"), r["truth"], r["panel"])
+              for r in rows if "rotated_vector" in r]
+    protocols = defaultdict(list)
+    for key, a, b, panel in _branch_pairs(rows):
+        if (a["schedule"][:-1] != b["schedule"][:-1]
+                or "rotated_vector" not in a or "rotated_vector" not in b):
+            continue
+        direct = (a["direct_vector"] - b["direct_vector"]
+                  if "direct_vector" in a and "direct_vector" in b else None)
+        protocols[key].append((a["group"], a["prediction"]-b["prediction"],
+                               a["rotated_vector"]-b["rotated_vector"], direct, a["truth"]-b["truth"], panel))
+
+    def summarize(records):
+        groups = defaultdict(list)
+        for group, own, rotated, direct, truth, panel in records:
+            if panel.any():
+                groups[group].append(dict(open=_rmse(own,truth,panel), rotated=_rmse(rotated,truth,panel),
+                                          prediction_shift=_rmse(rotated,own,panel),
+                                          direct=_rmse(direct,truth,panel)
+                                          if direct is not None and np.isfinite(direct[panel]).all() else None))
+        by_group = []
+        for group, values in sorted(groups.items()):
+            delta = np.mean([r["rotated"]-r["open"] for r in values])
+            matched = [r for r in values if r["direct"] is not None]
+            by_group.append(dict(group=group, observations=len(values), open_rmse=float(np.mean([r["open"] for r in values])),
+                                 rotated_rmse=float(np.mean([r["rotated"] for r in values])), rotation_rmse_gain=float(delta),
+                                 prediction_shift_rmse=float(np.mean([r["prediction_shift"] for r in values])),
+                                 direct_matched_observations=len(matched),
+                                 direct_rmse_gain=float(np.mean([r["direct"]-r["open"] for r in matched])) if matched else None))
+        gains = [r["rotation_rmse_gain"] for r in by_group]
+        return dict(groups=len(gains), improved_groups=sum(g>0 for g in gains),
+                    rotation_rmse_gain=float(np.mean(gains)) if gains else None,
+                    worst_leave_one_group_out_gain=(sum(gains)-max(gains))/(len(gains)-1) if len(gains)>1 else None,
+                    by_group=by_group)
+
+    by_protocol = [
+        dict(backgrounds=backgrounds, origin_clock=clock, elapsed_hours=hours,
+             schedules=[[(event, condition, sha256(descriptor).hexdigest()) for event, condition, descriptor in schedule]
+                        for schedule in (left, right)], **summarize(records))
+        for (backgrounds, clock, hours, left, right), records in protocols.items()
+    ]
+    branch = summarize(record for records in protocols.values() for record in records)
+    return dict(endpoint=summarize(levels), shared_prefix_branch=branch, by_protocol=by_protocol)
+
+
 def _training_contrasts(train, needed):
     grouped = defaultdict(lambda: defaultdict(list))
     for key,a,b,panel in _branch_pairs(train):
@@ -624,6 +680,9 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
                     kw = dict(event=event,elapsed_hours=dt,source_kind=archive.source_kind if h==1 else "pretreatment")
                     if forecast:
                         r.update(before=current,change=world.state_mean(current)-z0,args=(a,ref),kwargs=kw)
+                        if h>1 and int(current["valid"].sum())>1:
+                            rotated = _rotate_latent_increment(init,current)
+                            r["rotated_vector"] = readout(world.step(rotated,a,ref,**kw))
                     current = world.step(current,a,ref,**kw)
                     if h==1:
                         key = (backgrounds[0],background_inputs,t,schedule[0],panel0.tobytes())
@@ -717,6 +776,7 @@ def evaluate_rollout(checkpoint, data, device="cpu", seed=7, cap=64, split="test
         output[str(h)]["observed_dynamics"] = dynamics
         if h>1:
             output[str(h)]["measured_restart_control"] = _measured_restart_control(rows, replay_measured, full_panel_controls)
+            output[str(h)]["within_population_increment_rotation"] = _increment_rotation_scores(rows)
         for r in rows:
             details.append({k:r[k] for k in ("group","trajectory","horizon","open","direct","restart","persistence","swap",
                                               "skip_first_specific","first_reference_groups","observed_dynamics") if k in r})

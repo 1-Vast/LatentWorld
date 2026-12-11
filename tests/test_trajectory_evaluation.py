@@ -10,6 +10,19 @@ from src.world.data import Archive, GeneStats
 from src.world.training import FORMAT, endpoint_partitions, file_hash
 from src.world.trajectory import audit_calibration
 from src.tasks.rna_trajectory_evaluation import _audit, _branch_scores, _geometric_median, _population_interaction, evaluate_rollout
+from src.tasks.rna_trajectory_evaluation import _rotate_latent_increment
+
+
+def test_increment_rotation_preserves_mean_mask_and_clock():
+    valid = torch.tensor([[True, False, True, True], [True, False, False, False]])
+    start = torch.tensor([[[1.], [0.], [3.], [5.]], [[2.], [0.], [0.], [0.]]])
+    end = torch.tensor([[[2.], [0.], [5.], [9.]], [[4.], [0.], [0.], [0.]]])
+    clock = torch.tensor([4., 4.])
+    state = dict(z=end, valid=valid, source_time_hours=clock)
+    rotated = _rotate_latent_increment(dict(z=start), state)
+    torch.testing.assert_close(rotated["z"][:, :, 0], torch.tensor([[5., 0., 4., 7.], [4., 0., 0., 0.]]))
+    torch.testing.assert_close(rotated["z"].sum(1), end.sum(1))
+    assert rotated["valid"] is valid and rotated["source_time_hours"] is clock
 
 
 def archive_data():
@@ -130,6 +143,13 @@ def test_rollout_scoring_respects_future_isolation_and_comparability(tmp_path):
     assert reference["open_rmse"] == pytest.approx(by["branches"]["open"])
     assert all(r["geometric_median_training_groups"]==2 for r in residual["rows"])
     assert final["pairs"] == final["shared_recorded_prestep_pairs"] == final["groups"] == 2
+    rotation = by["within_population_increment_rotation"]
+    assert rotation["endpoint"]["groups"] == rotation["shared_prefix_branch"]["groups"] == 2
+    assert sum(r["observations"] for r in rotation["endpoint"]["by_group"]) == 4
+    assert all(r["direct_matched_observations"] == 1 for r in rotation["shared_prefix_branch"]["by_group"])
+    protocol, = rotation["by_protocol"]
+    assert protocol["groups"] == 2 and len(protocol["elapsed_hours"]) == 2
+    assert "within_population_increment_rotation" not in result["horizons"]["1"]
     assert all(r["shared_prefix_steps"] == 1 for r in residual["rows"])
     assert result["horizons"]["1"]["scores"]["swap"]["group_macro_rmse"] is None
     # Each copy of a source may use a different legal fill value for a missing
