@@ -1,0 +1,621 @@
+{
+  "source_sha256": {
+    "metadata": "c91681cd71163b485ce3f740004b06972478a104319240200c990dc2feceba33",
+    "barcodes": "e6adb5ca1d5ba90b5ac73bc140a47a3dbda420a4a6387b508012af43be4f4e68",
+    "expression": "df86b0efce1b20c57faadb279840e73bc98ec5c3979f9d26c58bca85e1d35dbc"
+  },
+  "genes": [
+    "Actb",
+    "Adgre1",
+    "Alas2",
+    "B2m",
+    "Ccr2",
+    "Cd34",
+    "Cd3d",
+    "Cd44",
+    "Cd48",
+    "Cd74",
+    "Cd79a",
+    "Cebpa",
+    "Cebpe",
+    "Cpa3",
+    "Csf1r",
+    "Csf3r",
+    "Ctsg",
+    "Elane",
+    "Epor",
+    "Fcgr3",
+    "Fli1",
+    "Flt3",
+    "Gapdh",
+    "Gata1",
+    "Gata2",
+    "Gata3",
+    "Gp9",
+    "Gypa",
+    "H2-Aa",
+    "Hba-a1",
+    "Hba-a2",
+    "Hbb-bs",
+    "Hdc",
+    "Hist1h4c",
+    "Hlf",
+    "Hprt",
+    "Il7r",
+    "Irf8",
+    "Itga2b",
+    "Itgam",
+    "Itgax",
+    "Kit",
+    "Klf1",
+    "Lmo2",
+    "Ltf",
+    "Ly6a",
+    "Lyz2",
+    "Mcpt8",
+    "Mecom",
+    "Mpl",
+    "Mpo",
+    "Ms4a1",
+    "Ms4a2",
+    "Pcna",
+    "Pf4",
+    "Ppbp",
+    "Procr",
+    "Prtn3",
+    "Retnlg",
+    "Rplp0",
+    "Runx1",
+    "S100a8",
+    "S100a9",
+    "Siglech",
+    "Spi1",
+    "Tal1",
+    "Tfrc",
+    "Top2a",
+    "Ubc",
+    "Vwf"
+  ],
+  "support": {
+    "endpoint_clones": 44,
+    "two_midpoint_clones": 15,
+    "disjoint_midpoint_halves_clones": 5,
+    "endpoint_cells_per_clone_arm_median": 2.0
+  },
+  "pca_d2": {
+    "score": {
+      "all": {
+        "common": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3531427127087013,
+          "fate_centered_branch_rmse": 0.2847333029498074,
+          "quantile_endpoint_rmse": 1.0070204888513319,
+          "quantile_branch_rmse": 1.2649387931187244,
+          "post_cut_change_rmse": null
+        },
+        "direct": {
+          "clones": 44,
+          "fate_branch_rmse": 0.35260048325913934,
+          "fate_centered_branch_rmse": 0.30076334289178835,
+          "quantile_endpoint_rmse": 1.015642828704416,
+          "quantile_branch_rmse": 1.2812907666298436,
+          "post_cut_change_rmse": null
+        },
+        "direct_gaussian": {
+          "clones": 44,
+          "fate_branch_rmse": 0.344051436755576,
+          "fate_centered_branch_rmse": 0.29890200884258733,
+          "quantile_endpoint_rmse": 1.1311668847632066,
+          "quantile_branch_rmse": 1.2846725474699796,
+          "post_cut_change_rmse": null
+        },
+        "linked_deterministic": {
+          "clones": 44,
+          "fate_branch_rmse": 0.2984179926073187,
+          "fate_centered_branch_rmse": 0.2848840287689252,
+          "quantile_endpoint_rmse": 0.9697981356892486,
+          "quantile_branch_rmse": 1.0468727510777591,
+          "post_cut_change_rmse": 0.9764726745418999
+        },
+        "linked_deterministic_swap": {
+          "clones": 44,
+          "fate_branch_rmse": 0.30557613191039423,
+          "fate_centered_branch_rmse": 0.2931163347636332,
+          "quantile_endpoint_rmse": 1.016159633361649,
+          "quantile_branch_rmse": 1.0478077546176723,
+          "post_cut_change_rmse": 0.9713996745640291
+        },
+        "linked_diffusion": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3024498149920868,
+          "fate_centered_branch_rmse": 0.2828756558179786,
+          "quantile_endpoint_rmse": 1.0738200292831017,
+          "quantile_branch_rmse": 1.1060397790456373,
+          "post_cut_change_rmse": 0.9552569073655399
+        },
+        "linked_diffusion_swap": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3064663189913054,
+          "fate_centered_branch_rmse": 0.28841370071133804,
+          "quantile_endpoint_rmse": 1.1119309148919077,
+          "quantile_branch_rmse": 1.1060688030365238,
+          "post_cut_change_rmse": 0.967863381885835
+        },
+        "pooled_deterministic": {
+          "clones": 44,
+          "fate_branch_rmse": 0.298165994775411,
+          "fate_centered_branch_rmse": 0.2883106041122638,
+          "quantile_endpoint_rmse": 1.1896492797184999,
+          "quantile_branch_rmse": 1.0765883205454985,
+          "post_cut_change_rmse": 0.9719866457691966
+        },
+        "pooled_deterministic_swap": {
+          "clones": 44,
+          "fate_branch_rmse": 0.2938605877626888,
+          "fate_centered_branch_rmse": 0.28450000602894304,
+          "quantile_endpoint_rmse": 1.1802040635532918,
+          "quantile_branch_rmse": 1.0602281720298392,
+          "post_cut_change_rmse": 0.9680649961017886
+        },
+        "pooled_diffusion": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3390764438289315,
+          "fate_centered_branch_rmse": 0.28350256161707227,
+          "quantile_endpoint_rmse": 1.2509508673427912,
+          "quantile_branch_rmse": 1.3933669954477135,
+          "post_cut_change_rmse": 0.977779746619585
+        },
+        "pooled_diffusion_swap": {
+          "clones": 44,
+          "fate_branch_rmse": 0.33997352639844625,
+          "fate_centered_branch_rmse": 0.2868469078893814,
+          "quantile_endpoint_rmse": 1.2731326309062065,
+          "quantile_branch_rmse": 1.3996980920313666,
+          "post_cut_change_rmse": 1.0772298419218016
+        }
+      },
+      "two_midpoints": {
+        "common": {
+          "clones": 15,
+          "fate_branch_rmse": 0.29839811449466436,
+          "fate_centered_branch_rmse": 0.2719370752281053,
+          "quantile_endpoint_rmse": 0.937122461516052,
+          "quantile_branch_rmse": 1.1201194673045236,
+          "post_cut_change_rmse": null
+        },
+        "direct": {
+          "clones": 15,
+          "fate_branch_rmse": 0.30231158137125824,
+          "fate_centered_branch_rmse": 0.28383826600817585,
+          "quantile_endpoint_rmse": 0.9630106984729851,
+          "quantile_branch_rmse": 1.1358296967925845,
+          "post_cut_change_rmse": null
+        },
+        "direct_gaussian": {
+          "clones": 15,
+          "fate_branch_rmse": 0.3031133238220322,
+          "fate_centered_branch_rmse": 0.28083134516940456,
+          "quantile_endpoint_rmse": 1.0597634274475323,
+          "quantile_branch_rmse": 1.135582836164819,
+          "post_cut_change_rmse": null
+        },
+        "direct_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.29235319825387923,
+          "fate_centered_branch_rmse": 0.28779819332601764,
+          "quantile_endpoint_rmse": 0.8022518588189839,
+          "quantile_branch_rmse": 1.0031733758102734,
+          "post_cut_change_rmse": 0.8022518588189839
+        },
+        "linked_deterministic": {
+          "clones": 15,
+          "fate_branch_rmse": 0.29151384664468794,
+          "fate_centered_branch_rmse": 0.27005593442614173,
+          "quantile_endpoint_rmse": 0.9134899597093156,
+          "quantile_branch_rmse": 0.9394474759629317,
+          "post_cut_change_rmse": 1.0988441744074327
+        },
+        "linked_deterministic_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.26261546644037514,
+          "fate_centered_branch_rmse": 0.2590305260645317,
+          "quantile_endpoint_rmse": 0.8973551968795225,
+          "quantile_branch_rmse": 1.0319968744566386,
+          "post_cut_change_rmse": 0.8973551968795225
+        },
+        "linked_deterministic_swap": {
+          "clones": 15,
+          "fate_branch_rmse": 0.29949566581837395,
+          "fate_centered_branch_rmse": 0.28111399840790635,
+          "quantile_endpoint_rmse": 0.9590781706433888,
+          "quantile_branch_rmse": 0.9450590465001661,
+          "post_cut_change_rmse": 1.0887033279913583
+        },
+        "linked_diffusion": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2771418972363511,
+          "fate_centered_branch_rmse": 0.26949082115041006,
+          "quantile_endpoint_rmse": 1.0034261464667313,
+          "quantile_branch_rmse": 0.9767397395744847,
+          "post_cut_change_rmse": 1.0863311399185274
+        },
+        "linked_diffusion_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.24579755363122893,
+          "fate_centered_branch_rmse": 0.2442602012899261,
+          "quantile_endpoint_rmse": 0.9113845534084826,
+          "quantile_branch_rmse": 0.955082290626154,
+          "post_cut_change_rmse": 0.9113845534084826
+        },
+        "linked_diffusion_swap": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2850924828168165,
+          "fate_centered_branch_rmse": 0.2766287496711341,
+          "quantile_endpoint_rmse": 1.0455743645047753,
+          "quantile_branch_rmse": 0.9769631268016576,
+          "post_cut_change_rmse": 1.080134499412458
+        },
+        "pooled_deterministic": {
+          "clones": 15,
+          "fate_branch_rmse": 0.27825904875420054,
+          "fate_centered_branch_rmse": 0.2744221300185516,
+          "quantile_endpoint_rmse": 1.0928283195951605,
+          "quantile_branch_rmse": 0.9815123926637902,
+          "post_cut_change_rmse": 1.1034901364991265
+        },
+        "pooled_deterministic_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2768656219458615,
+          "fate_centered_branch_rmse": 0.27248416241900303,
+          "quantile_endpoint_rmse": 1.242868500381908,
+          "quantile_branch_rmse": 1.4266186673768781,
+          "post_cut_change_rmse": 1.242868500381908
+        },
+        "pooled_deterministic_swap": {
+          "clones": 15,
+          "fate_branch_rmse": 0.27755842187184576,
+          "fate_centered_branch_rmse": 0.2707456042688128,
+          "quantile_endpoint_rmse": 1.104477350975249,
+          "quantile_branch_rmse": 0.9433105448871639,
+          "post_cut_change_rmse": 1.0994436483923917
+        },
+        "pooled_diffusion": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2881733496281297,
+          "fate_centered_branch_rmse": 0.26989434968079834,
+          "quantile_endpoint_rmse": 1.16282081427655,
+          "quantile_branch_rmse": 1.2353963668994625,
+          "post_cut_change_rmse": 1.117268821851643
+        },
+        "pooled_diffusion_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2530260611582707,
+          "fate_centered_branch_rmse": 0.2424024940505785,
+          "quantile_endpoint_rmse": 1.067342804622645,
+          "quantile_branch_rmse": 1.2039496106448724,
+          "post_cut_change_rmse": 1.067342804622645
+        },
+        "pooled_diffusion_swap": {
+          "clones": 15,
+          "fate_branch_rmse": 0.28800491569200964,
+          "fate_centered_branch_rmse": 0.2720868823409619,
+          "quantile_endpoint_rmse": 1.188301577924259,
+          "quantile_branch_rmse": 1.2438282095964612,
+          "post_cut_change_rmse": 1.1650940349024752
+        }
+      },
+      "disjoint_midpoint_cells": {
+        "direct_observed": {
+          "clones": 5,
+          "fate_branch_rmse": 0.2531779350945709,
+          "post_cut_change_rmse": 1.092810246299647
+        },
+        "linked_deterministic": {
+          "clones": 5,
+          "fate_branch_rmse": 0.3578811147774855,
+          "post_cut_change_rmse": 1.243912580087427
+        },
+        "linked_deterministic_observed": {
+          "clones": 5,
+          "fate_branch_rmse": 0.24763906690536885,
+          "post_cut_change_rmse": 1.0968501455153927
+        },
+        "linked_diffusion": {
+          "clones": 5,
+          "fate_branch_rmse": 0.3321771338953994,
+          "post_cut_change_rmse": 1.234117893379112
+        },
+        "linked_diffusion_observed": {
+          "clones": 5,
+          "fate_branch_rmse": 0.26190854065479363,
+          "post_cut_change_rmse": 1.1220202422570749
+        }
+      }
+    },
+    "zero": {
+      "all": {
+        "clones": 44,
+        "branch": 0.30259180094103666,
+        "centered": 0.28371465524449324
+      },
+      "two_midpoints": {
+        "clones": 15,
+        "branch": 0.31187881088817004,
+        "centered": 0.27110454679681095
+      }
+    },
+    "outcome_isolation": {
+      "clones": 9,
+      "altered_endpoint_cells": 86,
+      "forecast_arrays": 556
+    }
+  },
+  "pca_all": {
+    "score": {
+      "all": {
+        "common": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3531427127087013,
+          "fate_centered_branch_rmse": 0.2847333029498074,
+          "quantile_endpoint_rmse": 1.069995894148839,
+          "quantile_branch_rmse": 1.376317197690069,
+          "post_cut_change_rmse": null
+        },
+        "direct": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3533399649186469,
+          "fate_centered_branch_rmse": 0.29359168371066335,
+          "quantile_endpoint_rmse": 1.0569636866735859,
+          "quantile_branch_rmse": 1.3571341736464735,
+          "post_cut_change_rmse": null
+        },
+        "direct_gaussian": {
+          "clones": 44,
+          "fate_branch_rmse": 0.33059127532114346,
+          "fate_centered_branch_rmse": 0.292303523273373,
+          "quantile_endpoint_rmse": 1.1776795851288835,
+          "quantile_branch_rmse": 1.35930093780597,
+          "post_cut_change_rmse": null
+        },
+        "linked_deterministic": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3011675604893026,
+          "fate_centered_branch_rmse": 0.292419763301151,
+          "quantile_endpoint_rmse": 1.0310814923106655,
+          "quantile_branch_rmse": 1.0740910590154484,
+          "post_cut_change_rmse": 0.9886884032205633
+        },
+        "linked_deterministic_swap": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3047609002134414,
+          "fate_centered_branch_rmse": 0.2963255816264259,
+          "quantile_endpoint_rmse": 1.0673053895612061,
+          "quantile_branch_rmse": 1.0747305970173162,
+          "post_cut_change_rmse": 0.9811770606798502
+        },
+        "linked_diffusion": {
+          "clones": 44,
+          "fate_branch_rmse": 0.29149004801302386,
+          "fate_centered_branch_rmse": 0.2850480985280034,
+          "quantile_endpoint_rmse": 1.1107005584384868,
+          "quantile_branch_rmse": 1.1152435126862228,
+          "post_cut_change_rmse": 1.0120489760769347
+        },
+        "linked_diffusion_swap": {
+          "clones": 44,
+          "fate_branch_rmse": 0.2928024001103035,
+          "fate_centered_branch_rmse": 0.28644087004744134,
+          "quantile_endpoint_rmse": 1.142736699945654,
+          "quantile_branch_rmse": 1.1151180535390315,
+          "post_cut_change_rmse": 1.00957968538126
+        },
+        "pooled_deterministic": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3075443154554815,
+          "fate_centered_branch_rmse": 0.29083444470482184,
+          "quantile_endpoint_rmse": 1.4825264673559124,
+          "quantile_branch_rmse": 1.2806920287686443,
+          "post_cut_change_rmse": 0.9881221092286043
+        },
+        "pooled_deterministic_swap": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3075356351479151,
+          "fate_centered_branch_rmse": 0.29390068264155383,
+          "quantile_endpoint_rmse": 1.436586140499297,
+          "quantile_branch_rmse": 1.2321818029195832,
+          "post_cut_change_rmse": 0.970340635272404
+        },
+        "pooled_diffusion": {
+          "clones": 44,
+          "fate_branch_rmse": 0.3371072556723548,
+          "fate_centered_branch_rmse": 0.2832083556347722,
+          "quantile_endpoint_rmse": 1.3556228135147514,
+          "quantile_branch_rmse": 1.3607477123834224,
+          "post_cut_change_rmse": 1.0131272606756403
+        },
+        "pooled_diffusion_swap": {
+          "clones": 44,
+          "fate_branch_rmse": 0.33607562338861174,
+          "fate_centered_branch_rmse": 0.28568267011495035,
+          "quantile_endpoint_rmse": 1.3754112390169069,
+          "quantile_branch_rmse": 1.3512107547191656,
+          "post_cut_change_rmse": 1.0571929394974846
+        }
+      },
+      "two_midpoints": {
+        "common": {
+          "clones": 15,
+          "fate_branch_rmse": 0.29839811449466436,
+          "fate_centered_branch_rmse": 0.2719370752281053,
+          "quantile_endpoint_rmse": 0.9326317632461345,
+          "quantile_branch_rmse": 1.2446991531602294,
+          "post_cut_change_rmse": null
+        },
+        "direct": {
+          "clones": 15,
+          "fate_branch_rmse": 0.30251604105399316,
+          "fate_centered_branch_rmse": 0.27552021011871464,
+          "quantile_endpoint_rmse": 0.9031754682866906,
+          "quantile_branch_rmse": 1.176693494849532,
+          "post_cut_change_rmse": null
+        },
+        "direct_gaussian": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2834249765008699,
+          "fate_centered_branch_rmse": 0.26478654975093446,
+          "quantile_endpoint_rmse": 1.0246212870963196,
+          "quantile_branch_rmse": 1.1779813416933005,
+          "post_cut_change_rmse": null
+        },
+        "direct_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2670727376010944,
+          "fate_centered_branch_rmse": 0.26195626841250225,
+          "quantile_endpoint_rmse": 0.7669647869607484,
+          "quantile_branch_rmse": 1.0089967401956466,
+          "post_cut_change_rmse": 0.7669647869607484
+        },
+        "linked_deterministic": {
+          "clones": 15,
+          "fate_branch_rmse": 0.3110583901591508,
+          "fate_centered_branch_rmse": 0.2784535594229265,
+          "quantile_endpoint_rmse": 0.8810007959768135,
+          "quantile_branch_rmse": 0.9482650975463008,
+          "post_cut_change_rmse": 1.1175628209117534
+        },
+        "linked_deterministic_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2708175168704533,
+          "fate_centered_branch_rmse": 0.2564073634036964,
+          "quantile_endpoint_rmse": 0.9415521047497923,
+          "quantile_branch_rmse": 1.108202266491212,
+          "post_cut_change_rmse": 0.9415521047497923
+        },
+        "linked_deterministic_swap": {
+          "clones": 15,
+          "fate_branch_rmse": 0.31358464360579014,
+          "fate_centered_branch_rmse": 0.2774499335978591,
+          "quantile_endpoint_rmse": 0.9258617744248282,
+          "quantile_branch_rmse": 0.9510346881967067,
+          "post_cut_change_rmse": 1.102379995006736
+        },
+        "linked_diffusion": {
+          "clones": 15,
+          "fate_branch_rmse": 0.284978264374402,
+          "fate_centered_branch_rmse": 0.27040142284065666,
+          "quantile_endpoint_rmse": 0.9665398716811896,
+          "quantile_branch_rmse": 0.9768560126053913,
+          "post_cut_change_rmse": 1.1511687935268329
+        },
+        "linked_diffusion_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2567105243390463,
+          "fate_centered_branch_rmse": 0.24419738927236542,
+          "quantile_endpoint_rmse": 0.9570003293482957,
+          "quantile_branch_rmse": 1.044384897855216,
+          "post_cut_change_rmse": 0.9570003293482957
+        },
+        "linked_diffusion_swap": {
+          "clones": 15,
+          "fate_branch_rmse": 0.28357994554670124,
+          "fate_centered_branch_rmse": 0.2678486839314966,
+          "quantile_endpoint_rmse": 1.009649112612839,
+          "quantile_branch_rmse": 0.9770061428348894,
+          "post_cut_change_rmse": 1.1280855586327945
+        },
+        "pooled_deterministic": {
+          "clones": 15,
+          "fate_branch_rmse": 0.2737357051223921,
+          "fate_centered_branch_rmse": 0.2697054326197168,
+          "quantile_endpoint_rmse": 1.3052503970905756,
+          "quantile_branch_rmse": 1.1544325221590295,
+          "post_cut_change_rmse": 1.1198846394854909
+        },
+        "pooled_deterministic_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.26200061230852534,
+          "fate_centered_branch_rmse": 0.25476508481449706,
+          "quantile_endpoint_rmse": 1.3504345729433216,
+          "quantile_branch_rmse": 1.563994040944504,
+          "post_cut_change_rmse": 1.3504345729433216
+        },
+        "pooled_deterministic_swap": {
+          "clones": 15,
+          "fate_branch_rmse": 0.28184224454423457,
+          "fate_centered_branch_rmse": 0.27713329977155543,
+          "quantile_endpoint_rmse": 1.2571181258895796,
+          "quantile_branch_rmse": 1.07451750689487,
+          "post_cut_change_rmse": 1.0995545430778773
+        },
+        "pooled_diffusion": {
+          "clones": 15,
+          "fate_branch_rmse": 0.28161438268465916,
+          "fate_centered_branch_rmse": 0.2665378769266299,
+          "quantile_endpoint_rmse": 1.2057279066879574,
+          "quantile_branch_rmse": 1.2109797614359228,
+          "post_cut_change_rmse": 1.1560572025853182
+        },
+        "pooled_diffusion_observed": {
+          "clones": 15,
+          "fate_branch_rmse": 0.25680383575706994,
+          "fate_centered_branch_rmse": 0.23876821268494797,
+          "quantile_endpoint_rmse": 1.189932986038556,
+          "quantile_branch_rmse": 1.3861922139584588,
+          "post_cut_change_rmse": 1.189932986038556
+        },
+        "pooled_diffusion_swap": {
+          "clones": 15,
+          "fate_branch_rmse": 0.27623291835331304,
+          "fate_centered_branch_rmse": 0.26470787740779994,
+          "quantile_endpoint_rmse": 1.2234501002073601,
+          "quantile_branch_rmse": 1.1785269516613919,
+          "post_cut_change_rmse": 1.1675875392305723
+        }
+      },
+      "disjoint_midpoint_cells": {
+        "direct_observed": {
+          "clones": 5,
+          "fate_branch_rmse": 0.2217924678276018,
+          "post_cut_change_rmse": 1.0691682274964749
+        },
+        "linked_deterministic": {
+          "clones": 5,
+          "fate_branch_rmse": 0.36999923894886416,
+          "post_cut_change_rmse": 1.2402811414915094
+        },
+        "linked_deterministic_observed": {
+          "clones": 5,
+          "fate_branch_rmse": 0.2848609454706249,
+          "post_cut_change_rmse": 1.1307671836364526
+        },
+        "linked_diffusion": {
+          "clones": 5,
+          "fate_branch_rmse": 0.3447247817931399,
+          "post_cut_change_rmse": 1.2755481552717263
+        },
+        "linked_diffusion_observed": {
+          "clones": 5,
+          "fate_branch_rmse": 0.2927865167375775,
+          "post_cut_change_rmse": 1.1670572918592919
+        }
+      }
+    },
+    "zero": {
+      "all": {
+        "clones": 44,
+        "branch": 0.30259180094103666,
+        "centered": 0.28371465524449324
+      },
+      "two_midpoints": {
+        "clones": 15,
+        "branch": 0.31187881088817004,
+        "centered": 0.27110454679681095
+      }
+    },
+    "outcome_isolation": {
+      "clones": 9,
+      "altered_endpoint_cells": 86,
+      "forecast_arrays": 556
+    }
+  }
+}

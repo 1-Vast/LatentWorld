@@ -1,0 +1,591 @@
+{
+  "sample_days_and_mice": {
+    "GSM9041519": [
+      0,
+      126
+    ],
+    "GSM9041520": [
+      0,
+      130
+    ],
+    "GSM9041521": [
+      0,
+      134
+    ],
+    "GSM9041522": [
+      21,
+      139
+    ],
+    "GSM9041523": [
+      21,
+      140
+    ],
+    "GSM9041524": [
+      21,
+      142
+    ],
+    "GSM9041525": [
+      57,
+      137
+    ],
+    "GSM9041526": [
+      57,
+      141
+    ],
+    "GSM9041527": [
+      57,
+      149
+    ],
+    "GSM9041528": [
+      92,
+      127
+    ],
+    "GSM9041529": [
+      92,
+      129
+    ],
+    "GSM9041530": [
+      92,
+      138
+    ],
+    "GSM9041531": [
+      92,
+      144
+    ],
+    "GSM9041532": [
+      92,
+      146
+    ],
+    "GSM9041533": [
+      92,
+      150
+    ]
+  },
+  "n_shared_human_genes": 28277,
+  "max_same_action_composition_error": 1.7763568394002505e-15,
+  "aggregate": {
+    "hold": {
+      "day57_endpoint_rmse": 0.23682156257839868,
+      "day92_endpoint_rmse_open": 0.18299360479973306,
+      "day92_endpoint_rmse_updated": 0.19272172968368995,
+      "late_change_rmse_open": 0.1487807716143026,
+      "late_change_rmse_updated": 0.1487807716143026
+    },
+    "direct_linear": {
+      "day57_endpoint_rmse": 0.8136572127080705,
+      "day92_endpoint_rmse_open": 1.4852498605395918,
+      "day92_endpoint_rmse_updated": 0.7011077172431793,
+      "late_change_rmse_open": 0.6903231736569589,
+      "late_change_rmse_updated": 0.690323173656959
+    },
+    "tau_14d": {
+      "day57_endpoint_rmse": 0.3312193344626944,
+      "day92_endpoint_rmse_open": 0.4174328842189782,
+      "day92_endpoint_rmse_updated": 0.3948695010380534,
+      "late_change_rmse_open": 0.1532589095410764,
+      "late_change_rmse_updated": 0.37538776719535666
+    },
+    "tau_28d": {
+      "day57_endpoint_rmse": 0.4523103862714786,
+      "day92_endpoint_rmse_open": 0.596648993263849,
+      "day92_endpoint_rmse_updated": 0.4797238591300059,
+      "late_change_rmse_open": 0.19348869301745716,
+      "late_change_rmse_updated": 0.46382004476786015
+    },
+    "tau_56d": {
+      "day57_endpoint_rmse": 0.5836913738464009,
+      "day92_endpoint_rmse_open": 0.8558630995062406,
+      "day92_endpoint_rmse_updated": 0.5629971197217528,
+      "late_change_rmse_open": 0.30469252961183135,
+      "late_change_rmse_updated": 0.5495086984979071
+    }
+  },
+  "folds": [
+    {
+      "held_day0": 0,
+      "held_day21": 0,
+      "early_direction_cosine": {
+        "0_21": 0.8980342968990991,
+        "21_57": -0.6396446380198673,
+        "57_92": -0.6893373468202708
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.6036824815503562,
+        -0.684944706270756,
+        -0.25843902479882025,
+        -0.48554012935192786,
+        -0.6750548046584166,
+        -0.5849217359867477
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.05497603185771386,
+          "day92_endpoint_mse_open": 0.032518893641688494,
+          "day92_endpoint_mse_updated": 0.037445359030614384,
+          "late_change_mse_open": 0.022270970453159816,
+          "late_change_mse_updated": 0.022270970453159816
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.6042833438287024,
+          "day92_endpoint_mse_open": 2.0786703897220034,
+          "day92_endpoint_mse_updated": 0.4785785951354284,
+          "late_change_mse_open": 0.46340420655797376,
+          "late_change_mse_updated": 0.4634042065579739
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.09717724760697753,
+          "day92_endpoint_mse_open": 0.16873874728800808,
+          "day92_endpoint_mse_updated": 0.1518445736089887,
+          "late_change_mse_open": 0.02373419280302537,
+          "late_change_mse_updated": 0.1366701850315341
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.1834518582939361,
+          "day92_endpoint_mse_open": 0.34053744209960884,
+          "day92_endpoint_mse_updated": 0.2237397213583283,
+          "late_change_mse_open": 0.03831704997531126,
+          "late_change_mse_updated": 0.20856533278087366
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.3081840233867756,
+          "day92_endpoint_mse_open": 0.6951393676641152,
+          "day92_endpoint_mse_updated": 0.30822830954729996,
+          "late_change_mse_open": 0.0936529923153598,
+          "late_change_mse_updated": 0.2930539209698454
+        }
+      }
+    },
+    {
+      "held_day0": 0,
+      "held_day21": 1,
+      "early_direction_cosine": {
+        "0_21": 0.9859009484730292,
+        "21_57": -0.8114856632945134,
+        "57_92": -0.620040848359504
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.5549655383566875,
+        -0.6784947959462937,
+        -0.17820040067181175,
+        -0.3956883955392758,
+        -0.6687615545137988,
+        -0.5129694682183796
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.055120738702501344,
+          "day92_endpoint_mse_open": 0.03221843973693451,
+          "day92_endpoint_mse_updated": 0.03736806013725635,
+          "late_change_mse_open": 0.022378408046093975,
+          "late_change_mse_updated": 0.022378408046093975
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.6515000367991871,
+          "day92_endpoint_mse_open": 2.17149219687256,
+          "day92_endpoint_mse_updated": 0.4850243922528636,
+          "late_change_mse_open": 0.4700347401617012,
+          "late_change_mse_updated": 0.47003474016170116
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.1090078681255185,
+          "day92_endpoint_mse_open": 0.17350094727405274,
+          "day92_endpoint_mse_updated": 0.1553049009708662,
+          "late_change_mse_open": 0.023734892692272115,
+          "late_change_mse_updated": 0.1403152488797038
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.2023410589570335,
+          "day92_endpoint_mse_open": 0.3529226279860512,
+          "day92_endpoint_mse_updated": 0.2284571891974645,
+          "late_change_mse_open": 0.03764357957285338,
+          "late_change_mse_updated": 0.21346753710630212
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.3360678095940126,
+          "day92_endpoint_mse_open": 0.7236677115747395,
+          "day92_endpoint_mse_updated": 0.3138026260447935,
+          "late_change_mse_open": 0.09246847421155736,
+          "late_change_mse_updated": 0.29881297395363116
+        }
+      }
+    },
+    {
+      "held_day0": 0,
+      "held_day21": 2,
+      "early_direction_cosine": {
+        "0_21": 0.9426040340136114,
+        "21_57": -0.8427843431753694,
+        "57_92": -0.5674057267680341
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.5148464486766239,
+        -0.6638192009364579,
+        -0.13310713493903148,
+        -0.3276006661711372,
+        -0.6517617080945528,
+        -0.4559599753657258
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.05464334987842745,
+          "day92_endpoint_mse_open": 0.03182091883458144,
+          "day92_endpoint_mse_updated": 0.036610548749090005,
+          "late_change_mse_open": 0.02186707805056573,
+          "late_change_mse_updated": 0.02186707805056573
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.6779661529598092,
+          "day92_endpoint_mse_open": 2.1975744114193776,
+          "day92_endpoint_mse_updated": 0.47779643581709524,
+          "late_change_mse_open": 0.46305296511857097,
+          "late_change_mse_updated": 0.46305296511857097
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.11887246867242389,
+          "day92_endpoint_mse_open": 0.17605963904254737,
+          "day92_endpoint_mse_updated": 0.15682867681059878,
+          "late_change_mse_open": 0.02310520789681018,
+          "late_change_mse_updated": 0.1420852061120745
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.21609445070033786,
+          "day92_endpoint_mse_open": 0.3579100717718198,
+          "day92_endpoint_mse_updated": 0.22867322725983827,
+          "late_change_mse_open": 0.03612840036541483,
+          "late_change_mse_updated": 0.21392975656131397
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.3542026706388179,
+          "day92_endpoint_mse_open": 0.7332390063002685,
+          "day92_endpoint_mse_updated": 0.31179324134155184,
+          "late_change_mse_open": 0.08913832525844448,
+          "late_change_mse_updated": 0.2970497706430275
+        }
+      }
+    },
+    {
+      "held_day0": 1,
+      "held_day21": 0,
+      "early_direction_cosine": {
+        "0_21": 0.9448153091386673,
+        "21_57": -0.6724845581192375,
+        "57_92": -0.6657661275154574
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.5885007831535443,
+        -0.6857767789307729,
+        -0.2237821562370145,
+        -0.45137330780822676,
+        -0.6822018785047533,
+        -0.5556791443826663
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.05596151861634507,
+          "day92_endpoint_mse_open": 0.034995288513925485,
+          "day92_endpoint_mse_updated": 0.037599593162400434,
+          "late_change_mse_open": 0.022340528897998608,
+          "late_change_mse_updated": 0.022340528897998608
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.623302148478505,
+          "day92_endpoint_mse_open": 2.136374872650096,
+          "day92_endpoint_mse_updated": 0.48867042500746266,
+          "late_change_mse_open": 0.47341136074306084,
+          "late_change_mse_updated": 0.47341136074306084
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.09882501084897305,
+          "day92_endpoint_mse_open": 0.1706127474403644,
+          "day92_endpoint_mse_updated": 0.15345402935837513,
+          "late_change_mse_open": 0.02378376201052025,
+          "late_change_mse_updated": 0.1381949650939733
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.18796193127663605,
+          "day92_endpoint_mse_open": 0.34631174497020334,
+          "day92_endpoint_mse_updated": 0.22697169680434123,
+          "late_change_mse_open": 0.03832810551182637,
+          "late_change_mse_updated": 0.21171263253993944
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.3169407734122233,
+          "day92_endpoint_mse_open": 0.7105032240003536,
+          "day92_endpoint_mse_updated": 0.31362316302606624,
+          "late_change_mse_open": 0.09436231205630373,
+          "late_change_mse_updated": 0.2983640987616645
+        }
+      }
+    },
+    {
+      "held_day0": 1,
+      "held_day21": 1,
+      "early_direction_cosine": {
+        "0_21": 0.9768360691961911,
+        "21_57": -0.8180496292980145,
+        "57_92": -0.5887453129358561
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.5327725461652608,
+        -0.6702685835407031,
+        -0.13664665492247446,
+        -0.3525468169602218,
+        -0.6677684100071166,
+        -0.47983040859945175
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.055548429331125505,
+          "day92_endpoint_mse_open": 0.03464658993357022,
+          "day92_endpoint_mse_updated": 0.03713198075769491,
+          "late_change_mse_open": 0.022052625667136578,
+          "late_change_mse_updated": 0.022052625667136578
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.6723343741308195,
+          "day92_endpoint_mse_open": 2.2292703232253896,
+          "day92_endpoint_mse_updated": 0.4933149719213418,
+          "late_change_mse_open": 0.4782356168307835,
+          "late_change_mse_updated": 0.4782356168307835
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.11048262827550163,
+          "day92_endpoint_mse_open": 0.17379650431946034,
+          "day92_endpoint_mse_updated": 0.15544009708150044,
+          "late_change_mse_open": 0.023359007233748452,
+          "late_change_mse_updated": 0.14036074199094212
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.20704249123398608,
+          "day92_endpoint_mse_open": 0.3568638659263901,
+          "day92_endpoint_mse_updated": 0.23014723686073624,
+          "late_change_mse_open": 0.037006247425318495,
+          "late_change_mse_updated": 0.2150678817701779
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.34551233027278,
+          "day92_endpoint_mse_open": 0.7372262487307152,
+          "day92_endpoint_mse_updated": 0.3175944197004478,
+          "late_change_mse_open": 0.0920890527529156,
+          "late_change_mse_updated": 0.3025150646098894
+        }
+      }
+    },
+    {
+      "held_day0": 1,
+      "held_day21": 2,
+      "early_direction_cosine": {
+        "0_21": 0.8937541502891295,
+        "21_57": -0.8310803842290335,
+        "57_92": -0.5404057537034735
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.49636886740478614,
+        -0.6552108102036637,
+        -0.0999017669121951,
+        -0.2934931160166911,
+        -0.6523615188608837,
+        -0.425570905298679
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.05534686962882266,
+          "day92_endpoint_mse_open": 0.03401484559006787,
+          "day92_endpoint_mse_updated": 0.03671810933166666,
+          "late_change_mse_open": 0.021864929101736288,
+          "late_change_mse_updated": 0.021864929101736288
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.7066631594569247,
+          "day92_endpoint_mse_open": 2.2851143186049754,
+          "day92_endpoint_mse_updated": 0.49318359282103597,
+          "late_change_mse_open": 0.47833041259110554,
+          "late_change_mse_updated": 0.47833041259110554
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.1210153705743214,
+          "day92_endpoint_mse_open": 0.17809797454484202,
+          "day92_endpoint_mse_updated": 0.15854491034526352,
+          "late_change_mse_open": 0.023077698188552945,
+          "late_change_mse_updated": 0.14369173011533315
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.2226635202560492,
+          "day92_endpoint_mse_open": 0.3661091750141617,
+          "day92_endpoint_mse_updated": 0.23319746329823599,
+          "late_change_mse_open": 0.03607892136471015,
+          "late_change_mse_updated": 0.21834428306830558
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.36727759107039765,
+          "day92_endpoint_mse_open": 0.7562538589029707,
+          "day92_endpoint_mse_updated": 0.3198731135068698,
+          "late_change_mse_open": 0.09021811070927861,
+          "late_change_mse_updated": 0.30501993327693944
+        }
+      }
+    },
+    {
+      "held_day0": 2,
+      "held_day21": 0,
+      "early_direction_cosine": {
+        "0_21": 0.911622543275603,
+        "21_57": -0.6532484498249623,
+        "57_92": -0.6838510379468506
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.606683117388336,
+        -0.6871268044520542,
+        -0.25330242544939185,
+        -0.4686894016078213,
+        -0.6793213563982481,
+        -0.5742352588464344
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.05771200671796516,
+          "day92_endpoint_mse_open": 0.03408085789750326,
+          "day92_endpoint_mse_updated": 0.0373176618258149,
+          "late_change_mse_open": 0.022155430601296787,
+          "late_change_mse_updated": 0.022155430601296787
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.6306633845664298,
+          "day92_endpoint_mse_open": 2.1700397411681105,
+          "day92_endpoint_mse_updated": 0.498098465687906,
+          "late_change_mse_open": 0.48293623446338785,
+          "late_change_mse_updated": 0.48293623446338796
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.0992196954645042,
+          "day92_endpoint_mse_open": 0.17122533818035277,
+          "day92_endpoint_mse_updated": 0.1539705478930797,
+          "late_change_mse_open": 0.023644190881484263,
+          "late_change_mse_updated": 0.13880831666856158
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.1893119309429017,
+          "day92_endpoint_mse_open": 0.34969423552344553,
+          "day92_endpoint_mse_updated": 0.22916891046802315,
+          "late_change_mse_open": 0.038601846369558226,
+          "late_change_mse_updated": 0.21400667924350508
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.3199399503313221,
+          "day92_endpoint_mse_open": 0.7198817090447683,
+          "day92_endpoint_mse_updated": 0.31806719840546627,
+          "late_change_mse_open": 0.0959919988283492,
+          "late_change_mse_updated": 0.30290496718094817
+        }
+      }
+    },
+    {
+      "held_day0": 2,
+      "held_day21": 1,
+      "early_direction_cosine": {
+        "0_21": 0.9883715451649786,
+        "21_57": -0.8140241066943998,
+        "57_92": -0.6145425679449188
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.5580519576874201,
+        -0.6793476686440788,
+        -0.1754064334681239,
+        -0.3805608156624524,
+        -0.6712597097431837,
+        -0.5036511770082588
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.05800434882413181,
+          "day92_endpoint_mse_open": 0.03381133580747963,
+          "day92_endpoint_mse_updated": 0.03738366697861873,
+          "late_change_mse_open": 0.022348981970230206,
+          "late_change_mse_updated": 0.022348981970230206
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.6828794989843662,
+          "day92_endpoint_mse_open": 2.2784030938838975,
+          "day92_endpoint_mse_updated": 0.5076091768654414,
+          "late_change_mse_open": 0.4925744918570529,
+          "late_change_mse_updated": 0.4925744918570529
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.11169387147757465,
+          "day92_endpoint_mse_open": 0.176737215518062,
+          "day92_endpoint_mse_updated": 0.15808755410151107,
+          "late_change_mse_open": 0.023734373574709478,
+          "late_change_mse_updated": 0.14305286909312254
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.20960160508245615,
+          "day92_endpoint_mse_open": 0.36407736179610956,
+          "day92_endpoint_mse_updated": 0.23509628970246865,
+          "late_change_mse_open": 0.038070621627131505,
+          "late_change_mse_updated": 0.22006160469408012
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.35030005384932844,
+          "day92_endpoint_mse_open": 0.7530973631630168,
+          "day92_endpoint_mse_updated": 0.3254882377347918,
+          "late_change_mse_open": 0.09525075225941361,
+          "late_change_mse_updated": 0.31045355272640324
+        }
+      }
+    },
+    {
+      "held_day0": 2,
+      "held_day21": 2,
+      "early_direction_cosine": {
+        "0_21": 0.9334783490770516,
+        "21_57": -0.8407463491228406,
+        "57_92": -0.5675102208764833
+      },
+      "day92_individual_cosine_vs_day57_mean": [
+        -0.5186672158500638,
+        -0.6646629040119929,
+        -0.1365357006648875,
+        -0.32331989870344674,
+        -0.6584641676263516,
+        -0.45045933279714373
+      ],
+      "models": {
+        "hold": {
+          "day57_endpoint_mse": 0.05744677896163677,
+          "day92_endpoint_mse_open": 0.033272764622657075,
+          "day92_endpoint_mse_updated": 0.03670000585730301,
+          "late_change_mse_open": 0.021942509231107406,
+          "late_change_mse_updated": 0.021942509231107406
+        },
+        "direct_linear": {
+          "day57_endpoint_mse": 0.7087504389220518,
+          "day92_endpoint_mse_open": 2.3067649865494837,
+          "day92_endpoint_mse_updated": 0.5016922250929022,
+          "late_change_mse_open": 0.4869347284667067,
+          "late_change_mse_updated": 0.4869347284667067
+        },
+        "tau_14d": {
+          "day57_endpoint_mse": 0.12106206665139736,
+          "day92_endpoint_mse_open": 0.17948280183868373,
+          "day92_endpoint_mse_updated": 0.15982201548018798,
+          "late_change_mse_open": 0.02322131490235553,
+          "late_change_mse_updated": 0.14506451885399235
+        },
+        "tau_28d": {
+          "day57_endpoint_mse": 0.22279332301815122,
+          "day92_endpoint_mse_open": 0.36948366537709115,
+          "day92_endpoint_mse_updated": 0.23576309421783562,
+          "late_change_mse_open": 0.0367660967183097,
+          "late_change_mse_updated": 0.22100559759164004
+        },
+        "tau_56d": {
+          "day57_endpoint_mse": 0.3678353765686328,
+          "day92_endpoint_mse_open": 0.7635063164869139,
+          "day92_endpoint_mse_updated": 0.3242215020276202,
+          "late_change_mse_open": 0.09236582001968807,
+          "late_change_mse_updated": 0.30946400540142455
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "source_donors": [
+    "D1",
+    "D3",
+    "D4"
+  ],
+  "source_batch": null,
+  "source_coverage": {
+    "D1": {
+      "Th0": 670,
+      "Th2": 936,
+      "Th17": 1324,
+      "iTreg": 1772
+    },
+    "D3": {
+      "Th0": 752,
+      "Th2": 779,
+      "Th17": 1617,
+      "iTreg": 2479
+    },
+    "D4": {
+      "Th0": 712,
+      "Th2": 1012,
+      "Th17": 1149,
+      "iTreg": 2337
+    }
+  },
+  "target_donors": [
+    "D13",
+    "D4",
+    "D6"
+  ],
+  "histories": [
+    "Th0",
+    "Th2",
+    "Th17",
+    "iTreg"
+  ],
+  "folds": 18,
+  "budgets": {
+    "external": {
+      "ordered_cross": {
+        "overall": {
+          "double_rmse": 0.14608930366197312,
+          "branch_rmse": 0.11903412225617713,
+          "rest_history_rmse": 0.19661147473078192,
+          "stim_history_rmse": 0.18868554775663074,
+          "double_cosine": 0.27148019904252146
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.1640741499415357,
+            "branch_rmse": 0.13422866331905234,
+            "rest_history_rmse": 0.19494543228836222,
+            "stim_history_rmse": 0.19084365822407118,
+            "double_cosine": 0.40648762134045935
+          },
+          "D4": {
+            "double_rmse": 0.08992875395726037,
+            "branch_rmse": 0.09301113645737526,
+            "rest_history_rmse": 0.15960807180158548,
+            "stim_history_rmse": 0.14728583573794654,
+            "double_cosine": 0.41223685188855025
+          },
+          "D6": {
+            "double_rmse": 0.17034889628634975,
+            "branch_rmse": 0.12585293489777497,
+            "rest_history_rmse": 0.22910643341713952,
+            "stim_history_rmse": 0.22066329215183908,
+            "double_cosine": 0.039777616802971795
+          }
+        }
+      },
+      "ordered_endpoint_only": {
+        "overall": {
+          "double_rmse": 0.1413537802350065,
+          "branch_rmse": 0.11807268961157943,
+          "rest_history_rmse": 0.19661147473078192,
+          "stim_history_rmse": 0.15036422717667253,
+          "double_cosine": 0.43166313460275263
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.1516263603689592,
+            "branch_rmse": 0.13038396455705742,
+            "rest_history_rmse": 0.19494543228836222,
+            "stim_history_rmse": 0.16032457066402814,
+            "double_cosine": 0.5355516116698509
+          },
+          "D4": {
+            "double_rmse": 0.09488724409708764,
+            "branch_rmse": 0.09930712608319008,
+            "rest_history_rmse": 0.15960807180158548,
+            "stim_history_rmse": 0.11020741506229152,
+            "double_cosine": 0.5855419552360306
+          },
+          "D6": {
+            "double_rmse": 0.1671781424382439,
+            "branch_rmse": 0.12231760540420385,
+            "rest_history_rmse": 0.22910643341713952,
+            "stim_history_rmse": 0.17314317817920752,
+            "double_cosine": 0.286651052215678
+          }
+        }
+      },
+      "signed_direct": {
+        "overall": {
+          "double_rmse": 0.18569264334690816,
+          "branch_rmse": 0.14876778895101347,
+          "rest_history_rmse": 0.19661147473078192,
+          "stim_history_rmse": 0.2317837965217377,
+          "double_cosine": -0.05587223700925402
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.1956142215207212,
+            "branch_rmse": 0.15585986946371913,
+            "rest_history_rmse": 0.19494543228836222,
+            "stim_history_rmse": 0.22520798685780652,
+            "double_cosine": 0.1322544442258321
+          },
+          "D4": {
+            "double_rmse": 0.13933589490557935,
+            "branch_rmse": 0.12387192967610837,
+            "rest_history_rmse": 0.15960807180158548,
+            "stim_history_rmse": 0.1849736673783533,
+            "double_cosine": -0.021056730000604963
+          },
+          "D6": {
+            "double_rmse": 0.2139295634296243,
+            "branch_rmse": 0.16358181811310685,
+            "rest_history_rmse": 0.22910643341713952,
+            "stim_history_rmse": 0.27611101032401314,
+            "double_cosine": -0.30116472137182837
+          }
+        }
+      },
+      "signed_projected": {
+        "overall": {
+          "double_rmse": 0.17383022512510526,
+          "branch_rmse": 0.14010638107595882,
+          "rest_history_rmse": 0.19661147473078192,
+          "stim_history_rmse": 0.2186250600264315,
+          "double_cosine": 0.032645869432634284
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.19309045871086777,
+            "branch_rmse": 0.15398662979337555,
+            "rest_history_rmse": 0.19494543228836222,
+            "stim_history_rmse": 0.22244847278211652,
+            "double_cosine": 0.1515731788679559
+          },
+          "D4": {
+            "double_rmse": 0.1317318185335436,
+            "branch_rmse": 0.11938041163385604,
+            "rest_history_rmse": 0.15960807180158548,
+            "stim_history_rmse": 0.1762749846218569,
+            "double_cosine": 0.04053289784759454
+          },
+          "D6": {
+            "double_rmse": 0.18977261193809436,
+            "branch_rmse": 0.14465762758186784,
+            "rest_history_rmse": 0.22910643341713952,
+            "stim_history_rmse": 0.2506682216958313,
+            "double_cosine": -0.14121651310167913
+          }
+        }
+      },
+      "common_effect": {
+        "overall": {
+          "double_rmse": 0.14953403095365017,
+          "branch_rmse": 0.11736688925426864,
+          "rest_history_rmse": 0.19661147473078192,
+          "stim_history_rmse": 0.22763976997100963,
+          "double_cosine": null
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.17951666143219258,
+            "branch_rmse": 0.13867788226704844,
+            "rest_history_rmse": 0.19494543228836222,
+            "stim_history_rmse": 0.23666831196108137,
+            "double_cosine": null
+          },
+          "D4": {
+            "double_rmse": 0.09338610175547156,
+            "branch_rmse": 0.09312508702427555,
+            "rest_history_rmse": 0.15960807180158548,
+            "stim_history_rmse": 0.19540870709909236,
+            "double_cosine": null
+          },
+          "D6": {
+            "double_rmse": 0.16166039560417347,
+            "branch_rmse": 0.11584957149821065,
+            "rest_history_rmse": 0.22910643341713952,
+            "stim_history_rmse": 0.2475139226805553,
+            "double_cosine": null
+          }
+        }
+      },
+      "direct_rbf": {
+        "overall": {
+          "double_rmse": 0.16514396424805158,
+          "branch_rmse": 0.123381383334159,
+          "rest_history_rmse": 0.19661147473078192,
+          "stim_history_rmse": 0.22047036607771855,
+          "double_cosine": -0.15291216536315222
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.18473687746627176,
+            "branch_rmse": 0.13916484387138864,
+            "rest_history_rmse": 0.19494543228836222,
+            "stim_history_rmse": 0.23578883916688365,
+            "double_cosine": -0.1369188606142655
+          },
+          "D4": {
+            "double_rmse": 0.10402471632764976,
+            "branch_rmse": 0.09609398277432718,
+            "rest_history_rmse": 0.15960807180158548,
+            "stim_history_rmse": 0.18575678907895726,
+            "double_cosine": 0.04243089021711085
+          },
+          "D6": {
+            "double_rmse": 0.19201232064544435,
+            "branch_rmse": 0.13064451754731765,
+            "rest_history_rmse": 0.22910643341713952,
+            "stim_history_rmse": 0.23604996418288005,
+            "double_cosine": -0.2786963886990417
+          }
+        }
+      },
+      "direct_rbf_projected": {
+        "overall": {
+          "double_rmse": 0.16345179912933386,
+          "branch_rmse": 0.12166680175839929,
+          "rest_history_rmse": 0.19661147473078192,
+          "stim_history_rmse": 0.21865101065661263,
+          "double_cosine": -0.08349877350138694
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.18182149830372427,
+            "branch_rmse": 0.13753937501978575,
+            "rest_history_rmse": 0.19494543228836222,
+            "stim_history_rmse": 0.23353562237106587,
+            "double_cosine": 0.013812794162933092
+          },
+          "D4": {
+            "double_rmse": 0.10202558455031127,
+            "branch_rmse": 0.09186875134021882,
+            "rest_history_rmse": 0.15960807180158548,
+            "stim_history_rmse": 0.1826062692648774,
+            "double_cosine": 0.12939462071454538
+          },
+          "D6": {
+            "double_rmse": 0.1915233530606761,
+            "branch_rmse": 0.13058133402867603,
+            "rest_history_rmse": 0.22910643341713952,
+            "stim_history_rmse": 0.23567107775965296,
+            "double_cosine": -0.24486280766295349
+          }
+        }
+      },
+      "no_action": {
+        "overall": {
+          "double_rmse": 0.14953403095365017,
+          "branch_rmse": 0.12359812500142352,
+          "rest_history_rmse": 0.19661147473078192,
+          "stim_history_rmse": 0.2276397699710096,
+          "double_cosine": null
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.17951666143219258,
+            "branch_rmse": 0.1462351426874274,
+            "rest_history_rmse": 0.19494543228836222,
+            "stim_history_rmse": 0.23666831196108137,
+            "double_cosine": null
+          },
+          "D4": {
+            "double_rmse": 0.09338610175547156,
+            "branch_rmse": 0.08163374060331381,
+            "rest_history_rmse": 0.15960807180158548,
+            "stim_history_rmse": 0.1954087070990924,
+            "double_cosine": null
+          },
+          "D6": {
+            "double_rmse": 0.16166039560417347,
+            "branch_rmse": 0.13334430977698733,
+            "rest_history_rmse": 0.22910643341713952,
+            "stim_history_rmse": 0.2475139226805553,
+            "double_cosine": null
+          }
+        }
+      },
+      "no_history": {
+        "overall": {
+          "double_rmse": 0.14953403095365017,
+          "branch_rmse": 0.11819442843338938,
+          "rest_history_rmse": 0.2295961149017968,
+          "stim_history_rmse": 0.14924435284137902,
+          "double_cosine": null
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.17951666143219258,
+            "branch_rmse": 0.13789861921721455,
+            "rest_history_rmse": 0.24638301066464144,
+            "stim_history_rmse": 0.12300954712177888,
+            "double_cosine": null
+          },
+          "D4": {
+            "double_rmse": 0.09338610175547156,
+            "branch_rmse": 0.09213838572554381,
+            "rest_history_rmse": 0.2178931848822838,
+            "stim_history_rmse": 0.15728455483964476,
+            "double_cosine": null
+          },
+          "D6": {
+            "double_rmse": 0.16166039560417347,
+            "branch_rmse": 0.12001773798886305,
+            "rest_history_rmse": 0.2235197977175161,
+            "stim_history_rmse": 0.1641701881917535,
+            "double_cosine": null
+          }
+        }
+      },
+      "swap_history": {
+        "overall": {
+          "double_rmse": 0.1789097970688428,
+          "branch_rmse": 0.1297527647951754,
+          "rest_history_rmse": 0.5072030842596011,
+          "stim_history_rmse": 0.3924439517522959,
+          "double_cosine": -0.27148019904252146
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.21668048742961943,
+            "branch_rmse": 0.15173945035765907,
+            "rest_history_rmse": 0.5258245543530621,
+            "stim_history_rmse": 0.3722624043816154,
+            "double_cosine": -0.40648762134045946
+          },
+          "D4": {
+            "double_rmse": 0.136015438182689,
+            "branch_rmse": 0.10608640895054999,
+            "rest_history_rmse": 0.5070146404656694,
+            "stim_history_rmse": 0.4111349511520797,
+            "double_cosine": -0.41223685188855014
+          },
+          "D6": {
+            "double_rmse": 0.17485855256428603,
+            "branch_rmse": 0.12738976786660886,
+            "rest_history_rmse": 0.48806720688879274,
+            "stim_history_rmse": 0.39297012612420146,
+            "double_cosine": -0.039777616802971844
+          }
+        }
+      }
+    },
+    "additional_target_reference": {
+      "ordered_cross": {
+        "overall": {
+          "double_rmse": 0.13781286772265158,
+          "branch_rmse": 0.10878945583573994,
+          "rest_history_rmse": 0.10425490349503087,
+          "stim_history_rmse": 0.10965672744743728,
+          "double_cosine": 0.4011978910706901
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.16400783137693717,
+            "branch_rmse": 0.12911090162190392,
+            "rest_history_rmse": 0.11583916086946298,
+            "stim_history_rmse": 0.09882752273945893,
+            "double_cosine": 0.44648828371945587
+          },
+          "D4": {
+            "double_rmse": 0.0724743180722138,
+            "branch_rmse": 0.07748850677797502,
+            "rest_history_rmse": 0.08023973296539029,
+            "stim_history_rmse": 0.10432943678256164,
+            "double_cosine": 0.6495811456940341
+          },
+          "D6": {
+            "double_rmse": 0.15756288902157423,
+            "branch_rmse": 0.1132755203157682,
+            "rest_history_rmse": 0.1129164681123889,
+            "stim_history_rmse": 0.12418648474475728,
+            "double_cosine": 0.22546655453228193
+          }
+        }
+      },
+      "ordered_endpoint_only": {
+        "overall": {
+          "double_rmse": 0.1255395586090883,
+          "branch_rmse": 0.10074736787097766,
+          "rest_history_rmse": 0.10425490349503087,
+          "stim_history_rmse": 0.09409427428371413,
+          "double_cosine": 0.546484279896535
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.15077992030797063,
+            "branch_rmse": 0.12055844277182161,
+            "rest_history_rmse": 0.11583916086946298,
+            "stim_history_rmse": 0.08057107657240947,
+            "double_cosine": 0.5736239864830673
+          },
+          "D4": {
+            "double_rmse": 0.05509745796765012,
+            "branch_rmse": 0.07254258962915362,
+            "rest_history_rmse": 0.08023973296539029,
+            "stim_history_rmse": 0.09777746365656752,
+            "double_cosine": 0.8075044826748436
+          },
+          "D6": {
+            "double_rmse": 0.1466636563185277,
+            "branch_rmse": 0.10321497451978529,
+            "rest_history_rmse": 0.1129164681123889,
+            "stim_history_rmse": 0.10251373849288702,
+            "double_cosine": 0.42252106176000515
+          }
+        }
+      },
+      "signed_direct": {
+        "overall": {
+          "double_rmse": 0.16017134392467877,
+          "branch_rmse": 0.12413535636147084,
+          "rest_history_rmse": 0.10425490349503087,
+          "stim_history_rmse": 0.13177861193579002,
+          "double_cosine": 0.07766504679695235
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.17700947604648815,
+            "branch_rmse": 0.13812677774399723,
+            "rest_history_rmse": 0.11583916086946298,
+            "stim_history_rmse": 0.11581400808303821,
+            "double_cosine": 0.2143561087548558
+          },
+          "D4": {
+            "double_rmse": 0.10703184741016876,
+            "branch_rmse": 0.09094709174921765,
+            "rest_history_rmse": 0.08023973296539029,
+            "stim_history_rmse": 0.1179873376038787,
+            "double_cosine": 0.23152804276196803
+          },
+          "D6": {
+            "double_rmse": 0.18486862165772555,
+            "branch_rmse": 0.13739861669386577,
+            "rest_history_rmse": 0.1129164681123889,
+            "stim_history_rmse": 0.15736235696017303,
+            "double_cosine": -0.1493144318995982
+          }
+        }
+      },
+      "signed_projected": {
+        "overall": {
+          "double_rmse": 0.15890177703680916,
+          "branch_rmse": 0.12312181510572072,
+          "rest_history_rmse": 0.10425490349503087,
+          "stim_history_rmse": 0.12999676574130034,
+          "double_cosine": 0.08951750428834132
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.17701220407881524,
+            "branch_rmse": 0.13812778115324023,
+            "rest_history_rmse": 0.11583916086946298,
+            "stim_history_rmse": 0.1158124168158534,
+            "double_cosine": 0.2143181006610953
+          },
+          "D4": {
+            "double_rmse": 0.10663118979761403,
+            "branch_rmse": 0.09029350872660741,
+            "rest_history_rmse": 0.08023973296539029,
+            "stim_history_rmse": 0.11731303291176534,
+            "double_cosine": 0.23805846086850246
+          },
+          "D6": {
+            "double_rmse": 0.18178501920090256,
+            "branch_rmse": 0.1350731002838925,
+            "rest_history_rmse": 0.1129164681123889,
+            "stim_history_rmse": 0.1533708372863292,
+            "double_cosine": -0.13392412483757782
+          }
+        }
+      },
+      "common_effect": {
+        "overall": {
+          "double_rmse": 0.14953403095365017,
+          "branch_rmse": 0.11736688925426864,
+          "rest_history_rmse": 0.10425490349503087,
+          "stim_history_rmse": 0.1335039626016713,
+          "double_cosine": null
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.17951666143219258,
+            "branch_rmse": 0.13867788226704847,
+            "rest_history_rmse": 0.11583916086946298,
+            "stim_history_rmse": 0.1307256123136489,
+            "double_cosine": null
+          },
+          "D4": {
+            "double_rmse": 0.09338610175547156,
+            "branch_rmse": 0.09312508702427555,
+            "rest_history_rmse": 0.08023973296539029,
+            "stim_history_rmse": 0.13189246201196825,
+            "double_cosine": null
+          },
+          "D6": {
+            "double_rmse": 0.16166039560417347,
+            "branch_rmse": 0.11584957149821065,
+            "rest_history_rmse": 0.1129164681123889,
+            "stim_history_rmse": 0.13778649005141405,
+            "double_cosine": null
+          }
+        }
+      },
+      "direct_rbf": {
+        "overall": {
+          "double_rmse": 0.1543940662302283,
+          "branch_rmse": 0.11627101475788472,
+          "rest_history_rmse": 0.10425490349503087,
+          "stim_history_rmse": 0.13271298855571625,
+          "double_cosine": -0.07139884739536555
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.1847609126501023,
+            "branch_rmse": 0.13698380242452818,
+            "rest_history_rmse": 0.11583916086946298,
+            "stim_history_rmse": 0.12959748726858095,
+            "double_cosine": -0.14251747041440835
+          },
+          "D4": {
+            "double_rmse": 0.09291231220427039,
+            "branch_rmse": 0.09251579114508879,
+            "rest_history_rmse": 0.08023973296539029,
+            "stim_history_rmse": 0.13083575375894327,
+            "double_cosine": 0.1400349070848874
+          },
+          "D6": {
+            "double_rmse": 0.1695384630662606,
+            "branch_rmse": 0.11503526798595672,
+            "rest_history_rmse": 0.1129164681123889,
+            "stim_history_rmse": 0.13756710662861302,
+            "double_cosine": -0.09526436864153497
+          }
+        }
+      },
+      "direct_rbf_projected": {
+        "overall": {
+          "double_rmse": 0.15256114482967562,
+          "branch_rmse": 0.11482041990724978,
+          "rest_history_rmse": 0.10425490349503087,
+          "stim_history_rmse": 0.12988118999976556,
+          "double_cosine": 0.014187429336676757
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.18342699352338251,
+            "branch_rmse": 0.1363859664444748,
+            "rest_history_rmse": 0.11583916086946298,
+            "stim_history_rmse": 0.12813202601851958,
+            "double_cosine": -0.07307795523169763
+          },
+          "D4": {
+            "double_rmse": 0.08929984576806857,
+            "branch_rmse": 0.08889246314082885,
+            "rest_history_rmse": 0.08023973296539029,
+            "stim_history_rmse": 0.12535503004322338,
+            "double_cosine": 0.29277264907466316
+          },
+          "D6": {
+            "double_rmse": 0.16794280076262844,
+            "branch_rmse": 0.11422865068271823,
+            "rest_history_rmse": 0.1129164681123889,
+            "stim_history_rmse": 0.13592524010836834,
+            "double_cosine": -0.033268767966327696
+          }
+        }
+      },
+      "no_action": {
+        "overall": {
+          "double_rmse": 0.14953403095365017,
+          "branch_rmse": 0.12359812500142352,
+          "rest_history_rmse": 0.10425490349503087,
+          "stim_history_rmse": 0.1335039626016713,
+          "double_cosine": null
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.17951666143219258,
+            "branch_rmse": 0.1462351426874274,
+            "rest_history_rmse": 0.11583916086946298,
+            "stim_history_rmse": 0.1307256123136489,
+            "double_cosine": null
+          },
+          "D4": {
+            "double_rmse": 0.09338610175547156,
+            "branch_rmse": 0.08163374060331381,
+            "rest_history_rmse": 0.08023973296539029,
+            "stim_history_rmse": 0.13189246201196825,
+            "double_cosine": null
+          },
+          "D6": {
+            "double_rmse": 0.16166039560417347,
+            "branch_rmse": 0.13334430977698733,
+            "rest_history_rmse": 0.1129164681123889,
+            "stim_history_rmse": 0.13778649005141405,
+            "double_cosine": null
+          }
+        }
+      },
+      "no_history": {
+        "overall": {
+          "double_rmse": 0.14953403095365017,
+          "branch_rmse": 0.11259287578200919,
+          "rest_history_rmse": 0.2295961149017968,
+          "stim_history_rmse": 0.14924435284137902,
+          "double_cosine": null
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.17951666143219258,
+            "branch_rmse": 0.1341698202365927,
+            "rest_history_rmse": 0.24638301066464144,
+            "stim_history_rmse": 0.12300954712177888,
+            "double_cosine": null
+          },
+          "D4": {
+            "double_rmse": 0.09338610175547156,
+            "branch_rmse": 0.08289498168129962,
+            "rest_history_rmse": 0.2178931848822838,
+            "stim_history_rmse": 0.15728455483964476,
+            "double_cosine": null
+          },
+          "D6": {
+            "double_rmse": 0.16166039560417347,
+            "branch_rmse": 0.1147098443043414,
+            "rest_history_rmse": 0.2235197977175161,
+            "stim_history_rmse": 0.16417018819175347,
+            "double_cosine": null
+          }
+        }
+      },
+      "swap_history": {
+        "overall": {
+          "double_rmse": 0.17245566990406686,
+          "branch_rmse": 0.12050845859966124,
+          "rest_history_rmse": 0.43936124743381694,
+          "stim_history_rmse": 0.3265457385632163,
+          "double_cosine": -0.4011978910706899
+        },
+        "by_donor": {
+          "D13": {
+            "double_rmse": 0.20488682729026478,
+            "branch_rmse": 0.14296725404318006,
+            "rest_history_rmse": 0.44873968893411764,
+            "stim_history_rmse": 0.29855908402656134,
+            "double_cosine": -0.44648828371945576
+          },
+          "D4": {
+            "double_rmse": 0.1282333012191354,
+            "branch_rmse": 0.09382047683241411,
+            "rest_history_rmse": 0.4327204995780718,
+            "stim_history_rmse": 0.3350743324692822,
+            "double_cosine": -0.6495811456940339
+          },
+          "D6": {
+            "double_rmse": 0.17550066298322958,
+            "branch_rmse": 0.11968687555655408,
+            "rest_history_rmse": 0.43646371906495773,
+            "stim_history_rmse": 0.34421508274169926,
+            "double_cosine": -0.2254665545322819
+          }
+        }
+      }
+    }
+  }
+}

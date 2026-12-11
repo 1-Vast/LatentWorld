@@ -1,0 +1,986 @@
+{
+  "aggregate": {
+    "AICAR": {
+      "zero": {
+        "contrast_rmse": 0.38106853750876674,
+        "double_difference_rmse": 0.5257730880758323
+      },
+      "block_mean": {
+        "contrast_rmse": 0.45512447711468756,
+        "double_difference_rmse": 0.5257730880758323
+      },
+      "additive_direct": {
+        "contrast_rmse": 0.550998086593877,
+        "double_difference_rmse": 0.6381640392709998
+      },
+      "positive_flow": {
+        "contrast_rmse": 0.5560854454589679,
+        "double_difference_rmse": 0.7021705232702853
+      },
+      "signed_direct": {
+        "contrast_rmse": 0.5551931754806347,
+        "double_difference_rmse": 0.7179304415934049
+      },
+      "swap": {
+        "contrast_rmse": 0.5763722114263026,
+        "double_difference_rmse": 0.647417894020839
+      }
+    },
+    "PMA": {
+      "zero": {
+        "contrast_rmse": 0.7754951312092088,
+        "double_difference_rmse": 0.8732527161939644
+      },
+      "block_mean": {
+        "contrast_rmse": 0.755801693010019,
+        "double_difference_rmse": 0.8732527161939644
+      },
+      "additive_direct": {
+        "contrast_rmse": 0.839041570572239,
+        "double_difference_rmse": 0.9707942456571239
+      },
+      "positive_flow": {
+        "contrast_rmse": 0.7489949071069452,
+        "double_difference_rmse": 0.9285901064681382
+      },
+      "signed_direct": {
+        "contrast_rmse": 0.7588227166980276,
+        "double_difference_rmse": 0.9577525657575754
+      },
+      "swap": {
+        "contrast_rmse": 0.8339779177880995,
+        "double_difference_rmse": 0.9044468573433733
+      }
+    },
+    "compound C": {
+      "zero": {
+        "contrast_rmse": 0.37101086439163616,
+        "double_difference_rmse": 0.5149914399749146
+      },
+      "block_mean": {
+        "contrast_rmse": 0.4458281142218528,
+        "double_difference_rmse": 0.5149914399749146
+      },
+      "additive_direct": {
+        "contrast_rmse": 0.5429044082400212,
+        "double_difference_rmse": 0.6282639087193258
+      },
+      "positive_flow": {
+        "contrast_rmse": 0.6742849800160959,
+        "double_difference_rmse": 0.8319423410303134
+      },
+      "signed_direct": {
+        "contrast_rmse": 0.6720763928730018,
+        "double_difference_rmse": 0.8419120382757194
+      },
+      "swap": {
+        "contrast_rmse": 0.5607446301284961,
+        "double_difference_rmse": 0.635738446360941
+      }
+    },
+    "dexamethasone": {
+      "zero": {
+        "contrast_rmse": 0.4491926396487896,
+        "double_difference_rmse": 0.5683707258655151
+      },
+      "block_mean": {
+        "contrast_rmse": 0.49231985853842675,
+        "double_difference_rmse": 0.5683707258655152
+      },
+      "additive_direct": {
+        "contrast_rmse": 0.5475685651701869,
+        "double_difference_rmse": 0.6338436332623704
+      },
+      "positive_flow": {
+        "contrast_rmse": 0.9040412335577473,
+        "double_difference_rmse": 0.8418491756125533
+      },
+      "signed_direct": {
+        "contrast_rmse": 0.599768106644534,
+        "double_difference_rmse": 0.7940161000345337
+      },
+      "swap": {
+        "contrast_rmse": 0.6239083445036216,
+        "double_difference_rmse": 0.6840467930925315
+      }
+    },
+    "all": {
+      "zero": {
+        "contrast_rmse": 0.5210635800503463,
+        "double_difference_rmse": 0.637822293384541
+      },
+      "block_mean": {
+        "contrast_rmse": 0.5521585006516785,
+        "double_difference_rmse": 0.637822293384541
+      },
+      "additive_direct": {
+        "contrast_rmse": 0.6328835158675385,
+        "double_difference_rmse": 0.7324902898411334
+      },
+      "positive_flow": {
+        "contrast_rmse": 0.7318085780741028,
+        "double_difference_rmse": 0.8300845021530502
+      },
+      "signed_direct": {
+        "contrast_rmse": 0.6510491220104672,
+        "double_difference_rmse": 0.8324649457318529
+      },
+      "swap": {
+        "contrast_rmse": 0.6579172166811366,
+        "double_difference_rmse": 0.7261641402910024
+      }
+    }
+  },
+  "sample_counts": {
+    "AICAR | DMSO | no": 3,
+    "AICAR | DMSO | yes": 3,
+    "AICAR | trametinib | no": 3,
+    "AICAR | trametinib | yes": 3,
+    "AICAR | tram+JNKIN8 | no": 3,
+    "AICAR | tram+JNKIN8 | yes": 3,
+    "AICAR | tram+T5224 | no": 3,
+    "AICAR | tram+T5224 | yes": 2,
+    "PMA | DMSO | no": 2,
+    "PMA | DMSO | yes": 3,
+    "PMA | trametinib | no": 3,
+    "PMA | trametinib | yes": 3,
+    "PMA | tram+JNKIN8 | no": 3,
+    "PMA | tram+JNKIN8 | yes": 3,
+    "PMA | tram+T5224 | no": 3,
+    "PMA | tram+T5224 | yes": 3,
+    "compound C | DMSO | no": 3,
+    "compound C | DMSO | yes": 3,
+    "compound C | trametinib | no": 3,
+    "compound C | trametinib | yes": 3,
+    "compound C | tram+JNKIN8 | no": 3,
+    "compound C | tram+JNKIN8 | yes": 3,
+    "compound C | tram+T5224 | no": 3,
+    "compound C | tram+T5224 | yes": 3,
+    "dexamethasone | DMSO | no": 3,
+    "dexamethasone | DMSO | yes": 3,
+    "dexamethasone | trametinib | no": 3,
+    "dexamethasone | trametinib | yes": 3,
+    "dexamethasone | tram+JNKIN8 | no": 3,
+    "dexamethasone | tram+JNKIN8 | yes": 3,
+    "dexamethasone | tram+T5224 | no": 3,
+    "dexamethasone | tram+T5224 | yes": 3
+  },
+  "folds": [
+    {
+      "block": "AICAR",
+      "suffixes": [
+        "DMSO",
+        "trametinib"
+      ],
+      "genes": 12037,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.14503095204099178,
+          "double_difference_mse": 0.26572226602179844
+        },
+        "block_mean": {
+          "contrast_mse": 0.23379526625395838,
+          "double_difference_mse": 0.26572226602179844
+        },
+        "additive_direct": {
+          "contrast_mse": 0.3556620448225011,
+          "double_difference_mse": 0.39218661390464993
+        },
+        "positive_flow": {
+          "contrast_mse": 0.13888291017354815,
+          "double_difference_mse": 0.2638752382441864
+        },
+        "signed_direct": {
+          "contrast_mse": 0.138988709273007,
+          "double_difference_mse": 0.26486411169711077
+        },
+        "swap": {
+          "contrast_mse": 0.265805933972951,
+          "double_difference_mse": 0.4995727153883475
+        }
+      }
+    },
+    {
+      "block": "AICAR",
+      "suffixes": [
+        "DMSO",
+        "tram+JNKIN8"
+      ],
+      "genes": 12040,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.1577972817088591,
+          "double_difference_mse": 0.35807053984835174
+        },
+        "block_mean": {
+          "contrast_mse": 0.21123675656399285,
+          "double_difference_mse": 0.35807053984835174
+        },
+        "additive_direct": {
+          "contrast_mse": 0.3197107757331647,
+          "double_difference_mse": 0.5016030373451279
+        },
+        "positive_flow": {
+          "contrast_mse": 0.17290377943260246,
+          "double_difference_mse": 0.3446430113841369
+        },
+        "signed_direct": {
+          "contrast_mse": 0.17221766569965194,
+          "double_difference_mse": 0.3452845215939041
+        },
+        "swap": {
+          "contrast_mse": 0.2664877421943536,
+          "double_difference_mse": 0.5410553695418918
+        }
+      }
+    },
+    {
+      "block": "AICAR",
+      "suffixes": [
+        "DMSO",
+        "tram+T5224"
+      ],
+      "genes": 12039,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.15807363508034597,
+          "double_difference_mse": 0.29530311980170626
+        },
+        "block_mean": {
+          "contrast_mse": 0.1973607750366302,
+          "double_difference_mse": 0.29530311980170626
+        },
+        "additive_direct": {
+          "contrast_mse": 0.2688816841715076,
+          "double_difference_mse": 0.47924807320914803
+        },
+        "positive_flow": {
+          "contrast_mse": 0.14452991225849499,
+          "double_difference_mse": 0.28079042094390977
+        },
+        "signed_direct": {
+          "contrast_mse": 0.14454760132571468,
+          "double_difference_mse": 0.2807093596821869
+        },
+        "swap": {
+          "contrast_mse": 0.303209805727203,
+          "double_difference_mse": 0.5671513477140592
+        }
+      }
+    },
+    {
+      "block": "AICAR",
+      "suffixes": [
+        "trametinib",
+        "tram+JNKIN8"
+      ],
+      "genes": 12044,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.13311761728663954,
+          "double_difference_mse": 0.2881145210412365
+        },
+        "block_mean": {
+          "contrast_mse": 0.19593238508924046,
+          "double_difference_mse": 0.2881145210412365
+        },
+        "additive_direct": {
+          "contrast_mse": 0.26015838605492553,
+          "double_difference_mse": 0.44368784307175624
+        },
+        "positive_flow": {
+          "contrast_mse": 0.5179871285095085,
+          "double_difference_mse": 0.9524710101114934
+        },
+        "signed_direct": {
+          "contrast_mse": 0.4664268819591192,
+          "double_difference_mse": 1.010141265163855
+        },
+        "swap": {
+          "contrast_mse": 0.3621611213797897,
+          "double_difference_mse": 0.3837166620594048
+        }
+      }
+    },
+    {
+      "block": "AICAR",
+      "suffixes": [
+        "trametinib",
+        "tram+T5224"
+      ],
+      "genes": 12040,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.13303059487884725,
+          "double_difference_mse": 0.2258924073957314
+        },
+        "block_mean": {
+          "contrast_mse": 0.17883229874183562,
+          "double_difference_mse": 0.2258924073957314
+        },
+        "additive_direct": {
+          "contrast_mse": 0.2777661293787479,
+          "double_difference_mse": 0.3279168654227528
+        },
+        "positive_flow": {
+          "contrast_mse": 0.1255118676834714,
+          "double_difference_mse": 0.23136390419911834
+        },
+        "signed_direct": {
+          "contrast_mse": 0.12534037200168227,
+          "double_difference_mse": 0.23160501053212093
+        },
+        "swap": {
+          "contrast_mse": 0.3966490520413499,
+          "double_difference_mse": 0.23843223042123177
+        }
+      }
+    },
+    {
+      "block": "AICAR",
+      "suffixes": [
+        "tram+JNKIN8",
+        "tram+T5224"
+      ],
+      "genes": 12038,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.1442293006787384,
+          "double_difference_mse": 0.22552118675995722
+        },
+        "block_mean": {
+          "contrast_mse": 0.22567225632784912,
+          "double_difference_mse": 0.22552118675995722
+        },
+        "additive_direct": {
+          "contrast_mse": 0.3394143284198342,
+          "double_difference_mse": 0.2988776131586347
+        },
+        "positive_flow": {
+          "contrast_mse": 0.7555705378501671,
+          "double_difference_mse": 0.8851170776151531
+        },
+        "signed_direct": {
+          "contrast_mse": 0.8019155423424508,
+          "double_difference_mse": 0.9599404451298306
+        },
+        "swap": {
+          "contrast_mse": 0.39891590131103155,
+          "double_difference_mse": 0.2849712518653355
+        }
+      }
+    },
+    {
+      "block": "PMA",
+      "suffixes": [
+        "DMSO",
+        "trametinib"
+      ],
+      "genes": 12034,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.5019780676666455,
+          "double_difference_mse": 1.06351714380472
+        },
+        "block_mean": {
+          "contrast_mse": 0.6478701844461799,
+          "double_difference_mse": 1.06351714380472
+        },
+        "additive_direct": {
+          "contrast_mse": 0.7706820267601946,
+          "double_difference_mse": 1.413140713450533
+        },
+        "positive_flow": {
+          "contrast_mse": 0.41558125200464413,
+          "double_difference_mse": 0.9214729957599515
+        },
+        "signed_direct": {
+          "contrast_mse": 0.42565885210001236,
+          "double_difference_mse": 0.9777428919679398
+        },
+        "swap": {
+          "contrast_mse": 0.607342965873978,
+          "double_difference_mse": 1.2643951961148998
+        }
+      }
+    },
+    {
+      "block": "PMA",
+      "suffixes": [
+        "DMSO",
+        "tram+JNKIN8"
+      ],
+      "genes": 12027,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.3984039497728496,
+          "double_difference_mse": 0.8134431418630241
+        },
+        "block_mean": {
+          "contrast_mse": 0.7326699952506194,
+          "double_difference_mse": 0.8134431418630241
+        },
+        "additive_direct": {
+          "contrast_mse": 0.9146729237917991,
+          "double_difference_mse": 0.9311742546818047
+        },
+        "positive_flow": {
+          "contrast_mse": 0.6398957432862954,
+          "double_difference_mse": 1.1195199462247527
+        },
+        "signed_direct": {
+          "contrast_mse": 0.6768636790559482,
+          "double_difference_mse": 1.2268879724354342
+        },
+        "swap": {
+          "contrast_mse": 0.4955320541575307,
+          "double_difference_mse": 0.9019397481948274
+        }
+      }
+    },
+    {
+      "block": "PMA",
+      "suffixes": [
+        "DMSO",
+        "tram+T5224"
+      ],
+      "genes": 12046,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.49840363731830567,
+          "double_difference_mse": 1.1419145270875715
+        },
+        "block_mean": {
+          "contrast_mse": 0.5169476541601422,
+          "double_difference_mse": 1.1419145270875715
+        },
+        "additive_direct": {
+          "contrast_mse": 0.6661178333889981,
+          "double_difference_mse": 1.462577446966599
+        },
+        "positive_flow": {
+          "contrast_mse": 0.34168677244578016,
+          "double_difference_mse": 0.6713627100953746
+        },
+        "signed_direct": {
+          "contrast_mse": 0.38701094434287175,
+          "double_difference_mse": 0.8224255100774409
+        },
+        "swap": {
+          "contrast_mse": 0.5869303065725778,
+          "double_difference_mse": 1.2267511629427659
+        }
+      }
+    },
+    {
+      "block": "PMA",
+      "suffixes": [
+        "trametinib",
+        "tram+JNKIN8"
+      ],
+      "genes": 12039,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.7060590139608208,
+          "double_difference_mse": 0.6887529467444579
+        },
+        "block_mean": {
+          "contrast_mse": 0.40196061236330943,
+          "double_difference_mse": 0.6887529467444579
+        },
+        "additive_direct": {
+          "contrast_mse": 0.49307713020008764,
+          "double_difference_mse": 0.7661757709829465
+        },
+        "positive_flow": {
+          "contrast_mse": 0.6253704794724295,
+          "double_difference_mse": 1.0528929844987522
+        },
+        "signed_direct": {
+          "contrast_mse": 0.6218168087296094,
+          "double_difference_mse": 1.0547849398801892
+        },
+        "swap": {
+          "contrast_mse": 0.7809523645522823,
+          "double_difference_mse": 0.6640207662690608
+        }
+      }
+    },
+    {
+      "block": "PMA",
+      "suffixes": [
+        "trametinib",
+        "tram+T5224"
+      ],
+      "genes": 12055,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.8037905143448576,
+          "double_difference_mse": 0.41168355785055516
+        },
+        "block_mean": {
+          "contrast_mse": 0.6325493320749698,
+          "double_difference_mse": 0.41168355785055516
+        },
+        "additive_direct": {
+          "contrast_mse": 0.8178924169352135,
+          "double_difference_mse": 0.5124178017369688
+        },
+        "positive_flow": {
+          "contrast_mse": 0.5976478329677377,
+          "double_difference_mse": 0.4563127790238496
+        },
+        "signed_direct": {
+          "contrast_mse": 0.5912493447687118,
+          "double_difference_mse": 0.45643738189508043
+        },
+        "swap": {
+          "contrast_mse": 0.9076467317283153,
+          "double_difference_mse": 0.42050470017514047
+        }
+      }
+    },
+    {
+      "block": "PMA",
+      "suffixes": [
+        "tram+JNKIN8",
+        "tram+T5224"
+      ],
+      "genes": 12034,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.699721008111648,
+          "double_difference_mse": 0.45611052069048996
+        },
+        "block_mean": {
+          "contrast_mse": 0.4954194166456447,
+          "double_difference_mse": 0.45611052069048996
+        },
+        "additive_direct": {
+          "contrast_mse": 0.561502211813685,
+          "double_difference_mse": 0.5691628165870544
+        },
+        "positive_flow": {
+          "contrast_mse": 0.7457781450559617,
+          "double_difference_mse": 0.9521160993803687
+        },
+        "signed_direct": {
+          "contrast_mse": 0.7522718632646965,
+          "double_difference_mse": 0.9654611670352277
+        },
+        "swap": {
+          "contrast_mse": 0.7947105812643592,
+          "double_difference_mse": 0.430533132853131
+        }
+      }
+    },
+    {
+      "block": "compound C",
+      "suffixes": [
+        "DMSO",
+        "trametinib"
+      ],
+      "genes": 12006,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.12882132379694966,
+          "double_difference_mse": 0.2532983045496496
+        },
+        "block_mean": {
+          "contrast_mse": 0.1818017964578061,
+          "double_difference_mse": 0.2532983045496496
+        },
+        "additive_direct": {
+          "contrast_mse": 0.26455374270721355,
+          "double_difference_mse": 0.39097809660928556
+        },
+        "positive_flow": {
+          "contrast_mse": 0.12922789152863629,
+          "double_difference_mse": 0.2661273750960175
+        },
+        "signed_direct": {
+          "contrast_mse": 0.13160490118780002,
+          "double_difference_mse": 0.2715998598325828
+        },
+        "swap": {
+          "contrast_mse": 0.24865373586887404,
+          "double_difference_mse": 0.47316059587753934
+        }
+      }
+    },
+    {
+      "block": "compound C",
+      "suffixes": [
+        "DMSO",
+        "tram+JNKIN8"
+      ],
+      "genes": 12004,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.16396785157703736,
+          "double_difference_mse": 0.30751532551114036
+        },
+        "block_mean": {
+          "contrast_mse": 0.21576084444496868,
+          "double_difference_mse": 0.30751532551114036
+        },
+        "additive_direct": {
+          "contrast_mse": 0.33881085068580624,
+          "double_difference_mse": 0.39382637613415594
+        },
+        "positive_flow": {
+          "contrast_mse": 0.15701664752651873,
+          "double_difference_mse": 0.3135723348615944
+        },
+        "signed_direct": {
+          "contrast_mse": 0.1588189227759399,
+          "double_difference_mse": 0.31667559034837195
+        },
+        "swap": {
+          "contrast_mse": 0.26280374324842876,
+          "double_difference_mse": 0.439835598760006
+        }
+      }
+    },
+    {
+      "block": "compound C",
+      "suffixes": [
+        "DMSO",
+        "tram+T5224"
+      ],
+      "genes": 12021,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.15326698892019958,
+          "double_difference_mse": 0.28378578834198787
+        },
+        "block_mean": {
+          "contrast_mse": 0.2119885149236486,
+          "double_difference_mse": 0.28378578834198787
+        },
+        "additive_direct": {
+          "contrast_mse": 0.28887612231846144,
+          "double_difference_mse": 0.42728437595083885
+        },
+        "positive_flow": {
+          "contrast_mse": 0.15626727250739797,
+          "double_difference_mse": 0.30439615351682847
+        },
+        "signed_direct": {
+          "contrast_mse": 0.15783486966568314,
+          "double_difference_mse": 0.31055264481376665
+        },
+        "swap": {
+          "contrast_mse": 0.2819938280340448,
+          "double_difference_mse": 0.5331560301119215
+        }
+      }
+    },
+    {
+      "block": "compound C",
+      "suffixes": [
+        "trametinib",
+        "tram+JNKIN8"
+      ],
+      "genes": 11974,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.12179598446939133,
+          "double_difference_mse": 0.22923523618460268
+        },
+        "block_mean": {
+          "contrast_mse": 0.19750048345602647,
+          "double_difference_mse": 0.22923523618460268
+        },
+        "additive_direct": {
+          "contrast_mse": 0.2799393877808534,
+          "double_difference_mse": 0.39058731685744513
+        },
+        "positive_flow": {
+          "contrast_mse": 0.6766828476873188,
+          "double_difference_mse": 1.393017336296093
+        },
+        "signed_direct": {
+          "contrast_mse": 0.6546162972467564,
+          "double_difference_mse": 1.4786733531547067
+        },
+        "swap": {
+          "contrast_mse": 0.346398709450265,
+          "double_difference_mse": 0.366599412758209
+        }
+      }
+    },
+    {
+      "block": "compound C",
+      "suffixes": [
+        "trametinib",
+        "tram+T5224"
+      ],
+      "genes": 11993,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.11215677071503914,
+          "double_difference_mse": 0.21364103495997597
+        },
+        "block_mean": {
+          "contrast_mse": 0.19121479545571288,
+          "double_difference_mse": 0.21364103495997597
+        },
+        "additive_direct": {
+          "contrast_mse": 0.31523217890569705,
+          "double_difference_mse": 0.3125431506622104
+        },
+        "positive_flow": {
+          "contrast_mse": 0.19385538808262756,
+          "double_difference_mse": 0.2102149058679888
+        },
+        "signed_direct": {
+          "contrast_mse": 0.19221359570815202,
+          "double_difference_mse": 0.21005167788770088
+        },
+        "swap": {
+          "contrast_mse": 0.36572074491907197,
+          "double_difference_mse": 0.21381869375699744
+        }
+      }
+    },
+    {
+      "block": "compound C",
+      "suffixes": [
+        "tram+JNKIN8",
+        "tram+T5224"
+      ],
+      "genes": 11992,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.14588544950115717,
+          "double_difference_mse": 0.3038214099372597
+        },
+        "block_mean": {
+          "contrast_mse": 0.194309809845518,
+          "double_difference_mse": 0.3038214099372597
+        },
+        "additive_direct": {
+          "contrast_mse": 0.28105889652065325,
+          "double_difference_mse": 0.453073917781776
+        },
+        "positive_flow": {
+          "contrast_mse": 1.414911358319342,
+          "double_difference_mse": 1.665440247155468
+        },
+        "signed_direct": {
+          "contrast_mse": 1.4150314805587814,
+          "double_difference_mse": 1.6653421551243286
+        },
+        "swap": {
+          "contrast_mse": 0.38103647978697824,
+          "double_difference_mse": 0.3984099018238651
+        }
+      }
+    },
+    {
+      "block": "dexamethasone",
+      "suffixes": [
+        "DMSO",
+        "trametinib"
+      ],
+      "genes": 12013,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.1904991390711014,
+          "double_difference_mse": 0.3802682403311529
+        },
+        "block_mean": {
+          "contrast_mse": 0.24157007308716258,
+          "double_difference_mse": 0.3802682403311529
+        },
+        "additive_direct": {
+          "contrast_mse": 0.318784712933986,
+          "double_difference_mse": 0.5328741353513041
+        },
+        "positive_flow": {
+          "contrast_mse": 0.21683776180914227,
+          "double_difference_mse": 0.5057626360349269
+        },
+        "signed_direct": {
+          "contrast_mse": 0.2518061035730641,
+          "double_difference_mse": 0.6551782870662025
+        },
+        "swap": {
+          "contrast_mse": 0.3204584663393714,
+          "double_difference_mse": 0.672074686131773
+        }
+      }
+    },
+    {
+      "block": "dexamethasone",
+      "suffixes": [
+        "DMSO",
+        "tram+JNKIN8"
+      ],
+      "genes": 12007,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.20563168490611416,
+          "double_difference_mse": 0.44832738447966036
+        },
+        "block_mean": {
+          "contrast_mse": 0.2733435725142052,
+          "double_difference_mse": 0.44832738447966036
+        },
+        "additive_direct": {
+          "contrast_mse": 0.33195136575953793,
+          "double_difference_mse": 0.4955184570036452
+        },
+        "positive_flow": {
+          "contrast_mse": 3.666836836692231,
+          "double_difference_mse": 2.1761788412402803
+        },
+        "signed_direct": {
+          "contrast_mse": 0.7855355059705904,
+          "double_difference_mse": 1.1076546836645866
+        },
+        "swap": {
+          "contrast_mse": 0.29805485441032054,
+          "double_difference_mse": 0.5824885393795083
+        }
+      }
+    },
+    {
+      "block": "dexamethasone",
+      "suffixes": [
+        "DMSO",
+        "tram+T5224"
+      ],
+      "genes": 12013,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.19461818419703694,
+          "double_difference_mse": 0.3563156038056002
+        },
+        "block_mean": {
+          "contrast_mse": 0.2675614513933514,
+          "double_difference_mse": 0.3563156038056003
+        },
+        "additive_direct": {
+          "contrast_mse": 0.3238727959461991,
+          "double_difference_mse": 0.4767917692196346
+        },
+        "positive_flow": {
+          "contrast_mse": 0.21477080406582957,
+          "double_difference_mse": 0.43311523704537735
+        },
+        "signed_direct": {
+          "contrast_mse": 0.21556082323407583,
+          "double_difference_mse": 0.43622661402267965
+        },
+        "swap": {
+          "contrast_mse": 0.35651813549948774,
+          "double_difference_mse": 0.6842932485927203
+        }
+      }
+    },
+    {
+      "block": "dexamethasone",
+      "suffixes": [
+        "trametinib",
+        "tram+JNKIN8"
+      ],
+      "genes": 11995,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.20901877243107558,
+          "double_difference_mse": 0.25931017700123565
+        },
+        "block_mean": {
+          "contrast_mse": 0.24137747486553954,
+          "double_difference_mse": 0.2593101770012356
+        },
+        "additive_direct": {
+          "contrast_mse": 0.2836794482253911,
+          "double_difference_mse": 0.317883789621984
+        },
+        "positive_flow": {
+          "contrast_mse": 0.28992571387964455,
+          "double_difference_mse": 0.44540107463611217
+        },
+        "signed_direct": {
+          "contrast_mse": 0.36783248513256217,
+          "double_difference_mse": 0.8727519728163003
+        },
+        "swap": {
+          "contrast_mse": 0.43115736541565025,
+          "double_difference_mse": 0.30740388501665844
+        }
+      }
+    },
+    {
+      "block": "dexamethasone",
+      "suffixes": [
+        "trametinib",
+        "tram+T5224"
+      ],
+      "genes": 12006,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.1983246839893178,
+          "double_difference_mse": 0.19922959465725998
+        },
+        "block_mean": {
+          "contrast_mse": 0.21135114700251997,
+          "double_difference_mse": 0.19922959465725998
+        },
+        "additive_direct": {
+          "contrast_mse": 0.28124603270422804,
+          "double_difference_mse": 0.2927891917468067
+        },
+        "positive_flow": {
+          "contrast_mse": 0.1939228970682218,
+          "double_difference_mse": 0.21438995203458747
+        },
+        "signed_direct": {
+          "contrast_mse": 0.21877094031084632,
+          "double_difference_mse": 0.2496911028224334
+        },
+        "swap": {
+          "contrast_mse": 0.47906114707601005,
+          "double_difference_mse": 0.22356887431860384
+        }
+      }
+    },
+    {
+      "block": "dexamethasone",
+      "suffixes": [
+        "tram+JNKIN8",
+        "tram+T5224"
+      ],
+      "genes": 11986,
+      "metrics": {
+        "zero": {
+          "contrast_mse": 0.21255170049323793,
+          "double_difference_mse": 0.2948206918504461
+        },
+        "block_mean": {
+          "contrast_mse": 0.21906933980500043,
+          "double_difference_mse": 0.2948206918504461
+        },
+        "additive_direct": {
+          "contrast_mse": 0.2594536458058815,
+          "double_difference_mse": 0.29468916562007913
+        },
+        "positive_flow": {
+          "contrast_mse": 0.3214492983206123,
+          "double_difference_mse": 0.4774124658859303
+        },
+        "signed_direct": {
+          "contrast_mse": 0.3188248322666757,
+          "double_difference_mse": 0.46126674229210096
+        },
+        "swap": {
+          "contrast_mse": 0.450319765306659,
+          "double_difference_mse": 0.33769085740179466
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # LatentWorld 研究资料
 
+## 2026-12-11 研究进展
+
+- [研究汇总](RESEARCH_SUMMARY.md)
+- [DiffusionOT、共享分布推进及两步训练](shared-hidden-state/2026-12-11-diffusionot-attribution/REPORT.md)
+- [谱系与人源培养验证](shared-hidden-state/2026-12-11-diffusionot-shared-space/REPORT.md)
+- [跨研究分布迁移](multistep-intervention/2026-12-11-action-conditioned-distribution-flow/REPORT.md) · [真实共同无药中段](time-and-dynamics/2026-12-11-held-recovery-generator/BRIDGE_RESULTS.md)
+- [预测隐状态与动作传播专项](information/REPORT.md)
+
 [按主题浏览研究导航](INDEX.md)
 
 [共享隐空间与预测中点研究进展（2026-12-11）](2026-12-11-RESEARCH-UPDATE.md)
