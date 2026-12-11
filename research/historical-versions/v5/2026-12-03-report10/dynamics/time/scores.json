@@ -1,0 +1,927 @@
+{
+  "studies": {
+    "cuomo": {
+      "average": {
+        "recorded_day": {
+          "open": 0.13468893845207483,
+          "ridge": 0.13659161844303014
+        },
+        "rna": {
+          "open": 0.13715183708086712,
+          "ridge": 0.13869944897012274
+        },
+        "legal_uniform": {
+          "open": 0.1515406463592664,
+          "ridge": 0.15072802478237451
+        },
+        "train_schedule": {
+          "open": 0.15151377530278862,
+          "ridge": 0.1508686454340025
+        },
+        "fixed_first": {
+          "open": 0.16883252509933788,
+          "ridge": 0.16466275925605464
+        }
+      },
+      "contrasts": {
+        "open_rna_minus_legal_uniform": {
+          "mean": -0.014388809278399277,
+          "wins": 10,
+          "interval": [
+            -0.019016029467249392,
+            -0.009854744766993252
+          ]
+        },
+        "open_rna_minus_train_schedule": {
+          "mean": -0.014361938221921484,
+          "wins": 10,
+          "interval": [
+            -0.018784093973025134,
+            -0.010105535641162011
+          ]
+        },
+        "open_rna_minus_recorded_day": {
+          "mean": 0.0024628986287922937,
+          "wins": 1,
+          "interval": [
+            -0.0018599420914138661,
+            0.007249500444169431
+          ]
+        },
+        "open_rna_minus_fixed_first": {
+          "mean": -0.03168068801847076,
+          "wins": 10,
+          "interval": [
+            -0.048024836466175516,
+            -0.020644244487315236
+          ]
+        },
+        "ridge_rna_minus_legal_uniform": {
+          "mean": -0.01202857581225179,
+          "wins": 10,
+          "interval": [
+            -0.016620268095500074,
+            -0.007700636743931325
+          ]
+        },
+        "ridge_rna_minus_train_schedule": {
+          "mean": -0.012169196463879773,
+          "wins": 10,
+          "interval": [
+            -0.016565935572428685,
+            -0.008147240362556558
+          ]
+        },
+        "ridge_rna_minus_recorded_day": {
+          "mean": 0.002107830527092584,
+          "wins": 1,
+          "interval": [
+            -0.0017703537381421786,
+            0.005982934680501974
+          ]
+        },
+        "ridge_rna_minus_fixed_first": {
+          "mean": -0.025963310285931906,
+          "wins": 10,
+          "interval": [
+            -0.04048660393855532,
+            -0.015659693108359758
+          ]
+        },
+        "recorded_day_open_minus_ridge": {
+          "mean": -0.001902679990955312,
+          "wins": 6,
+          "interval": [
+            -0.0049411250864772,
+            0.0008171977736044223
+          ]
+        },
+        "rna_open_minus_ridge": {
+          "mean": -0.0015476118892556027,
+          "wins": 6,
+          "interval": [
+            -0.003771043640174037,
+            0.0007372546812871592
+          ]
+        },
+        "legal_uniform_open_minus_ridge": {
+          "mean": 0.0008126215768918823,
+          "wins": 4,
+          "interval": [
+            -0.00144989957696854,
+            0.0032963140066812084
+          ]
+        },
+        "train_schedule_open_minus_ridge": {
+          "mean": 0.0006451298687861068,
+          "wins": 5,
+          "interval": [
+            -0.001587266638672037,
+            0.003189006835140829
+          ]
+        },
+        "fixed_first_open_minus_ridge": {
+          "mean": 0.0041697658432832485,
+          "wins": 4,
+          "interval": [
+            0.0011183040391983326,
+            0.007370725883355373
+          ]
+        }
+      },
+      "folds": {
+        "expt_28": {
+          "recorded_day": {
+            "open": 0.14825821010263854,
+            "ridge": 0.14749663883204567
+          },
+          "rna": {
+            "open": 0.15497814688617328,
+            "ridge": 0.15436372497863654
+          },
+          "legal_uniform": {
+            "open": 0.16796262291032482,
+            "ridge": 0.16706959178239286
+          },
+          "train_schedule": {
+            "open": 0.16814536663155608,
+            "ridge": 0.16737997268402924
+          },
+          "fixed_first": {
+            "open": 0.1788043396399659,
+            "ridge": 0.17588606554301833
+          }
+        },
+        "expt_29": {
+          "recorded_day": {
+            "open": 0.10977546689880589,
+            "ridge": 0.10806891133095349
+          },
+          "rna": {
+            "open": 0.11721471432894487,
+            "ridge": 0.11376895932604804
+          },
+          "legal_uniform": {
+            "open": 0.14347888811047602,
+            "ridge": 0.1329635928407198
+          },
+          "train_schedule": {
+            "open": 0.1437745870364822,
+            "ridge": 0.13321980796899868
+          },
+          "fixed_first": {
+            "open": 0.15422691230251753,
+            "ridge": 0.14150558906100597
+          }
+        },
+        "expt_32": {
+          "recorded_day": {
+            "open": 0.2322963359734032,
+            "ridge": 0.22956419552905602
+          },
+          "rna": {
+            "open": 0.20909976295457994,
+            "ridge": 0.2066433248429275
+          },
+          "legal_uniform": {
+            "open": 0.19937329800140696,
+            "ridge": 0.19674514498425996
+          },
+          "train_schedule": {
+            "open": 0.20042937259395713,
+            "ridge": 0.1978143704856445
+          },
+          "fixed_first": {
+            "open": 0.19492617515586047,
+            "ridge": 0.19170337122371167
+          }
+        },
+        "expt_34": {
+          "recorded_day": {
+            "open": 0.1394060443432655,
+            "ridge": 0.14869477965441422
+          },
+          "rna": {
+            "open": 0.14283545773046724,
+            "ridge": 0.15207821154678353
+          },
+          "legal_uniform": {
+            "open": 0.15477199012897497,
+            "ridge": 0.1627221944996941
+          },
+          "train_schedule": {
+            "open": 0.15618812453422595,
+            "ridge": 0.1638421452190303
+          },
+          "fixed_first": {
+            "open": 0.15412347596096007,
+            "ridge": 0.16410729518460765
+          }
+        },
+        "expt_35": {
+          "recorded_day": {
+            "open": 0.11255338130595731,
+            "ridge": 0.11334280421411887
+          },
+          "rna": {
+            "open": 0.11534904087159865,
+            "ridge": 0.11702566884886885
+          },
+          "legal_uniform": {
+            "open": 0.13080947987779729,
+            "ridge": 0.12833197374529362
+          },
+          "train_schedule": {
+            "open": 0.1300498617242517,
+            "ridge": 0.12868265171016757
+          },
+          "fixed_first": {
+            "open": 0.1547690520008573,
+            "ridge": 0.14090835682284056
+          }
+        },
+        "expt_38": {
+          "recorded_day": {
+            "open": 0.14251447266743275,
+            "ridge": 0.13779192302268448
+          },
+          "rna": {
+            "open": 0.14417694196579525,
+            "ridge": 0.140989999850732
+          },
+          "legal_uniform": {
+            "open": 0.15983086172999564,
+            "ridge": 0.1558633898898284
+          },
+          "train_schedule": {
+            "open": 0.15881661865273172,
+            "ridge": 0.15535293455982283
+          },
+          "fixed_first": {
+            "open": 0.18349373580887307,
+            "ridge": 0.17300347088002418
+          }
+        },
+        "expt_39": {
+          "recorded_day": {
+            "open": 0.1761505384794424,
+            "ridge": 0.17288148556167554
+          },
+          "rna": {
+            "open": 0.17760549181954927,
+            "ridge": 0.17456447863536065
+          },
+          "legal_uniform": {
+            "open": 0.1928870484263455,
+            "ridge": 0.188610350422346
+          },
+          "train_schedule": {
+            "open": 0.19294630355028522,
+            "ridge": 0.18875351077077981
+          },
+          "fixed_first": {
+            "open": 0.20681369212701028,
+            "ridge": 0.1989091723688108
+          }
+        },
+        "expt_41": {
+          "recorded_day": {
+            "open": 0.10426927845062461,
+            "ridge": 0.11447866280317635
+          },
+          "rna": {
+            "open": 0.11713557055834252,
+            "ridge": 0.1225801183394944
+          },
+          "legal_uniform": {
+            "open": 0.13744354713475823,
+            "ridge": 0.13724451960373854
+          },
+          "train_schedule": {
+            "open": 0.13542750321951616,
+            "ridge": 0.13568197423156178
+          },
+          "fixed_first": {
+            "open": 0.19560496206473885,
+            "ridge": 0.18536466436552268
+          }
+        },
+        "expt_43": {
+          "recorded_day": {
+            "open": 0.09665636848650261,
+            "ridge": 0.10064796192680887
+          },
+          "rna": {
+            "open": 0.10383774615454806,
+            "ridge": 0.1072402317562562
+          },
+          "legal_uniform": {
+            "open": 0.12248917282451925,
+            "ridge": 0.12377587687839435
+          },
+          "train_schedule": {
+            "open": 0.12159132349572023,
+            "ridge": 0.12271375013659741
+          },
+          "fixed_first": {
+            "open": 0.14845512749201367,
+            "ridge": 0.1498534302896596
+          }
+        },
+        "expt_44": {
+          "recorded_day": {
+            "open": 0.10844316944252609,
+            "ridge": 0.11620897095766176
+          },
+          "rna": {
+            "open": 0.1109304059197796,
+            "ridge": 0.11731509323905366
+          },
+          "legal_uniform": {
+            "open": 0.12175176803737642,
+            "ridge": 0.12450218775067641
+          },
+          "train_schedule": {
+            "open": 0.12257166181038781,
+            "ridge": 0.12519094374486597
+          },
+          "fixed_first": {
+            "open": 0.13380877354869333,
+            "ridge": 0.13546056770094128
+          }
+        },
+        "expt_45": {
+          "recorded_day": {
+            "open": 0.11125505682222414,
+            "ridge": 0.11333146904073622
+          },
+          "rna": {
+            "open": 0.1155069286997596,
+            "ridge": 0.11912412730718856
+          },
+          "legal_uniform": {
+            "open": 0.13614843276995522,
+            "ridge": 0.14017945020877556
+          },
+          "train_schedule": {
+            "open": 0.13671080508156042,
+            "ridge": 0.14092303826252936
+          },
+          "fixed_first": {
+            "open": 0.15213152999122614,
+            "ridge": 0.15458836837645815
+          }
+        }
+      },
+      "metadata": {
+        "expt_28": {
+          "n": 12,
+          "training_stage_counts": [
+            41,
+            51
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_29": {
+          "n": 12,
+          "training_stage_counts": [
+            44,
+            49
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_32": {
+          "n": 5,
+          "training_stage_counts": [
+            47,
+            52
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_34": {
+          "n": 10,
+          "training_stage_counts": [
+            42,
+            50
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_35": {
+          "n": 12,
+          "training_stage_counts": [
+            41,
+            50
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_38": {
+          "n": 12,
+          "training_stage_counts": [
+            41,
+            52
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_39": {
+          "n": 11,
+          "training_stage_counts": [
+            47,
+            52
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_41": {
+          "n": 6,
+          "training_stage_counts": [
+            47,
+            51
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_43": {
+          "n": 12,
+          "training_stage_counts": [
+            41,
+            51
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        },
+        "expt_44": {
+          "n": 12,
+          "training_stage_counts": [
+            41,
+            51
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 0.8333333333333334
+        },
+        "expt_45": {
+          "n": 12,
+          "training_stage_counts": [
+            40,
+            50
+          ],
+          "legal_hours": [
+            0.0,
+            24.0
+          ],
+          "origin_classification": 1.0
+        }
+      },
+      "clusters": [
+        [
+          "expt_28",
+          "expt_29"
+        ],
+        [
+          "expt_32",
+          "expt_34",
+          "expt_35"
+        ],
+        [
+          "expt_38"
+        ],
+        [
+          "expt_39"
+        ],
+        [
+          "expt_41"
+        ],
+        [
+          "expt_43"
+        ],
+        [
+          "expt_44"
+        ],
+        [
+          "expt_45"
+        ]
+      ]
+    },
+    "muscle_strict": {
+      "average": {
+        "recorded_day": {
+          "open": 0.7909600765646283,
+          "ridge": 0.786072234410973
+        },
+        "rna": {
+          "open": 0.7909600765646283,
+          "ridge": 0.786072234410973
+        },
+        "legal_uniform": {
+          "open": 0.7909600765646283,
+          "ridge": 0.786072234410973
+        },
+        "train_schedule": {
+          "open": 0.7909600765646283,
+          "ridge": 0.786072234410973
+        },
+        "fixed_first": {
+          "open": 0.7909600765646283,
+          "ridge": 0.786072234410973
+        }
+      },
+      "contrasts": {
+        "open_rna_minus_legal_uniform": {
+          "mean": 0.0,
+          "wins": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "open_rna_minus_train_schedule": {
+          "mean": 0.0,
+          "wins": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "open_rna_minus_recorded_day": {
+          "mean": 0.0,
+          "wins": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "open_rna_minus_fixed_first": {
+          "mean": 0.0,
+          "wins": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "ridge_rna_minus_legal_uniform": {
+          "mean": 0.0,
+          "wins": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "ridge_rna_minus_train_schedule": {
+          "mean": 0.0,
+          "wins": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "ridge_rna_minus_recorded_day": {
+          "mean": 0.0,
+          "wins": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "ridge_rna_minus_fixed_first": {
+          "mean": 0.0,
+          "wins": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "recorded_day_open_minus_ridge": {
+          "mean": 0.004887842153655263,
+          "wins": 2,
+          "interval": [
+            -0.052098157057904215,
+            0.05261147674127834
+          ]
+        },
+        "rna_open_minus_ridge": {
+          "mean": 0.004887842153655263,
+          "wins": 2,
+          "interval": [
+            -0.052098157057904215,
+            0.05261147674127834
+          ]
+        },
+        "legal_uniform_open_minus_ridge": {
+          "mean": 0.004887842153655263,
+          "wins": 2,
+          "interval": [
+            -0.052098157057904215,
+            0.05261147674127834
+          ]
+        },
+        "train_schedule_open_minus_ridge": {
+          "mean": 0.004887842153655263,
+          "wins": 2,
+          "interval": [
+            -0.052098157057904215,
+            0.05261147674127834
+          ]
+        },
+        "fixed_first_open_minus_ridge": {
+          "mean": 0.004887842153655263,
+          "wins": 2,
+          "interval": [
+            -0.052098157057904215,
+            0.05261147674127834
+          ]
+        }
+      },
+      "folds": {
+        "GSE11415": {
+          "recorded_day": {
+            "open": 0.6048667063389922,
+            "ridge": 0.746391853092791
+          },
+          "rna": {
+            "open": 0.6048667063389922,
+            "ridge": 0.746391853092791
+          },
+          "legal_uniform": {
+            "open": 0.6048667063389922,
+            "ridge": 0.746391853092791
+          },
+          "train_schedule": {
+            "open": 0.6048667063389922,
+            "ridge": 0.746391853092791
+          },
+          "fixed_first": {
+            "open": 0.6048667063389922,
+            "ridge": 0.746391853092791
+          }
+        },
+        "GSE151218": {
+          "recorded_day": {
+            "open": 0.745232558466199,
+            "ridge": 0.7116502710450199
+          },
+          "rna": {
+            "open": 0.745232558466199,
+            "ridge": 0.7116502710450199
+          },
+          "legal_uniform": {
+            "open": 0.745232558466199,
+            "ridge": 0.7116502710450199
+          },
+          "train_schedule": {
+            "open": 0.745232558466199,
+            "ridge": 0.7116502710450199
+          },
+          "fixed_first": {
+            "open": 0.745232558466199,
+            "ridge": 0.7116502710450199
+          }
+        },
+        "GSE16992": {
+          "recorded_day": {
+            "open": 0.8479447972182393,
+            "ridge": 0.8438647676596243
+          },
+          "rna": {
+            "open": 0.8479447972182393,
+            "ridge": 0.8438647676596243
+          },
+          "legal_uniform": {
+            "open": 0.8479447972182393,
+            "ridge": 0.8438647676596243
+          },
+          "train_schedule": {
+            "open": 0.8479447972182393,
+            "ridge": 0.8438647676596243
+          },
+          "fixed_first": {
+            "open": 0.8479447972182393,
+            "ridge": 0.8438647676596243
+          }
+        },
+        "GSE20059": {
+          "recorded_day": {
+            "open": 0.865830393870864,
+            "ridge": 0.8768670623322743
+          },
+          "rna": {
+            "open": 0.865830393870864,
+            "ridge": 0.8768670623322743
+          },
+          "legal_uniform": {
+            "open": 0.865830393870864,
+            "ridge": 0.8768670623322743
+          },
+          "train_schedule": {
+            "open": 0.865830393870864,
+            "ridge": 0.8768670623322743
+          },
+          "fixed_first": {
+            "open": 0.865830393870864,
+            "ridge": 0.8768670623322743
+          }
+        },
+        "GSE224489": {
+          "recorded_day": {
+            "open": 0.6969735842028565,
+            "ridge": 0.6659214173486155
+          },
+          "rna": {
+            "open": 0.6969735842028565,
+            "ridge": 0.6659214173486155
+          },
+          "legal_uniform": {
+            "open": 0.6969735842028565,
+            "ridge": 0.6659214173486155
+          },
+          "train_schedule": {
+            "open": 0.6969735842028565,
+            "ridge": 0.6659214173486155
+          },
+          "fixed_first": {
+            "open": 0.6969735842028565,
+            "ridge": 0.6659214173486155
+          }
+        },
+        "GSE294800": {
+          "recorded_day": {
+            "open": 0.6496849484430524,
+            "ridge": 0.6433943934009952
+          },
+          "rna": {
+            "open": 0.6496849484430524,
+            "ridge": 0.6433943934009952
+          },
+          "legal_uniform": {
+            "open": 0.6496849484430524,
+            "ridge": 0.6433943934009952
+          },
+          "train_schedule": {
+            "open": 0.6496849484430524,
+            "ridge": 0.6433943934009952
+          },
+          "fixed_first": {
+            "open": 0.6496849484430524,
+            "ridge": 0.6433943934009952
+          }
+        },
+        "GSE69451": {
+          "recorded_day": {
+            "open": 1.1261875474121938,
+            "ridge": 1.0144158759974902
+          },
+          "rna": {
+            "open": 1.1261875474121938,
+            "ridge": 1.0144158759974902
+          },
+          "legal_uniform": {
+            "open": 1.1261875474121938,
+            "ridge": 1.0144158759974902
+          },
+          "train_schedule": {
+            "open": 1.1261875474121938,
+            "ridge": 1.0144158759974902
+          },
+          "fixed_first": {
+            "open": 1.1261875474121938,
+            "ridge": 1.0144158759974902
+          }
+        }
+      },
+      "metadata": {
+        "GSE11415": {
+          "n": 1,
+          "training_stage_counts": [
+            1
+          ],
+          "legal_hours": [
+            0.0
+          ],
+          "origin_classification": 1.0
+        },
+        "GSE151218": {
+          "n": 1,
+          "training_stage_counts": [
+            1
+          ],
+          "legal_hours": [
+            0.0
+          ],
+          "origin_classification": 1.0
+        },
+        "GSE16992": {
+          "n": 1,
+          "training_stage_counts": [
+            1
+          ],
+          "legal_hours": [
+            0.0
+          ],
+          "origin_classification": 1.0
+        },
+        "GSE20059": {
+          "n": 1,
+          "training_stage_counts": [
+            1
+          ],
+          "legal_hours": [
+            0.0
+          ],
+          "origin_classification": 1.0
+        },
+        "GSE224489": {
+          "n": 1,
+          "training_stage_counts": [
+            1
+          ],
+          "legal_hours": [
+            0.0
+          ],
+          "origin_classification": 1.0
+        },
+        "GSE294800": {
+          "n": 1,
+          "training_stage_counts": [
+            1
+          ],
+          "legal_hours": [
+            0.0
+          ],
+          "origin_classification": 1.0
+        },
+        "GSE69451": {
+          "n": 1,
+          "training_stage_counts": [
+            1
+          ],
+          "legal_hours": [
+            0.0
+          ],
+          "origin_classification": 1.0
+        }
+      },
+      "clusters": [
+        [
+          "GSE11415"
+        ],
+        [
+          "GSE151218"
+        ],
+        [
+          "GSE16992"
+        ],
+        [
+          "GSE20059"
+        ],
+        [
+          "GSE224489"
+        ],
+        [
+          "GSE294800"
+        ],
+        [
+          "GSE69451"
+        ]
+      ]
+    }
+  },
+  "verification": {
+    "replay_comparisons": 246,
+    "max_frozen_rna_difference": 8.881784197001252e-16,
+    "forecast_sha256": "a32feafb99231cdb054fd28166a684005d2898bfaf2d65f73c3dea576a11718c"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "paths": 216,
+  "drugs": 29,
+  "same_sorted": 137,
+  "offdose_wrong_assignments": 5,
+  "scores": {
+    "norm": {
+      "rmse": 0.08659712545334672,
+      "correct_minus_control": -0.0003088418153304718,
+      "correct_wins": 22,
+      "conditional_interval": [
+        -0.0004949965726913807,
+        -0.00012935459480199263
+      ]
+    },
+    "mean": {
+      "rmse": 0.08652438564224266,
+      "correct_minus_control": -0.00023610200422642118,
+      "correct_wins": 15,
+      "conditional_interval": [
+        -0.000702736275207294,
+        0.00017106519122254645
+      ]
+    },
+    "dose order": {
+      "rmse": 0.08628828363801622,
+      "correct_minus_control": 0.0,
+      "correct_wins": 0,
+      "conditional_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong other three off-dose order": {
+      "rmse": 0.08731665318743416,
+      "correct_minus_control": -0.0010283695494179034,
+      "correct_wins": 23,
+      "conditional_interval": [
+        -0.0016224664691532153,
+        -0.00038697149630793356
+      ]
+    }
+  },
+  "train_configs": [
+    [
+      "norm",
+      [
+        [
+          0.03,
+          0.5
+        ],
+        [
+          0.03,
+          0.5
+        ],
+        [
+          0.3,
+          0.5
+        ],
+        [
+          0.3,
+          0.5
+        ]
+      ]
+    ],
+    [
+      "mean",
+      [
+        [
+          0.03,
+          0.5
+        ],
+        [
+          0.03,
+          0.5
+        ],
+        [
+          0.3,
+          0.5
+        ],
+        [
+          0.3,
+          0.5
+        ]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "verified": true,
+  "panel_sha256": "b9e09780663a9d4af0173112c57667712833258e3d18db72fc21f2cf83c2b3a7",
+  "script_sha256": "09320256892fd4cd4ee7f83287e8870c64f3310da08cbf84924a625c1e74bda0",
+  "FIR_loss_rows": 912,
+  "update_loss_rows": 672,
+  "FIR_week4": {
+    "f0": {
+      "carry_hold_C3_template": {
+        "branch_rmse": 0.39125301215136943,
+        "by_number": {
+          "1": 0.4604912579803947,
+          "2": 0.3067664263876881
+        }
+      },
+      "signed_projection_hold_C3_template": {
+        "branch_rmse": 0.3291462065092393,
+        "by_number": {
+          "1": 0.3409642669146773,
+          "2": 0.31688770756560175
+        }
+      },
+      "zero_hold_C3_template": {
+        "branch_rmse": 0.30996699749485823,
+        "by_number": {
+          "1": 0.3026468510991966,
+          "2": 0.31711821548390373
+        }
+      }
+    },
+    "broad": {
+      "carry_hold_C3_template": {
+        "branch_rmse": 0.37025991676881326,
+        "by_number": {
+          "1": 0.37513683696448785,
+          "2": 0.3653178964731626
+        }
+      },
+      "signed_projection_hold_C3_template": {
+        "branch_rmse": 0.4281466640585541,
+        "by_number": {
+          "1": 0.4282687364354237,
+          "2": 0.42802455686670876
+        }
+      },
+      "zero_hold_C3_template": {
+        "branch_rmse": 0.43723664939508805,
+        "by_number": {
+          "1": 0.43699719063669246,
+          "2": 0.43747597708231317
+        }
+      }
+    }
+  },
+  "update_week4_branch": {
+    "broad/7/direct/obs_swap/branch": 0.5059844044760711,
+    "broad/7/direct/open/branch": 0.4463417387582861,
+    "broad/7/direct/own/branch": 0.48614075885761826,
+    "broad/7/flow/obs_swap/branch": 0.39519272730693145,
+    "broad/7/flow/open/branch": 0.39491379654631026,
+    "broad/7/flow/own/branch": 0.4019972588544628,
+    "broad/7/flow/pred_swap/branch": 0.39520760197665816,
+    "broad/15/direct/obs_swap/branch": 0.48300730231210315,
+    "broad/15/direct/open/branch": 0.4463417387582861,
+    "broad/15/direct/own/branch": 0.4684229442780537,
+    "broad/15/flow/obs_swap/branch": 0.39592095662316806,
+    "broad/15/flow/open/branch": 0.39491379654631026,
+    "broad/15/flow/own/branch": 0.4063484816062477,
+    "broad/15/flow/pred_swap/branch": 0.39520760197665816,
+    "wm64/7/direct/obs_swap/branch": 0.4461211740321403,
+    "wm64/7/direct/open/branch": 0.5344880043201939,
+    "wm64/7/direct/own/branch": 0.4318226598385774,
+    "wm64/7/flow/obs_swap/branch": 0.2993373072941182,
+    "wm64/7/flow/open/branch": 0.3106462862398999,
+    "wm64/7/flow/own/branch": 0.3044061405521372,
+    "wm64/7/flow/pred_swap/branch": 0.310412341178408,
+    "wm64/15/direct/obs_swap/branch": 0.41697953903954277,
+    "wm64/15/direct/open/branch": 0.5344880043201939,
+    "wm64/15/direct/own/branch": 0.4039746642757038,
+    "wm64/15/flow/obs_swap/branch": 0.29481053976105437,
+    "wm64/15/flow/open/branch": 0.3106462862398999,
+    "wm64/15/flow/own/branch": 0.30101784159265016,
+    "wm64/15/flow/pred_swap/branch": 0.310412341178408
+  },
+  "limits": [
+    "W4 C/I pair exists only for numbers 1 and 2. Cross-time culture pairing is undocumented.",
+    "Observation exchange uses a single calibration number and two query numbers; FIR uses two calibration numbers. Broad update scores also exclude measured markers. Cross-program point estimates do not constitute a matched comparison.",
+    "The predicted-displacement permutation keeps the recipient acute state, exchanging the partner's complete acute-to-W3 model increment within each arm. The observed permutation exchanges the latent correction, not the marker values themselves.",
+    "Direct observation correction is added identically to W3 and W4; its W3-to-W4 predicted change is consequently invariant to own versus exchanged corrections.",
+    "The two archives agree on the WM989 target rows; this audit does not reread the independent WM989 source file. It replays frozen fields, validates ridge equations and truth/splits, and does not refit the continuous generators."
+  ]
+}

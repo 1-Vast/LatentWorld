@@ -1,0 +1,567 @@
+{
+  "nodes_sha256": "bea5ecfb7688751b5e0623a552027b5750776555a24fd6e7dabbaacb20e9d2b6",
+  "donors": {
+    "H1A": "20157",
+    "H5A": "28815",
+    "H1B": "20157",
+    "H5B": "28815"
+  },
+  "source_exclusion": "author outlier H1B_D0",
+  "panels": {
+    "A_to_B": {
+      "prior_sha256": "4ddeb7e1bfec982ad112cc097f618e85329f9f73eb1d44201a50c40957d999a1",
+      "scored_genes": 746,
+      "coverage": [
+        {
+          "hours": [
+            0.0,
+            24.0,
+            48.0
+          ],
+          "groups_present": [
+            "H1A",
+            "H5A",
+            "H5B"
+          ],
+          "missing_groups": [
+            "H1B"
+          ],
+          "missing_nodes": [
+            "H1B@0h"
+          ]
+        },
+        {
+          "hours": [
+            0.0,
+            24.0,
+            72.0
+          ],
+          "groups_present": [
+            "H1A",
+            "H5A",
+            "H5B"
+          ],
+          "missing_groups": [
+            "H1B"
+          ],
+          "missing_nodes": [
+            "H1B@0h"
+          ]
+        },
+        {
+          "hours": [
+            24.0,
+            48.0,
+            72.0
+          ],
+          "groups_present": [
+            "H1A",
+            "H1B",
+            "H5A",
+            "H5B"
+          ],
+          "missing_groups": [],
+          "missing_nodes": []
+        }
+      ],
+      "complete_schedule_count": 1,
+      "complete": [
+        {
+          "hours": [
+            24.0,
+            48.0,
+            72.0
+          ],
+          "node_ids": {
+            "H1A": [
+              "H1A_D1",
+              "H1A_D2",
+              "H1A_D3"
+            ],
+            "H5A": [
+              "H5A_D1",
+              "H5A_D2",
+              "H5A_D3"
+            ],
+            "H1B": [
+              "H1B_D1",
+              "H1B_D2",
+              "H1B_D3"
+            ],
+            "H5B": [
+              "H5B_D1",
+              "H5B_D2",
+              "H5B_D3"
+            ]
+          },
+          "comparisons": {
+            "source_to_future": {
+              "elapsed_hours": 48.0,
+              "batch_A_to_B": {
+                "cosine": 0.13458524523187762,
+                "source_rms": 0.14215621424975547,
+                "target_rms": 0.12078471316371925,
+                "source_over_target_amplitude": 1.1769387907314723,
+                "mse_same_contrast": 0.030175598767531474,
+                "mse_zero_contrast": 0.014588946934041933,
+                "mse_reversed_contrast": 0.03941907360019714,
+                "skill_vs_zero": -1.068387725581451,
+                "reversed_skill_vs_zero": -1.7019821086754692,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.016202190128652552,
+                    "other_donor_substitution_mse": 0.011465747478593042,
+                    "source_batch_mean_mse": 0.008781871491167204,
+                    "zero_change_mse": 0.07789212280136705,
+                    "same_donor_skill_vs_other": -0.4130949734330549,
+                    "same_donor_skill_vs_batch_mean": -0.8449586907470343
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.016171923159399644,
+                    "other_donor_substitution_mse": 0.025530103225791988,
+                    "source_batch_mean_mse": 0.01579891588014022,
+                    "zero_change_mse": 0.04153079795431324,
+                    "same_donor_skill_vs_other": 0.3665547288871973,
+                    "same_donor_skill_vs_batch_mean": -0.023609675631497407
+                  }
+                }
+              },
+              "batch_B_to_A": {
+                "cosine": 0.13458524523187762,
+                "source_rms": 0.12078471316371925,
+                "target_rms": 0.14215621424975547,
+                "source_over_target_amplitude": 0.8496618582674941,
+                "mse_same_contrast": 0.030175598767531474,
+                "mse_zero_contrast": 0.02020838924982238,
+                "mse_reversed_contrast": 0.03941907360019714,
+                "skill_vs_zero": -0.49322137427636403,
+                "reversed_skill_vs_zero": -0.9506291725127778,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.016202190128652552,
+                    "other_donor_substitution_mse": 0.025530103225791988,
+                    "source_batch_mean_mse": 0.01721890994371179,
+                    "zero_change_mse": 0.07645851787267759,
+                    "same_donor_skill_vs_other": 0.36536918846907906,
+                    "same_donor_skill_vs_batch_mean": 0.05904670030698056
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.016171923159399644,
+                    "other_donor_substitution_mse": 0.011465747478593042,
+                    "source_batch_mean_mse": 0.01017159858548586,
+                    "zero_change_mse": 0.08032545697602513,
+                    "same_donor_skill_vs_other": -0.41045520055218376,
+                    "same_donor_skill_vs_batch_mean": -0.589909690545183
+                  }
+                }
+              },
+              "average_rate_contrast_mse": 1.3097048076185535e-05
+            },
+            "cut_to_future": {
+              "elapsed_hours": 24.0,
+              "batch_A_to_B": {
+                "cosine": 0.48134519565218087,
+                "source_rms": 0.3646357953377107,
+                "target_rms": 0.13437128047096053,
+                "source_over_target_amplitude": 2.7136438237374203,
+                "mse_same_contrast": 0.10384636871155269,
+                "mse_zero_contrast": 0.018055641015405542,
+                "mse_reversed_contrast": 0.19818343980238806,
+                "skill_vs_zero": -4.751463967573805,
+                "reversed_skill_vs_zero": -9.976261636642686,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.015358597288844766,
+                    "other_donor_substitution_mse": 0.12396465271939455,
+                    "source_batch_mean_mse": 0.03642180919372845,
+                    "zero_change_mse": 0.03261277812053815,
+                    "same_donor_skill_vs_other": 0.8761050271030858,
+                    "same_donor_skill_vs_batch_mean": 0.5783131692565839
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.08193020373253695,
+                    "other_donor_substitution_mse": 0.020492683847404863,
+                    "source_batch_mean_mse": 0.0179716279795797,
+                    "zero_change_mse": 0.009034902079962576,
+                    "same_donor_skill_vs_other": -2.998022140126481,
+                    "same_donor_skill_vs_batch_mean": -3.558863772699408
+                  }
+                }
+              },
+              "batch_B_to_A": {
+                "cosine": 0.48134519565218087,
+                "source_rms": 0.13437128047096053,
+                "target_rms": 0.3646357953377107,
+                "source_over_target_amplitude": 0.36850819965854253,
+                "mse_same_contrast": 0.10384636871155269,
+                "mse_zero_contrast": 0.13295926324156485,
+                "mse_reversed_contrast": 0.19818343980238806,
+                "skill_vs_zero": 0.21896100971256793,
+                "reversed_skill_vs_zero": -0.4905575961437283,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.015358597288844766,
+                    "other_donor_substitution_mse": 0.020492683847404863,
+                    "source_batch_mean_mse": 0.013411730314273429,
+                    "zero_change_mse": 0.02833473550415146,
+                    "same_donor_skill_vs_other": 0.2505326582301354,
+                    "same_donor_skill_vs_batch_mean": -0.14516150630462543
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.08193020373253695,
+                    "other_donor_substitution_mse": 0.12396465271939455,
+                    "source_batch_mean_mse": 0.09843351797211435,
+                    "zero_change_mse": 0.08970841443739477,
+                    "same_donor_skill_vs_other": 0.3390841507216291,
+                    "same_donor_skill_vs_batch_mean": 0.16765949830476123
+                  }
+                }
+              },
+              "average_rate_contrast_mse": 0.00018028883456866786
+            },
+            "source_to_cut": {
+              "elapsed_hours": 24.0,
+              "batch_A_to_B": {
+                "cosine": 0.4402766699471887,
+                "source_rms": 0.29765242712555023,
+                "target_rms": 0.12795201666262213,
+                "source_over_target_amplitude": 2.3262816397055013,
+                "mse_same_contrast": 0.07143261094813991,
+                "mse_zero_contrast": 0.01637171856803193,
+                "mse_reversed_contrast": 0.1385047609353859,
+                "skill_vs_zero": -3.3631711998532676,
+                "reversed_skill_vs_zero": -7.460001334608561,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.012982285532015941,
+                    "other_donor_substitution_mse": 0.12051455145163203,
+                    "source_batch_mean_mse": 0.04459917664839125,
+                    "zero_change_mse": 0.044622890371983304,
+                    "same_donor_skill_vs_other": 0.8922761992171018,
+                    "same_donor_skill_vs_batch_mean": 0.7089119910359549
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.08394638801166258,
+                    "other_donor_substitution_mse": 0.009950197085669518,
+                    "source_batch_mean_mse": 0.024799050705233305,
+                    "zero_change_mse": 0.022858456336941814,
+                    "same_donor_skill_vs_other": -7.436655805799457,
+                    "same_donor_skill_vs_batch_mean": -2.3850645740220817
+                  }
+                }
+              },
+              "batch_B_to_A": {
+                "cosine": 0.4402766699471887,
+                "source_rms": 0.12795201666262213,
+                "target_rms": 0.29765242712555023,
+                "source_over_target_amplitude": 0.4298705637923516,
+                "mse_same_contrast": 0.07143261094813991,
+                "mse_zero_contrast": 0.08859696737373099,
+                "mse_reversed_contrast": 0.1385047609353859,
+                "skill_vs_zero": 0.19373525905447997,
+                "reversed_skill_vs_zero": -0.5633126622847882,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.012982285532015941,
+                    "other_donor_substitution_mse": 0.009950197085669518,
+                    "source_batch_mean_mse": 0.007373311666834747,
+                    "zero_change_mse": 0.04031926585798075,
+                    "same_donor_skill_vs_other": -0.30472647126892594,
+                    "same_donor_skill_vs_batch_mean": -0.7607129765598317
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.08394638801166258,
+                    "other_donor_substitution_mse": 0.12051455145163203,
+                    "source_batch_mean_mse": 0.09813754008963933,
+                    "zero_change_mse": 0.11522390342323272,
+                    "same_donor_skill_vs_other": 0.30343359369881495,
+                    "same_donor_skill_vs_batch_mean": 0.1446047258267782
+                  }
+                }
+              },
+              "average_rate_contrast_mse": 0.00012401494956274287
+            }
+          }
+        }
+      ]
+    },
+    "B_to_A": {
+      "prior_sha256": "bae6fbeca7143a3ba53262fd91121191363cc4567664aa60a73cfae9d2c2536b",
+      "scored_genes": 719,
+      "coverage": [
+        {
+          "hours": [
+            0.0,
+            24.0,
+            48.0
+          ],
+          "groups_present": [
+            "H1A",
+            "H5A",
+            "H5B"
+          ],
+          "missing_groups": [
+            "H1B"
+          ],
+          "missing_nodes": [
+            "H1B@0h"
+          ]
+        },
+        {
+          "hours": [
+            0.0,
+            24.0,
+            72.0
+          ],
+          "groups_present": [
+            "H1A",
+            "H5A",
+            "H5B"
+          ],
+          "missing_groups": [
+            "H1B"
+          ],
+          "missing_nodes": [
+            "H1B@0h"
+          ]
+        },
+        {
+          "hours": [
+            24.0,
+            48.0,
+            72.0
+          ],
+          "groups_present": [
+            "H1A",
+            "H1B",
+            "H5A",
+            "H5B"
+          ],
+          "missing_groups": [],
+          "missing_nodes": []
+        }
+      ],
+      "complete_schedule_count": 1,
+      "complete": [
+        {
+          "hours": [
+            24.0,
+            48.0,
+            72.0
+          ],
+          "node_ids": {
+            "H1A": [
+              "H1A_D1",
+              "H1A_D2",
+              "H1A_D3"
+            ],
+            "H5A": [
+              "H5A_D1",
+              "H5A_D2",
+              "H5A_D3"
+            ],
+            "H1B": [
+              "H1B_D1",
+              "H1B_D2",
+              "H1B_D3"
+            ],
+            "H5B": [
+              "H5B_D1",
+              "H5B_D2",
+              "H5B_D3"
+            ]
+          },
+          "comparisons": {
+            "source_to_future": {
+              "elapsed_hours": 48.0,
+              "batch_A_to_B": {
+                "cosine": 0.13315984615488535,
+                "source_rms": 0.17200446494663404,
+                "target_rms": 0.14717669121715463,
+                "source_over_target_amplitude": 1.16869365335063,
+                "mse_same_contrast": 0.04450461859826992,
+                "mse_zero_contrast": 0.021660978437629683,
+                "mse_reversed_contrast": 0.057988410200145175,
+                "skill_vs_zero": -1.0545987212173213,
+                "reversed_skill_vs_zero": -1.6770909895467643,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.02132447302397294,
+                    "other_donor_substitution_mse": 0.01262599390213516,
+                    "source_batch_mean_mse": 0.009578849472659584,
+                    "zero_change_mse": 0.09486079278195131,
+                    "same_donor_skill_vs_other": -0.6889342090024926,
+                    "same_donor_skill_vs_batch_mean": -1.226204001309164
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.02096530939564657,
+                    "other_donor_substitution_mse": 0.03640568431842197,
+                    "source_batch_mean_mse": 0.0212891128666398,
+                    "zero_change_mse": 0.04353088017947037,
+                    "same_donor_skill_vs_other": 0.42411989258947336,
+                    "same_donor_skill_vs_batch_mean": 0.015209815130466708
+                  }
+                }
+              },
+              "batch_B_to_A": {
+                "cosine": 0.13315984615488535,
+                "source_rms": 0.14717669121715463,
+                "target_rms": 0.17200446494663404,
+                "source_over_target_amplitude": 0.8556562253358804,
+                "mse_same_contrast": 0.04450461859826992,
+                "mse_zero_contrast": 0.029585535961577862,
+                "mse_reversed_contrast": 0.057988410200145175,
+                "skill_vs_zero": -0.5042694733016557,
+                "reversed_skill_vs_zero": -0.9600256786104382,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.02132447302397294,
+                    "other_donor_substitution_mse": 0.03640568431842197,
+                    "source_batch_mean_mse": 0.023449834061790034,
+                    "zero_change_mse": 0.0948786547680177,
+                    "same_donor_skill_vs_other": 0.4142543005795841,
+                    "same_donor_skill_vs_batch_mean": 0.09063437430801391
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.02096530939564657,
+                    "other_donor_substitution_mse": 0.01262599390213516,
+                    "source_batch_mean_mse": 0.011380407039483445,
+                    "zero_change_mse": 0.09324990401069314,
+                    "same_donor_skill_vs_other": -0.660487844216459,
+                    "same_donor_skill_vs_batch_mean": -0.8422284302230179
+                  }
+                }
+              },
+              "average_rate_contrast_mse": 1.931624071105465e-05
+            },
+            "cut_to_future": {
+              "elapsed_hours": 24.0,
+              "batch_A_to_B": {
+                "cosine": 0.3513442974700039,
+                "source_rms": 0.37959573264318436,
+                "target_rms": 0.14147253037671728,
+                "source_over_target_amplitude": 2.6831762437017668,
+                "mse_same_contrast": 0.126371355002974,
+                "mse_zero_contrast": 0.02001447685119119,
+                "mse_reversed_contrast": 0.20184343918124012,
+                "skill_vs_zero": -5.31399741010232,
+                "reversed_skill_vs_zero": -9.084872099428726,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.02077263215251021,
+                    "other_donor_substitution_mse": 0.13186079600315703,
+                    "source_batch_mean_mse": 0.040293484017604644,
+                    "zero_change_mse": 0.037785775048104604,
+                    "same_donor_skill_vs_other": 0.8424654424806228,
+                    "same_donor_skill_vs_batch_mean": 0.48446671567456345
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.09761646889917534,
+                    "other_donor_substitution_mse": 0.024264347137661565,
+                    "source_batch_mean_mse": 0.024917177958189485,
+                    "zero_change_mse": 0.010004358054589843,
+                    "same_donor_skill_vs_other": -3.0230412277469156,
+                    "same_donor_skill_vs_batch_mean": -2.917637425192122
+                  }
+                }
+              },
+              "batch_B_to_A": {
+                "cosine": 0.3513442974700039,
+                "source_rms": 0.14147253037671728,
+                "target_rms": 0.37959573264318436,
+                "source_over_target_amplitude": 0.3726926258933997,
+                "mse_same_contrast": 0.126371355002974,
+                "mse_zero_contrast": 0.14409292024091588,
+                "mse_reversed_contrast": 0.20184343918124012,
+                "skill_vs_zero": 0.12298706423821759,
+                "reversed_skill_vs_zero": -0.40078665102885247,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.02077263215251021,
+                    "other_donor_substitution_mse": 0.024264347137661565,
+                    "source_batch_mean_mse": 0.01751487043228809,
+                    "zero_change_mse": 0.03186894685975738,
+                    "same_donor_skill_vs_other": 0.14390310876041412,
+                    "same_donor_skill_vs_batch_mean": -0.18599976133517626
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.09761646889917534,
+                    "other_donor_substitution_mse": 0.13186079600315703,
+                    "source_batch_mean_mse": 0.10973501323836836,
+                    "zero_change_mse": 0.11114138470502649,
+                    "same_donor_skill_vs_other": 0.259700594429612,
+                    "same_donor_skill_vs_batch_mean": 0.11043461864691173
+                  }
+                }
+              },
+              "average_rate_contrast_mse": 0.00021939471354682987
+            },
+            "source_to_cut": {
+              "elapsed_hours": 24.0,
+              "batch_A_to_B": {
+                "cosine": 0.4851421445242627,
+                "source_rms": 0.3117529458080415,
+                "target_rms": 0.12227604495963551,
+                "source_over_target_amplitude": 2.549583165786513,
+                "mse_same_contrast": 0.07515417361458153,
+                "mse_zero_contrast": 0.014951431170970805,
+                "mse_reversed_contrast": 0.14912848716734342,
+                "skill_vs_zero": -4.026553829876724,
+                "reversed_skill_vs_zero": -8.974194808647233,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.011905215358665856,
+                    "other_donor_substitution_mse": 0.12638088734473452,
+                    "source_batch_mean_mse": 0.04484557654670226,
+                    "zero_change_mse": 0.0419335684204857,
+                    "same_donor_skill_vs_other": 0.9057989257015462,
+                    "same_donor_skill_vs_batch_mean": 0.7345286586678679
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.08758078575078491,
+                    "other_donor_substitution_mse": 0.010092270541097218,
+                    "source_batch_mean_mse": 0.024539053340943147,
+                    "zero_change_mse": 0.021246792993527497,
+                    "same_donor_skill_vs_other": -7.6780061428340645,
+                    "same_donor_skill_vs_batch_mean": -2.569036854598515
+                  }
+                }
+              },
+              "batch_B_to_A": {
+                "cosine": 0.4851421445242627,
+                "source_rms": 0.12227604495963551,
+                "target_rms": 0.3117529458080415,
+                "source_over_target_amplitude": 0.39222097691075436,
+                "mse_same_contrast": 0.07515417361458153,
+                "mse_zero_contrast": 0.09718989921999167,
+                "mse_reversed_contrast": 0.14912848716734342,
+                "skill_vs_zero": 0.2267285570029428,
+                "reversed_skill_vs_zero": -0.5344031464605956,
+                "individual_change_substitutions": {
+                  "H1": {
+                    "own_batch_substitution_mse": 0.011905215358665856,
+                    "other_donor_substitution_mse": 0.010092270541097218,
+                    "source_batch_mean_mse": 0.007260885157138836,
+                    "zero_change_mse": 0.040603738881418834,
+                    "same_donor_skill_vs_other": -0.17963696179031863,
+                    "same_donor_skill_vs_batch_mean": -0.6396369176781094
+                  },
+                  "H5": {
+                    "own_batch_substitution_mse": 0.08758078575078491,
+                    "other_donor_substitution_mse": 0.12638088734473452,
+                    "source_batch_mean_mse": 0.103242978755017,
+                    "zero_change_mse": 0.11032985706119283,
+                    "same_donor_skill_vs_other": 0.3070092512336372,
+                    "same_donor_skill_vs_batch_mean": 0.151702258043102
+                  }
+                }
+              },
+              "average_rate_contrast_mse": 0.00013047599585864846
+            }
+          }
+        }
+      ]
+    }
+  },
+  "verified": true
+}

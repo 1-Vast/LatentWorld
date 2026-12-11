@@ -1,0 +1,1321 @@
+{
+  "training_windows": 21,
+  "fits": {
+    "open": {
+      "flow": {
+        "cv": 0.0014722787047511741,
+        "tau": 336.0,
+        "alpha": 1.0,
+        "coefficients": [
+          0.037477946940620864,
+          -0.1675503403006636
+        ]
+      },
+      "prognostic": {
+        "cv": 0.001459772186170459,
+        "tau": 336.0,
+        "alpha": 1.0,
+        "coefficients": [
+          0.024550750846842828
+        ]
+      },
+      "direct": {
+        "cv": 0.0014744159559496948,
+        "tau": null,
+        "alpha": 1.0,
+        "coefficients": [
+          0.011990655457611805,
+          -0.13030439615216632
+        ]
+      },
+      "direct_flexible": {
+        "cv": 0.0015258435143485488,
+        "tau": null,
+        "alpha": 1.0,
+        "coefficients": [
+          0.011710175315213695,
+          -0.12890654529976037,
+          -3.40101399526918,
+          0.23545193694346972
+        ]
+      }
+    },
+    "observed": {
+      "flow": {
+        "cv": 0.0014442284154074342,
+        "tau": 336.0,
+        "alpha": 1.0,
+        "coefficients": [
+          0.0262942444887938,
+          0.25043433821639505
+        ]
+      },
+      "prognostic": {
+        "cv": 0.001457457956923386,
+        "tau": 336.0,
+        "alpha": 1.0,
+        "coefficients": [
+          0.045611893347963756
+        ]
+      },
+      "direct": {
+        "cv": 0.0014468968305053963,
+        "tau": null,
+        "alpha": 1.0,
+        "coefficients": [
+          0.014604825517143736,
+          0.16060818732348286
+        ]
+      },
+      "direct_flexible": {
+        "cv": 0.0015340573916386168,
+        "tau": null,
+        "alpha": 1.0,
+        "coefficients": [
+          0.01283512253165005,
+          -0.12491412203334573,
+          -3.7404162392896483,
+          0.22486907000346323,
+          0.010186976306684295,
+          0.18076561284625042,
+          0.07054844244269366,
+          0.46438475846106514
+        ]
+      }
+    }
+  },
+  "evaluation": {
+    "open": {
+      "threshold": 6.372222875500322e-05,
+      "by_plate": {
+        "GH1915": {
+          "models": {
+            "base": {
+              "raw": {
+                "rmse": 0.12622269844738127,
+                "within_arm_rmse": 0.041078203507758704
+              },
+              "author": {
+                "rmse": 0.11365861970051468,
+                "within_arm_rmse": 0.03767093471860235
+              }
+            },
+            "flow": {
+              "raw": {
+                "rmse": 0.12621849899275092,
+                "within_arm_rmse": 0.04112229387690348
+              },
+              "author": {
+                "rmse": 0.11364992944168993,
+                "within_arm_rmse": 0.03770440025335942
+              }
+            },
+            "swap_interaction": {
+              "raw": {
+                "rmse": 0.1262057050997748,
+                "within_arm_rmse": 0.04108300823268268
+              },
+              "author": {
+                "rmse": 0.1136915959066341,
+                "within_arm_rmse": 0.03782980724457644
+              }
+            },
+            "prognostic": {
+              "raw": {
+                "rmse": 0.1262257661190565,
+                "within_arm_rmse": 0.04107901596918946
+              },
+              "author": {
+                "rmse": 0.11368010866534178,
+                "within_arm_rmse": 0.03773728049681595
+              }
+            },
+            "direct": {
+              "raw": {
+                "rmse": 0.12621685192020707,
+                "within_arm_rmse": 0.041149116876211075
+              },
+              "author": {
+                "rmse": 0.11361122373424062,
+                "within_arm_rmse": 0.037633057597491484
+              }
+            },
+            "direct_flexible": {
+              "raw": {
+                "rmse": 0.12617572751013023,
+                "within_arm_rmse": 0.041216267636472945
+              },
+              "author": {
+                "rmse": 0.11390037442637393,
+                "within_arm_rmse": 0.037654315652295545
+              }
+            }
+          },
+          "contrasts": [
+            {
+              "decision": 216.08333333333334,
+              "horizon": 48.0,
+              "counts": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "raw": 0.031487673465498855,
+              "author": 0.005751888396914762,
+              "placebo_per_day": 0.006826774025571858,
+              "predicted_matched": {
+                "base": -5.191591133707485e-05,
+                "flow": -0.002256815166633952,
+                "swap_interaction": -0.0004953354914237762,
+                "prognostic": -0.00035676491561859036,
+                "direct": -0.0030223740678053668,
+                "direct_flexible": -0.003029695938448873
+              },
+              "predicted_shared": {
+                "base": -2.7755575615628914e-17,
+                "flow": -0.002112323770582153,
+                "swap_interaction": 0.0008302159477625026,
+                "prognostic": -2.7755575615628914e-17,
+                "direct": -0.0032380940483957565,
+                "direct_flexible": -0.003047312898423249
+              },
+              "raw_ranking_regret": {
+                "base": 0.007871918366374714,
+                "flow": 0.015743836732749428,
+                "swap_interaction": 0.0,
+                "prognostic": 0.007871918366374714,
+                "direct": 0.015743836732749428,
+                "direct_flexible": 0.015743836732749428
+              }
+            },
+            {
+              "decision": 216.08333333333334,
+              "horizon": 96.0,
+              "counts": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "raw": 0.03267288473607288,
+              "author": 0.006937099667488789,
+              "placebo_per_day": 0.006826774025571858,
+              "predicted_matched": {
+                "base": -9.983829103288322e-05,
+                "flow": -0.002674857451399393,
+                "swap_interaction": -0.000913377776189106,
+                "prognostic": -0.0006471424540031578,
+                "direct": -0.0033507609088947454,
+                "direct_flexible": -0.003229014180380352
+              },
+              "predicted_shared": {
+                "base": -1.1102230246251565e-16,
+                "flow": -0.0021123237705821807,
+                "swap_interaction": 0.0008302159477625581,
+                "prognostic": -1.1102230246251565e-16,
+                "direct": -0.003238094048395812,
+                "direct_flexible": -0.0030473128984233044
+              },
+              "raw_ranking_regret": {
+                "base": 0.00816822118401822,
+                "flow": 0.01633644236803644,
+                "swap_interaction": 0.0,
+                "prognostic": 0.00816822118401822,
+                "direct": 0.01633644236803644,
+                "direct_flexible": 0.01633644236803644
+              }
+            },
+            {
+              "decision": 288.1666666666667,
+              "horizon": 48.0,
+              "counts": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "raw": -0.007476218869623463,
+              "author": -0.029538240445683886,
+              "placebo_per_day": -0.02244786664992482,
+              "predicted_matched": {
+                "base": -0.00010296462541120599,
+                "flow": -0.0014319788440192993,
+                "swap_interaction": -0.0005762407956757531,
+                "prognostic": -0.00018422476360102635,
+                "direct": -0.002492462442535315,
+                "direct_flexible": -0.002273055890750053
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": -0.0013043127801409538,
+                "swap_interaction": -0.00016575928543241525,
+                "prognostic": 0.0,
+                "direct": -0.0024778872269299868,
+                "direct_flexible": -0.002404755217442406
+              },
+              "raw_ranking_regret": {
+                "base": 0.0018690547174058658,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.0018690547174058658,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 288.1666666666667,
+              "horizon": 96.0,
+              "counts": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "raw": 0.0064463875533660175,
+              "author": -0.01561563402269428,
+              "placebo_per_day": -0.02244786664992482,
+              "predicted_matched": {
+                "base": -0.00019800889502158414,
+                "flow": -0.0016256817748368513,
+                "swap_interaction": -0.0007699437264933606,
+                "prognostic": -0.0003438975523247789,
+                "direct": -0.0026801328843514827,
+                "direct_flexible": -0.0025483744347798987
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": -0.001304312780140926,
+                "swap_interaction": -0.000165759285432443,
+                "prognostic": 0.0,
+                "direct": -0.0024778872269299868,
+                "direct_flexible": -0.002404755217442489
+              },
+              "raw_ranking_regret": {
+                "base": 0.0016115968883415044,
+                "flow": 0.0032231937766830088,
+                "swap_interaction": 0.0032231937766830088,
+                "prognostic": 0.0016115968883415044,
+                "direct": 0.0032231937766830088,
+                "direct_flexible": 0.0032231937766830088
+              }
+            }
+          ],
+          "n": 96,
+          "predose_half_correlation": 0.1293052949956663
+        },
+        "GH2003": {
+          "models": {
+            "base": {
+              "raw": {
+                "rmse": 0.4349177816258767,
+                "within_arm_rmse": 0.09474560887977226
+              },
+              "author": {
+                "rmse": 0.37997383734104295,
+                "within_arm_rmse": 0.10418118575647672
+              }
+            },
+            "flow": {
+              "raw": {
+                "rmse": 0.43424989899211636,
+                "within_arm_rmse": 0.09484359958518727
+              },
+              "author": {
+                "rmse": 0.3798797952012302,
+                "within_arm_rmse": 0.10462198256533911
+              }
+            },
+            "swap_interaction": {
+              "raw": {
+                "rmse": 0.4342106763780451,
+                "within_arm_rmse": 0.09466385312404861
+              },
+              "author": {
+                "rmse": 0.3796170844367782,
+                "within_arm_rmse": 0.10366403055087885
+              }
+            },
+            "prognostic": {
+              "raw": {
+                "rmse": 0.43486360514391614,
+                "within_arm_rmse": 0.09457105065800776
+              },
+              "author": {
+                "rmse": 0.3797064043422049,
+                "within_arm_rmse": 0.10391469493649963
+              }
+            },
+            "direct": {
+              "raw": {
+                "rmse": 0.4337189902769896,
+                "within_arm_rmse": 0.0952510823979789
+              },
+              "author": {
+                "rmse": 0.38022279879719595,
+                "within_arm_rmse": 0.10543357143784887
+              }
+            },
+            "direct_flexible": {
+              "raw": {
+                "rmse": 0.4320968896049133,
+                "within_arm_rmse": 0.09524428072697044
+              },
+              "author": {
+                "rmse": 0.3819068342925677,
+                "within_arm_rmse": 0.10506636354593392
+              }
+            }
+          },
+          "contrasts": [
+            {
+              "decision": 215.75,
+              "horizon": 48.0,
+              "counts": [
+                7,
+                5,
+                6,
+                6
+              ],
+              "raw": 0.03875936365114119,
+              "author": 0.056440017735823245,
+              "placebo_per_day": -0.007081143732158207,
+              "predicted_matched": {
+                "base": 0.0009521957926230118,
+                "flow": -0.008703015818501747,
+                "swap_interaction": -0.004792611338147124,
+                "prognostic": 0.0007281455853188623,
+                "direct": -0.013532804823212119,
+                "direct_flexible": -0.013356176463147906
+              },
+              "predicted_shared": {
+                "base": -5.551115123125783e-17,
+                "flow": -0.010003152821950467,
+                "swap_interaction": -0.005174495255724387,
+                "prognostic": -5.551115123125783e-17,
+                "direct": -0.015319162680389797,
+                "direct_flexible": -0.017791510956930157
+              },
+              "raw_ranking_regret": {
+                "base": 0.009689840912785297,
+                "flow": 0.019379681825570594,
+                "swap_interaction": 0.019379681825570594,
+                "prognostic": 0.009689840912785297,
+                "direct": 0.019379681825570594,
+                "direct_flexible": 0.019379681825570594
+              }
+            },
+            {
+              "decision": 215.75,
+              "horizon": 96.0,
+              "counts": [
+                7,
+                5,
+                6,
+                6
+              ],
+              "raw": -0.04454810385679164,
+              "author": -0.026867449772109697,
+              "placebo_per_day": -0.007081143732158207,
+              "predicted_matched": {
+                "base": 0.0018833753792970587,
+                "flow": -0.008061306859974082,
+                "swap_interaction": -0.004150902379619348,
+                "prognostic": 0.001469701090386688,
+                "direct": -0.012819188420554517,
+                "direct_flexible": -0.013083348588242005
+              },
+              "predicted_shared": {
+                "base": 5.551115123125783e-17,
+                "flow": -0.010003152821950467,
+                "swap_interaction": -0.005174495255724443,
+                "prognostic": 5.551115123125783e-17,
+                "direct": -0.01531916268038963,
+                "direct_flexible": -0.017791510956930046
+              },
+              "raw_ranking_regret": {
+                "base": 0.01113702596419791,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.01113702596419791,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            }
+          ],
+          "n": 96,
+          "predose_half_correlation": 0.8531259049239878
+        },
+        "GH1950": {
+          "models": {
+            "base": {
+              "raw": {
+                "rmse": 0.25862542368433417,
+                "within_arm_rmse": 0.06507448974282244
+              },
+              "author": {
+                "rmse": 0.5197109157764083,
+                "within_arm_rmse": 0.05497864772345121
+              }
+            },
+            "flow": {
+              "raw": {
+                "rmse": 0.25830812460999386,
+                "within_arm_rmse": 0.06480016083102874
+              },
+              "author": {
+                "rmse": 0.5196459922466273,
+                "within_arm_rmse": 0.055206546399456394
+              }
+            },
+            "swap_interaction": {
+              "raw": {
+                "rmse": 0.2582727789384775,
+                "within_arm_rmse": 0.06465912112609308
+              },
+              "author": {
+                "rmse": 0.5196322787490144,
+                "within_arm_rmse": 0.055077314978735234
+              }
+            },
+            "prognostic": {
+              "raw": {
+                "rmse": 0.2581870846310183,
+                "within_arm_rmse": 0.06480785751889252
+              },
+              "author": {
+                "rmse": 0.5194557245304025,
+                "within_arm_rmse": 0.055034405919298
+              }
+            },
+            "direct": {
+              "raw": {
+                "rmse": 0.25867652152532083,
+                "within_arm_rmse": 0.06502116612866755
+              },
+              "author": {
+                "rmse": 0.5198643157690422,
+                "within_arm_rmse": 0.055152575703430566
+              }
+            },
+            "direct_flexible": {
+              "raw": {
+                "rmse": 0.2589478571383822,
+                "within_arm_rmse": 0.06503842892462833
+              },
+              "author": {
+                "rmse": 0.5200000512715314,
+                "within_arm_rmse": 0.055202784579074744
+              }
+            }
+          },
+          "contrasts": [
+            {
+              "decision": 72.0,
+              "horizon": 48.0,
+              "counts": [
+                9,
+                3,
+                5,
+                7
+              ],
+              "raw": -0.026429900561354303,
+              "author": 0.04674273895672923,
+              "placebo_per_day": 0.028461879285463,
+              "predicted_matched": {
+                "base": -0.004568399856565986,
+                "flow": -0.008286208220036673,
+                "swap_interaction": -0.005542587217509554,
+                "prognostic": -0.005649050353760954,
+                "direct": -0.007331779546654094,
+                "direct_flexible": -0.008380814024903205
+              },
+              "predicted_shared": {
+                "base": 1.1102230246251565e-16,
+                "flow": -0.0027467860072547534,
+                "swap_interaction": -0.00019480450297892915,
+                "prognostic": 1.1102230246251565e-16,
+                "direct": -0.0027423310436920922,
+                "direct_flexible": -0.0034869131157943545
+              },
+              "raw_ranking_regret": {
+                "base": 0.006607475140338576,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.006607475140338576,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 72.0,
+              "horizon": 96.0,
+              "counts": [
+                9,
+                3,
+                5,
+                7
+              ],
+              "raw": -0.0009902461569982202,
+              "author": 0.07218239336108531,
+              "placebo_per_day": 0.028461879285463,
+              "predicted_matched": {
+                "base": -0.009043567062997804,
+                "flow": -0.014160117200235689,
+                "swap_interaction": -0.011416496197708792,
+                "prognostic": -0.011040494026490322,
+                "direct": -0.012491282309697538,
+                "direct_flexible": -0.013232503829731068
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": -0.002746786007254587,
+                "swap_interaction": -0.00019480450297898466,
+                "prognostic": 0.0,
+                "direct": -0.0027423310436921478,
+                "direct_flexible": -0.0034869131157944655
+              },
+              "raw_ranking_regret": {
+                "base": 0.00024756153924955504,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.00024756153924955504,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 96.0,
+              "horizon": 48.0,
+              "counts": [
+                6,
+                6,
+                5,
+                7
+              ],
+              "raw": -0.00969129159719001,
+              "author": 0.014021583031172444,
+              "placebo_per_day": -0.003860656011398539,
+              "predicted_matched": {
+                "base": 4.846761493482177e-06,
+                "flow": -0.0020385796311805926,
+                "swap_interaction": -0.00036826832519276653,
+                "prognostic": 2.430492923966021e-05,
+                "direct": -0.002204638897676303,
+                "direct_flexible": -0.002114867632041162
+              },
+              "predicted_shared": {
+                "base": 5.551115123125783e-17,
+                "flow": -0.0021002564612727093,
+                "swap_interaction": -7.626294840490377e-05,
+                "prognostic": 5.551115123125783e-17,
+                "direct": -0.0022521038733750443,
+                "direct_flexible": -0.0020632007656358198
+              },
+              "raw_ranking_regret": {
+                "base": 0.0024228228992975026,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.0024228228992975026,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 96.0,
+              "horizon": 96.0,
+              "counts": [
+                6,
+                6,
+                5,
+                7
+              ],
+              "raw": -0.042116975791264166,
+              "author": -0.01840410116290167,
+              "placebo_per_day": -0.003860656011398539,
+              "predicted_matched": {
+                "base": 9.693522986853331e-06,
+                "flow": -0.0020079832459507507,
+                "swap_interaction": -0.00033767193996281364,
+                "prognostic": 4.601954632155181e-05,
+                "direct": -0.002186261335957451,
+                "direct_flexible": -0.0017307198531849588
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": -0.0021002564612729313,
+                "swap_interaction": -7.626294840490377e-05,
+                "prognostic": 0.0,
+                "direct": -0.0022521038733750998,
+                "direct_flexible": -0.002063200765635931
+              },
+              "raw_ranking_regret": {
+                "base": 0.010529243947816042,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.010529243947816042,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            }
+          ],
+          "n": 96,
+          "predose_half_correlation": 0.7096328579726168
+        }
+      }
+    },
+    "observed": {
+      "threshold": 0.0007173225992466725,
+      "by_plate": {
+        "GH1915": {
+          "models": {
+            "base": {
+              "raw": {
+                "rmse": 0.12622269844738127,
+                "within_arm_rmse": 0.041078203507758704
+              },
+              "author": {
+                "rmse": 0.11365861970051468,
+                "within_arm_rmse": 0.03767093471860235
+              }
+            },
+            "flow": {
+              "raw": {
+                "rmse": 0.12626325857512785,
+                "within_arm_rmse": 0.04116412176695843
+              },
+              "author": {
+                "rmse": 0.11398005468606508,
+                "within_arm_rmse": 0.037796489432027236
+              }
+            },
+            "swap_interaction": {
+              "raw": {
+                "rmse": 0.12627272164512757,
+                "within_arm_rmse": 0.04119313882800452
+              },
+              "author": {
+                "rmse": 0.11388511604887504,
+                "within_arm_rmse": 0.037509217595315086
+              }
+            },
+            "prognostic": {
+              "raw": {
+                "rmse": 0.12626488282273898,
+                "within_arm_rmse": 0.041214666586417786
+              },
+              "author": {
+                "rmse": 0.11384487536290108,
+                "within_arm_rmse": 0.03783573516458659
+              }
+            },
+            "direct": {
+              "raw": {
+                "rmse": 0.12624664471657218,
+                "within_arm_rmse": 0.041099472982603524
+              },
+              "author": {
+                "rmse": 0.11390190754882706,
+                "within_arm_rmse": 0.03779638127923218
+              }
+            },
+            "direct_flexible": {
+              "raw": {
+                "rmse": 0.12670420666878407,
+                "within_arm_rmse": 0.04135823512428955
+              },
+              "author": {
+                "rmse": 0.1141150935400353,
+                "within_arm_rmse": 0.037772450937231764
+              }
+            }
+          },
+          "contrasts": [
+            {
+              "decision": 216.08333333333334,
+              "horizon": 48.0,
+              "counts": [
+                6,
+                6,
+                7,
+                5
+              ],
+              "raw": 0.022743266490237724,
+              "author": 0.011014194596737997,
+              "placebo_per_day": -0.0384558214832203,
+              "predicted_matched": {
+                "base": -8.294834945349328e-05,
+                "flow": 0.0031731800519483877,
+                "swap_interaction": -0.0011813869591946746,
+                "prognostic": -0.00013552792975923822,
+                "direct": 0.0022636237701501027,
+                "direct_flexible": 0.004000510024974702
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": 0.0032714830296323716,
+                "swap_interaction": -0.0015214717561884694,
+                "prognostic": 0.0,
+                "direct": 0.002515863619110603,
+                "direct_flexible": 0.0029615465038262123
+              },
+              "raw_ranking_regret": {
+                "base": 0.005685816622559431,
+                "flow": 0.0,
+                "swap_interaction": 0.011371633245118862,
+                "prognostic": 0.005685816622559431,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 216.08333333333334,
+              "horizon": 96.0,
+              "counts": [
+                6,
+                6,
+                7,
+                5
+              ],
+              "raw": 0.0363392386988467,
+              "author": 0.024610166805347,
+              "placebo_per_day": -0.0384558214832203,
+              "predicted_matched": {
+                "base": -0.00015951605664127344,
+                "flow": 0.0030725051675729587,
+                "swap_interaction": -0.0012820618435701592,
+                "prognostic": -0.0002539136855800872,
+                "direct": 0.002116647691333573,
+                "direct_flexible": 0.0041973190563154295
+              },
+              "predicted_shared": {
+                "base": 1.1102230246251565e-16,
+                "flow": 0.003271483029632427,
+                "swap_interaction": -0.0015214717561884417,
+                "prognostic": 1.1102230246251565e-16,
+                "direct": 0.0025158636191106587,
+                "direct_flexible": 0.0029615465038262956
+              },
+              "raw_ranking_regret": {
+                "base": 0.009084809674711675,
+                "flow": 0.0,
+                "swap_interaction": 0.01816961934942335,
+                "prognostic": 0.009084809674711675,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 288.1666666666667,
+              "horizon": 48.0,
+              "counts": [
+                3,
+                9,
+                9,
+                3
+              ],
+              "raw": 0.05217986655794987,
+              "author": 0.06834349306166577,
+              "placebo_per_day": -0.0063094203966613804,
+              "predicted_matched": {
+                "base": -0.001351200640319572,
+                "flow": 0.0020809048125304264,
+                "swap_interaction": -0.0014337410739618806,
+                "prognostic": -0.0013853087481497939,
+                "direct": 0.00022100653667089798,
+                "direct_flexible": 0.005807492332357722
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": 0.003282565436025814,
+                "swap_interaction": 0.0011273464612377992,
+                "prognostic": 0.0,
+                "direct": 0.0022053685186144145,
+                "direct_flexible": 0.004670395435232094
+              },
+              "raw_ranking_regret": {
+                "base": 0.013044966639487468,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.013044966639487468,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 288.1666666666667,
+              "horizon": 96.0,
+              "counts": [
+                3,
+                9,
+                9,
+                3
+              ],
+              "raw": 0.017840456059323495,
+              "author": 0.034004082563039384,
+              "placebo_per_day": -0.0063094203966613804,
+              "predicted_matched": {
+                "base": -0.0025984627698454887,
+                "flow": 0.0008180044790818131,
+                "swap_interaction": -0.0026966414074104383,
+                "prognostic": -0.0026596980343347454,
+                "direct": -0.0012487293610153882,
+                "direct_flexible": 0.004593871960638152
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": 0.0032825654360258416,
+                "swap_interaction": 0.0011273464612377992,
+                "prognostic": 0.0,
+                "direct": 0.0022053685186144145,
+                "direct_flexible": 0.0046703954352320665
+              },
+              "raw_ranking_regret": {
+                "base": 0.004460114014830874,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.004460114014830874,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            }
+          ],
+          "n": 96,
+          "predose_half_correlation": 0.1293052949956663
+        },
+        "GH2003": {
+          "models": {
+            "base": {
+              "raw": {
+                "rmse": 0.4349177816258767,
+                "within_arm_rmse": 0.09474560887977226
+              },
+              "author": {
+                "rmse": 0.37997383734104295,
+                "within_arm_rmse": 0.10418118575647672
+              }
+            },
+            "flow": {
+              "raw": {
+                "rmse": 0.43498612952132,
+                "within_arm_rmse": 0.09446263079865795
+              },
+              "author": {
+                "rmse": 0.37970169778239177,
+                "within_arm_rmse": 0.10327745254015067
+              }
+            },
+            "swap_interaction": {
+              "raw": {
+                "rmse": 0.43498626151582226,
+                "within_arm_rmse": 0.09446323861151645
+              },
+              "author": {
+                "rmse": 0.37986762846504624,
+                "within_arm_rmse": 0.10388584148001453
+              }
+            },
+            "prognostic": {
+              "raw": {
+                "rmse": 0.4348871343283674,
+                "within_arm_rmse": 0.09460921424134522
+              },
+              "author": {
+                "rmse": 0.37985964296907165,
+                "within_arm_rmse": 0.1039120048186753
+              }
+            },
+            "direct": {
+              "raw": {
+                "rmse": 0.435361038404707,
+                "within_arm_rmse": 0.0942914619409764
+              },
+              "author": {
+                "rmse": 0.37948287572222344,
+                "within_arm_rmse": 0.1029767797060677
+              }
+            },
+            "direct_flexible": {
+              "raw": {
+                "rmse": 0.432247930753918,
+                "within_arm_rmse": 0.09527370944438603
+              },
+              "author": {
+                "rmse": 0.3825472261526905,
+                "within_arm_rmse": 0.10479672749660186
+              }
+            }
+          },
+          "contrasts": [
+            {
+              "decision": 215.75,
+              "horizon": 48.0,
+              "counts": [
+                4,
+                8,
+                6,
+                6
+              ],
+              "raw": 0.007151700043688702,
+              "author": -0.0016749575707330489,
+              "placebo_per_day": 0.04735013125627299,
+              "predicted_matched": {
+                "base": 0.003291961147243061,
+                "flow": 0.009929040770704556,
+                "swap_interaction": 0.0032169817963844105,
+                "prognostic": 0.0019112868950533213,
+                "direct": 0.0076894039902762334,
+                "direct_flexible": 0.013011993358146956
+              },
+              "predicted_shared": {
+                "base": 5.551115123125783e-17,
+                "flow": 0.010753777759245575,
+                "swap_interaction": -0.0017937733661507749,
+                "prognostic": 5.551115123125783e-17,
+                "direct": 0.008408923934863033,
+                "direct_flexible": 0.005721094479744782
+              },
+              "raw_ranking_regret": {
+                "base": 0.0017879250109221756,
+                "flow": 0.0,
+                "swap_interaction": 0.003575850021844351,
+                "prognostic": 0.0017879250109221756,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 215.75,
+              "horizon": 96.0,
+              "counts": [
+                4,
+                8,
+                6,
+                6
+              ],
+              "raw": 0.04407084770700642,
+              "author": 0.03524419009258478,
+              "placebo_per_day": 0.04735013125627299,
+              "predicted_matched": {
+                "base": 0.006511264408384121,
+                "flow": 0.012474713190122277,
+                "swap_interaction": 0.005762654215802243,
+                "prognostic": 0.003962061502645109,
+                "direct": 0.010225425609533101,
+                "direct_flexible": 0.01559456611571286
+              },
+              "predicted_shared": {
+                "base": 1.1102230246251565e-16,
+                "flow": 0.010753777759245575,
+                "swap_interaction": -0.0017937733661509414,
+                "prognostic": 1.1102230246251565e-16,
+                "direct": 0.008408923934863033,
+                "direct_flexible": 0.005721094479744782
+              },
+              "raw_ranking_regret": {
+                "base": 0.011017711926751605,
+                "flow": 0.0,
+                "swap_interaction": 0.02203542385350321,
+                "prognostic": 0.011017711926751605,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 294.9166666666667,
+              "horizon": 48.0,
+              "counts": [
+                5,
+                7,
+                6,
+                6
+              ],
+              "raw": -0.07068648460902871,
+              "author": -0.0421267493989374,
+              "placebo_per_day": 0.16570042090488857,
+              "predicted_matched": {
+                "base": 0.0012095306079258905,
+                "flow": 0.011509897417283532,
+                "swap_interaction": -0.0014589120406151568,
+                "prognostic": 0.0011353102304360596,
+                "direct": 0.008809905297146425,
+                "direct_flexible": 0.013968981902223399
+              },
+              "predicted_shared": {
+                "base": -5.551115123125783e-17,
+                "flow": 0.010380458092325906,
+                "swap_interaction": -0.0034033627207161743,
+                "prognostic": -5.551115123125783e-17,
+                "direct": 0.007900438834001045,
+                "direct_flexible": 0.01452413619995302
+              },
+              "raw_ranking_regret": {
+                "base": 0.017671621152257178,
+                "flow": 0.035343242304514355,
+                "swap_interaction": 0.0,
+                "prognostic": 0.017671621152257178,
+                "direct": 0.035343242304514355,
+                "direct_flexible": 0.035343242304514355
+              }
+            },
+            {
+              "decision": 294.9166666666667,
+              "horizon": 96.0,
+              "counts": [
+                5,
+                7,
+                6,
+                6
+              ],
+              "raw": -0.00578635459797705,
+              "author": 0.022773380612114313,
+              "placebo_per_day": 0.16570042090488857,
+              "predicted_matched": {
+                "base": 0.002370679991534841,
+                "flow": 0.012635548221644699,
+                "swap_interaction": -0.00033326123625387893,
+                "prognostic": 0.0022348812176267163,
+                "direct": 0.009861302078832068,
+                "direct_flexible": 0.01419389133267912
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": 0.01038045809232585,
+                "swap_interaction": -0.0034033627207161743,
+                "prognostic": 0.0,
+                "direct": 0.007900438834001045,
+                "direct_flexible": 0.014524136199952964
+              },
+              "raw_ranking_regret": {
+                "base": 0.0014465886494942626,
+                "flow": 0.002893177298988525,
+                "swap_interaction": 0.0,
+                "prognostic": 0.0014465886494942626,
+                "direct": 0.002893177298988525,
+                "direct_flexible": 0.002893177298988525
+              }
+            }
+          ],
+          "n": 96,
+          "predose_half_correlation": 0.8531259049239878
+        },
+        "GH1950": {
+          "models": {
+            "base": {
+              "raw": {
+                "rmse": 0.25862542368433417,
+                "within_arm_rmse": 0.06507448974282244
+              },
+              "author": {
+                "rmse": 0.5197109157764083,
+                "within_arm_rmse": 0.05497864772345121
+              }
+            },
+            "flow": {
+              "raw": {
+                "rmse": 0.25931349814964955,
+                "within_arm_rmse": 0.06842593810138276
+              },
+              "author": {
+                "rmse": 0.519855513380097,
+                "within_arm_rmse": 0.05765866523139097
+              }
+            },
+            "swap_interaction": {
+              "raw": {
+                "rmse": 0.25925467997276563,
+                "within_arm_rmse": 0.06820269620936611
+              },
+              "author": {
+                "rmse": 0.5197998344953354,
+                "within_arm_rmse": 0.05715448211609951
+              }
+            },
+            "prognostic": {
+              "raw": {
+                "rmse": 0.2596566362333041,
+                "within_arm_rmse": 0.06954905729119484
+              },
+              "author": {
+                "rmse": 0.5198643763112344,
+                "within_arm_rmse": 0.05730636458279886
+              }
+            },
+            "direct": {
+              "raw": {
+                "rmse": 0.25895891670839954,
+                "within_arm_rmse": 0.06711763027880037
+              },
+              "author": {
+                "rmse": 0.5197302495834659,
+                "within_arm_rmse": 0.056635724917283234
+              }
+            },
+            "direct_flexible": {
+              "raw": {
+                "rmse": 0.2513083534119893,
+                "within_arm_rmse": 0.07605541120087551
+              },
+              "author": {
+                "rmse": 0.506708507753957,
+                "within_arm_rmse": 0.0649472776426257
+              }
+            }
+          },
+          "contrasts": [
+            {
+              "decision": 72.0,
+              "horizon": 48.0,
+              "counts": [
+                6,
+                6,
+                8,
+                4
+              ],
+              "raw": 0.021139772858419226,
+              "author": -0.19938439402665128,
+              "placebo_per_day": -0.010981260701174852,
+              "predicted_matched": {
+                "base": -0.0026335896703686412,
+                "flow": 0.00584634239236459,
+                "swap_interaction": 0.002642039526085438,
+                "prognostic": -0.0038041443068890235,
+                "direct": 0.0029898367499902045,
+                "direct_flexible": 0.01970729691656936
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": 0.009390432110697178,
+                "swap_interaction": 0.003627754393321081,
+                "prognostic": 0.0,
+                "direct": 0.006250348782230131,
+                "direct_flexible": 0.014457530552014375
+              },
+              "raw_ranking_regret": {
+                "base": 0.005284943214604806,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.005284943214604806,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 72.0,
+              "horizon": 96.0,
+              "counts": [
+                6,
+                6,
+                8,
+                4
+              ],
+              "raw": 0.0604750696983799,
+              "author": -0.1600490971866906,
+              "placebo_per_day": -0.010981260701174852,
+              "predicted_matched": {
+                "base": -0.005213432612770519,
+                "flow": 0.0026943419952649705,
+                "swap_interaction": -0.0005099608710142922,
+                "prognostic": -0.007376492845450611,
+                "direct": -2.8872112484368273e-05,
+                "direct_flexible": 0.024846041655352424
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": 0.009390432110697233,
+                "swap_interaction": 0.003627754393321081,
+                "prognostic": 0.0,
+                "direct": 0.006250348782230075,
+                "direct_flexible": 0.01445753055201443
+              },
+              "raw_ranking_regret": {
+                "base": 0.015118767424594975,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.015118767424594975,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 96.0,
+              "horizon": 48.0,
+              "counts": [
+                4,
+                8,
+                6,
+                6
+              ],
+              "raw": 0.06692233224770133,
+              "author": 0.01773756118552061,
+              "placebo_per_day": -0.013392559280721656,
+              "predicted_matched": {
+                "base": -0.006317417635162026,
+                "flow": -0.0018714905293067963,
+                "swap_interaction": -0.008526883082708103,
+                "prognostic": -0.009125571088032247,
+                "direct": -0.0035296891244545048,
+                "direct_flexible": 0.011622730539799564
+              },
+              "predicted_shared": {
+                "base": -5.551115123125783e-17,
+                "flow": 0.007162728707796995,
+                "swap_interaction": 0.0019164427123231076,
+                "prognostic": -5.551115123125783e-17,
+                "direct": 0.004697920632141694,
+                "direct_flexible": 0.01206103126243474
+              },
+              "raw_ranking_regret": {
+                "base": 0.016730583061925333,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.016730583061925333,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            },
+            {
+              "decision": 96.0,
+              "horizon": 96.0,
+              "counts": [
+                4,
+                8,
+                6,
+                6
+              ],
+              "raw": 0.09605301983336334,
+              "author": 0.04686824877118262,
+              "placebo_per_day": -0.013392559280721656,
+              "predicted_matched": {
+                "base": -0.012634835270323719,
+                "flow": -0.009592243187700134,
+                "swap_interaction": -0.01624763574110155,
+                "prognostic": -0.017877314890594187,
+                "direct": -0.010932540801825152,
+                "direct_flexible": 0.012006013635845636
+              },
+              "predicted_shared": {
+                "base": 0.0,
+                "flow": 0.00716272870779705,
+                "swap_interaction": 0.0019164427123231076,
+                "prognostic": 0.0,
+                "direct": 0.0046979206321418054,
+                "direct_flexible": 0.012061031262434796
+              },
+              "raw_ranking_regret": {
+                "base": 0.024013254958340835,
+                "flow": 0.0,
+                "swap_interaction": 0.0,
+                "prognostic": 0.024013254958340835,
+                "direct": 0.0,
+                "direct_flexible": 0.0
+              }
+            }
+          ],
+          "n": 96,
+          "predose_half_correlation": 0.7096328579726168
+        }
+      }
+    }
+  }
+}

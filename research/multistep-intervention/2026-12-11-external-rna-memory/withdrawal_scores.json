@@ -1,0 +1,564 @@
+{
+  "dataset": "GSE87326",
+  "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE87nnn/GSE87326/suppl/GSE87326_M249DDR5.SKMEL28DDR1.fpkm.Sep2016.xlsx",
+  "sha256": "79559aa43406f2794a26d3e63ebe1a2c68572649137cee7444158206eab943c5",
+  "input": {
+    "input_rows": 25268,
+    "retained_exact_symbols": 25237,
+    "ambiguous_or_nonsymbol_rows": 31,
+    "repeated_labels": 2,
+    "headers": [
+      "Gene",
+      "M249DDR5-drug6hr",
+      "M249DDR5-nodrug24hr",
+      "M249DDR5-nodrug6hr",
+      "SKMel28DDR1-drug6hr",
+      "SKMel28DDR1-nodrug24hr",
+      "SKMel28DDR1-nodrug6hr"
+    ]
+  },
+  "unit": "Two resistant backgrounds, one released RNA profile per condition. No RNA at the pre-branch cut and no continued-drug RNA at 24 h.",
+  "treatment": "1 uM vemurafenib plus 1 uM selumetinib. Both withdrawn together. GSM2327801\u2013GSM2327806.",
+  "scale": "log2(1+author Cuffnorm FPKM); no within-test scaling or target-fitted slope.",
+  "publication": "https://doi.org/10.1158/2159-8290.CD-17-0682",
+  "editorial_notice": "https://doi.org/10.1158/2159-8290.CD-24-0612",
+  "scope": "6 h compares observed withdrawal minus continuation. 6\u219224 h compares two post-withdrawal snapshots on one arm. The other background's observed difference is transferred unchanged. Genes and WM989 folds are not biological replicates.",
+  "results": {
+    "withdrawal_minus_continued_6h": {
+      "all_exact_symbols": {
+        "M249DDR5": {
+          "genes": 25237,
+          "zero_rmse": 0.5798352861925917,
+          "transfer_rmse": 0.719765778969398,
+          "cosine": 0.18209955167915629
+        },
+        "SKMel28DDR1": {
+          "genes": 25237,
+          "zero_rmse": 0.5449083455624795,
+          "transfer_rmse": 0.719765778969398,
+          "cosine": 0.18209955167915629
+        }
+      },
+      "wm989_frozen_readout": {
+        "0": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.3098024658630103,
+              "cosine": 0.46128721010181256
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.2954017788297427,
+              "cosine": 0.6048162050396324,
+              "rank": 7,
+              "target_energy_in_span": 0.7121830458018347
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.2991359651402007,
+              "cosine": 0.6037962759681429,
+              "rank": 7,
+              "target_energy_in_span": 0.6470239890933134
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.3098024658630103,
+              "cosine": 0.46128721010181256
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.2667500157677884,
+              "cosine": 0.4484467576975747,
+              "rank": 7,
+              "target_energy_in_span": 0.39153137515475206
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.2599786897647391,
+              "cosine": 0.42640900492202705,
+              "rank": 7,
+              "target_energy_in_span": 0.32269501600650574
+            }
+          }
+        },
+        "1": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.30980246586301036,
+              "cosine": 0.46128721010181245
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.29469000363872366,
+              "cosine": 0.5753225731028131,
+              "rank": 7,
+              "target_energy_in_span": 0.6893011225536332
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.29667069226909315,
+              "cosine": 0.5730167991561875,
+              "rank": 7,
+              "target_energy_in_span": 0.6458283982392484
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.30980246586301036,
+              "cosine": 0.46128721010181245
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.25313618789554515,
+              "cosine": 0.49791257674055406,
+              "rank": 7,
+              "target_energy_in_span": 0.5162883792250059
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.24804497469674747,
+              "cosine": 0.4867048792895229,
+              "rank": 7,
+              "target_energy_in_span": 0.46592265632814883
+            }
+          }
+        },
+        "2": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.30980246586301036,
+              "cosine": 0.46128721010181256
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.29581263197327085,
+              "cosine": 0.5745215676381695,
+              "rank": 7,
+              "target_energy_in_span": 0.7083029327482483
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.3487416240164038,
+              "transfer_rmse": 0.3007511713336568,
+              "cosine": 0.5776624195949167,
+              "rank": 7,
+              "target_energy_in_span": 0.6464969810185217
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.30980246586301036,
+              "cosine": 0.46128721010181256
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.2608204304275116,
+              "cosine": 0.47535121321762813,
+              "rank": 7,
+              "target_energy_in_span": 0.4848814611640777
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.17623301840674518,
+              "transfer_rmse": 0.26002170415839626,
+              "cosine": 0.4257079378022789,
+              "rank": 7,
+              "target_energy_in_span": 0.35110884282627036
+            }
+          }
+        },
+        "3": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.3502472971831651,
+              "transfer_rmse": 0.31062759886572944,
+              "cosine": 0.4637440195134737
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.3502472971831651,
+              "transfer_rmse": 0.2997699403302766,
+              "cosine": 0.553877111914701,
+              "rank": 7,
+              "target_energy_in_span": 0.7012932296861826
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.3502472971831651,
+              "transfer_rmse": 0.3030431744085986,
+              "cosine": 0.5712689537149194,
+              "rank": 7,
+              "target_energy_in_span": 0.6262669851556258
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.17650506335027896,
+              "transfer_rmse": 0.31062759886572944,
+              "cosine": 0.4637440195134737
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.17650506335027896,
+              "transfer_rmse": 0.2624121182261599,
+              "cosine": 0.46671216840616103,
+              "rank": 7,
+              "target_energy_in_span": 0.49793316858024605
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.17650506335027896,
+              "transfer_rmse": 0.25746240773488227,
+              "cosine": 0.42611279405657854,
+              "rank": 7,
+              "target_energy_in_span": 0.3484395313614438
+            }
+          }
+        },
+        "4": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.3472890206765885,
+              "transfer_rmse": 0.30909302267545735,
+              "cosine": 0.45846826470677904
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.3472890206765885,
+              "transfer_rmse": 0.3010485290872484,
+              "cosine": 0.5527905420376058,
+              "rank": 7,
+              "target_energy_in_span": 0.675061086937325
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.3472890206765885,
+              "transfer_rmse": 0.30377006813688334,
+              "cosine": 0.5450133122594115,
+              "rank": 7,
+              "target_energy_in_span": 0.6494716648429184
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.17595891344127115,
+              "transfer_rmse": 0.30909302267545735,
+              "cosine": 0.45846826470677904
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.17595891344127115,
+              "transfer_rmse": 0.2655331595919488,
+              "cosine": 0.41699012614942427,
+              "rank": 7,
+              "target_energy_in_span": 0.3841257397127457
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.17595891344127115,
+              "transfer_rmse": 0.2653481329583825,
+              "cosine": 0.3947877993340341,
+              "rank": 7,
+              "target_energy_in_span": 0.34077947777249185
+            }
+          }
+        }
+      }
+    },
+    "withdrawal_6_to_24h": {
+      "all_exact_symbols": {
+        "M249DDR5": {
+          "genes": 25237,
+          "zero_rmse": 0.5544003859218811,
+          "transfer_rmse": 0.7478109676693215,
+          "cosine": 0.04079334779704813
+        },
+        "SKMel28DDR1": {
+          "genes": 25237,
+          "zero_rmse": 0.5249831755470638,
+          "transfer_rmse": 0.7478109676693215,
+          "cosine": 0.04079334779704813
+        }
+      },
+      "wm989_frozen_readout": {
+        "0": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.41035704577027604,
+              "transfer_rmse": 0.4741316435023558,
+              "cosine": -0.1566215161963152
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.41035704577027604,
+              "transfer_rmse": 0.442859127825607,
+              "cosine": -0.22770862865084618,
+              "rank": 7,
+              "target_energy_in_span": 0.7721016986082266
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.41035704577027604,
+              "transfer_rmse": 0.4454502101962735,
+              "cosine": -0.32477028922939183,
+              "rank": 7,
+              "target_energy_in_span": 0.7633761501298393
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.4741316435023558,
+              "cosine": -0.1566215161963152
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.4257719572749177,
+              "cosine": -0.13901365642897504,
+              "rank": 7,
+              "target_energy_in_span": 0.2877600269210288
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.42934622218660246,
+              "cosine": -0.1745269837062082,
+              "rank": 7,
+              "target_energy_in_span": 0.22045054109052029
+            }
+          }
+        },
+        "1": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.410357045770276,
+              "transfer_rmse": 0.4741316435023558,
+              "cosine": -0.15662151619631517
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.410357045770276,
+              "transfer_rmse": 0.4434913329635075,
+              "cosine": -0.1786976825734409,
+              "rank": 7,
+              "target_energy_in_span": 0.7768075361867794
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.410357045770276,
+              "transfer_rmse": 0.4459265304935322,
+              "cosine": -0.2789465812457951,
+              "rank": 7,
+              "target_energy_in_span": 0.7604091073104601
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.4741316435023558,
+              "cosine": -0.15662151619631517
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.4242726926709644,
+              "cosine": -0.12287276287771592,
+              "rank": 7,
+              "target_energy_in_span": 0.3672711686877835
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.4273937870621808,
+              "cosine": -0.16584967354846614,
+              "rank": 7,
+              "target_energy_in_span": 0.26880321920183053
+            }
+          }
+        },
+        "2": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.41035704577027604,
+              "transfer_rmse": 0.4741316435023558,
+              "cosine": -0.15662151619631523
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.41035704577027604,
+              "transfer_rmse": 0.44345140534271016,
+              "cosine": -0.18843339482107505,
+              "rank": 7,
+              "target_energy_in_span": 0.7699558548816126
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.41035704577027604,
+              "transfer_rmse": 0.44505931267244814,
+              "cosine": -0.25904519571271767,
+              "rank": 7,
+              "target_energy_in_span": 0.7608740118157316
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.4741316435023558,
+              "cosine": -0.15662151619631523
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.4235016319161803,
+              "cosine": -0.12723847612776784,
+              "rank": 7,
+              "target_energy_in_span": 0.3510645677072427
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.1817752666715057,
+              "transfer_rmse": 0.4261559191545873,
+              "cosine": -0.15707807461182346,
+              "rank": 7,
+              "target_energy_in_span": 0.2797646287344363
+            }
+          }
+        },
+        "3": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.4124070495004405,
+              "transfer_rmse": 0.47512252220840007,
+              "cosine": -0.1520419999489543
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.4124070495004405,
+              "transfer_rmse": 0.44807463442055584,
+              "cosine": -0.20879473159905645,
+              "rank": 7,
+              "target_energy_in_span": 0.7453736726498696
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.4124070495004405,
+              "transfer_rmse": 0.45380626840362276,
+              "cosine": -0.3171710118516585,
+              "rank": 7,
+              "target_energy_in_span": 0.7321798999550779
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.18141466212302948,
+              "transfer_rmse": 0.47512252220840007,
+              "cosine": -0.1520419999489543
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.18141466212302948,
+              "transfer_rmse": 0.422460428224005,
+              "cosine": -0.14543909762583912,
+              "rank": 7,
+              "target_energy_in_span": 0.3616573696085342
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.18141466212302948,
+              "transfer_rmse": 0.428287857419662,
+              "cosine": -0.2029901617943607,
+              "rank": 7,
+              "target_energy_in_span": 0.29990299740104776
+            }
+          }
+        },
+        "4": {
+          "M249DDR5": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.4106624827426423,
+              "transfer_rmse": 0.4720985866363571,
+              "cosine": -0.1406852365210979
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.4106624827426423,
+              "transfer_rmse": 0.442022110622082,
+              "cosine": -0.19492316423449083,
+              "rank": 7,
+              "target_energy_in_span": 0.7749199550782906
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.4106624827426423,
+              "transfer_rmse": 0.44401658895730006,
+              "cosine": -0.25281541335080926,
+              "rank": 7,
+              "target_energy_in_span": 0.7645827332170978
+            }
+          },
+          "SKMel28DDR1": {
+            "donor_all": {
+              "genes": 62,
+              "zero_rmse": 0.1821659544447429,
+              "transfer_rmse": 0.4720985866363571,
+              "cosine": -0.1406852365210979
+            },
+            "plain": {
+              "genes": 62,
+              "zero_rmse": 0.1821659544447429,
+              "transfer_rmse": 0.42450230467525063,
+              "cosine": -0.12400521676724141,
+              "rank": 7,
+              "target_energy_in_span": 0.3136244052784955
+            },
+            "branch": {
+              "genes": 62,
+              "zero_rmse": 0.1821659544447429,
+              "transfer_rmse": 0.42629211114778315,
+              "cosine": -0.14980560786657524,
+              "rank": 7,
+              "target_energy_in_span": 0.2684562580788691
+            }
+          }
+        }
+      }
+    }
+  }
+}

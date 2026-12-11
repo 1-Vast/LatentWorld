@@ -1,0 +1,908 @@
+{
+  "unit": "Mean squared log1p(CPM) error per gene. First compute within numbered sample and arm, then average.",
+  "identification": "Future W4 truth is used only to locate the nearest point in the frozen readout. The outside component is a retrospective lower bound conditional on the fitted decoder. Within includes forecast and coefficient errors.",
+  "paired": "Numbers 1 and 2 have both arms. Half the sum of C and I MSE equals mean-expression MSE plus one quarter of contrast MSE. The equality also holds separately outside and within the subspace.",
+  "coverage": "Number 3 has only I4. Published all-available weights numbers 1, 2, 3 equally after averaging available arms within number. Broad gene eligibility may change by calibration split. Number labels are unpaired across times at culture level.",
+  "narrow": {
+    "units": [
+      {
+        "number": 1,
+        "genes": 64,
+        "gate_open": true,
+        "observed_arms": "CI"
+      },
+      {
+        "number": 2,
+        "genes": 64,
+        "gate_open": false,
+        "observed_arms": "CI"
+      },
+      {
+        "number": 3,
+        "genes": 64,
+        "gate_open": false,
+        "observed_arms": "I"
+      }
+    ],
+    "summary_sha256": "296aa3bc4d674bb6526b2ebbc659d224a9beaf252b461dfd81b1344f8ffa96a3",
+    "max_orthogonal_identity_error": 6.938893903907228e-17,
+    "max_two_arm_identity_error": 5.898059818321144e-17,
+    "methods": {
+      "secant3_rotate_off_pooled_single_flow": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.048943599405270516,
+              "outside": 0.03136110735570313,
+              "within": 0.017582492049567383
+            },
+            "I": {
+              "mse": 0.11875196450250244,
+              "outside": 0.03487210389669058,
+              "within": 0.08387986060581187
+            },
+            "observed_arm_average": {
+              "mse": 0.08384778195388648,
+              "outside": 0.03311660562619685,
+              "within": 0.05073117632768963
+            },
+            "average_expression": {
+              "mse": 0.06695352404315671,
+              "outside": 0.02660938976374823,
+              "within": 0.040344134279408486
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.06757703164291916,
+              "outside": 0.026028863449794555,
+              "within": 0.04154816819312463
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.062296883389221264,
+            "outside": 0.029610269640464683,
+            "within": 0.03268661374875656
+          },
+          "published_all_available": {
+            "mse": 0.07666414909899807,
+            "outside": 0.03194782696428613,
+            "within": 0.04471632213471194
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.032818260403462106,
+              "outside": 0.015544594844909302,
+              "within": 0.017273665558552795
+            },
+            "I": {
+              "mse": 0.10024323250859779,
+              "outside": 0.029730962346675563,
+              "within": 0.07051227016192224
+            },
+            "observed_arm_average": {
+              "mse": 0.06653074645602994,
+              "outside": 0.022637778595792434,
+              "within": 0.04389296786023752
+            },
+            "average_expression": {
+              "mse": 0.03410441547695137,
+              "outside": 0.008498010394609987,
+              "within": 0.025606405082341376
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.12970532391631429,
+              "outside": 0.05655907280472978,
+              "within": 0.07314625111158449
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.091693274714796,
+            "outside": 0.024409058231615217,
+            "within": 0.0672842164831808
+          },
+          "published_all_available": {
+            "mse": 0.07491825587561862,
+            "outside": 0.0232282051410667,
+            "within": 0.05169005073455194
+          }
+        }
+      },
+      "early3_rotate_off_pooled_single_flow": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.042071643604275726,
+              "outside": 0.02596287162504709,
+              "within": 0.016108771979228644
+            },
+            "I": {
+              "mse": 0.10045732667398993,
+              "outside": 0.01568682952217351,
+              "within": 0.08477049715181645
+            },
+            "observed_arm_average": {
+              "mse": 0.07126448513913283,
+              "outside": 0.0208248505736103,
+              "within": 0.05043963456552254
+            },
+            "average_expression": {
+              "mse": 0.052047136845866676,
+              "outside": 0.013462688702669555,
+              "within": 0.03858444814319712
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.07686939317306468,
+              "outside": 0.029448647483763003,
+              "within": 0.04742074568930169
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.045422295812707195,
+            "outside": 0.012093932455353347,
+            "within": 0.03332836335735387
+          },
+          "published_all_available": {
+            "mse": 0.06265042203032428,
+            "outside": 0.017914544534191317,
+            "within": 0.04473587749613298
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.032650615225811044,
+              "outside": 0.01915798208334224,
+              "within": 0.013492633142468796
+            },
+            "I": {
+              "mse": 0.08940042051100691,
+              "outside": 0.0253667091409366,
+              "within": 0.06403371137007034
+            },
+            "observed_arm_average": {
+              "mse": 0.06102551786840898,
+              "outside": 0.02226234561213942,
+              "within": 0.03876317225626957
+            },
+            "average_expression": {
+              "mse": 0.033493275886481794,
+              "outside": 0.008645755180616069,
+              "within": 0.024847520705865735
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.11012896792770874,
+              "outside": 0.054466361726093405,
+              "within": 0.05566260620161533
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.09121442497498522,
+            "outside": 0.024367925558192456,
+            "within": 0.06684649941679281
+          },
+          "published_all_available": {
+            "mse": 0.07108848690393439,
+            "outside": 0.0229642055941571,
+            "within": 0.04812428130977731
+          }
+        }
+      },
+      "secant3_ordinary_off_pooled_single_flow": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.05605551010793387,
+              "outside": 0.03136110735570313,
+              "within": 0.02469440275223075
+            },
+            "I": {
+              "mse": 0.11866845313951732,
+              "outside": 0.03487210389669058,
+              "within": 0.08379634924282675
+            },
+            "observed_arm_average": {
+              "mse": 0.0873619816237256,
+              "outside": 0.03311660562619685,
+              "within": 0.05424537599752875
+            },
+            "average_expression": {
+              "mse": 0.06782087962597474,
+              "outside": 0.02660938976374823,
+              "within": 0.04121148986222651
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.07816440799100355,
+              "outside": 0.026028863449794555,
+              "within": 0.052135544541209
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.06220974586050071,
+            "outside": 0.029610269640464683,
+            "within": 0.03259947622003603
+          },
+          "published_all_available": {
+            "mse": 0.07897790303598397,
+            "outside": 0.03194782696428613,
+            "within": 0.047030076071697846
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03299110697382773,
+              "outside": 0.015544594844909302,
+              "within": 0.01744651212891843
+            },
+            "I": {
+              "mse": 0.0950200089413053,
+              "outside": 0.029730962346675563,
+              "within": 0.06528904659462975
+            },
+            "observed_arm_average": {
+              "mse": 0.06400555795756652,
+              "outside": 0.022637778595792434,
+              "within": 0.04136777936177409
+            },
+            "average_expression": {
+              "mse": 0.03536715499863999,
+              "outside": 0.008498010394609987,
+              "within": 0.026869144604030004
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.11455361183570612,
+              "outside": 0.05655907280472978,
+              "within": 0.057994539030976316
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.0852414930981738,
+            "outside": 0.024409058231615217,
+            "within": 0.060832434866558587
+          },
+          "published_all_available": {
+            "mse": 0.07108420300443562,
+            "outside": 0.0232282051410667,
+            "within": 0.04785599786336892
+          }
+        }
+      },
+      "gated_off_pooled": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.05291507304688674,
+              "outside": 0.026810551376232918,
+              "within": 0.026104521670653823
+            },
+            "I": {
+              "mse": 0.10695393920554344,
+              "outside": 0.02180356703715637,
+              "within": 0.08515037216838708
+            },
+            "observed_arm_average": {
+              "mse": 0.07993450612621508,
+              "outside": 0.024307059206694646,
+              "within": 0.05562744691952045
+            },
+            "average_expression": {
+              "mse": 0.0613270780999499,
+              "outside": 0.016933896833833593,
+              "within": 0.04439318126611634
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.07442971210506066,
+              "outside": 0.029492649491444214,
+              "within": 0.044937062613616484
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.045532632233942855,
+            "outside": 0.012093932455353347,
+            "within": 0.033438699778589515
+          },
+          "published_all_available": {
+            "mse": 0.068467214828791,
+            "outside": 0.020236016956247545,
+            "within": 0.048231197872543465
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03270911289517822,
+              "outside": 0.015609764768157959,
+              "within": 0.01709934812702026
+            },
+            "I": {
+              "mse": 0.0904958570491895,
+              "outside": 0.026071075308797695,
+              "within": 0.06442478174039183
+            },
+            "observed_arm_average": {
+              "mse": 0.06160248497218386,
+              "outside": 0.020840420038477827,
+              "within": 0.040762064933706044
+            },
+            "average_expression": {
+              "mse": 0.03157006064572127,
+              "outside": 0.007548780355977884,
+              "within": 0.024021280289743395
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.12012969730585035,
+              "outside": 0.053166558729999765,
+              "within": 0.0669631385758506
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.078023379074333,
+            "outside": 0.024367925558192456,
+            "within": 0.05365545351614057
+          },
+          "published_all_available": {
+            "mse": 0.06707611633956691,
+            "outside": 0.022016255211716036,
+            "within": 0.04505986112785088
+          }
+        }
+      },
+      "direct_last_action": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03243212404031075
+            },
+            "I": {
+              "mse": 0.10085708907596527
+            },
+            "observed_arm_average": {
+              "mse": 0.066644606558138
+            },
+            "average_expression": {
+              "mse": 0.05378976968670456
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.05141934748573378
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.04585719553747161
+          },
+          "published_all_available": {
+            "mse": 0.059715469551249206
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03336081282317872
+            },
+            "I": {
+              "mse": 0.1136807954030445
+            },
+            "observed_arm_average": {
+              "mse": 0.07352080411311163
+            },
+            "average_expression": {
+              "mse": 0.04435974914909356
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.11664421985607222
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.11375881043815067
+          },
+          "published_all_available": {
+            "mse": 0.08693347288812464
+          }
+        }
+      },
+      "direct_W3_path_hold": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.01904650796667773
+            },
+            "I": {
+              "mse": 0.054936800717298534
+            },
+            "observed_arm_average": {
+              "mse": 0.03699165434198813
+            },
+            "average_expression": {
+              "mse": 0.018957162089807054
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.07213796900872434
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.08334342430041042
+          },
+          "published_all_available": {
+            "mse": 0.05244224432812889
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03336081282317872
+            },
+            "I": {
+              "mse": 0.08662303695556553
+            },
+            "observed_arm_average": {
+              "mse": 0.059991924889372134
+            },
+            "average_expression": {
+              "mse": 0.018883078772531973
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.1644353844673606
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.05186168796728317
+          },
+          "published_all_available": {
+            "mse": 0.05728184591534247
+          }
+        }
+      }
+    }
+  },
+  "broad": {
+    "units": [
+      {
+        "number": 1,
+        "genes": 14304,
+        "gate_open": true,
+        "observed_arms": "CI"
+      },
+      {
+        "number": 2,
+        "genes": 14342,
+        "gate_open": true,
+        "observed_arms": "CI"
+      },
+      {
+        "number": 3,
+        "genes": 14329,
+        "gate_open": true,
+        "observed_arms": "I"
+      }
+    ],
+    "summary_sha256": "f724754e2c8d45c0a741d7da0b3f91bafe9086715d384ed418d96242b4ef9af2",
+    "max_orthogonal_identity_error": 3.469446951953614e-16,
+    "max_two_arm_identity_error": 1.0061396160665481e-16,
+    "methods": {
+      "secant3_rotate_off_pooled_single_flow": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.14158397022469688,
+              "outside": 0.12385184573126454,
+              "within": 0.01773212449343233
+            },
+            "I": {
+              "mse": 0.20322260978716006,
+              "outside": 0.18149171441845346,
+              "within": 0.021730895368706538
+            },
+            "observed_arm_average": {
+              "mse": 0.17240329000592847,
+              "outside": 0.15267178007485901,
+              "within": 0.019731509931069435
+            },
+            "average_expression": {
+              "mse": 0.1400886084220168,
+              "outside": 0.12861659471289438,
+              "within": 0.011472013709122406
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.12925872633564653,
+              "outside": 0.09622074144785844,
+              "within": 0.03303798488778803
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.2366171168115703,
+            "outside": 0.20409508554020953,
+            "within": 0.032522031271360684
+          },
+          "published_all_available": {
+            "mse": 0.1938078989411424,
+            "outside": 0.16981288189664254,
+            "within": 0.023995017044499852
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03858833444221818,
+              "outside": 0.032917996823970196,
+              "within": 0.005670337618247968
+            },
+            "I": {
+              "mse": 0.12453948756225908,
+              "outside": 0.0835582040958368,
+              "within": 0.040981283466422255
+            },
+            "observed_arm_average": {
+              "mse": 0.08156391100223863,
+              "outside": 0.05823810045990349,
+              "within": 0.023325810542335113
+            },
+            "average_expression": {
+              "mse": 0.0332604729648069,
+              "outside": 0.02508730606701967,
+              "within": 0.008173166897787212
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.19321375214972691,
+              "outside": 0.1326031775715353,
+              "within": 0.06061057457819166
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.12325673889394705,
+            "outside": 0.07729950054372209,
+            "within": 0.04595723835022474
+          },
+          "published_all_available": {
+            "mse": 0.09546152029947476,
+            "outside": 0.06459190048784302,
+            "within": 0.030869619811631655
+          }
+        }
+      },
+      "early3_rotate_off_pooled_single_flow": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.11298303309657619,
+              "outside": 0.101928546943892,
+              "within": 0.01105448615268418
+            },
+            "I": {
+              "mse": 0.08978931845829406,
+              "outside": 0.06823532080477565,
+              "within": 0.02155399765351841
+            },
+            "observed_arm_average": {
+              "mse": 0.10138617577743513,
+              "outside": 0.08508193387433383,
+              "within": 0.016304241903101296
+            },
+            "average_expression": {
+              "mse": 0.055746620309042844,
+              "outside": 0.04638176956767626,
+              "within": 0.00936485074136658
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.18255822187356913,
+              "outside": 0.15480065722663025,
+              "within": 0.027757564646938876
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.10145700899627293,
+            "outside": 0.06656398336270995,
+            "within": 0.034893025633563
+          },
+          "published_all_available": {
+            "mse": 0.10140978685038106,
+            "outside": 0.07890928370379253,
+            "within": 0.022500503146588535
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03823039848221707,
+              "outside": 0.03678795482315492,
+              "within": 0.0014424436590621493
+            },
+            "I": {
+              "mse": 0.0980828864027393,
+              "outside": 0.07632573662189285,
+              "within": 0.02175714978084645
+            },
+            "observed_arm_average": {
+              "mse": 0.06815664244247818,
+              "outside": 0.05655684572252389,
+              "within": 0.0115997967199543
+            },
+            "average_expression": {
+              "mse": 0.030765600137115205,
+              "outside": 0.025476713568831397,
+              "within": 0.005288886568283814
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.14956416922145188,
+              "outside": 0.12432052861476994,
+              "within": 0.02524364060668196
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.09642387110575308,
+            "outside": 0.06576759656449437,
+            "within": 0.030656274541258754
+          },
+          "published_all_available": {
+            "mse": 0.07757905199690314,
+            "outside": 0.05962709600318072,
+            "within": 0.017951955993722454
+          }
+        }
+      },
+      "secant3_ordinary_off_pooled_single_flow": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.179029349066257,
+              "outside": 0.12385184573126454,
+              "within": 0.055177503334992495
+            },
+            "I": {
+              "mse": 0.2040577789389647,
+              "outside": 0.18149171441845346,
+              "within": 0.022566064520511186
+            },
+            "observed_arm_average": {
+              "mse": 0.19154356400261086,
+              "outside": 0.15267178007485901,
+              "within": 0.03887178392775184
+            },
+            "average_expression": {
+              "mse": 0.14541690859169826,
+              "outside": 0.12861659471289438,
+              "within": 0.016800313878803822
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.18450662164365048,
+              "outside": 0.09622074144785844,
+              "within": 0.08828588019579237
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.23681524662861755,
+            "outside": 0.20409508554020953,
+            "within": 0.03272016108840811
+          },
+          "published_all_available": {
+            "mse": 0.2066341248779464,
+            "outside": 0.16981288189664254,
+            "within": 0.03682124298130393
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03849694132492654,
+              "outside": 0.032917996823970196,
+              "within": 0.005578944500956347
+            },
+            "I": {
+              "mse": 0.10662633885138217,
+              "outside": 0.0835582040958368,
+              "within": 0.023068134755545325
+            },
+            "observed_arm_average": {
+              "mse": 0.07256164008815436,
+              "outside": 0.05823810045990349,
+              "within": 0.014323539628250835
+            },
+            "average_expression": {
+              "mse": 0.033384582974580815,
+              "outside": 0.02508730606701967,
+              "within": 0.008297276907561137
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.15670822845429416,
+              "outside": 0.1326031775715353,
+              "within": 0.02410505088275885
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.1106081833323141,
+            "outside": 0.07729950054372209,
+            "within": 0.033308682788591816
+          },
+          "published_all_available": {
+            "mse": 0.08524382116954093,
+            "outside": 0.06459190048784302,
+            "within": 0.020651920681697827
+          }
+        }
+      },
+      "gated_off_pooled": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.14158397022469688,
+              "outside": 0.12385184573126454,
+              "within": 0.01773212449343233
+            },
+            "I": {
+              "mse": 0.20322260978716006,
+              "outside": 0.18149171441845346,
+              "within": 0.021730895368706538
+            },
+            "observed_arm_average": {
+              "mse": 0.17240329000592847,
+              "outside": 0.15267178007485901,
+              "within": 0.019731509931069435
+            },
+            "average_expression": {
+              "mse": 0.1400886084220168,
+              "outside": 0.12861659471289438,
+              "within": 0.011472013709122406
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.12925872633564653,
+              "outside": 0.09622074144785844,
+              "within": 0.03303798488778803
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.2366171168115703,
+            "outside": 0.20409508554020953,
+            "within": 0.032522031271360684
+          },
+          "published_all_available": {
+            "mse": 0.1938078989411424,
+            "outside": 0.16981288189664254,
+            "within": 0.023995017044499852
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03858833444221818,
+              "outside": 0.032917996823970196,
+              "within": 0.005670337618247968
+            },
+            "I": {
+              "mse": 0.12453948756225908,
+              "outside": 0.0835582040958368,
+              "within": 0.040981283466422255
+            },
+            "observed_arm_average": {
+              "mse": 0.08156391100223863,
+              "outside": 0.05823810045990349,
+              "within": 0.023325810542335113
+            },
+            "average_expression": {
+              "mse": 0.0332604729648069,
+              "outside": 0.02508730606701967,
+              "within": 0.008173166897787212
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.19321375214972691,
+              "outside": 0.1326031775715353,
+              "within": 0.06061057457819166
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.12325673889394705,
+            "outside": 0.07729950054372209,
+            "within": 0.04595723835022474
+          },
+          "published_all_available": {
+            "mse": 0.09546152029947476,
+            "outside": 0.06459190048784302,
+            "within": 0.030869619811631655
+          }
+        }
+      },
+      "direct_last_action": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.06831821612902277
+            },
+            "I": {
+              "mse": 0.09114610255114935
+            },
+            "observed_arm_average": {
+              "mse": 0.07973215934008607
+            },
+            "average_expression": {
+              "mse": 0.04115051880200558
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.15432656215232193
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.10301670712392343
+          },
+          "published_all_available": {
+            "mse": 0.08749367526803185
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03848516435876341
+            },
+            "I": {
+              "mse": 0.13391878881552832
+            },
+            "observed_arm_average": {
+              "mse": 0.08620197658714587
+            },
+            "average_expression": {
+              "mse": 0.04416398072866233
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.16815198343393417
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.12458063624789259
+          },
+          "published_all_available": {
+            "mse": 0.0989948631407281
+          }
+        }
+      },
+      "direct_W3_path_hold": {
+        "W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03282719990798842
+            },
+            "I": {
+              "mse": 0.2764149004496369
+            },
+            "observed_arm_average": {
+              "mse": 0.15462105017881267
+            },
+            "average_expression": {
+              "mse": 0.08387306629447319
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.2829919355373579
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.27824493183111165
+          },
+          "published_all_available": {
+            "mse": 0.195829010729579
+          }
+        },
+        "W3_to_W4": {
+          "paired_numbers_1_2": {
+            "C": {
+              "mse": 0.03848516435876341
+            },
+            "I": {
+              "mse": 0.29518908781157477
+            },
+            "observed_arm_average": {
+              "mse": 0.1668371260851691
+            },
+            "average_expression": {
+              "mse": 0.08422805825877236
+            },
+            "contrast_C_minus_I": {
+              "mse": 0.3304362713055868
+            }
+          },
+          "I_only_number_3": {
+            "mse": 0.26873248692906926
+          },
+          "published_all_available": {
+            "mse": 0.20080224636646915
+          }
+        }
+      }
+    }
+  }
+}

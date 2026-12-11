@@ -1,0 +1,573 @@
+{
+  "datasets": {
+    "Cuomo": {
+      "panel_sha256": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+      "train_rows": [
+        0,
+        3,
+        4,
+        6,
+        7,
+        8,
+        11,
+        12,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        32,
+        34,
+        38,
+        39,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        60,
+        61,
+        62,
+        63,
+        64,
+        67,
+        68,
+        70,
+        71,
+        72,
+        73,
+        76,
+        78,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86,
+        87,
+        89,
+        90,
+        91
+      ],
+      "test_rows": [
+        1,
+        5,
+        10,
+        22,
+        24,
+        29,
+        31,
+        36,
+        37,
+        40,
+        42,
+        59,
+        65,
+        69,
+        74,
+        75,
+        79,
+        88
+      ],
+      "by_group_progress": {
+        "Cuomo/expt_43": {
+          "cross_stage_concordance": 0.9722222222222222,
+          "within_history_concordance": 1.0,
+          "normalized_stage_mae": 0.09675706494260138,
+          "score_by_stage": [
+            -0.10930867881356728,
+            0.30185852382782946,
+            0.7713359554440474,
+            0.9254931573488464
+          ]
+        },
+        "Cuomo/expt_44": {
+          "cross_stage_concordance": 1.0,
+          "within_history_concordance": 1.0,
+          "normalized_stage_mae": 0.08265296422565807,
+          "score_by_stage": [
+            -0.07502158845790345,
+            0.2515728315100782,
+            0.6040692231305482,
+            1.0305036418025362
+          ]
+        },
+        "Cuomo/expt_45": {
+          "cross_stage_concordance": 1.0,
+          "within_history_concordance": 1.0,
+          "normalized_stage_mae": 0.1375196808917044,
+          "score_by_stage": [
+            -0.12298931494160885,
+            0.26304557354744246,
+            0.4781824720737853,
+            0.8416451853948717
+          ]
+        }
+      },
+      "progress_macro": {
+        "cross_stage_concordance": 0.9907407407407408,
+        "within_history_concordance": 1.0,
+        "normalized_stage_mae": 0.10564323668665461
+      },
+      "future_tests": {
+        "0_1": {
+          "start_stage": 0,
+          "target_stage": 1,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "Cuomo/expt_43": 0.37065447284729464,
+                "Cuomo/expt_44": 0.41079017480406455,
+                "Cuomo/expt_45": 0.3392030980569179
+              },
+              "macro": 0.3735492485694257
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "Cuomo/expt_43": 0.2926692268789271,
+                "Cuomo/expt_44": 0.3622829131320582,
+                "Cuomo/expt_45": 0.3068828666675971
+              },
+              "macro": 0.3206116688928608
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "Cuomo/expt_43": 0.44993540566299917,
+                "Cuomo/expt_44": 0.43679602769801035,
+                "Cuomo/expt_45": 0.414566693043019
+              },
+              "macro": 0.4337660421346761
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        },
+        "0_2": {
+          "start_stage": 0,
+          "target_stage": 2,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "Cuomo/expt_43": 0.35665787774812935,
+                "Cuomo/expt_44": 0.3144188358977557,
+                "Cuomo/expt_45": 0.4003886891662034
+              },
+              "macro": 0.3571551342706962
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "Cuomo/expt_43": 0.31186688792373535,
+                "Cuomo/expt_44": 0.3259256308332122,
+                "Cuomo/expt_45": 0.3308697830289678
+              },
+              "macro": 0.32288743392863845
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "Cuomo/expt_43": 0.4469885736537109,
+                "Cuomo/expt_44": 0.3897586823227585,
+                "Cuomo/expt_45": 0.48195782108271273
+              },
+              "macro": 0.4395683590197274
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        },
+        "0_3": {
+          "start_stage": 0,
+          "target_stage": 3,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "Cuomo/expt_43": 0.34575488902931245,
+                "Cuomo/expt_44": 0.3313319066560096,
+                "Cuomo/expt_45": 0.38228854943508006
+              },
+              "macro": 0.35312511504013405
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "Cuomo/expt_43": 0.27569330125903774,
+                "Cuomo/expt_44": 0.3010631648216015,
+                "Cuomo/expt_45": 0.3179549797513261
+              },
+              "macro": 0.29823714861065515
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "Cuomo/expt_43": 0.4615515701273567,
+                "Cuomo/expt_44": 0.41174704981173793,
+                "Cuomo/expt_45": 0.5228823605677645
+              },
+              "macro": 0.465393660168953
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        },
+        "1_2": {
+          "start_stage": 1,
+          "target_stage": 2,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "Cuomo/expt_43": 0.35665787774812935,
+                "Cuomo/expt_44": 0.3144188358977557,
+                "Cuomo/expt_45": 0.4003886891662034
+              },
+              "macro": 0.3571551342706962
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "Cuomo/expt_43": 0.33254665574839704,
+                "Cuomo/expt_44": 0.35305576491857305,
+                "Cuomo/expt_45": 0.34212594095274174
+              },
+              "macro": 0.3425761205399039
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "Cuomo/expt_43": 0.44914104889250955,
+                "Cuomo/expt_44": 0.47829321842994493,
+                "Cuomo/expt_45": 0.5197204173741531
+              },
+              "macro": 0.4823848948988692
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        },
+        "1_3": {
+          "start_stage": 1,
+          "target_stage": 3,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "Cuomo/expt_43": 0.34575488902931245,
+                "Cuomo/expt_44": 0.3313319066560096,
+                "Cuomo/expt_45": 0.38228854943508006
+              },
+              "macro": 0.35312511504013405
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "Cuomo/expt_43": 0.26525156074967543,
+                "Cuomo/expt_44": 0.31215916528302246,
+                "Cuomo/expt_45": 0.34159303101126975
+              },
+              "macro": 0.3063345856813226
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "Cuomo/expt_43": 0.4331828436826672,
+                "Cuomo/expt_44": 0.47216633130534996,
+                "Cuomo/expt_45": 0.48661884307089576
+              },
+              "macro": 0.463989339352971
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        },
+        "2_3": {
+          "start_stage": 2,
+          "target_stage": 3,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "Cuomo/expt_43": 0.34575488902931245,
+                "Cuomo/expt_44": 0.3313319066560096,
+                "Cuomo/expt_45": 0.38228854943508006
+              },
+              "macro": 0.35312511504013405
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "Cuomo/expt_43": 0.2551713900433894,
+                "Cuomo/expt_44": 0.30544431799625543,
+                "Cuomo/expt_45": 0.32997419846169723
+              },
+              "macro": 0.29686330216711404
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "Cuomo/expt_43": 0.505517815333625,
+                "Cuomo/expt_44": 0.349665094294842,
+                "Cuomo/expt_45": 0.6596666032147259
+              },
+              "macro": 0.5049498376143977
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        }
+      }
+    },
+    "Jerber": {
+      "panel_sha256": "679fddfe15fbe2c1f4124f0188666259ae70af9c1a3e21dbe153730d061a03f5",
+      "train_rows": [
+        11,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        35,
+        36,
+        38,
+        40,
+        41,
+        43,
+        45,
+        46,
+        47,
+        49,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        69,
+        70,
+        71,
+        72,
+        75,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        89,
+        90,
+        93,
+        95,
+        97,
+        99,
+        101,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        110,
+        111,
+        112,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        129,
+        131,
+        140,
+        142,
+        143,
+        144,
+        146,
+        147,
+        148,
+        149,
+        150,
+        162,
+        163,
+        166,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        187,
+        189,
+        196,
+        197,
+        198,
+        200,
+        201,
+        202,
+        203,
+        204,
+        206,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        222,
+        224,
+        225,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        236,
+        237,
+        240,
+        242,
+        243,
+        244,
+        245,
+        247,
+        248
+      ],
+      "test_rows": [
+        1,
+        31,
+        44,
+        141,
+        164,
+        205,
+        238
+      ],
+      "by_group_progress": {
+        "pool1": {
+          "cross_stage_concordance": 1.0,
+          "within_history_concordance": 1.0,
+          "normalized_stage_mae": 0.06126736994306869,
+          "score_by_stage": [
+            0.05674750642747194,
+            0.4307315080821098,
+            0.9966540904896863
+          ]
+        }
+      },
+      "progress_macro": {
+        "cross_stage_concordance": 1.0,
+        "within_history_concordance": 1.0,
+        "normalized_stage_mae": 0.06126736994306869
+      },
+      "future_tests": {
+        "0_1": {
+          "start_stage": 0,
+          "target_stage": 1,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "pool1": 0.13032368093468213
+              },
+              "macro": 0.13032368093468213
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "pool1": 0.10580044560345712
+              },
+              "macro": 0.10580044560345712
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "pool1": 0.13284337236309404
+              },
+              "macro": 0.13284337236309404
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        },
+        "0_2": {
+          "start_stage": 0,
+          "target_stage": 2,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "pool1": 0.1225625675719507
+              },
+              "macro": 0.1225625675719507
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "pool1": 0.10591944126130126
+              },
+              "macro": 0.10591944126130126
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "pool1": 0.14013100920332683
+              },
+              "macro": 0.14013100920332683
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        },
+        "1_2": {
+          "start_stage": 1,
+          "target_stage": 2,
+          "scores": {
+            "known_stage": {
+              "by_group": {
+                "pool1": 0.1225625675719507
+              },
+              "macro": 0.1225625675719507
+            },
+            "known_stage_rna": {
+              "by_group": {
+                "pool1": 0.09400639849372852
+              },
+              "macro": 0.09400639849372852
+            },
+            "known_stage_progress": {
+              "by_group": {
+                "pool1": 0.12257411970247709
+              },
+              "macro": 0.12257411970247709
+            }
+          },
+          "test_target_permuted_and_replaced_prediction_invariant": true
+        }
+      }
+    }
+  },
+  "ridge": 1.0,
+  "code_sha256": "7bb02c5c32a7258b351f4278ca8d721b0c8be42db03b17e08232b81167a40076",
+  "prediction_sha256": "06b0b5bbb6f88a5e13ed46aaac10e39a55ecc02fa0883732acb13c416291562e"
+}

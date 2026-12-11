@@ -1,0 +1,102 @@
+{
+  "inputs": {
+    "donor": "8e95e6616463798f9c9b14e04ba7f550671494e3311d17425a41f656f96752ea",
+    "clone": "853f3eab60a2a0f1fed28ef7529335fb4d5542f86e5a132fcb27fbe7adfa5719"
+  },
+  "results": {
+    "donor": {
+      "units": 12,
+      "active_development_candidates": 60,
+      "minimum_prediction_change": 0.05748660618689794,
+      "accepted_by_fold": [
+        {
+          "stage": [],
+          "direct": []
+        },
+        {
+          "stage": [],
+          "direct": []
+        },
+        {
+          "stage": [
+            1,
+            3
+          ],
+          "direct": [
+            1,
+            2
+          ]
+        }
+      ],
+      "rmse": {
+        "mean": 0.4906567042721019,
+        "fixed_direct": 0.5162005021709486,
+        "direct": 0.4991777580172067,
+        "fixed_stage": 0.5156336167125033,
+        "stage": 0.5012949082833192,
+        "diagnostic": 0.4353117876426437
+      },
+      "residual_r2": -0.051716134205729736,
+      "diagnostic_units": 12
+    },
+    "clone": {
+      "units": 44,
+      "active_development_candidates": 100,
+      "minimum_prediction_change": 0.020951619474659178,
+      "accepted_by_fold": [
+        {
+          "stage": [
+            1,
+            2,
+            4
+          ],
+          "direct": [
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "stage": [
+            1,
+            2
+          ],
+          "direct": [
+            5
+          ]
+        },
+        {
+          "stage": [
+            2,
+            6
+          ],
+          "direct": [
+            1,
+            2
+          ]
+        },
+        {
+          "stage": [],
+          "direct": []
+        },
+        {
+          "stage": [
+            10
+          ],
+          "direct": []
+        }
+      ],
+      "rmse": {
+        "mean": 0.7012237040025775,
+        "fixed_direct": 0.7102659575426297,
+        "direct": 0.706526299834324,
+        "fixed_stage": 0.7176550087221287,
+        "stage": 0.7091093643474934,
+        "diagnostic": 0.6859482748299772,
+        "teacher": 0.6702318385165899
+      },
+      "residual_r2": -0.018971865234977736,
+      "diagnostic_units": 15
+    }
+  }
+}

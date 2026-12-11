@@ -1,0 +1,77 @@
+{
+  "verified": true,
+  "strict_fits": 45,
+  "archive_scope": "One biological parent tree; paired retrospective RNA eligibility.",
+  "raw_sha256": {
+    "groups": "d98a094842f761e9b1cb234b46dcdcaa7562fac99876c45676fcc08705069853",
+    "counts": "48568e0ca040b3e04baca7a3edec891c0e2008f5e493e2904d8e236ab2e715cc",
+    "genes": "fa727af4ef8464431135dc40ed1bcaf80fa40f27d4a1cc14558613d5f99a546e",
+    "routes": "c52bba9d936b1c0917f15ec734d4049c3adf5f508619af089aa7ed0ec675d3ca"
+  },
+  "strict_summary_sha256": "a1a239293e7c4daaecb6d5ffdb7fde395d4bc5115bd6c334cd0f73f24723e04f",
+  "strict_unit_loss_rows": 18545,
+  "strict_aggregate_metric_method_combinations": 670,
+  "branch_AB_equal_clone_mse_decomposition": {
+    "seen": {
+      "branch": {
+        "total": 0.27310830611399584,
+        "outside": 0.1401655161589422,
+        "within": 0.1329427899550537
+      },
+      "change": {
+        "total": 0.16915080150847103,
+        "outside": 0.09891085461400814,
+        "within": 0.07023994689446293
+      },
+      "clone_by_branch": {
+        "total": 0.4366987215290166,
+        "outside": 0.2357130535691915,
+        "within": 0.20098566795982498
+      },
+      "endpoint": {
+        "total": 0.1422311500105187,
+        "outside": 0.07532609888392527,
+        "within": 0.06690505112659344
+      }
+    },
+    "globally_held_route": {
+      "branch": {
+        "total": 0.3124760925592743,
+        "outside": 0.14716152786456696,
+        "within": 0.16531456469470732
+      },
+      "change": {
+        "total": 0.20877316926801784,
+        "outside": 0.1059853399173293,
+        "within": 0.10278782935068857
+      },
+      "clone_by_branch": {
+        "total": 0.4438829604134018,
+        "outside": 0.23497282125006924,
+        "within": 0.2089101391633326
+      },
+      "endpoint": {
+        "total": 0.1843655984152536,
+        "outside": 0.08496556440034135,
+        "within": 0.09940003401491224
+      }
+    }
+  },
+  "component_unit": "Squared log1p(CP10k) units. Outside is the decoder projection residual; within is error along its reachable coordinates.",
+  "gdna": {
+    "folds": 5,
+    "distinct_score_units": 6727,
+    "metrics": [
+      "branch",
+      "change",
+      "clone_by_branch",
+      "endpoint",
+      "midpoint"
+    ],
+    "metric_method_summaries": 74,
+    "matched_budget_summaries": 10,
+    "max_abs_unit_mse_difference": 1.4210854715202004e-14,
+    "scope": "Independent RNA targets, held row identities, frozen direct gDNA predictions, endpoint-derived branch differences, pair scores and macro summaries. Shared-field endpoints and frozen RNA-only direct outputs are scored from their saved predictions. Barcode sequencing and field parameter fitting are outside this check."
+  },
+  "verification_sha256": "a3c905e45eef61cd1f860e63e580a8c8705418d4e8d343d51f92fac9410fcf3d"
+}

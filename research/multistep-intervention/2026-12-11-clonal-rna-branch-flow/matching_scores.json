@@ -1,0 +1,3453 @@
+{
+  "folds": 45,
+  "field_parameters_per_suffix": 14,
+  "clock_days": 28,
+  "basis": "strict branch decoder, frozen A/B gains and states",
+  "assumption": "The uniform linear bridge interpolates two clone-library population means. Day 14 and the velocity are model quantities.",
+  "fit": "Route-balanced paired bridges within each suffix. Each diagonal rate is constrained to [-4,0] per 28 days; regularization .1 times mean bridge variance (floor 1e-7) towards -1, with a free intercept.",
+  "attribution": "Both fields have seven scalar rates and seven offsets per suffix. The compared historical endpoint fit also uses shrinkage, in endpoint retention coordinates and scaled by initial variance.",
+  "limitation": "The unregularized slope numerator is half the difference in endpoint variances; clone pairing enters its denominator. Equal marginal variances imply zero unconstrained slope in a nondegenerate coordinate before regularization.",
+  "script_sha256": "7dc725934a4bec1230ff5eddef0459f00ba1fafc1cd35315ed92bb72650895cd",
+  "strict_summary_sha256": "a1a239293e7c4daaecb6d5ffdb7fde395d4bc5115bd6c334cd0f73f24723e04f",
+  "counts_sha256": "48568e0ca040b3e04baca7a3edec891c0e2008f5e493e2904d8e236ab2e715cc",
+  "max_two_half_error": 8.881784197001252e-16,
+  "training_diagnostics": [
+    {
+      "held": "seen",
+      "fold": 0,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "seen",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 37,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "seen",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 33,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.1102230246251565e-15
+    },
+    {
+      "held": "seen",
+      "fold": 1,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "seen",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "seen",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "seen",
+      "fold": 2,
+      "action": "cis",
+      "edges": 28,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "seen",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "seen",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 35,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "seen",
+      "fold": 3,
+      "action": "cis",
+      "edges": 25,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "seen",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 41,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.1102230246251565e-15
+    },
+    {
+      "held": "seen",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 9.992007221626409e-16
+    },
+    {
+      "held": "seen",
+      "fold": 4,
+      "action": "cis",
+      "edges": 27,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "seen",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 42,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.1102230246251565e-15
+    },
+    {
+      "held": "seen",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 36,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cistocis",
+      "fold": 0,
+      "action": "cis",
+      "edges": 11,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "cistocis",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 37,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "cistocis",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 33,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "cistocis",
+      "fold": 1,
+      "action": "cis",
+      "edges": 10,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 2.220446049250313e-15
+    },
+    {
+      "held": "cistocis",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 2.6645352591003757e-15
+    },
+    {
+      "held": "cistocis",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cistocis",
+      "fold": 2,
+      "action": "cis",
+      "edges": 12,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistocis",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistocis",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 35,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistocis",
+      "fold": 3,
+      "action": "cis",
+      "edges": 10,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistocis",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 41,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cistocis",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 5.551115123125783e-16
+    },
+    {
+      "held": "cistocis",
+      "fold": 4,
+      "action": "cis",
+      "edges": 13,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistocis",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 42,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistocis",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 36,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 0,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 16,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 2.6645352591003757e-15
+    },
+    {
+      "held": "cistococl2",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 33,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 1,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 20,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "cistococl2",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 2,
+      "action": "cis",
+      "edges": 28,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 22,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cistococl2",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 35,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 3,
+      "action": "cis",
+      "edges": 25,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cistococl2",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 18,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 4,
+      "action": "cis",
+      "edges": 27,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "cistococl2",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 20,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "cistococl2",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 36,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.1102230246251565e-15
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 0,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.5543122344752192e-15
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 37,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 14,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 1,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.1102230246251565e-15
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 16,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 2,
+      "action": "cis",
+      "edges": 28,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 16,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 2.220446049250313e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 3,
+      "action": "cis",
+      "edges": 25,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 41,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 17,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 4,
+      "action": "cis",
+      "edges": 27,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 42,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 17,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 0,
+      "action": "cis",
+      "edges": 20,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 37,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-15
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 33,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 1,
+      "action": "cis",
+      "edges": 20,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 2,
+      "action": "cis",
+      "edges": 21,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 35,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 3,
+      "action": "cis",
+      "edges": 19,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 41,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 4,
+      "action": "cis",
+      "edges": 20,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 42,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 36,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 0,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 24,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 2.6645352591003757e-15
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 33,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 1,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 31,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 2,
+      "action": "cis",
+      "edges": 28,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 30,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 35,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 3,
+      "action": "cis",
+      "edges": 25,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 27,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.1102230246251565e-15
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 4,
+      "action": "cis",
+      "edges": 27,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 28,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 36,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 0,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 37,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 19,
+      "rates_at_zero": 6,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 1,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 18,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 2,
+      "action": "cis",
+      "edges": 28,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 19,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 3,
+      "action": "cis",
+      "edges": 25,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 41,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 17,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 4,
+      "action": "cis",
+      "edges": 27,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 42,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 19,
+      "rates_at_zero": 5,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 0,
+      "action": "cis",
+      "edges": 21,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.6653345369377348e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 37,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 33,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.1102230246251565e-15
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 1,
+      "action": "cis",
+      "edges": 22,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 2,
+      "action": "cis",
+      "edges": 23,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 3.3306690738754696e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 46,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 35,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 5.551115123125783e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 3,
+      "action": "cis",
+      "edges": 21,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.996003610813204e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 41,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 9.992007221626409e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 4,
+      "action": "cis",
+      "edges": 21,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 2.220446049250313e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 42,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 36,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 0,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.7763568394002505e-15
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 0,
+      "action": "cocl2",
+      "edges": 34,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 3.3306690738754696e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 0,
+      "action": "dabtram",
+      "edges": 33,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 1,
+      "action": "cis",
+      "edges": 26,
+      "rates_at_zero": 0,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 1,
+      "action": "cocl2",
+      "edges": 41,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 1.3322676295501878e-15
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 1,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 2,
+      "action": "cis",
+      "edges": 28,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 2,
+      "action": "cocl2",
+      "edges": 40,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 6.661338147750939e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 2,
+      "action": "dabtram",
+      "edges": 35,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 3,
+      "action": "cis",
+      "edges": 25,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 3,
+      "action": "cocl2",
+      "edges": 37,
+      "rates_at_zero": 4,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 3,
+      "action": "dabtram",
+      "edges": 34,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 4,
+      "action": "cis",
+      "edges": 27,
+      "rates_at_zero": 2,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 4,
+      "action": "cocl2",
+      "edges": 36,
+      "rates_at_zero": 3,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 4.440892098500626e-16
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 4,
+      "action": "dabtram",
+      "edges": 36,
+      "rates_at_zero": 1,
+      "rates_at_minus4": 0,
+      "max_quadrature_error": 8.881784197001252e-16
+    }
+  ],
+  "seen": {
+    "branch": {
+      "branch_0": {
+        "equal_clone_rmse": 0.5369926671386774,
+        "equal_route_rmse": 0.5126524367448336,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.551828293087868,
+          "cistocis__cistodabtram": 0.45799654956284624,
+          "cistococl2__cistodabtram": 0.4087952436302557,
+          "cocl2tocis__cocl2tococl2": 0.3647170863389347,
+          "cocl2tocis__cocl2todabtram": 0.4616259862337298,
+          "cocl2tococl2__cocl2todabtram": 0.5245853743442753,
+          "dabtramtocis__dabtramtococl2": 0.7327972921720564
+        }
+      },
+      "branch_A": {
+        "equal_clone_rmse": 0.5385618627380223,
+        "equal_route_rmse": 0.5134547968197029,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.5586241051311642,
+          "cistocis__cistodabtram": 0.4585399896069087,
+          "cistococl2__cistodabtram": 0.40971903974552176,
+          "cocl2tocis__cocl2tococl2": 0.35955200373320717,
+          "cocl2tocis__cocl2todabtram": 0.4799390762982766,
+          "cocl2tococl2__cocl2todabtram": 0.5243697018077186,
+          "dabtramtocis__dabtramtococl2": 0.7215805912629046
+        }
+      },
+      "branch_AB": {
+        "equal_clone_rmse": 0.5385715294595969,
+        "equal_route_rmse": 0.513314133411007,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.5608813834236805,
+          "cistocis__cistodabtram": 0.46380768314652926,
+          "cistococl2__cistodabtram": 0.4099243955700081,
+          "cocl2tocis__cocl2tococl2": 0.3589508241994854,
+          "cocl2tocis__cocl2todabtram": 0.4829049139689043,
+          "cocl2tococl2__cocl2todabtram": 0.5248200976568662,
+          "dabtramtocis__dabtramtococl2": 0.7135946388410124
+        }
+      },
+      "branch_swap_A": {
+        "equal_clone_rmse": 0.5396001075662701,
+        "equal_route_rmse": 0.5138034993563615,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.5574408700585893,
+          "cistocis__cistodabtram": 0.461765742339611,
+          "cistococl2__cistodabtram": 0.41071545725677344,
+          "cocl2tocis__cocl2tococl2": 0.36610872271498063,
+          "cocl2tocis__cocl2todabtram": 0.4443377756757754,
+          "cocl2tococl2__cocl2todabtram": 0.5260619272102819,
+          "dabtramtocis__dabtramtococl2": 0.7396555505202689
+        }
+      },
+      "branch_swap_B": {
+        "equal_clone_rmse": 0.5401250862886617,
+        "equal_route_rmse": 0.5148322402916504,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.5612655505335574,
+          "cistocis__cistodabtram": 0.45912609046225666,
+          "cistococl2__cistodabtram": 0.41045455656849394,
+          "cocl2tocis__cocl2tococl2": 0.35940815090486267,
+          "cocl2tocis__cocl2todabtram": 0.48021086010837516,
+          "cocl2tococl2__cocl2todabtram": 0.5247552137515783,
+          "dabtramtocis__dabtramtococl2": 0.7252118296587299
+        }
+      }
+    },
+    "change": {
+      "branch_0": {
+        "equal_clone_rmse": 0.42742713107699426,
+        "equal_route_rmse": 0.42191655329882993,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.46942240813104924,
+          "cistococl2": 0.412193037875196,
+          "cistodabtram": 0.3742081116070128,
+          "cocl2tocis": 0.32796421334088055,
+          "cocl2tococl2": 0.4392793522444403,
+          "cocl2todabtram": 0.39735213137000935,
+          "dabtramtocis": 0.4592510280018646,
+          "dabtramtococl2": 0.47380303660280243
+        }
+      },
+      "branch_A": {
+        "equal_clone_rmse": 0.42665627196696915,
+        "equal_route_rmse": 0.420717276825255,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.4728675141262423,
+          "cistococl2": 0.4118077170462929,
+          "cistodabtram": 0.37466872466214346,
+          "cocl2tocis": 0.32659748338917927,
+          "cocl2tococl2": 0.4400522950916948,
+          "cocl2todabtram": 0.3960686437840938,
+          "dabtramtocis": 0.4484553583009821,
+          "dabtramtococl2": 0.4734593579493918
+        }
+      },
+      "branch_AB": {
+        "equal_clone_rmse": 0.42631545348297945,
+        "equal_route_rmse": 0.42026683457688874,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.4717574700014205,
+          "cistococl2": 0.4121223748963785,
+          "cistodabtram": 0.3742940654483495,
+          "cocl2tocis": 0.3273804212132099,
+          "cocl2tococl2": 0.439827108590843,
+          "cocl2todabtram": 0.39564187210432883,
+          "dabtramtocis": 0.4459050580814798,
+          "dabtramtococl2": 0.4738228051814437
+        }
+      },
+      "branch_swap_A": {
+        "equal_clone_rmse": 0.42812247707056617,
+        "equal_route_rmse": 0.42238820041892755,
+        "clone_routes": 128,
+        "clones": 68,
+        "by_route_rmse": {
+          "cistocis": 0.47717377716117587,
+          "cistococl2": 0.41245972289427973,
+          "cistodabtram": 0.37578990398103584,
+          "cocl2tocis": 0.32227516409061974,
+          "cocl2tococl2": 0.4403709348649584,
+          "cocl2todabtram": 0.3989188751400904,
+          "dabtramtocis": 0.4545902228219312,
+          "dabtramtococl2": 0.4740063976139499
+        }
+      },
+      "branch_swap_B": {
+        "equal_clone_rmse": 0.4267176925806768,
+        "equal_route_rmse": 0.421178224459918,
+        "clone_routes": 128,
+        "clones": 68,
+        "by_route_rmse": {
+          "cistocis": 0.4755173763568613,
+          "cistococl2": 0.4114514017601882,
+          "cistodabtram": 0.3752075829555543,
+          "cocl2tocis": 0.3262724380001976,
+          "cocl2tococl2": 0.4403464472826977,
+          "cocl2todabtram": 0.3957437863386978,
+          "dabtramtocis": 0.4486283450924376,
+          "dabtramtococl2": 0.47402508231045326
+        }
+      }
+    },
+    "clone_by_branch": {
+      "branch_0": {
+        "equal_clone_rmse": 0.6587530927443588,
+        "equal_route_rmse": 0.7179331890871932,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7681271824736574,
+          "cistocis__cistodabtram": 0.5394175677004608,
+          "cistococl2__cistodabtram": 0.5424085154363631,
+          "cocl2tocis__cocl2tococl2": 0.42672349378293634,
+          "cocl2tocis__cocl2todabtram": 0.9310554793277902,
+          "cocl2tococl2__cocl2todabtram": 0.5323986647444217,
+          "dabtramtocis__dabtramtococl2": 1.0489962752933935
+        }
+      },
+      "branch_A": {
+        "equal_clone_rmse": 0.6618233711209179,
+        "equal_route_rmse": 0.7212386966888065,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7754906296590528,
+          "cistocis__cistodabtram": 0.5441686412441404,
+          "cistococl2__cistodabtram": 0.5425125279395859,
+          "cocl2tocis__cocl2tococl2": 0.4359913331854951,
+          "cocl2tocis__cocl2todabtram": 0.9752080282363266,
+          "cocl2tococl2__cocl2todabtram": 0.5338279643489972,
+          "dabtramtocis__dabtramtococl2": 1.0116226059975362
+        }
+      },
+      "branch_AB": {
+        "equal_clone_rmse": 0.6622061662401332,
+        "equal_route_rmse": 0.7184030683383653,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7813156698477183,
+          "cistocis__cistodabtram": 0.5480043527726419,
+          "cistococl2__cistodabtram": 0.5425714187662841,
+          "cocl2tocis__cocl2tococl2": 0.43788420939444234,
+          "cocl2tocis__cocl2todabtram": 0.9820501450029647,
+          "cocl2tococl2__cocl2todabtram": 0.5338924312206741,
+          "dabtramtocis__dabtramtococl2": 0.9830401277996612
+        }
+      },
+      "branch_swap_A": {
+        "equal_clone_rmse": 0.6626637114233919,
+        "equal_route_rmse": 0.7167248427872839,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.778516785260771,
+          "cistocis__cistodabtram": 0.5548829944994574,
+          "cistococl2__cistodabtram": 0.5437058277778594,
+          "cocl2tocis__cocl2tococl2": 0.4214127102815196,
+          "cocl2tocis__cocl2todabtram": 0.8612628962449762,
+          "cocl2tococl2__cocl2todabtram": 0.5334963394551627,
+          "dabtramtocis__dabtramtococl2": 1.0873275307629169
+        }
+      },
+      "branch_swap_B": {
+        "equal_clone_rmse": 0.6654166960837595,
+        "equal_route_rmse": 0.7285965665277032,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7793443499734133,
+          "cistocis__cistodabtram": 0.5469706318698859,
+          "cistococl2__cistodabtram": 0.5434238210982584,
+          "cocl2tocis__cocl2tococl2": 0.429469427743331,
+          "cocl2tocis__cocl2todabtram": 0.9808823658868238,
+          "cocl2tococl2__cocl2todabtram": 0.5330081991214837,
+          "dabtramtocis__dabtramtococl2": 1.0408817486085555
+        }
+      }
+    },
+    "endpoint": {
+      "branch_0": {
+        "equal_clone_rmse": 0.3927579986333833,
+        "equal_route_rmse": 0.39888846188382276,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.4680992715789936,
+          "cistococl2": 0.3846609674554118,
+          "cistodabtram": 0.3425467795263585,
+          "cocl2tocis": 0.29059151693959095,
+          "cocl2tococl2": 0.4243950358825453,
+          "cocl2todabtram": 0.3200088296668053,
+          "dabtramtocis": 0.3630139719467358,
+          "dabtramtococl2": 0.538272593580311
+        }
+      },
+      "branch_A": {
+        "equal_clone_rmse": 0.38999545979745137,
+        "equal_route_rmse": 0.39242978182232896,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.4623327199730047,
+          "cistococl2": 0.38876744966182725,
+          "cistodabtram": 0.3498756653476245,
+          "cocl2tocis": 0.28203127019053215,
+          "cocl2tococl2": 0.4068847974586134,
+          "cocl2todabtram": 0.33108083460635457,
+          "dabtramtocis": 0.3802878955183327,
+          "dabtramtococl2": 0.4953525370104612
+        }
+      },
+      "branch_AB": {
+        "equal_clone_rmse": 0.3909542382762416,
+        "equal_route_rmse": 0.39037032172686986,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.46079435356658616,
+          "cistococl2": 0.38976033150550954,
+          "cistodabtram": 0.3494775067781802,
+          "cocl2tocis": 0.2787960817871084,
+          "cocl2tococl2": 0.40675531503532497,
+          "cocl2todabtram": 0.3364585492870044,
+          "dabtramtocis": 0.3900706406186282,
+          "dabtramtococl2": 0.4734936357046631
+        }
+      },
+      "branch_swap_A": {
+        "equal_clone_rmse": 0.393242323001064,
+        "equal_route_rmse": 0.40476715926425877,
+        "clone_routes": 128,
+        "clones": 68,
+        "by_route_rmse": {
+          "cistocis": 0.47051605432933646,
+          "cistococl2": 0.3811400521716,
+          "cistodabtram": 0.3351374252722688,
+          "cocl2tocis": 0.2966204912415551,
+          "cocl2tococl2": 0.4337681244182768,
+          "cocl2todabtram": 0.31740719061902006,
+          "dabtramtocis": 0.3816385726011184,
+          "dabtramtococl2": 0.5560464088925586
+        }
+      },
+      "branch_swap_B": {
+        "equal_clone_rmse": 0.3918236019072683,
+        "equal_route_rmse": 0.39435307937251535,
+        "clone_routes": 128,
+        "clones": 68,
+        "by_route_rmse": {
+          "cistocis": 0.4604250270680138,
+          "cistococl2": 0.3963201578110142,
+          "cistodabtram": 0.35197147480411173,
+          "cocl2tocis": 0.2841512381256506,
+          "cocl2tococl2": 0.4055790230089909,
+          "cocl2todabtram": 0.33028749404272734,
+          "dabtramtocis": 0.3775333359880767,
+          "dabtramtococl2": 0.5042940600824032
+        }
+      }
+    }
+  },
+  "globally_held_route": {
+    "branch": {
+      "branch_0": {
+        "equal_clone_rmse": 0.574732761306686,
+        "equal_route_rmse": 0.5555001167419382,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.5608191664034288,
+          "cistocis__cistodabtram": 0.48297485669364904,
+          "cistococl2__cistodabtram": 0.4300376423065487,
+          "cocl2tocis__cocl2tococl2": 0.4252084384432841,
+          "cocl2tocis__cocl2todabtram": 0.4704570063023127,
+          "cocl2tococl2__cocl2todabtram": 0.592640883692353,
+          "dabtramtocis__dabtramtococl2": 0.8209702836107543
+        }
+      },
+      "branch_A": {
+        "equal_clone_rmse": 0.5770599339790259,
+        "equal_route_rmse": 0.557471413178536,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.569094691957035,
+          "cistocis__cistodabtram": 0.4848368246974734,
+          "cistococl2__cistodabtram": 0.43077155858791694,
+          "cocl2tocis__cocl2tococl2": 0.41752052595786593,
+          "cocl2tocis__cocl2todabtram": 0.4889423964019957,
+          "cocl2tococl2__cocl2todabtram": 0.5916066022409169,
+          "dabtramtocis__dabtramtococl2": 0.8170278798693177
+        }
+      },
+      "branch_AB": {
+        "equal_clone_rmse": 0.5775158731098577,
+        "equal_route_rmse": 0.5581136967239111,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.5715432750560796,
+          "cistocis__cistodabtram": 0.4889149445983762,
+          "cistococl2__cistodabtram": 0.43068553858564323,
+          "cocl2tocis__cocl2tococl2": 0.4169582478137948,
+          "cocl2tocis__cocl2todabtram": 0.49280447330193944,
+          "cocl2tococl2__cocl2todabtram": 0.5916461961165784,
+          "dabtramtocis__dabtramtococl2": 0.8139355423680497
+        }
+      },
+      "branch_swap_A": {
+        "equal_clone_rmse": 0.5768855544300976,
+        "equal_route_rmse": 0.5559110120191282,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.5667555693715052,
+          "cistocis__cistodabtram": 0.48725347848320194,
+          "cistococl2__cistodabtram": 0.4319350050529275,
+          "cocl2tocis__cocl2tococl2": 0.426941220964274,
+          "cocl2tocis__cocl2todabtram": 0.4529986861845349,
+          "cocl2tococl2__cocl2todabtram": 0.5944771254125546,
+          "dabtramtocis__dabtramtococl2": 0.8229058440727554
+        }
+      },
+      "branch_swap_B": {
+        "equal_clone_rmse": 0.5781230591492044,
+        "equal_route_rmse": 0.5581533439478007,
+        "clone_routes": 69,
+        "clones": 47,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.5721344855251657,
+          "cistocis__cistodabtram": 0.48466276859214513,
+          "cistococl2__cistodabtram": 0.4306829761915442,
+          "cocl2tocis__cocl2tococl2": 0.41800897009164334,
+          "cocl2tocis__cocl2todabtram": 0.4884440526489615,
+          "cocl2tococl2__cocl2todabtram": 0.591661394665849,
+          "dabtramtocis__dabtramtococl2": 0.8183215108805781
+        }
+      }
+    },
+    "change": {
+      "branch_0": {
+        "equal_clone_rmse": 0.4776564630279366,
+        "equal_route_rmse": 0.49057747500131715,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.49656257173203255,
+          "cistococl2": 0.43532746771463826,
+          "cistodabtram": 0.3938098635814204,
+          "cocl2tocis": 0.3510083003033445,
+          "cocl2tococl2": 0.5386052850122331,
+          "cocl2todabtram": 0.42885533567009054,
+          "dabtramtocis": 0.6804233525263331,
+          "dabtramtococl2": 0.5234158517493763
+        }
+      },
+      "branch_A": {
+        "equal_clone_rmse": 0.47804551408690343,
+        "equal_route_rmse": 0.4909839919119767,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.502043608931959,
+          "cistococl2": 0.4351036339024372,
+          "cistodabtram": 0.3934894131762015,
+          "cocl2tocis": 0.34882291284760525,
+          "cocl2tococl2": 0.5396951212140794,
+          "cocl2todabtram": 0.428643260427252,
+          "dabtramtocis": 0.6795645200778104,
+          "dabtramtococl2": 0.5232916363522534
+        }
+      },
+      "branch_AB": {
+        "equal_clone_rmse": 0.47753538730874806,
+        "equal_route_rmse": 0.49071031998456927,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.49977788920793925,
+          "cistococl2": 0.43561282970263543,
+          "cistodabtram": 0.392241042536217,
+          "cocl2tocis": 0.34979890861210694,
+          "cocl2tococl2": 0.5396972653687226,
+          "cocl2todabtram": 0.42855134864578276,
+          "dabtramtocis": 0.6794614544819315,
+          "dabtramtococl2": 0.523475780200735
+        }
+      },
+      "branch_swap_A": {
+        "equal_clone_rmse": 0.4753865953534182,
+        "equal_route_rmse": 0.4909031116738,
+        "clone_routes": 128,
+        "clones": 68,
+        "by_route_rmse": {
+          "cistocis": 0.5064698640703865,
+          "cistococl2": 0.43587895219074024,
+          "cistodabtram": 0.3964554250655179,
+          "cocl2tocis": 0.3447378535924603,
+          "cocl2tococl2": 0.5402075624882012,
+          "cocl2todabtram": 0.4288586573084695,
+          "dabtramtocis": 0.6753861498083714,
+          "dabtramtococl2": 0.522946684280072
+        }
+      },
+      "branch_swap_B": {
+        "equal_clone_rmse": 0.4744568551296645,
+        "equal_route_rmse": 0.49034898639502744,
+        "clone_routes": 128,
+        "clones": 68,
+        "by_route_rmse": {
+          "cistocis": 0.5053751307410322,
+          "cistococl2": 0.4346661396835047,
+          "cistodabtram": 0.39329637193317984,
+          "cocl2tocis": 0.34809722711969937,
+          "cocl2tococl2": 0.5401033677096119,
+          "cocl2todabtram": 0.42871198941830374,
+          "dabtramtocis": 0.6739431765745574,
+          "dabtramtococl2": 0.5231057381374024
+        }
+      }
+    },
+    "clone_by_branch": {
+      "branch_0": {
+        "equal_clone_rmse": 0.6587530927443588,
+        "equal_route_rmse": 0.7179331890871932,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7681271824736574,
+          "cistocis__cistodabtram": 0.5394175677004608,
+          "cistococl2__cistodabtram": 0.5424085154363631,
+          "cocl2tocis__cocl2tococl2": 0.42672349378293634,
+          "cocl2tocis__cocl2todabtram": 0.9310554793277902,
+          "cocl2tococl2__cocl2todabtram": 0.5323986647444217,
+          "dabtramtocis__dabtramtococl2": 1.0489962752933935
+        }
+      },
+      "branch_A": {
+        "equal_clone_rmse": 0.6643290731442297,
+        "equal_route_rmse": 0.7269083809809295,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7777174962978352,
+          "cistocis__cistodabtram": 0.5453999589739411,
+          "cistococl2__cistodabtram": 0.5430609818200383,
+          "cocl2tocis__cocl2tococl2": 0.43699440364097786,
+          "cocl2tocis__cocl2todabtram": 0.9791831191758268,
+          "cocl2tococl2__cocl2todabtram": 0.5336339953676816,
+          "dabtramtocis__dabtramtococl2": 1.032966979339518
+        }
+      },
+      "branch_AB": {
+        "equal_clone_rmse": 0.6659253841382364,
+        "equal_route_rmse": 0.7274359191926776,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7843762465499847,
+          "cistocis__cistodabtram": 0.548630750355746,
+          "cistococl2__cistodabtram": 0.5430046497681502,
+          "cocl2tocis__cocl2tococl2": 0.4386944537458826,
+          "cocl2tocis__cocl2todabtram": 0.986849787968635,
+          "cocl2tococl2__cocl2todabtram": 0.5335635501924857,
+          "dabtramtocis__dabtramtococl2": 1.0207986480247413
+        }
+      },
+      "branch_swap_A": {
+        "equal_clone_rmse": 0.6614493702986012,
+        "equal_route_rmse": 0.7127148108131737,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7791107915003127,
+          "cistocis__cistodabtram": 0.5564039007893147,
+          "cistococl2__cistodabtram": 0.5447222605556921,
+          "cocl2tocis__cocl2tococl2": 0.4230710137824485,
+          "cocl2tocis__cocl2todabtram": 0.8615780824810766,
+          "cocl2tococl2__cocl2todabtram": 0.5331208412669275,
+          "dabtramtocis__dabtramtococl2": 1.0662513011333958
+        }
+      },
+      "branch_swap_B": {
+        "equal_clone_rmse": 0.6667223878050762,
+        "equal_route_rmse": 0.7310643838699925,
+        "clone_routes": 60,
+        "clones": 45,
+        "by_route_rmse": {
+          "cistocis__cistococl2": 0.7820475987892308,
+          "cistocis__cistodabtram": 0.5477262116123113,
+          "cistococl2__cistodabtram": 0.5427927723714132,
+          "cocl2tocis__cocl2tococl2": 0.43135602023770864,
+          "cocl2tocis__cocl2todabtram": 0.9857111753270678,
+          "cocl2tococl2__cocl2todabtram": 0.5325945172914128,
+          "dabtramtocis__dabtramtococl2": 1.045757157726307
+        }
+      }
+    },
+    "endpoint": {
+      "branch_0": {
+        "equal_clone_rmse": 0.4498935120297681,
+        "equal_route_rmse": 0.47174335421921937,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.4993852462566297,
+          "cistococl2": 0.41145928856824454,
+          "cistodabtram": 0.3626442023907541,
+          "cocl2tocis": 0.3139567611002982,
+          "cocl2tococl2": 0.5476142432053649,
+          "cocl2todabtram": 0.3569616054790822,
+          "dabtramtocis": 0.621351938376954,
+          "dabtramtococl2": 0.5640825505469178
+        }
+      },
+      "branch_A": {
+        "equal_clone_rmse": 0.4490312244678136,
+        "equal_route_rmse": 0.46857758000449884,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.49556096013250545,
+          "cistococl2": 0.41345300626967546,
+          "cistodabtram": 0.3694383124458506,
+          "cocl2tocis": 0.3085560538508631,
+          "cocl2tococl2": 0.5245807971073245,
+          "cocl2todabtram": 0.3696867946744128,
+          "dabtramtocis": 0.6422246077498146,
+          "dabtramtococl2": 0.5329148558085446
+        }
+      },
+      "branch_AB": {
+        "equal_clone_rmse": 0.4492497572034785,
+        "equal_route_rmse": 0.46592485913322457,
+        "clone_routes": 129,
+        "clones": 69,
+        "by_route_rmse": {
+          "cistocis": 0.4937463769215924,
+          "cistococl2": 0.41451209263389216,
+          "cistodabtram": 0.36935430963353766,
+          "cocl2tocis": 0.30523000299086606,
+          "cocl2tococl2": 0.52302337261036,
+          "cocl2todabtram": 0.3754484868240236,
+          "dabtramtocis": 0.6450492330243246,
+          "dabtramtococl2": 0.5107744579092504
+        }
+      },
+      "branch_swap_A": {
+        "equal_clone_rmse": 0.4498594611464786,
+        "equal_route_rmse": 0.48223082229793546,
+        "clone_routes": 128,
+        "clones": 68,
+        "by_route_rmse": {
+          "cistocis": 0.502397870813001,
+          "cistococl2": 0.4070176472076733,
+          "cistodabtram": 0.3569172560386323,
+          "cocl2tocis": 0.3193671302331188,
+          "cocl2tococl2": 0.557645579061005,
+          "cocl2todabtram": 0.3625992814437922,
+          "dabtramtocis": 0.6569107186739798,
+          "dabtramtococl2": 0.5821870210397605
+        }
+      },
+      "branch_swap_B": {
+        "equal_clone_rmse": 0.44523157955534465,
+        "equal_route_rmse": 0.4678623340237752,
+        "clone_routes": 128,
+        "clones": 68,
+        "by_route_rmse": {
+          "cistocis": 0.4930411109335557,
+          "cistococl2": 0.4209342139846869,
+          "cistodabtram": 0.3709681707191604,
+          "cocl2tocis": 0.31021654533010273,
+          "cocl2tococl2": 0.5232596882654603,
+          "cocl2todabtram": 0.36953482665545173,
+          "dabtramtocis": 0.6286935271971809,
+          "dabtramtococl2": 0.5398353729740744
+        }
+      }
+    }
+  },
+  "each_held_route": {
+    "cistocis": {
+      "branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5770599711264519,
+          "equal_route_rmse": 0.5284943986453468,
+          "clone_routes": 25,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5687424202756659,
+            "cistocis__cistodabtram": 0.4849172281719749
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5857128942187875,
+          "equal_route_rmse": 0.53537852433514,
+          "clone_routes": 25,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5787886275526881,
+            "cistocis__cistodabtram": 0.4881229898849469
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.5883117851275005,
+          "equal_route_rmse": 0.5386865815541779,
+          "clone_routes": 25,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5809952046815532,
+            "cistocis__cistodabtram": 0.49275860056430476
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5833969616612076,
+          "equal_route_rmse": 0.5339596218823848,
+          "clone_routes": 25,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5749832028335997,
+            "cistocis__cistodabtram": 0.48951003264567955
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5887069609434948,
+          "equal_route_rmse": 0.5374652143157049,
+          "clone_routes": 25,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5824305682413253,
+            "cistocis__cistodabtram": 0.48837725825118045
+          }
+        }
+      },
+      "change": {
+        "branch_0": {
+          "equal_clone_rmse": 0.49656257173203255,
+          "equal_route_rmse": 0.49656257173203255,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.49656257173203255
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.502043608931959,
+          "equal_route_rmse": 0.502043608931959,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.502043608931959
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.4997778892079392,
+          "equal_route_rmse": 0.49977788920793925,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.49977788920793925
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5064698640703865,
+          "equal_route_rmse": 0.5064698640703865,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.5064698640703865
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5053751307410322,
+          "equal_route_rmse": 0.5053751307410322,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.5053751307410322
+          }
+        }
+      },
+      "clone_by_branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.7516217065184128,
+          "equal_route_rmse": 0.6636982299203459,
+          "clone_routes": 23,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7681271824736574,
+            "cistocis__cistodabtram": 0.5394175677004608
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.7625714879977389,
+          "equal_route_rmse": 0.6738641483812347,
+          "clone_routes": 23,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.779880878164543,
+            "cistocis__cistodabtram": 0.5476966284545072
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.7687721791121794,
+          "equal_route_rmse": 0.67999342930488,
+          "clone_routes": 23,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7870998053303375,
+            "cistocis__cistodabtram": 0.5524997956964024
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.7626965630824908,
+          "equal_route_rmse": 0.6784341686372253,
+          "clone_routes": 23,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7787166578497524,
+            "cistocis__cistodabtram": 0.5604874745578867
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.7687471870185912,
+          "equal_route_rmse": 0.6786574848790606,
+          "clone_routes": 23,
+          "clones": 17,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7852106333930247,
+            "cistocis__cistodabtram": 0.5519023688762984
+          }
+        }
+      },
+      "endpoint": {
+        "branch_0": {
+          "equal_clone_rmse": 0.4993852462566297,
+          "equal_route_rmse": 0.4993852462566297,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.4993852462566297
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.49556096013250545,
+          "equal_route_rmse": 0.49556096013250545,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.49556096013250545
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.4937463769215924,
+          "equal_route_rmse": 0.4937463769215924,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.4937463769215924
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.502397870813001,
+          "equal_route_rmse": 0.502397870813001,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.502397870813001
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.4930411109335557,
+          "equal_route_rmse": 0.4930411109335557,
+          "clone_routes": 19,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis": 0.4930411109335557
+          }
+        }
+      }
+    },
+    "cistococl2": {
+      "branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.523814954179095,
+          "equal_route_rmse": 0.4965206914508745,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5527823569813451,
+            "cistococl2__cistodabtram": 0.43300953787169366
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5281219030284586,
+          "equal_route_rmse": 0.5004882033256808,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5592327435361961,
+            "cistococl2__cistodabtram": 0.43386129337994095
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.5294457745960873,
+          "equal_route_rmse": 0.5021154865475658,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.561932382641096,
+            "cistococl2__cistodabtram": 0.4341335289989685
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5279060696696211,
+          "equal_route_rmse": 0.5004028018761618,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5584067220999883,
+            "cistococl2__cistodabtram": 0.4347273409443821
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.52971140862548,
+          "equal_route_rmse": 0.5020052483167341,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.5616496881797218,
+            "cistococl2__cistodabtram": 0.4342443625917473
+          }
+        }
+      },
+      "change": {
+        "branch_0": {
+          "equal_clone_rmse": 0.43532746771463826,
+          "equal_route_rmse": 0.43532746771463826,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.43532746771463826
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.43510363390243717,
+          "equal_route_rmse": 0.4351036339024372,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.4351036339024372
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.43561282970263543,
+          "equal_route_rmse": 0.43561282970263543,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.43561282970263543
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.43587895219074024,
+          "equal_route_rmse": 0.43587895219074024,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.43587895219074024
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.43466613968350465,
+          "equal_route_rmse": 0.4346661396835047,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.4346661396835047
+          }
+        }
+      },
+      "clone_by_branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.6801856853191954,
+          "equal_route_rmse": 0.664915921779889,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7681271824736574,
+            "cistococl2__cistodabtram": 0.5424085154363631
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.6845828528819037,
+          "equal_route_rmse": 0.6693184795960413,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7755480797273936,
+            "cistococl2__cistodabtram": 0.5426782014128306
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.6879105352851614,
+          "equal_route_rmse": 0.6730061723359511,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7816431978547689,
+            "cistococl2__cistodabtram": 0.5430548105412072
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.6874753886015912,
+          "equal_route_rmse": 0.6721705429860663,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7795047258688038,
+            "cistococl2__cistodabtram": 0.544057772726911
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.6868205480533242,
+          "equal_route_rmse": 0.671394950811579,
+          "clone_routes": 34,
+          "clones": 26,
+          "by_route_rmse": {
+            "cistocis__cistococl2": 0.7788717190593893,
+            "cistococl2__cistodabtram": 0.5430480689589429
+          }
+        }
+      },
+      "endpoint": {
+        "branch_0": {
+          "equal_clone_rmse": 0.41145928856824454,
+          "equal_route_rmse": 0.41145928856824454,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.41145928856824454
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.4134530062696755,
+          "equal_route_rmse": 0.41345300626967546,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.41345300626967546
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.4145120926338922,
+          "equal_route_rmse": 0.41451209263389216,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.41451209263389216
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.4070176472076733,
+          "equal_route_rmse": 0.4070176472076733,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.4070176472076733
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.42093421398468683,
+          "equal_route_rmse": 0.4209342139846869,
+          "clone_routes": 29,
+          "clones": 29,
+          "by_route_rmse": {
+            "cistococl2": 0.4209342139846869
+          }
+        }
+      }
+    },
+    "cistodabtram": {
+      "branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.4554969477964509,
+          "equal_route_rmse": 0.45483634085888686,
+          "clone_routes": 27,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.4810246420075696,
+            "cistococl2__cistodabtram": 0.42704506520189706
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.4556158217992229,
+          "equal_route_rmse": 0.4553910898307345,
+          "clone_routes": 27,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.4815282337633352,
+            "cistococl2__cistodabtram": 0.4276595018039598
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.45627940984267124,
+          "equal_route_rmse": 0.4570408914778236,
+          "clone_routes": 27,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.4850408309340302,
+            "cistococl2__cistodabtram": 0.42720972050330613
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.45787492912330424,
+          "equal_route_rmse": 0.4579081069072473,
+          "clone_routes": 27,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.48498642509578155,
+            "cistococl2__cistodabtram": 0.4291244996683036
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.4546448298596097,
+          "equal_route_rmse": 0.45480278014847586,
+          "clone_routes": 27,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.4809195900999108,
+            "cistococl2__cistodabtram": 0.4270918935307711
+          }
+        }
+      },
+      "change": {
+        "branch_0": {
+          "equal_clone_rmse": 0.3938098635814204,
+          "equal_route_rmse": 0.3938098635814204,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.3938098635814204
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.3934894131762015,
+          "equal_route_rmse": 0.3934894131762015,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.3934894131762015
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.392241042536217,
+          "equal_route_rmse": 0.392241042536217,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.392241042536217
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.3964554250655179,
+          "equal_route_rmse": 0.3964554250655179,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.3964554250655179
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.39329637193317984,
+          "equal_route_rmse": 0.39329637193317984,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.39329637193317984
+          }
+        }
+      },
+      "clone_by_branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5443020391602337,
+          "equal_route_rmse": 0.5409151088487734,
+          "clone_routes": 25,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.5394175677004608,
+            "cistococl2__cistodabtram": 0.5424085154363631
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.545942329251782,
+          "equal_route_rmse": 0.5432685631154918,
+          "clone_routes": 25,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.5430935772747814,
+            "cistococl2__cistodabtram": 0.5434434926117186
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.545695936840866,
+          "equal_route_rmse": 0.5438450828659611,
+          "clone_routes": 25,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.5447342253129057,
+            "cistococl2__cistodabtram": 0.5429544843609976
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5489507011812713,
+          "equal_route_rmse": 0.5488488930097668,
+          "clone_routes": 25,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.5522901343414107,
+            "cistococl2__cistodabtram": 0.5453859387857735
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5449749790360763,
+          "equal_route_rmse": 0.5430278829306705,
+          "clone_routes": 25,
+          "clones": 19,
+          "by_route_rmse": {
+            "cistocis__cistodabtram": 0.5435179675071276,
+            "cistococl2__cistodabtram": 0.5425373556514362
+          }
+        }
+      },
+      "endpoint": {
+        "branch_0": {
+          "equal_clone_rmse": 0.3626442023907541,
+          "equal_route_rmse": 0.3626442023907541,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.3626442023907541
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.3694383124458506,
+          "equal_route_rmse": 0.3694383124458506,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.3694383124458506
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.36935430963353766,
+          "equal_route_rmse": 0.36935430963353766,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.36935430963353766
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.35691725603863234,
+          "equal_route_rmse": 0.3569172560386323,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.3569172560386323
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.3709681707191604,
+          "equal_route_rmse": 0.3709681707191604,
+          "clone_routes": 23,
+          "clones": 23,
+          "by_route_rmse": {
+            "cistodabtram": 0.3709681707191604
+          }
+        }
+      }
+    },
+    "cocl2tocis": {
+      "branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.44698833997071846,
+          "equal_route_rmse": 0.4255138363082413,
+          "clone_routes": 10,
+          "clones": 7,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.37546763195350835,
+            "cocl2tocis__cocl2todabtram": 0.470263869688857
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.45172488829735885,
+          "equal_route_rmse": 0.43195645920892173,
+          "clone_routes": 10,
+          "clones": 7,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.3698418635605156,
+            "cocl2tocis__cocl2todabtram": 0.48619930199734207
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.4525791795520268,
+          "equal_route_rmse": 0.43350096765312557,
+          "clone_routes": 10,
+          "clones": 7,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.369374604778087,
+            "cocl2tocis__cocl2todabtram": 0.4892939599641758
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.4379767815971661,
+          "equal_route_rmse": 0.4157125057550203,
+          "clone_routes": 10,
+          "clones": 7,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.37646597764721823,
+            "cocl2tocis__cocl2todabtram": 0.4515607850072455
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.45237476519243963,
+          "equal_route_rmse": 0.4317360380119087,
+          "clone_routes": 10,
+          "clones": 7,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.3696835885224599,
+            "cocl2tocis__cocl2todabtram": 0.4859280372787694
+          }
+        }
+      },
+      "change": {
+        "branch_0": {
+          "equal_clone_rmse": 0.3510083003033445,
+          "equal_route_rmse": 0.3510083003033445,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.3510083003033445
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.34882291284760525,
+          "equal_route_rmse": 0.34882291284760525,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.34882291284760525
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.34979890861210694,
+          "equal_route_rmse": 0.34979890861210694,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.34979890861210694
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.34473785359246034,
+          "equal_route_rmse": 0.3447378535924603,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.3447378535924603
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.3480972271196994,
+          "equal_route_rmse": 0.34809722711969937,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.34809722711969937
+          }
+        }
+      },
+      "clone_by_branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.6405857178860954,
+          "equal_route_rmse": 0.7242089635362907,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.42672349378293634,
+            "cocl2tocis__cocl2todabtram": 0.9310554793277902
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.6658999145240369,
+          "equal_route_rmse": 0.7551537642528763,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.43560724644888693,
+            "cocl2tocis__cocl2todabtram": 0.9750696088853329
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.6702814419355425,
+          "equal_route_rmse": 0.7602089033175168,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.438174030315726,
+            "cocl2tocis__cocl2todabtram": 0.9817528571505746
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.6041570692605938,
+          "equal_route_rmse": 0.6772700244072861,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4214592757211041,
+            "cocl2tocis__cocl2todabtram": 0.8600938616394924
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.6657452421163671,
+          "equal_route_rmse": 0.7568002704454844,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4291350411106325,
+            "cocl2tocis__cocl2todabtram": 0.9804776464477365
+          }
+        }
+      },
+      "endpoint": {
+        "branch_0": {
+          "equal_clone_rmse": 0.3139567611002982,
+          "equal_route_rmse": 0.3139567611002982,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.3139567611002982
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.3085560538508631,
+          "equal_route_rmse": 0.3085560538508631,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.3085560538508631
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.30523000299086606,
+          "equal_route_rmse": 0.30523000299086606,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.30523000299086606
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.3193671302331188,
+          "equal_route_rmse": 0.3193671302331188,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.3193671302331188
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.31021654533010273,
+          "equal_route_rmse": 0.31021654533010273,
+          "clone_routes": 8,
+          "clones": 8,
+          "by_route_rmse": {
+            "cocl2tocis": 0.31021654533010273
+          }
+        }
+      }
+    },
+    "cocl2tococl2": {
+      "branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5970045729364327,
+          "equal_route_rmse": 0.5521395372558744,
+          "clone_routes": 18,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4697110703421594,
+            "cocl2tococl2__cocl2todabtram": 0.6237689056055016
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5939392685622796,
+          "equal_route_rmse": 0.5468198651574977,
+          "clone_routes": 18,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.46028662282359556,
+            "cocl2tococl2__cocl2todabtram": 0.6214178583782227
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.5940274215019754,
+          "equal_route_rmse": 0.5466351118821355,
+          "clone_routes": 18,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4596419934959509,
+            "cocl2tococl2__cocl2todabtram": 0.6215698905994866
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5988518675166877,
+          "equal_route_rmse": 0.5542169583522035,
+          "clone_routes": 18,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4720497643162787,
+            "cocl2tococl2__cocl2todabtram": 0.6256851395544584
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.594024638745283,
+          "equal_route_rmse": 0.5472148900464717,
+          "clone_routes": 18,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.46129929821246124,
+            "cocl2tococl2__cocl2todabtram": 0.6213623976761347
+          }
+        }
+      },
+      "change": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5386052850122331,
+          "equal_route_rmse": 0.5386052850122331,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.5386052850122331
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5396951212140794,
+          "equal_route_rmse": 0.5396951212140794,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.5396951212140794
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.5396972653687226,
+          "equal_route_rmse": 0.5396972653687226,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.5396972653687226
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5402075624882012,
+          "equal_route_rmse": 0.5402075624882012,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.5402075624882012
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5401033677096119,
+          "equal_route_rmse": 0.5401033677096119,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.5401033677096119
+          }
+        }
+      },
+      "clone_by_branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5063795336190262,
+          "equal_route_rmse": 0.4824630961886923,
+          "clone_routes": 15,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.42672349378293634,
+            "cocl2tococl2__cocl2todabtram": 0.5323986647444217
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5099447704490607,
+          "equal_route_rmse": 0.4883123462453098,
+          "clone_routes": 15,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4383771714725648,
+            "cocl2tococl2__cocl2todabtram": 0.5335947437174696
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.5102336479477647,
+          "equal_route_rmse": 0.48875722729057425,
+          "clone_routes": 15,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4392142605285829,
+            "cocl2tococl2__cocl2todabtram": 0.5337209831043466
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5071242195777181,
+          "equal_route_rmse": 0.4824217469014517,
+          "clone_routes": 15,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4246766349994544,
+            "cocl2tococl2__cocl2todabtram": 0.5339580877301483
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5077456409228335,
+          "equal_route_rmse": 0.48537420335960274,
+          "clone_routes": 15,
+          "clones": 15,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2tococl2": 0.4335656223475343,
+            "cocl2tococl2__cocl2todabtram": 0.5321626496592308
+          }
+        }
+      },
+      "endpoint": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5476142432053649,
+          "equal_route_rmse": 0.5476142432053649,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.5476142432053649
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5245807971073245,
+          "equal_route_rmse": 0.5245807971073245,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.5245807971073245
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.52302337261036,
+          "equal_route_rmse": 0.52302337261036,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.52302337261036
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.557645579061005,
+          "equal_route_rmse": 0.557645579061005,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.557645579061005
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5232596882654603,
+          "equal_route_rmse": 0.5232596882654603,
+          "clone_routes": 18,
+          "clones": 18,
+          "by_route_rmse": {
+            "cocl2tococl2": 0.5232596882654603
+          }
+        }
+      }
+    },
+    "cocl2todabtram": {
+      "branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5605147316146301,
+          "equal_route_rmse": 0.517141309928994,
+          "clone_routes": 16,
+          "clones": 13,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.47065006365996637,
+            "cocl2tococl2__cocl2todabtram": 0.5597845893261274
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5645530059448773,
+          "equal_route_rmse": 0.527056050935125,
+          "clone_routes": 16,
+          "clones": 13,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.49167018695051057,
+            "cocl2tococl2__cocl2todabtram": 0.5602112002795981
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.565004410346402,
+          "equal_route_rmse": 0.5291716320882834,
+          "clone_routes": 16,
+          "clones": 13,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.4962901556099813,
+            "cocl2tococl2__cocl2todabtram": 0.5601261588772443
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5586205519489041,
+          "equal_route_rmse": 0.5107997103717543,
+          "clone_routes": 16,
+          "clones": 13,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.4544320376178046,
+            "cocl2tococl2__cocl2todabtram": 0.5615373642227793
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5651317174700635,
+          "equal_route_rmse": 0.5268132071013055,
+          "clone_routes": 16,
+          "clones": 13,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.4909471740652816,
+            "cocl2tococl2__cocl2todabtram": 0.5603884212133938
+          }
+        }
+      },
+      "change": {
+        "branch_0": {
+          "equal_clone_rmse": 0.42885533567009054,
+          "equal_route_rmse": 0.42885533567009054,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.42885533567009054
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.428643260427252,
+          "equal_route_rmse": 0.428643260427252,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.428643260427252
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.42855134864578276,
+          "equal_route_rmse": 0.42855134864578276,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.42855134864578276
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.4288586573084695,
+          "equal_route_rmse": 0.4288586573084695,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.4288586573084695
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.42871198941830374,
+          "equal_route_rmse": 0.42871198941830374,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.42871198941830374
+          }
+        }
+      },
+      "clone_by_branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5980469799804206,
+          "equal_route_rmse": 0.7583906130115088,
+          "clone_routes": 13,
+          "clones": 12,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.9310554793277902,
+            "cocl2tococl2__cocl2todabtram": 0.5323986647444217
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.6093101627819811,
+          "equal_route_rmse": 0.7910896128401776,
+          "clone_routes": 13,
+          "clones": 12,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.9832794209104585,
+            "cocl2tococl2__cocl2todabtram": 0.5336732441309361
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.6108365099258103,
+          "equal_route_rmse": 0.7963756562974258,
+          "clone_routes": 13,
+          "clones": 12,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.9919205288248465,
+            "cocl2tococl2__cocl2todabtram": 0.5334060708148606
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5850320292792698,
+          "equal_route_rmse": 0.7170064703081415,
+          "clone_routes": 13,
+          "clones": 12,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.8630597508826392,
+            "cocl2tococl2__cocl2todabtram": 0.5322822778694366
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.610353905590815,
+          "equal_route_rmse": 0.7956234602973504,
+          "clone_routes": 13,
+          "clones": 12,
+          "by_route_rmse": {
+            "cocl2tocis__cocl2todabtram": 0.9909170637069714,
+            "cocl2tococl2__cocl2todabtram": 0.5330260350165018
+          }
+        }
+      },
+      "endpoint": {
+        "branch_0": {
+          "equal_clone_rmse": 0.3569616054790821,
+          "equal_route_rmse": 0.3569616054790822,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.3569616054790822
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.3696867946744128,
+          "equal_route_rmse": 0.3696867946744128,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.3696867946744128
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.3754484868240236,
+          "equal_route_rmse": 0.3754484868240236,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.3754484868240236
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.3625992814437922,
+          "equal_route_rmse": 0.3625992814437922,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.3625992814437922
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.36953482665545173,
+          "equal_route_rmse": 0.36953482665545173,
+          "clone_routes": 20,
+          "clones": 20,
+          "by_route_rmse": {
+            "cocl2todabtram": 0.36953482665545173
+          }
+        }
+      }
+    },
+    "dabtramtocis": {
+      "branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.8914948067300512,
+          "equal_route_rmse": 0.8914948067300512,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.8914948067300512
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.891773414087316,
+          "equal_route_rmse": 0.891773414087316,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.891773414087316
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.8919730202433618,
+          "equal_route_rmse": 0.8919730202433618,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.8919730202433618
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.8910591612495987,
+          "equal_route_rmse": 0.8910591612495987,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.8910591612495987
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.8915534788412011,
+          "equal_route_rmse": 0.8915534788412011,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.8915534788412011
+          }
+        }
+      },
+      "change": {
+        "branch_0": {
+          "equal_clone_rmse": 0.6804233525263331,
+          "equal_route_rmse": 0.6804233525263331,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6804233525263331
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.6795645200778104,
+          "equal_route_rmse": 0.6795645200778104,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6795645200778104
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.6794614544819315,
+          "equal_route_rmse": 0.6794614544819315,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6794614544819315
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.6753861498083714,
+          "equal_route_rmse": 0.6753861498083714,
+          "clone_routes": 5,
+          "clones": 5,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6753861498083714
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.6739431765745574,
+          "equal_route_rmse": 0.6739431765745574,
+          "clone_routes": 5,
+          "clones": 5,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6739431765745574
+          }
+        }
+      },
+      "clone_by_branch": {
+        "branch_0": {
+          "equal_clone_rmse": 1.0489962752933935,
+          "equal_route_rmse": 1.0489962752933935,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.0489962752933935
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 1.0525619028559698,
+          "equal_route_rmse": 1.0525619028559698,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.0525619028559698
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 1.0541114658221031,
+          "equal_route_rmse": 1.0541114658221031,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.0541114658221031
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 1.0458747502550976,
+          "equal_route_rmse": 1.0458747502550976,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.0458747502550976
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 1.0510810883706123,
+          "equal_route_rmse": 1.0510810883706123,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.0510810883706123
+          }
+        }
+      },
+      "endpoint": {
+        "branch_0": {
+          "equal_clone_rmse": 0.6213519383769541,
+          "equal_route_rmse": 0.621351938376954,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtocis": 0.621351938376954
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.6422246077498146,
+          "equal_route_rmse": 0.6422246077498146,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6422246077498146
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.6450492330243246,
+          "equal_route_rmse": 0.6450492330243246,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6450492330243246
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.6569107186739798,
+          "equal_route_rmse": 0.6569107186739798,
+          "clone_routes": 5,
+          "clones": 5,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6569107186739798
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.6286935271971809,
+          "equal_route_rmse": 0.6286935271971809,
+          "clone_routes": 5,
+          "clones": 5,
+          "by_route_rmse": {
+            "dabtramtocis": 0.6286935271971809
+          }
+        }
+      }
+    },
+    "dabtramtococl2": {
+      "branch": {
+        "branch_0": {
+          "equal_clone_rmse": 0.7437885604909457,
+          "equal_route_rmse": 0.7437885604909457,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.7437885604909457
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.7347171502657037,
+          "equal_route_rmse": 0.7347171502657037,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.7347171502657037
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.7275756080421317,
+          "equal_route_rmse": 0.7275756080421317,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.7275756080421317
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.7485730609441871,
+          "equal_route_rmse": 0.7485730609441871,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.7485730609441871
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.7378567508032277,
+          "equal_route_rmse": 0.7378567508032277,
+          "clone_routes": 4,
+          "clones": 4,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.7378567508032277
+          }
+        }
+      },
+      "change": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5234158517493763,
+          "equal_route_rmse": 0.5234158517493763,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.5234158517493763
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5232916363522534,
+          "equal_route_rmse": 0.5232916363522534,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.5232916363522534
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.523475780200735,
+          "equal_route_rmse": 0.523475780200735,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.523475780200735
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.522946684280072,
+          "equal_route_rmse": 0.522946684280072,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.522946684280072
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5231057381374024,
+          "equal_route_rmse": 0.5231057381374024,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.5231057381374024
+          }
+        }
+      },
+      "clone_by_branch": {
+        "branch_0": {
+          "equal_clone_rmse": 1.0489962752933935,
+          "equal_route_rmse": 1.0489962752933935,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.0489962752933935
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 1.012993090533117,
+          "equal_route_rmse": 1.012993090533117,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.012993090533117
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.9863613826791156,
+          "equal_route_rmse": 0.9863613826791156,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 0.9863613826791156
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 1.0862456817479906,
+          "equal_route_rmse": 1.0862456817479906,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.0862456817479906
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 1.0404059839991586,
+          "equal_route_rmse": 1.0404059839991586,
+          "clone_routes": 2,
+          "clones": 2,
+          "by_route_rmse": {
+            "dabtramtocis__dabtramtococl2": 1.0404059839991586
+          }
+        }
+      },
+      "endpoint": {
+        "branch_0": {
+          "equal_clone_rmse": 0.5640825505469178,
+          "equal_route_rmse": 0.5640825505469178,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.5640825505469178
+          }
+        },
+        "branch_A": {
+          "equal_clone_rmse": 0.5329148558085445,
+          "equal_route_rmse": 0.5329148558085446,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.5329148558085446
+          }
+        },
+        "branch_AB": {
+          "equal_clone_rmse": 0.5107744579092504,
+          "equal_route_rmse": 0.5107744579092504,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.5107744579092504
+          }
+        },
+        "branch_swap_A": {
+          "equal_clone_rmse": 0.5821870210397605,
+          "equal_route_rmse": 0.5821870210397605,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.5821870210397605
+          }
+        },
+        "branch_swap_B": {
+          "equal_clone_rmse": 0.5398353729740744,
+          "equal_route_rmse": 0.5398353729740744,
+          "clone_routes": 6,
+          "clones": 6,
+          "by_route_rmse": {
+            "dabtramtococl2": 0.5398353729740744
+          }
+        }
+      }
+    }
+  }
+}

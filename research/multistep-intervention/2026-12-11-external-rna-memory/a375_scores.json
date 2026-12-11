@@ -1,0 +1,320 @@
+{
+  "source_fold_sha256": [
+    "9a13ecac3744fa78e271501a5d342cb99961ca8b102ece9715f980a79f20f026",
+    "928a0fc871bc7bcb64d0fe35e3bdf6c68d2bffcaa79ae244dea40caaa3fd8268",
+    "399b72347724789b02a6c088045ab74f9052a75910c1c4c880549f4a9b0b67f6",
+    "27c05452c75f096e9f115a0266b4231ec43912491b4468237138652bb37e53f2",
+    "510e2d72ea443387a769174e120ff1df0c947a0554a300690eed2a449ede8d03"
+  ],
+  "target_sha256": "748b4e358fd7232ec3135dab0cbef7a4603e31f34da0c736fee5e15e751f0386",
+  "target_workbook_sha256": "5ec2d9ded179e501a194376b39110e3ccf01dd6457d26c42b0c8c60f14239e01",
+  "gene_map_sha256": "e6f1e245ac6bf195bb71f5b7f0f19f0eff29aebb566efa93a75caae8d0d90526",
+  "script_sha256": "971c4088503fd2efcf301160e129ba5659142ef76e34cf8f7255c9a703586721",
+  "coverage": {
+    "0": {
+      "score_genes": 63,
+      "score_requested": 64,
+      "marker_A": 8,
+      "marker_B": 8,
+      "marker_requested": [
+        8,
+        8
+      ],
+      "missing_scores": [
+        "H2AFZ"
+      ],
+      "missing_markers": [],
+      "rank": {
+        "rank0": 0,
+        "mean3": 3,
+        "plain7": 7,
+        "branch7": 7,
+        "random7": 7,
+        "mean3_random4": 7
+      }
+    },
+    "1": {
+      "score_genes": 63,
+      "score_requested": 64,
+      "marker_A": 8,
+      "marker_B": 8,
+      "marker_requested": [
+        8,
+        8
+      ],
+      "missing_scores": [
+        "H2AFZ"
+      ],
+      "missing_markers": [],
+      "rank": {
+        "rank0": 0,
+        "mean3": 3,
+        "plain7": 7,
+        "branch7": 7,
+        "random7": 7,
+        "mean3_random4": 7
+      }
+    },
+    "2": {
+      "score_genes": 63,
+      "score_requested": 64,
+      "marker_A": 8,
+      "marker_B": 8,
+      "marker_requested": [
+        8,
+        8
+      ],
+      "missing_scores": [
+        "H2AFZ"
+      ],
+      "missing_markers": [],
+      "rank": {
+        "rank0": 0,
+        "mean3": 3,
+        "plain7": 7,
+        "branch7": 7,
+        "random7": 7,
+        "mean3_random4": 7
+      }
+    },
+    "3": {
+      "score_genes": 63,
+      "score_requested": 64,
+      "marker_A": 8,
+      "marker_B": 8,
+      "marker_requested": [
+        8,
+        8
+      ],
+      "missing_scores": [
+        "H2AFZ"
+      ],
+      "missing_markers": [],
+      "rank": {
+        "rank0": 0,
+        "mean3": 3,
+        "plain7": 7,
+        "branch7": 7,
+        "random7": 7,
+        "mean3_random4": 7
+      }
+    },
+    "4": {
+      "score_genes": 63,
+      "score_requested": 64,
+      "marker_A": 8,
+      "marker_B": 8,
+      "marker_requested": [
+        8,
+        8
+      ],
+      "missing_scores": [
+        "H2AFZ"
+      ],
+      "missing_markers": [],
+      "rank": {
+        "rank0": 0,
+        "mean3": 3,
+        "plain7": 7,
+        "branch7": 7,
+        "random7": 7,
+        "mean3_random4": 7
+      }
+    }
+  },
+  "source_axes": "Source subspaces restricted to uniquely mapped genes, orthonormalized without using any A375 expression values. Source fold is sensitivity, not a new A375 repeat.",
+  "calibration": "The other A375 number supplies complete NC, IBET726 72h and both 144h endpoints. New drug parameters cannot be inferred from the WM989 drugs. Each retained geometry uses the same target-only offsets and predefined 72h dynamics.",
+  "markers": "8/16 are maximum counts. A rank-one 1/1.1-shrunk calibration trajectory correction is inferred from baseline-subtracted marker changes. With two numbered series the only donor swap has exactly zero innovation. Full restart uses extra genes.",
+  "geometry_only": "oracle.csv uses the measured target response only after fixing the source subspace. This target-label-free fitting procedure yields a post-hoc approximation bound, not a zero-shot prediction.",
+  "time": "DMSO is a reference with unreported collection time; the first phase uses nominal 72h of exposure. Only cut-to-end 72h is timed on both true routes. The 36h midpoint is unmeasured.",
+  "pairing": "Matched uses same-number NC/cut for query and opposite-number calibration for labels. Exchanged uses the calibrating number's NC and cut as the input paired with the query endpoints. The two numbered bulk sets have no established same-culture sampling. Number-by-branch is a single dependent double difference from mirrored calibration.",
+  "interpretation": "With a shared isotropic slope the predicted branch contrast cannot depend on cut state. Directional slope uses only the direction of each calibration suffix displacement, retains 0.5 along and 1 orthogonally. Compiling the two affine steps as a direct map gives exactly the same prediction.",
+  "aggregate": "RMSE pools MSE equally across the two numbers and nonempty WM source folds. Each fold can cover a different subset of source genes. log_per10k is primary; log_TPM is unit sensitivity.",
+  "primary_scores": {
+    "branch7_directional_full_restart": {
+      "branch": 0.2661050341623497,
+      "change_switch": 0.29245909456895375,
+      "change_withdraw": 0.21890135182521703,
+      "cut": 0.265677765562297,
+      "endpoint_switch": 0.2871817468706264,
+      "endpoint_withdraw": 0.11430782011121614,
+      "number_by_branch": 0.26203643357091755
+    },
+    "branch7_directional_open": {
+      "branch": 0.2649567358459766,
+      "change_switch": 0.29311912151748953,
+      "change_withdraw": 0.21879232533282603,
+      "cut": 0.26733666086406344,
+      "endpoint_switch": 0.28007248453596495,
+      "endpoint_withdraw": 0.10904421095046773,
+      "number_by_branch": 0.25751288657604765
+    },
+    "branch7_directional_swap_update_AB": {
+      "branch": 0.2649567358459766,
+      "change_switch": 0.29311912151748953,
+      "change_withdraw": 0.21879232533282603,
+      "cut": 0.26733666086406344,
+      "endpoint_switch": 0.28007248453596495,
+      "endpoint_withdraw": 0.10904421095046773,
+      "number_by_branch": 0.25751288657604765
+    },
+    "branch7_directional_update_AB": {
+      "branch": 0.2641608360357338,
+      "change_switch": 0.2932499819293138,
+      "change_withdraw": 0.2186746066901857,
+      "cut": 0.2677098902911723,
+      "endpoint_switch": 0.2786403728711705,
+      "endpoint_withdraw": 0.10955879158379886,
+      "number_by_branch": 0.2542287098715403
+    },
+    "branch7_directional_update_AB_template_offset": {
+      "branch": 0.1635802837493014,
+      "change_switch": 0.2007377864268732,
+      "change_withdraw": 0.11097881195938553,
+      "cut": 0.08922052668751404,
+      "endpoint_switch": 0.13470877604188145,
+      "endpoint_withdraw": 0.05628147617404691,
+      "number_by_branch": 0.327152782298178
+    },
+    "branch7_isotropic_update_AB": {
+      "branch": 0.2641696069827011,
+      "change_switch": 0.2926154928545714,
+      "change_withdraw": 0.2187352836323909,
+      "cut": 0.2677098902911723,
+      "endpoint_switch": 0.2780824707147791,
+      "endpoint_withdraw": 0.10985169470012736,
+      "number_by_branch": 0.25427517912038583
+    },
+    "direct_A": {
+      "branch": 0.15994404639791931,
+      "change_switch": 0.20228721558760168,
+      "change_withdraw": 0.10987658008315197,
+      "cut": 0.08274133996501401,
+      "endpoint_switch": 0.16162977706838372,
+      "endpoint_withdraw": 0.05450588693678182,
+      "number_by_branch": 0.3197752092918593
+    },
+    "direct_AB": {
+      "branch": 0.1602420365836003,
+      "change_switch": 0.2017901741166228,
+      "change_withdraw": 0.1098547671720285,
+      "cut": 0.08214414384929987,
+      "endpoint_switch": 0.16209164339586854,
+      "endpoint_withdraw": 0.05449052441649728,
+      "number_by_branch": 0.3204045179815675
+    },
+    "endpoint_template": {
+      "branch": 0.1635944473073548,
+      "change_switch": 0.20087954363076377,
+      "change_withdraw": 0.11103888441962169,
+      "cut": 0.09027250037882094,
+      "endpoint_switch": 0.13229365459504894,
+      "endpoint_withdraw": 0.05778827815429843,
+      "number_by_branch": 0.3271888946147096
+    },
+    "mean3_directional_update_AB": {
+      "branch": 0.2678873073735248,
+      "change_switch": 0.31470613029212996,
+      "change_withdraw": 0.2435278478661948,
+      "cut": 0.29987223959218884,
+      "endpoint_switch": 0.28333453481875664,
+      "endpoint_withdraw": 0.11595131665814502,
+      "number_by_branch": 0.2352196950166637
+    },
+    "mean3_random4_directional_update_AB": {
+      "branch": 0.26301380455501433,
+      "change_switch": 0.3128943408571178,
+      "change_withdraw": 0.23921471485516801,
+      "cut": 0.2930467130747636,
+      "endpoint_switch": 0.27761420484668026,
+      "endpoint_withdraw": 0.11448539786428086,
+      "number_by_branch": 0.24052276763734942
+    },
+    "plain7_directional_update_AB": {
+      "branch": 0.23864410592690447,
+      "change_switch": 0.2915153625408238,
+      "change_withdraw": 0.20077017690962098,
+      "cut": 0.23011597572791562,
+      "endpoint_switch": 0.2324715978481888,
+      "endpoint_withdraw": 0.09674585060861321,
+      "number_by_branch": 0.2769433955598711
+    },
+    "random7_directional_update_AB": {
+      "branch": 0.2827909472082907,
+      "change_switch": 0.3054246071547226,
+      "change_withdraw": 0.2458248021291223,
+      "cut": 0.3100716899132333,
+      "endpoint_switch": 0.3165427787546386,
+      "endpoint_withdraw": 0.12100050158152272,
+      "number_by_branch": 0.1919528815354513
+    },
+    "rank0_directional_open": {
+      "branch": 0.2954541685669564,
+      "change_switch": 0.31273189731095946,
+      "change_withdraw": 0.25912338399104795,
+      "cut": 0.3292577362109659,
+      "endpoint_switch": 0.3343960013689687,
+      "endpoint_withdraw": 0.1255234321698588,
+      "number_by_branch": 0.1635944473073548
+    },
+    "raw_increment": {
+      "branch": 0.16359444730735487,
+      "change_switch": 0.2008795436307638,
+      "change_withdraw": 0.11103888441962162,
+      "cut": 0.0814634645021818,
+      "endpoint_switch": 0.16648049650823837,
+      "endpoint_withdraw": 0.05509775130003605,
+      "number_by_branch": 0.3271888946147097
+    }
+  },
+  "oracle_primary": {
+    "branch7": {
+      "branch": 0.2390704360875534,
+      "change_switch": 0.26988572344113687,
+      "change_withdraw": 0.21386087919197616,
+      "pre": 0.2631074562593741,
+      "start_to_switch": 0.2689577028156582,
+      "start_to_withdraw": 0.10068987185984478
+    },
+    "mean3": {
+      "branch": 0.24961066591380818,
+      "change_switch": 0.3016078180072855,
+      "change_withdraw": 0.2414724602237892,
+      "pre": 0.2965979144509608,
+      "start_to_switch": 0.2791857293821246,
+      "start_to_withdraw": 0.1080270380425479
+    },
+    "mean3_random4": {
+      "branch": 0.24258039838763965,
+      "change_switch": 0.29520501284839673,
+      "change_withdraw": 0.23445057276720785,
+      "pre": 0.28848528522050676,
+      "start_to_switch": 0.27147048511057886,
+      "start_to_withdraw": 0.1054935092227709
+    },
+    "plain7": {
+      "branch": 0.20092564427588647,
+      "change_switch": 0.25429975299012975,
+      "change_withdraw": 0.19511931027402044,
+      "pre": 0.22464450527002366,
+      "start_to_switch": 0.21153630590251707,
+      "start_to_withdraw": 0.08665561778352522
+    },
+    "random7": {
+      "branch": 0.27677910393446065,
+      "change_switch": 0.29692830975281775,
+      "change_withdraw": 0.2422937912414344,
+      "pre": 0.30570000220111504,
+      "start_to_switch": 0.3183567188167931,
+      "start_to_withdraw": 0.11441143319069393
+    },
+    "rank0": {
+      "branch": 0.2954541685669564,
+      "change_switch": 0.31273189731095946,
+      "change_withdraw": 0.25912338399104795,
+      "pre": 0.3264017178512546,
+      "start_to_switch": 0.34031102945212643,
+      "start_to_withdraw": 0.12036656211878445
+    }
+  }
+}

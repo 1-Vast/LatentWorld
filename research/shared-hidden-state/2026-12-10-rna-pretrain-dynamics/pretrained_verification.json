@@ -1,0 +1,51 @@
+{
+  "verified": true,
+  "roles": {
+    "train": {
+      "cultures": 17,
+      "canonical_donors": 86,
+      "trajectories": 107,
+      "edges": 252,
+      "H2_windows": 145
+    },
+    "val": {
+      "cultures": 5,
+      "canonical_donors": 47,
+      "trajectories": 47,
+      "edges": 104,
+      "H2_windows": 57
+    },
+    "test": {
+      "cultures": 5,
+      "canonical_donors": 42,
+      "trajectories": 43,
+      "edges": 104,
+      "H2_windows": 61
+    }
+  },
+  "ordered_ensembl_sha256": "5e1fa412b3cdeeeafe5329b2a4f6990671cfd947dd80ab0d9615783aca81c89e",
+  "cell_manifest_sha256": "bd47ddc9798364706f52025420a47ef2f787c563b3a6955d6ca98b51a5a86bac",
+  "unique_sampled_cells": 35602,
+  "observational_unit": "donor-line culture population at a scheduled time; independently harvested cells",
+  "stage1a": {
+    "sha256": "3eb4008e2ff2f897d67a4a51d506bcc4fd1208d7cc1c714d04f961537465db0e",
+    "training": "pilot Tabula, 2,080 training bags, 192 optimizer steps",
+    "encoder_replay": {
+      "source": {
+        "rows": 81,
+        "max_abs_error": 3.5762786865234375e-07
+      },
+      "target": {
+        "rows": 81,
+        "max_abs_error": 2.384185791015625e-07
+      }
+    },
+    "physical_scope": "Known collection, study and recorded donor identifiers; identities across anonymous atlases are unresolved."
+  },
+  "verified_score_records": 153,
+  "replayed_H2_windows": 263,
+  "open_loop": "Both transitions replayed from first RNA only, frozen weights, study, and physical schedule.",
+  "restart": "Only restart uses the separately sampled observed intermediate population.",
+  "selection": "Direct penalty grid independently recomputed on validation cultures.",
+  "target": "RNA means on training-defined observed panels. No paired-cell or drug-action outcome."
+}

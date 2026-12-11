@@ -1,0 +1,87 @@
+{
+  "reference": "10.1038/s41467-024-45719-9",
+  "source_url": "https://raw.githubusercontent.com/idse/BMPintegral/a1e30191aec6373194c8609f1a342915e8c8c773/figures/level_duration_integral_thresholds",
+  "commit": "a1e30191aec6373194c8609f1a342915e8c8c773",
+  "files": {
+    "220609/allSignalData.mat": {
+      "bytes": 8714116,
+      "git_blob": "73900e02bea3534fb39b812545bac0bf7fff10b7"
+    },
+    "220609/combinedExpressionData.mat": {
+      "bytes": 475420,
+      "git_blob": "49cad002cc92cdfcbda6f98a8d249c41fdf800ad"
+    },
+    "220609/ControlConditionsIF.mat": {
+      "bytes": 178608,
+      "git_blob": "a2fffcabb4d10f3d6ac04d798e0f02d933b82422"
+    },
+    "220629/allSignalData.mat": {
+      "bytes": 29595343,
+      "git_blob": "0ae73ed19313eab75b315b2f47aade67338a19fc"
+    },
+    "220629/combinedExpressionData.mat": {
+      "bytes": 263395,
+      "git_blob": "b2dd47836567abbe0f5f95915cb97e205a63cf75"
+    },
+    "220629/ControlConditionsIF.mat": {
+      "bytes": 86563,
+      "git_blob": "4983bce849cc866007c0aa66aa39434cf03e3170"
+    },
+    "220812/allSignalData.mat": {
+      "bytes": 52494814,
+      "git_blob": "7267109e051b64a9c656b598260819a9954a2f90"
+    },
+    "220812/combinedExpressionData.mat": {
+      "bytes": 1477933,
+      "git_blob": "4c61e9b5c748b66ff3854d05707350ffdf5f3a62"
+    },
+    "220812/ControlConditionsIF.mat": {
+      "bytes": 159733,
+      "git_blob": "709aa74c346d9809b1d88b9a8a830e1eba00e9f2"
+    }
+  },
+  "cut_hours": 20.0,
+  "dates": {
+    "220609": {
+      "conditions": 8,
+      "frames": 257,
+      "hours_first_last": [
+        -0.5,
+        42.166666666666664
+      ],
+      "step_hours_median": 0.16666666666666666,
+      "signal_field_slots": 2,
+      "if_field_slots": 3
+    },
+    "220629": {
+      "conditions": 16,
+      "frames": 257,
+      "hours_first_last": [
+        -0.5,
+        42.166666666666664
+      ],
+      "step_hours_median": 0.16666666666666666,
+      "signal_field_slots": 3,
+      "if_field_slots": 3
+    },
+    "220812": {
+      "conditions": 18,
+      "frames": 256,
+      "hours_first_last": [
+        -0.5,
+        42.0
+      ],
+      "step_hours_median": 0.16666666666666666,
+      "signal_field_slots": 4,
+      "if_field_slots": 8
+    }
+  },
+  "units": {
+    "signal": "Unnormalized archived GFP::SMAD4 nuclear:cytoplasmic readings, fieldwise per frame.",
+    "endpoint": "42 h IF channel 2 ISL1 and channel 4 NANOG, unnormalized intensity.",
+    "identity": "Join only on date and condition. Signal fields, IF fields and cells are nested observations. Separate public well IDs were not supplied.",
+    "prefix": "Contains only frames strictly before the cut in eligible arms whose first shutdown is at or after the cut. Suffixes can include a later planned shutdown.",
+    "unbranched": "220609 continuous-dose reference. 220629 has 32/42 h, 220812 has its own duration grid. Field counts do not count biological replicates.",
+    "controls": "ControlConditionsIF.mat is fingerprinted but is not used for normalization or thresholding. No future frames or IF labels calibrate prefix inputs."
+  }
+}

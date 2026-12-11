@@ -1,0 +1,1299 @@
+{
+  "code_sha256": "68f4ee8516b21e7fa14e0281e1a1d961bc5f6f0b2b0d3622a65531f51b8b0b6f",
+  "fingerprints": {
+    "panels": {
+      "cuomo": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+      "jerber": "679fddfe15fbe2c1f4124f0188666259ae70af9c1a3e21dbe153730d061a03f5"
+    },
+    "code": {
+      "field.py": "c6ab7d7e6bee0c090197db8ec60bdaa2d2811653bd8da0b5582ab8cd6f05e792",
+      "run.py": "552e71ff4f78514ee173e7658f733c4856bb9526bf90c2425682ff2eb12e8467",
+      "successor.py": "67993d7f5e6fc8672b1c313716b924214ee32b0528a653185dfd79cf7e4d1bb5"
+    }
+  },
+  "normalizer": {
+    "Cuomo": 0.308583141432165,
+    "Jerber": 0.2169674524763393
+  },
+  "epochs": 90,
+  "seeds": [
+    7,
+    29
+  ],
+  "selected": "I9",
+  "rounds": [
+    {
+      "round": "I1",
+      "parent": "M1",
+      "change": {
+        "multistep": true
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": false,
+        "complement": false,
+        "balanced": false,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": false,
+        "balanced": false,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "parent_objective": 1.0,
+      "candidate_objective": 0.9869560458331874,
+      "accepted": true,
+      "next": "I1"
+    },
+    {
+      "round": "I2",
+      "parent": "I1",
+      "change": {
+        "complement": true
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": false,
+        "balanced": false,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": false,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "parent_objective": 0.9869560458331874,
+      "candidate_objective": 0.9286113645290287,
+      "accepted": true,
+      "next": "I2"
+    },
+    {
+      "round": "I3",
+      "parent": "I2",
+      "change": {
+        "balanced": true
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": false,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "parent_objective": 0.9286113645290287,
+      "candidate_objective": 0.9269275076892849,
+      "accepted": true,
+      "next": "I3"
+    },
+    {
+      "round": "I4",
+      "parent": "I3",
+      "change": {
+        "noise": 0.15
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "parent_objective": 0.9269275076892849,
+      "candidate_objective": 0.9265298956136017,
+      "accepted": true,
+      "next": "I4"
+    },
+    {
+      "round": "I5",
+      "parent": "I4",
+      "change": {
+        "cap": 0.15
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.15,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "parent_objective": 0.9265298956136017,
+      "candidate_objective": 0.9907146639425305,
+      "accepted": false,
+      "next": "I4"
+    },
+    {
+      "round": "I6",
+      "parent": "I4",
+      "change": {
+        "linear": true
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": true,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "parent_objective": 0.9265298956136017,
+      "candidate_objective": 0.9463991537177967,
+      "accepted": false,
+      "next": "I4"
+    },
+    {
+      "round": "I7",
+      "parent": "I4",
+      "change": {
+        "internal_time": true
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "parent_objective": 0.9265298956136017,
+      "candidate_objective": 0.9260234033597156,
+      "accepted": true,
+      "next": "I7"
+    },
+    {
+      "round": "I8",
+      "parent": "I7",
+      "change": {
+        "days": true
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": true,
+        "rotate": false,
+        "decoder": false
+      },
+      "parent_objective": 0.9260234033597156,
+      "candidate_objective": 0.9274428899813373,
+      "accepted": false,
+      "next": "I7"
+    },
+    {
+      "round": "I9",
+      "parent": "I7",
+      "change": {
+        "rotate": true
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": true,
+        "decoder": false
+      },
+      "parent_objective": 0.9260234033597156,
+      "candidate_objective": 0.9085107440514704,
+      "accepted": true,
+      "next": "I9"
+    },
+    {
+      "round": "I10",
+      "parent": "I9",
+      "change": {
+        "decoder": true
+      },
+      "parent_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": true,
+        "decoder": false
+      },
+      "candidate_settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": true,
+        "decoder": true
+      },
+      "parent_objective": 0.9085107440514704,
+      "candidate_objective": 0.9270225895312485,
+      "accepted": false,
+      "next": "I9"
+    }
+  ],
+  "candidates": {
+    "M1": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": false,
+        "complement": false,
+        "balanced": false,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.23025428127907857,
+              0.33886059673541613,
+              0.3964847726764949
+            ],
+            "expt_29": [
+              0.2547726666669796,
+              0.3200423364779621,
+              0.40677031946182024
+            ],
+            "expt_33": [
+              0.21779537726612094,
+              0.2941253039369665,
+              0.31814261838864627
+            ]
+          },
+          "by_step": [
+            0.2342741084040597,
+            0.3176760790501149,
+            0.37379923684232047
+          ],
+          "mean": 0.308583141432165,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.42974773049354553,
+              "seconds": 15.53217640001094
+            },
+            {
+              "seed": 29,
+              "loss": 0.4299308955669403,
+              "seconds": 0.6905178999877535
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.20896039181780837,
+              0.22497451313487024
+            ]
+          },
+          "by_step": [
+            0.20896039181780837,
+            0.22497451313487024
+          ],
+          "mean": 0.2169674524763393,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.2944040298461914,
+              "seconds": 0.7771997999516316
+            },
+            {
+              "seed": 29,
+              "loss": 0.2934139668941498,
+              "seconds": 0.741747599968221
+            }
+          ]
+        }
+      }
+    },
+    "I1": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": false,
+        "balanced": false,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.22968762856229716,
+              0.3347981941647362,
+              0.40357866874060416
+            ],
+            "expt_29": [
+              0.2533476688906643,
+              0.322824000855039,
+              0.40643627075013394
+            ],
+            "expt_33": [
+              0.21507077701326835,
+              0.28749663966721684,
+              0.31103721922446903
+            ]
+          },
+          "by_step": [
+            0.2327020248220766,
+            0.3150396115623307,
+            0.37368405290506906
+          ],
+          "mean": 0.3071418964298254,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.44527897238731384,
+              "seconds": 2.250829100026749
+            },
+            {
+              "seed": 29,
+              "loss": 0.444797158241272,
+              "seconds": 1.8562121000140905
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.21107072355670498,
+              0.21357043080903945
+            ]
+          },
+          "by_step": [
+            0.21107072355670498,
+            0.21357043080903945
+          ],
+          "mean": 0.21232057718287223,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.30351442098617554,
+              "seconds": 1.768383399990853
+            },
+            {
+              "seed": 29,
+              "loss": 0.30341196060180664,
+              "seconds": 1.7446431000134908
+            }
+          ]
+        }
+      }
+    },
+    "I2": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": false,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.22737777307511742,
+              0.33581561885926264,
+              0.3628122110494765
+            ],
+            "expt_29": [
+              0.25316669682207826,
+              0.3246251507656326,
+              0.3390271289941911
+            ],
+            "expt_33": [
+              0.21129461825180987,
+              0.28666094277712323,
+              0.2615847631795813
+            ]
+          },
+          "by_step": [
+            0.23061302938300185,
+            0.3157005708006728,
+            0.321141367741083
+          ],
+          "mean": 0.2891516559749192,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.37988975644111633,
+              "seconds": 2.2334571999963373
+            },
+            {
+              "seed": 29,
+              "loss": 0.3794171214103699,
+              "seconds": 2.179603299999144
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.21103839776985506,
+              0.18826535374120856
+            ]
+          },
+          "by_step": [
+            0.21103839776985506,
+            0.18826535374120856
+          ],
+          "mean": 0.1996518757555318,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.2695932388305664,
+              "seconds": 1.9464919999591075
+            },
+            {
+              "seed": 29,
+              "loss": 0.2694598138332367,
+              "seconds": 1.941300299949944
+            }
+          ]
+        }
+      }
+    },
+    "I3": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.0,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.22839156538497776,
+              0.3349876359776774,
+              0.3569478425526886
+            ],
+            "expt_29": [
+              0.25425921740254637,
+              0.32057284481491904,
+              0.333983962498469
+            ],
+            "expt_33": [
+              0.21236740487909064,
+              0.28791042145938056,
+              0.26220264815007666
+            ]
+          },
+          "by_step": [
+            0.23167272922220494,
+            0.314490300750659,
+            0.3177114844004114
+          ],
+          "mean": 0.2879581714577584,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.4490697979927063,
+              "seconds": 1.8717956999898888
+            },
+            {
+              "seed": 29,
+              "loss": 0.4476103186607361,
+              "seconds": 2.036765499971807
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.21024908449876042,
+              0.18927159689035403
+            ]
+          },
+          "by_step": [
+            0.21024908449876042,
+            0.18927159689035403
+          ],
+          "mean": 0.19976034069455723,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.45113950967788696,
+              "seconds": 1.5565551999607123
+            },
+            {
+              "seed": 29,
+              "loss": 0.4511668086051941,
+              "seconds": 1.539915600034874
+            }
+          ]
+        }
+      }
+    },
+    "I4": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.22764997256275346,
+              0.3341713463455726,
+              0.35602676075897594
+            ],
+            "expt_29": [
+              0.2538090925604929,
+              0.3212420366296445,
+              0.3350176767121176
+            ],
+            "expt_33": [
+              0.21197093649708465,
+              0.2869504321742645,
+              0.2615365623372432
+            ]
+          },
+          "by_step": [
+            0.23114333387344366,
+            0.3141212717164939,
+            0.3175269999361123
+          ],
+          "mean": 0.2875972018420166,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.45186468958854675,
+              "seconds": 2.2582693999866024
+            },
+            {
+              "seed": 29,
+              "loss": 0.44988352060317993,
+              "seconds": 2.1173736000200734
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.21026862375476985,
+              0.18941458378123646
+            ]
+          },
+          "by_step": [
+            0.21026862375476985,
+            0.18941458378123646
+          ],
+          "mean": 0.19984160376800314,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.4551074504852295,
+              "seconds": 1.641122999950312
+            },
+            {
+              "seed": 29,
+              "loss": 0.4566657543182373,
+              "seconds": 1.8177169000264257
+            }
+          ]
+        }
+      }
+    },
+    "I5": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.15,
+        "linear": false,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.22547233104681697,
+              0.3402531667273801,
+              0.3538258867795753
+            ],
+            "expt_29": [
+              0.24847882515456565,
+              0.32970414935175585,
+              0.32514713586699806
+            ],
+            "expt_33": [
+              0.20691103286826162,
+              0.30988469978773714,
+              0.2538928495505736
+            ]
+          },
+          "by_step": [
+            0.22695406302321475,
+            0.3266140052889577,
+            0.3109552907323823
+          ],
+          "mean": 0.28817445301485156,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.5663034915924072,
+              "seconds": 1.9105977999861352
+            },
+            {
+              "seed": 29,
+              "loss": 0.5661217570304871,
+              "seconds": 1.694301399984397
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.2362275270946007,
+              0.2183479626321201
+            ]
+          },
+          "by_step": [
+            0.2362275270946007,
+            0.2183479626321201
+          ],
+          "mean": 0.2272877448633604,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.6304577589035034,
+              "seconds": 1.6627732000197284
+            },
+            {
+              "seed": 29,
+              "loss": 0.6317082643508911,
+              "seconds": 1.5790838000248186
+            }
+          ]
+        }
+      }
+    },
+    "I6": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": true,
+        "internal_time": false,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.22699039617025155,
+              0.34401533347996605,
+              0.3541797422114706
+            ],
+            "expt_29": [
+              0.2514077654130524,
+              0.32299130621267863,
+              0.3317041318775284
+            ],
+            "expt_33": [
+              0.20994449566543238,
+              0.29035145263124257,
+              0.25465736153378377
+            ]
+          },
+          "by_step": [
+            0.22944755241624545,
+            0.3191193641079624,
+            0.31351374520759423
+          ],
+          "mean": 0.28736022057726734,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.4910108149051666,
+              "seconds": 1.455736199975945
+            },
+            {
+              "seed": 29,
+              "loss": 0.49094468355178833,
+              "seconds": 1.3503252000082284
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.22106782569109096,
+              0.19619255821692197
+            ]
+          },
+          "by_step": [
+            0.22106782569109096,
+            0.19619255821692197
+          ],
+          "mean": 0.20863019195400645,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.5054266452789307,
+              "seconds": 1.1053554999525659
+            },
+            {
+              "seed": 29,
+              "loss": 0.5064541697502136,
+              "seconds": 0.9899319999967702
+            }
+          ]
+        }
+      }
+    },
+    "I7": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.22762343489023376,
+              0.33396501471982726,
+              0.35501418685872377
+            ],
+            "expt_29": [
+              0.2537958311568562,
+              0.3220648841301927,
+              0.33547264345429567
+            ],
+            "expt_33": [
+              0.2110537432939339,
+              0.28571147088196636,
+              0.260856572837084
+            ]
+          },
+          "by_step": [
+            0.23082433644700795,
+            0.3139137899106621,
+            0.3171144677167011
+          ],
+          "mean": 0.2872841980247904,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.4512907862663269,
+              "seconds": 1.4860326999914832
+            },
+            {
+              "seed": 29,
+              "loss": 0.44958949089050293,
+              "seconds": 1.5339820999652147
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.2100514676328362,
+              0.18963232190212978
+            ]
+          },
+          "by_step": [
+            0.2100514676328362,
+            0.18963232190212978
+          ],
+          "mean": 0.19984189476748299,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.4545304775238037,
+              "seconds": 1.6783063000184484
+            },
+            {
+              "seed": 29,
+              "loss": 0.4562132954597473,
+              "seconds": 1.5432509999955073
+            }
+          ]
+        }
+      }
+    },
+    "I8": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": true,
+        "rotate": false,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.22762343489023376,
+              0.33396501471982726,
+              0.35501418685872377
+            ],
+            "expt_29": [
+              0.2537958311568562,
+              0.3220648841301927,
+              0.33547264345429567
+            ],
+            "expt_33": [
+              0.2110537432939339,
+              0.28571147088196636,
+              0.260856572837084
+            ]
+          },
+          "by_step": [
+            0.23082433644700795,
+            0.3139137899106621,
+            0.3171144677167011
+          ],
+          "mean": 0.2872841980247904,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.4512907862663269,
+              "seconds": 1.4972826999728568
+            },
+            {
+              "seed": 29,
+              "loss": 0.44958949089050293,
+              "seconds": 1.5283549000159837
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.21174861650505733,
+              0.1891671026143787
+            ]
+          },
+          "by_step": [
+            0.21174861650505733,
+            0.1891671026143787
+          ],
+          "mean": 0.200457859559718,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.45937952399253845,
+              "seconds": 1.2998960000113584
+            },
+            {
+              "seed": 29,
+              "loss": 0.4609578251838684,
+              "seconds": 1.2711082000168972
+            }
+          ]
+        }
+      }
+    },
+    "I9": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": true,
+        "decoder": false
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.2224055532376572,
+              0.3343142407293416,
+              0.3497563658720603
+            ],
+            "expt_29": [
+              0.2530031033344237,
+              0.3209381781142236,
+              0.33581018350473846
+            ],
+            "expt_33": [
+              0.21091743228930462,
+              0.2885852047608078,
+              0.25833505420893654
+            ]
+          },
+          "by_step": [
+            0.2287753629537952,
+            0.3146125412014577,
+            0.3146338678619118
+          ],
+          "mean": 0.2860072573390549,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.42588627338409424,
+              "seconds": 1.6009182999841869
+            },
+            {
+              "seed": 29,
+              "loss": 0.427047461271286,
+              "seconds": 2.0805899999686517
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.20713657103563565,
+              0.17914416608333905
+            ]
+          },
+          "by_step": [
+            0.20713657103563565,
+            0.17914416608333905
+          ],
+          "mean": 0.19314036855948735,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.4477168917655945,
+              "seconds": 1.8521632999763824
+            },
+            {
+              "seed": 29,
+              "loss": 0.4478364586830139,
+              "seconds": 2.0702246999717318
+            }
+          ]
+        }
+      }
+    },
+    "I10": {
+      "settings": {
+        "coupling": "joint",
+        "direction": false,
+        "multistep": true,
+        "complement": true,
+        "balanced": true,
+        "noise": 0.15,
+        "cap": 0.5,
+        "linear": false,
+        "internal_time": true,
+        "days": false,
+        "rotate": true,
+        "decoder": true
+      },
+      "datasets": {
+        "Cuomo": {
+          "by_group": {
+            "expt_28": [
+              0.24197839765862614,
+              0.3614080648895297,
+              0.41034147811174243
+            ],
+            "expt_29": [
+              0.25454542008022135,
+              0.32344212648230947,
+              0.3429547677398823
+            ],
+            "expt_33": [
+              0.21497377746499033,
+              0.3001907124817003,
+              0.27501006591822363
+            ]
+          },
+          "by_step": [
+            0.23716586506794593,
+            0.32834696795117985,
+            0.3427687705899494
+          ],
+          "mean": 0.3027605345363584,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.3760167956352234,
+              "seconds": 2.395611200015992
+            },
+            {
+              "seed": 29,
+              "loss": 0.3756033778190613,
+              "seconds": 2.667632600001525
+            }
+          ]
+        },
+        "Jerber": {
+          "by_group": {
+            "pool10": [
+              0.2076111174273158,
+              0.17117674583527734
+            ]
+          },
+          "by_step": [
+            0.2076111174273158,
+            0.17117674583527734
+          ],
+          "mean": 0.18939393163129659,
+          "training": [
+            {
+              "seed": 7,
+              "loss": 0.4378858208656311,
+              "seconds": 2.2729879000107758
+            },
+            {
+              "seed": 29,
+              "loss": 0.4375247359275818,
+              "seconds": 1.651010400033556
+            }
+          ]
+        }
+      }
+    }
+  },
+  "archive_sha256": "97337f8541d5c0045b8798588596ca09953a75d21aee86a9a60f9bcd4b73e238"
+}

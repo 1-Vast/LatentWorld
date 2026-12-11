@@ -1,0 +1,428 @@
+{
+  "prior_sha256": {
+    "evidence/development-final/predictions.npz": "a48469973d3edb6777d02ec12ac12139f60a7b5d862da0c8a31919162c0a58eb",
+    "evidence/historical-7/predictions.npz": "b790b629f385b26bf10ef2ca340cfd3ef815f17953b5fd946f7eed8409a6a490",
+    "evidence/rollout-historical/rows.json": "bd39f5d48cb85f234559e25b7b82493993ab7714b12311b7ce7c4eb3227e787a",
+    "evidence/rollout-historical/predictions.npz": "3ad9389aa26000a6092f77256aba8b413a1aab140e1d712a003be2e6e5bfc6e2"
+  },
+  "split_sha256": "334c32042a0cb19814dd514169a97dfebe382299d92219c89fc17440d722df17",
+  "fixed_ridge_alpha": 100,
+  "evaluation": "Seed 7 historical development replay on the frozen H1 legal-swap row set",
+  "h1": {
+    "common_response": "Culture and trajectory weighted fit-only displacement within original H1 timing keys",
+    "matched_train_labels_each": 82,
+    "matched_train_input_dimensions_each": 16,
+    "condition_exposure": "Full measured current population, known schedule and shared observed genes",
+    "original_arms": "Saved comparisons scored on these same rows. Their original training label counts differ.",
+    "results": {
+      "development": {
+        "all": {
+          "rows": 33,
+          "cultures": 4,
+          "identity_components": 4,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.13331092517595106,
+              "specific_r2": 0.0
+            },
+            "original_h1_T1": {
+              "delta_rmse": 0.13331092501157407,
+              "specific_r2": 2.4660691266831236e-09
+            },
+            "original_h1_S4": {
+              "delta_rmse": 0.12526800285934706,
+              "specific_r2": 0.11702415661853838,
+              "swap_minus_own_mse": 0.016895882001938287,
+              "swap_rmse": 0.18052134096086164
+            },
+            "original_rollout_T1": {
+              "delta_rmse": 0.1338302651771838,
+              "specific_r2": -0.007806585967272239
+            },
+            "original_rollout_T2": {
+              "delta_rmse": 0.1223852459384205,
+              "specific_r2": 0.15719588968075315
+            },
+            "original_rollout_TD": {
+              "delta_rmse": 0.1248103504951601,
+              "specific_r2": 0.12346407445454421
+            },
+            "matched_mean_ridge": {
+              "delta_rmse": 0.1248006215636471,
+              "specific_r2": 0.12360072058343208,
+              "swap_minus_own_mse": 0.0038217829808085543,
+              "swap_rmse": 0.13927303444486738
+            },
+            "matched_set_ridge": {
+              "delta_rmse": 0.13186654705489653,
+              "specific_r2": 0.02155192379841231,
+              "swap_minus_own_mse": 0.0043291761541260874,
+              "swap_rmse": 0.1473701543268084
+            }
+          }
+        },
+        "Cuomo": {
+          "rows": 8,
+          "cultures": 2,
+          "identity_components": 2,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.12032312516353072,
+              "specific_r2": 0.0
+            },
+            "original_h1_T1": {
+              "delta_rmse": 0.12032312483101339,
+              "specific_r2": 5.527072688416013e-09
+            },
+            "original_h1_S4": {
+              "delta_rmse": 0.1221976106114198,
+              "specific_r2": -0.03140022381520313,
+              "swap_minus_own_mse": 0.02592015802785927,
+              "swap_rmse": 0.2021198012738966
+            },
+            "original_rollout_T1": {
+              "delta_rmse": 0.12181673867687393,
+              "specific_r2": -0.024980798790450898
+            },
+            "original_rollout_T2": {
+              "delta_rmse": 0.11727199182154953,
+              "specific_r2": 0.05007264027974023
+            },
+            "original_rollout_TD": {
+              "delta_rmse": 0.122061437212833,
+              "specific_r2": -0.02910278089758811
+            },
+            "matched_mean_ridge": {
+              "delta_rmse": 0.12118633188470676,
+              "specific_r2": -0.014399610605729363,
+              "swap_minus_own_mse": 0.005400754080693154,
+              "swap_rmse": 0.1417281945004714
+            },
+            "matched_set_ridge": {
+              "delta_rmse": 0.1304260455746392,
+              "specific_r2": -0.17497992675694718,
+              "swap_minus_own_mse": 0.006359343471194533,
+              "swap_rmse": 0.15287346674760927
+            }
+          }
+        },
+        "Jerber": {
+          "rows": 25,
+          "cultures": 2,
+          "identity_components": 2,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.14514114197365735,
+              "specific_r2": 0.0
+            },
+            "original_h1_T1": {
+              "delta_rmse": 0.14514114194735903,
+              "specific_r2": 3.62383012486589e-10
+            },
+            "original_h1_S4": {
+              "delta_rmse": 0.12826491742327123,
+              "specific_r2": 0.2190293726287329,
+              "swap_minus_own_mse": 0.007871605976017304,
+              "swap_rmse": 0.1559599147781759
+            },
+            "original_rollout_T1": {
+              "delta_rmse": 0.14485082648338904,
+              "specific_r2": 0.003996456657624492
+            },
+            "original_rollout_T2": {
+              "delta_rmse": 0.12729327076095487,
+              "specific_r2": 0.2308167474059587
+            },
+            "original_rollout_TD": {
+              "delta_rmse": 0.12750001069406644,
+              "specific_r2": 0.22831622199736457
+            },
+            "matched_mean_ridge": {
+              "delta_rmse": 0.12831314527231816,
+              "specific_r2": 0.21844196938158933,
+              "swap_minus_own_mse": 0.002242811880923955,
+              "swap_rmse": 0.13677381010485518
+            },
+            "matched_set_ridge": {
+              "delta_rmse": 0.1332914817237944,
+              "specific_r2": 0.15661918033806266,
+              "swap_minus_own_mse": 0.002299008837057642,
+              "swap_rmse": 0.14165319600059245
+            }
+          }
+        }
+      },
+      "historical_dev": {
+        "all": {
+          "rows": 43,
+          "cultures": 5,
+          "identity_components": 4,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.1257491714966356,
+              "specific_r2": 0.0
+            },
+            "original_h1_T1": {
+              "delta_rmse": 0.12574917148843706,
+              "specific_r2": 1.3039513913071232e-10
+            },
+            "original_h1_S4": {
+              "delta_rmse": 0.13583590661855446,
+              "specific_r2": -0.16686041449277544,
+              "swap_minus_own_mse": 0.004971375086243154,
+              "swap_rmse": 0.1530449888533689
+            },
+            "original_rollout_T1": {
+              "delta_rmse": 0.12610382745855098,
+              "specific_r2": -0.0056486429875086674
+            },
+            "original_rollout_T2": {
+              "delta_rmse": 0.11651698241437215,
+              "specific_r2": 0.141444860140723
+            },
+            "original_rollout_TD": {
+              "delta_rmse": 0.1174846178925365,
+              "specific_r2": 0.12712560768238967
+            },
+            "matched_mean_ridge": {
+              "delta_rmse": 0.12111002653827128,
+              "specific_r2": 0.07242308026262134,
+              "swap_minus_own_mse": 0.0017806509225745289,
+              "swap_rmse": 0.12825088479490232
+            },
+            "matched_set_ridge": {
+              "delta_rmse": 0.1255319135628584,
+              "specific_r2": 0.0034524323617538544,
+              "swap_minus_own_mse": 0.0005917220211751208,
+              "swap_rmse": 0.12786705339503243
+            }
+          }
+        },
+        "Cuomo": {
+          "rows": 24,
+          "cultures": 3,
+          "identity_components": 3,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.11789054074143795,
+              "specific_r2": 0.0
+            },
+            "original_h1_T1": {
+              "delta_rmse": 0.11789054106003098,
+              "specific_r2": -5.404895420113576e-09
+            },
+            "original_h1_S4": {
+              "delta_rmse": 0.1452442866814233,
+              "specific_r2": -0.5178896392444485,
+              "swap_minus_own_mse": 0.005030488523180376,
+              "swap_rmse": 0.1616366027135434
+            },
+            "original_rollout_T1": {
+              "delta_rmse": 0.12015303043909172,
+              "specific_r2": -0.038751199296035876
+            },
+            "original_rollout_T2": {
+              "delta_rmse": 0.1113241995764677,
+              "specific_r2": 0.10829491549865888
+            },
+            "original_rollout_TD": {
+              "delta_rmse": 0.11250409828665053,
+              "specific_r2": 0.08929280676052931
+            },
+            "matched_mean_ridge": {
+              "delta_rmse": 0.11567032580170224,
+              "specific_r2": 0.03731102491828708,
+              "swap_minus_own_mse": 0.001971713637483835,
+              "swap_rmse": 0.12390051617550178
+            },
+            "matched_set_ridge": {
+              "delta_rmse": 0.12094779620696453,
+              "specific_r2": -0.052538521750483014,
+              "swap_minus_own_mse": 0.00032717283046446757,
+              "swap_rmse": 0.12229285440198823
+            }
+          }
+        },
+        "Jerber": {
+          "rows": 19,
+          "cultures": 2,
+          "identity_components": 2,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.1366925964921389,
+              "specific_r2": 0.0
+            },
+            "original_h1_T1": {
+              "delta_rmse": 0.13669259606112757,
+              "specific_r2": 6.30628638198516e-09
+            },
+            "original_h1_S4": {
+              "delta_rmse": 0.12035210674025773,
+              "specific_r2": 0.22479349615803723,
+              "swap_minus_own_mse": 0.004882704930837321,
+              "swap_rmse": 0.13916657115721331
+            },
+            "original_rollout_T1": {
+              "delta_rmse": 0.13453740061296726,
+              "specific_r2": 0.031284879114376274
+            },
+            "original_rollout_T2": {
+              "delta_rmse": 0.12389875649241175,
+              "specific_r2": 0.17843125483793687
+            },
+            "original_rollout_TD": {
+              "delta_rmse": 0.1245826248176277,
+              "specific_r2": 0.1693368066000932
+            },
+            "matched_mean_ridge": {
+              "delta_rmse": 0.12883966746947162,
+              "specific_r2": 0.11159866114573569,
+              "swap_minus_own_mse": 0.0014940568502105683,
+              "swap_rmse": 0.13451288698059602
+            },
+            "matched_set_ridge": {
+              "delta_rmse": 0.13211017824490368,
+              "specific_r2": 0.06592323135189793,
+              "swap_minus_own_mse": 0.0009885458072411005,
+              "swap_rmse": 0.13580001842099038
+            }
+          }
+        }
+      }
+    }
+  },
+  "h2": {
+    "support": "Exactly adjacent windows terminating in a strict H1 edge and supported by fit schedule pair",
+    "candidate_windows_by_role": {
+      "historical_dev": 43,
+      "fit": 82,
+      "development": 33
+    },
+    "matched_train_labels_each": 164,
+    "matched_unique_train_edges_each": 147,
+    "same_schedule_and_output_dimension": true,
+    "timing": "Both arms see both known schedule tokens and identical step targets. At inference the second step uses a predicted latent state or the initial state, respectively.",
+    "swap_scope": "The strict frozen swaps are used for H1. H2 windows inherit receiver eligibility from their terminal H1 edge and use an unobserved midpoint in both inference arms.",
+    "results": {
+      "development": {
+        "all": {
+          "rows": 33,
+          "cultures": 4,
+          "identity_components": 4,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.1594936579645546,
+              "specific_r2": 0.0
+            },
+            "stepwise_ridge": {
+              "delta_rmse": 0.14789058411488346,
+              "specific_r2": 0.14020639373802146
+            },
+            "direct_ridge": {
+              "delta_rmse": 0.14627744769926568,
+              "specific_r2": 0.15886072706552745
+            }
+          }
+        },
+        "Cuomo": {
+          "rows": 8,
+          "cultures": 2,
+          "identity_components": 2,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.12504442022363868,
+              "specific_r2": 0.0
+            },
+            "stepwise_ridge": {
+              "delta_rmse": 0.123707252428746,
+              "specific_r2": 0.021272732719093357
+            },
+            "direct_ridge": {
+              "delta_rmse": 0.11787399009931766,
+              "specific_r2": 0.11139789999480165
+            }
+          }
+        },
+        "Jerber": {
+          "rows": 25,
+          "cultures": 2,
+          "identity_components": 2,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.1877241242695321,
+              "specific_r2": 0.0
+            },
+            "stepwise_ridge": {
+              "delta_rmse": 0.16864093641881073,
+              "specific_r2": 0.19297714147997314
+            },
+            "direct_ridge": {
+              "delta_rmse": 0.1699997231435651,
+              "specific_r2": 0.17991993648539484
+            }
+          }
+        }
+      },
+      "historical_dev": {
+        "all": {
+          "rows": 43,
+          "cultures": 5,
+          "identity_components": 4,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.15244055463578646,
+              "specific_r2": 0.0
+            },
+            "stepwise_ridge": {
+              "delta_rmse": 0.1444535402757624,
+              "specific_r2": 0.10204341505189796
+            },
+            "direct_ridge": {
+              "delta_rmse": 0.14474453403357262,
+              "specific_r2": 0.09842200227731102
+            }
+          }
+        },
+        "Cuomo": {
+          "rows": 24,
+          "cultures": 3,
+          "identity_components": 3,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.14620511810640532,
+              "specific_r2": 0.0
+            },
+            "stepwise_ridge": {
+              "delta_rmse": 0.1417805778620714,
+              "specific_r2": 0.05960928532877152
+            },
+            "direct_ridge": {
+              "delta_rmse": 0.14013320327606818,
+              "specific_r2": 0.08133547249144579
+            }
+          }
+        },
+        "Jerber": {
+          "rows": 19,
+          "cultures": 2,
+          "identity_components": 2,
+          "metrics": {
+            "train_common": {
+              "delta_rmse": 0.16134249875157997,
+              "specific_r2": 0.0
+            },
+            "stepwise_ridge": {
+              "delta_rmse": 0.14837272275303476,
+              "specific_r2": 0.15431120694769251
+            },
+            "direct_ridge": {
+              "delta_rmse": 0.15139840930760262,
+              "specific_r2": 0.11946815519469167
+            }
+          }
+        }
+      }
+    }
+  },
+  "script_sha256": "a6e7817ee0fce8cd1170c8d9c03fdc9da607d8778df740e7deccbf5324d7b1c9"
+}

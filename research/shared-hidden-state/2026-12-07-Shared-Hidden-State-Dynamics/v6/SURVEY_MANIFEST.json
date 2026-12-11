@@ -1,0 +1,82 @@
+{
+  "question": "在冻结的自然时序划分上，共享隐状态转移的有效组成是什么：共享共同演化 + 每群体一个收缩后的静态偏移（单参数），还是需要群体专属动力学、或需要把递推状态从点扩展为分布？",
+  "scope_note": "v3（2026-12-08 修订）：① 半群一致性来源（arXiv:2605.26324）经本会话独立检索确认真实存在，已从 rejected_sources 移回 sources（C6）；② C3 补了一个候选 locator。原声明仍成立：本轮检索只读到搜索索引片段（arXiv HTML/ar5iv、OpenReview、期刊页），未打开任何 PDF。下列 finding 只复述原始笔记或索引片段里记录的内容与其自身标注的限域/风险行，不得作为事实引用；含 [未核实] 者尤甚。项目侧数字与本轮判据**不属于任何来源**，单列在 decision_this_changes 与 project_side 中。",
+  "sources": [
+    {
+      "id": "A3",
+      "locator": "ICML 2026 PMLR 306（摘要表 A3 行；原始笔记 lit_A §3）",
+      "finding": "笔记记录该文把留出边缘预测描述为 dominant but limited 的评测协议，而非唯一协议——该文另提出 function-space KL 估计器作为另一条评测路径。笔记据此在项目侧引入了『噪声地板』想法（作者构造，非该文术语）。",
+      "path": "research/2026-12-07-Shared-Hidden-State-Dynamics/v6/literature/lit_A_state_2026-12-08.md"
+    },
+    {
+      "id": "A5",
+      "locator": "NeurIPS 2026 position [未核实]（摘要表 A5 行；原始笔记 lit_A §5）",
+      "finding": "笔记记录的限域是：当方法用于**纯观测的 scalp-level EEG/MEG**（scalp inverse 多对一、无任何 recording channel 给出 method-independent reference）时，隐源级可识别性主张不可伪证。『可伪证的只有预测级主张』一句在笔记里被作者自标为 my inference，不是该文结论。",
+      "path": "research/2026-12-07-Shared-Hidden-State-Dynamics/v6/literature/lit_A_state_2026-12-08.md"
+    },
+    {
+      "id": "B3",
+      "locator": "实验室技术报告 SRD（2026，状态未确认）[未核实]（摘要表 B3 行；原始笔记 lit_B §3）",
+      "finding": "笔记记录：在同一报告中，直接预测整条 horizon 的隐状态轨迹在 LeWM/PLDM 4 个任务 8 项比较中 7 项比逐步递归更稳，参数少 53–58%。笔记同时记下风险：直接多时程头可能靠终点分布的相关结构作弊，须先过动作条件与负对照（lit_B §1、§6）才能充当判据臂。",
+      "path": "research/2026-12-07-Shared-Hidden-State-Dynamics/v6/literature/lit_B_dynamics_2026-12-08.md"
+    },
+    {
+      "id": "B6-bound",
+      "locator": "arXiv:2606.27780（摘要表 B2 行；原始笔记 lit_B §2）[未核实]",
+      "finding": "笔记逐字记录 Theorem 6 与『even a uniformly bounded one-step transition error can increase across a multi-step imagined trajectory』，并给出界 e_k <= L^k e_0 + eps(L^k-1)/(L-1)。笔记同页的风险行：该界是最坏情形、偏松；在 2,048 维上用有限差分估 L̂ 噪声大。",
+      "path": "research/2026-12-07-Shared-Hidden-State-Dynamics/v6/literature/lit_B_dynamics_2026-12-08.md"
+    },
+    {
+      "id": "B7",
+      "locator": "Nat Biotechnol 2025, s41587-025-02777-8（摘要表 B7 行；原始笔记 lit_B §7）",
+      "finding": "笔记记录：多数方法只学到『扰动 vs 对照的系统性差异』，标准指标因此高估性能。笔记风险行：本面板的共同成分与板/时间完全混淆，残差可能仍是批次，故残差化只能否证『仅复现共同参照』，不能证成『学到扰动特异信号』。",
+      "path": "research/2026-12-07-Shared-Hidden-State-Dynamics/v6/literature/lit_B_dynamics_2026-12-08.md"
+    },
+    {
+      "id": "B8",
+      "locator": "Nat Biotechnol 2026（摘要表 B8 行；原始笔记 lit_B §8）",
+      "finding": "笔记记录的三件套是：负对照 = 均值基线；正对照 = 插值重复（真值与均值按 α 混合）；用 dynamic range fraction（DRF）量化指标有无信息。注意：读真实中态的 oracle 属上界参照，与该文描述的 α 插值正对照不是同一构造。",
+      "path": "research/2026-12-07-Shared-Hidden-State-Dynamics/v6/literature/lit_B_dynamics_2026-12-08.md"
+    },
+    {
+      "id": "C3",
+      "locator": "**仍不完整**：摘要表只有『AMS 2026』，无题目/作者/DOI。2026-12-08 检索到一个**候选**（未确认是同一篇）：Weather and Forecasting AOP 稿 WAF-D-26-0041.1（journals.ametsoc.org），文中用 CRPS 相对参考系统的 skill score（CRPS_ref）并配合 Reliability Index 评价离散度校准；其 CRPS 定义引 Gneiting & Raftery 2007。",
+      "finding": "摘要表 C3 行记录：用 proper score（CRPS/energy score）+ 相对参考的 skill + spread-skill 一致性，把均值技能与离散度校准分开报。除摘要表这一行外无原始笔记可核；上述候选 locator 只作定位线索，**其内容不得当作 C3 行的证据**。若 E02–E03 要引入 CRPS/energy score，应以 Gneiting & Raftery (2007) 为方法学依据、并在本地重新推导分解。",
+      "path": "research/2026-12-07-Shared-Hidden-State-Dynamics/v6/literature/LITERATURE_DIGEST.md"
+    },
+    {
+      "id": "C6",
+      "locator": "arXiv:2605.26324 — Shikhman, L. J., \"Semigroup Consistency as a Diagnostic for Learned Physics Simulators\", arXiv 2026-05-24（v1 HTML: arxiv.org/html/2605.26324v1）",
+      "finding": "对自治、状态完备的系统，精确解映射满足半群律 S_{s+t} = S_t ∘ S_s；作者提出**归一化半群误差**作为后验、模型无关的诊断，比较『直接演化 s+t』与『先演化 s 再演化 t』。在 1D 热方程与 Burgers 动力学上、以时间条件 ConvNet 与 FNO 为基线，半群误差与 rollout 退化**正相关（轨迹级 Spearman ρ=0.635，95% CI [0.621, 0.649]）**；而**半群正则化的效果好坏参半**，作者据此主张它主要应作评测诊断，不是普遍有益的训​练目标。文中另指出：半群误差高还与『模型学到的只是特定步长的插值而非一致的演化规则』、以及耗散系统中的过度阻尼相关联。",
+      "limit_for_this_project": "**两个前提本项​目都不满足**：(i)『自治』——本项目转移以动作/日程 a 为条件，不是自治系统；(ii)『状态完备』——v6 的状态只含 `z`，E00 已证明观测分布不在状态里（`step` 只写回 `z`，`generate_endpoint` 不回写）。故半群律在本项目**只能在给定 a 的切片内**作为近似诊断使用，不能当作系统性质来要求；也不得据此认为『加半群正则就能改善多步』。",
+      "provenance": "2026-12-08 由本会话独立检索核实（先前审阅者以『C 线未生成原始笔记』为由拒绝，拒绝理由成立但对『来源不存在』不成立）。核实到的元数据与上述数字均来自检索索引/HTML 片段，**未打开 PDF**；ρ 的具体数值与置信区间按索引摘要照录，未复核原始表格。",
+      "path": "（无本地原始笔记；依据本轮独立检索）"
+    }
+  ],
+  "rejected_sources": [],
+  "resolved_rejections": [
+    {
+      "was": "半群一致性 phi_{s+t} vs phi_t o phi_s 作为时间语义诊断（arXiv:2605.26324）",
+      "status": "**撤回拒绝，已恢复为来源 C6**",
+      "how_resolved": "2026-12-08 独立检索确认该 arXiv 号真实存在（Shikhman 2026-05-24），并取得其摘要级结论与数字。原拒绝理由『无原始笔记可核』仍然成立——它不是伪造，只是本项目的笔记缺失。",
+      "residual_risk": "本项目不满足该文的两个前提（自治、状态完备），且半群正则化在该文里本身被判为『好坏参半』，故只能作切片内诊断，不能当改造目标。"
+    }
+  ],
+  "verification_log_2026_12_08": [
+    "C6 arXiv:2605.26324 —— 真实存在；标题/作者/日期/ρ=0.635 [0.621, 0.649] 均取自索引与 HTML 片段，未开 PDF。",
+    "C3 —— 仍未定位到原始论文；只找到一个使用 CRPS_ref skill 的 WAF AOP 候选，不当作证据。",
+    "仍未核实：B3 的 SRD 技术报告状态、B7 的『唯一评测协议』措辞在原文中的确切范围（已在 finding 里降级为 dominant but limited）。"
+  ],
+  "project_side": {
+    "note": "以下是本项目的判据与已得数字，**不来自上述任何来源**；列在此处只为让审阅者能核对其与冻结协议一致。",
+    "already_frozen_before_this_manifest": "E05 的 B0–B7 臂、同信息/同标签/同预算/同读出、以及『被同信息直接未来模型追平则收益不得归给转移』的归因规则，已在 PROTOCOL_BRANCH.md §5 冻结（早于本清单成文）。文献对本分支的贡献仅是：存在一个直接多时程头可作对手这一动机（来源 B3，摘要表编号 B3，不是 B7）。",
+    "measured": {
+      "E01": "形状 oracle 在均值指标上 -0.02%，八臂落在 ±2% 内；均值 oracle +31.2%。这说明指标能分辨『oracle 对均值基线』这一大间隔，**不说明**它能分辨 E05 量级的差异；DRF 与 α 单调性从未计算。",
+      "E04": "静态偏移 ×λ=0.208：+6.79%（[+2.38, +11.64]）；置换 -2.07%；偏差变化 -43.74%。",
+      "v5": "多步误差的实际量级参考：Jacobian 谱范数 L̂ ≈ 6.56（v5 报告 L127）。"
+    },
+    "independence": "独立生物单位仍为 0（PROTOCOL_BRANCH §6），故本分支最高只能判 EXPLORATORY_SUPPORTED。"
+  },
+  "decision_this_changes": "(i) 来自 A3：多步/『更差』类断言必须先越过群体重抽样噪声地板，否则记不可判定。(ii) 来自 B7 + 其风险行：残差化检验只能否证『仅复现共同参照』，不能证成『学到扰动特异信号』——这限制了 E04 那 +6.79% 的可宣称范围。(iii) 来自 B8：负对照应是均值基线，正对照应是 α 插值重复，且要算 DRF；E01 现有读数不足以声称指标有细分辨力，E05 提交前应补 DRF。(iv) 来自 B3 + 其风险行：直接多时程头作对手时必须先过动作条件与负对照，否则不能用它否证 B4。(v) 来自 B6-bound + 其风险行：L̂/ε̂ 只能作为量级预期，不足以作『累积 vs 样本总体不同』的判决依据。(vi) 来自 C6：半群误差是**可用于 E09 时间网格的直接/复合一致性诊断**（其 ρ=0.635 支持该诊断与 rollout 退化相关），但本项目不自治、状态不完备，故该律只能作为**给定 a 的切片内近似**；且该文自述半群正则化好坏参半，**不得把『加半群正则改善多步』当作路线**。以上六条收紧的是**判据强度**，不改变已在协议里冻结的臂集合。",
+  "gap_in_existing_record": "现有记录里没有任何一条把『群体特异偏移的幅度收缩』与『群体特异动力学』分开测量；E04 首次给出该分解，但尚无独立 Reader 复核，也无同信息直接未来模型对照（E05 已实现未执行）。文献侧：C6 的『缺笔记』缺口已于 2026-12-08 以独立检索关闭（来源真实性已核，本地仍无原始笔记）；C3 的 locator 仍不可定位，只能退回 Gneiting & Raftery (2007) 作方法学依据。"
+}

@@ -1,0 +1,142 @@
+{
+  "reason": "Historical scores before global cross-study identification of HipSci donors. Superseded.",
+  "stage1": {
+    "ridge_alpha": 1.0,
+    "stage_edges": {
+      "Cuomo": {
+        "train": 132,
+        "val": 54,
+        "test": 54
+      },
+      "Jerber": {
+        "train": 228,
+        "val": 58,
+        "test": 14
+      }
+    },
+    "test_group_rmse": {
+      "Cuomo": {
+        "persistence": 0.16984693706035614,
+        "phase_delta": 0.10249496499697368,
+        "ridge": 0.11650674045085907,
+        "neural": 0.11061201492945354
+      },
+      "Jerber": {
+        "persistence": 0.2776696852275303,
+        "phase_delta": 0.13220563743795669,
+        "ridge": 0.10667164091553007,
+        "neural": 0.11949652646269117
+      }
+    }
+  },
+  "rna": {
+    "persistence": 0.13359556297461192,
+    "ridge": 0.12749110242972772,
+    "scratch": 0.13021934914092223,
+    "transfer": 0.12978357629229625,
+    "frozen": 0.1319471557314197,
+    "no_structure": 0.12791971570501726,
+    "no_dose": 0.1293788429349661,
+    "no_time": 0.12962328710903723,
+    "wrong_structure": 0.13164025787264108
+  },
+  "chronology": {
+    "mid_persistence": 0.2567336605540637,
+    "base24_persistence": 0.243838540438948,
+    "base72_persistence": 0.14440134732887663,
+    "same_input_direct": 0.23857439489200197,
+    "concurrent_control_direct": 0.13297789492483797,
+    "measured_restart": 0.14459885117308846,
+    "scratch_rollout": 0.1398647548309688,
+    "transfer_rollout": 0.138896096883149
+  },
+  "functional": {
+    "line_mean": {
+      "drug_equal_rmse": 1.312475499325477,
+      "within_line_then_fold_spearman": {
+        "A549": null,
+        "MCF7": null
+      }
+    },
+    "structure": {
+      "drug_equal_rmse": 1.2880217470284858,
+      "within_line_then_fold_spearman": {
+        "A549": 0.22348093554043214,
+        "MCF7": 0.1960073107670362
+      }
+    },
+    "scratch_rna": {
+      "drug_equal_rmse": 1.2579456007790424,
+      "within_line_then_fold_spearman": {
+        "A549": 0.2031950429433267,
+        "MCF7": 0.19540967042111204
+      }
+    },
+    "transfer_rna": {
+      "drug_equal_rmse": 1.2556711134618643,
+      "within_line_then_fold_spearman": {
+        "A549": 0.2132844958245416,
+        "MCF7": 0.20239620791108207
+      }
+    },
+    "observed_rna": {
+      "drug_equal_rmse": 1.117758962907399,
+      "within_line_then_fold_spearman": {
+        "A549": 0.4259775922018485,
+        "MCF7": 0.29537371095723497
+      }
+    }
+  },
+  "geo_open": {
+    "withdraw": 0.3764039874076843,
+    "sequential": 0.4698818325996399,
+    "branch_difference": 0.16390733420848846,
+    "by_number": [
+      [
+        0.37825024127960205,
+        0.4704088270664215
+      ],
+      [
+        0.3745577037334442,
+        0.4693548083305359
+      ]
+    ],
+    "by_fold": [
+      [
+        0.3612171411514282,
+        0.46144670248031616
+      ],
+      [
+        0.3794541358947754,
+        0.47209370136260986
+      ],
+      [
+        0.3772163987159729,
+        0.46538224816322327
+      ],
+      [
+        0.3937162756919861,
+        0.4790886342525482
+      ],
+      [
+        0.37041589617729187,
+        0.4713978171348572
+      ]
+    ]
+  },
+  "geo_cal_open": {
+    "withdraw": 0.1418433555740703,
+    "sequential": 0.2664737237738416,
+    "branch_difference": 0.16422589034718632,
+    "by_number": [
+      [
+        0.1398711324480959,
+        0.2672904137515876
+      ],
+      [
+        0.14381557870004474,
+        0.2656570337960957
+      ]
+    ]
+  }
+}

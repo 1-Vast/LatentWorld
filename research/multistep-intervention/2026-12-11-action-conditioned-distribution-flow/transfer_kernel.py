@@ -14,7 +14,7 @@ from sum_kernel import AXES, CDF, CONFIG, advance, bins, field_parts, fit, read,
 
 COMMON = ("Th0", "Th2", "Th17", "iTreg")
 METHODS = ("ordered_cross", "ordered_endpoint_only", "signed_endpoint_only", "signed_endpoint_projected",
-           "bounded_endpoint_step", "signed_direct", "signed_projected",
+           "bounded_endpoint_step", "full_endpoint_step", "signed_direct", "signed_projected",
            "common_effect", "direct_rbf", "direct_rbf_projected", "no_action",
            "no_history", "swap_history")
 BUDGETS = ("external", "additional_target_reference")
@@ -70,8 +70,7 @@ def mapped_cdf(scores, thresholds, ties):
     return ((v<thresholds).mean(0)+ties*(v==thresholds).mean(0)).ravel()
 
 
-def bounded_step(source, goal):
-    parts = field_parts("signed")
+def bounded_step(source, goal, parts):
     x = np.einsum("...i,kij,jc->...ck", source, parts, CDF).reshape(-1, len(parts))
     y = goal.ravel()
     gram = x.T @ x / len(x) + (.001 / len(parts)) * np.eye(len(parts))
@@ -108,8 +107,12 @@ def train(allowed, train_donors, full, cuts):
     params["ordered_endpoint_only"],params["ordered_endpoint_only_q"] = map(np.stack,zip(*op))
     op = [train_kernel(source[:,:,j],end_goal[:,:,j],"signed",.001,False) for j in range(AXES)]
     params["signed_endpoint_only"],params["signed_endpoint_only_q"] = map(np.stack,zip(*op))
-    op = [bounded_step(source[:,:,j],end_goal[:,:,j]) for j in range(AXES)]
-    params["bounded_endpoint_step"],params["bounded_endpoint_step_increment"] = map(np.stack,zip(*op))
+    eye = np.eye(4)
+    dense_parts = np.stack([eye[:,i:i+1] @ (eye[j:j+1] - eye[i:i+1])
+                            for i in range(4) for j in range(4) if i != j])
+    for name, parts in (("bounded_endpoint_step",field_parts("signed")), ("full_endpoint_step",dense_parts)):
+        op = [bounded_step(source[:,:,j],end_goal[:,:,j],parts) for j in range(AXES)]
+        params[name],params[name+"_increment"] = map(np.stack,zip(*op))
     params["common_effect"] = delta.mean((0,1)).ravel()
     rbf = fit_methods(start.mean(0).reshape(len(full),-1),delta.mean(0).reshape(len(full),-1),ridx)["direct_rbf"]
     for nm in ("ordered_cross","ordered_endpoint_only"):

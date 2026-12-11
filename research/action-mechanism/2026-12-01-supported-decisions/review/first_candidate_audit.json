@@ -1,0 +1,124 @@
+{
+  "candidate_sha256": "ad29545d6947b50ee911b08a2431d7416032b21bd09d48e8d78fd889d1f43829",
+  "expansion": {
+    "checks": 1296,
+    "largest_absolute_error": 1.7053025658242404e-13,
+    "pass": true
+  },
+  "disk": {
+    "cases": 45,
+    "max_bound_error": 5.684341886080802e-14,
+    "largest_witness_norm": 1.0000000000000002,
+    "pass": true
+  },
+  "analytic_schedule_and_unrestricted": [
+    {
+      "comparison": 1,
+      "bounds": [
+        0.4375,
+        5.4999999999999964
+      ],
+      "witnesses": [
+        [
+          -0.25
+        ],
+        [
+          1.9999999999999991
+        ]
+      ],
+      "unrestricted": [
+        "7/16",
+        "oo"
+      ],
+      "reversed_unrestricted": [
+        "-oo",
+        "-7/16"
+      ],
+      "pass": true
+    },
+    {
+      "comparison": 2,
+      "bounds": [
+        -0.25,
+        5.999999999999996
+      ],
+      "witnesses": [
+        [
+          -0.5
+        ],
+        [
+          1.9999999999999991
+        ]
+      ],
+      "unrestricted": [
+        "-1/4",
+        "oo"
+      ],
+      "reversed_unrestricted": [
+        "-oo",
+        "1/4"
+      ],
+      "pass": true
+    },
+    {
+      "case": "indefinite",
+      "endpoints": [
+        "-oo",
+        "oo"
+      ],
+      "pass": true
+    },
+    {
+      "case": "free_linear",
+      "endpoints": [
+        "-oo",
+        "oo"
+      ],
+      "pass": true
+    },
+    {
+      "case": "semidefinite_with_linear_in_range",
+      "endpoints": [
+        "3",
+        "oo"
+      ],
+      "pass": true
+    },
+    {
+      "case": "negative_semidefinite",
+      "endpoints": [
+        "-oo",
+        "7"
+      ],
+      "pass": true
+    },
+    {
+      "case": "constant",
+      "endpoints": [
+        "5",
+        "5"
+      ],
+      "pass": true
+    }
+  ],
+  "regression": {
+    "case": "strict-positive false certificate if a positive pole gap is erased",
+    "observed_lower": -0.09999999999999998,
+    "witness": [
+      -0.5,
+      0.0
+    ],
+    "reversed_upper": 0.09999999999999998,
+    "reversed_witness": [
+      -0.5,
+      0.0
+    ],
+    "sharp_lower": -0.09999999999999998,
+    "disproving_witness": [
+      -0.5,
+      0.0
+    ],
+    "pass": true
+  },
+  "all_pass": true
+}

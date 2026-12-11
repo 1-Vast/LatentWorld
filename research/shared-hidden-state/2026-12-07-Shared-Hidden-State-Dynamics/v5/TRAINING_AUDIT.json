@@ -1,0 +1,36 @@
+{
+  "host": "AutoDL",
+  "gpu": "RTX 4090 49140 MiB",
+  "old_split_sha256": "334c32042a0cb19814dd514169a97dfebe382299d92219c89fc17440d722df17",
+  "upstream": "3829c6b9aa84e01c748a8c28e8e9cb932e6ac16f",
+  "torch_runtime_indexes": [
+    "evidence/optimization_scaling/gpu_run.json",
+    "evidence/e04/training_summary.json",
+    "evidence/response_pretraining/results",
+    "evidence/flow_summary.json"
+  ],
+  "optimization": {
+    "original_batch": 252,
+    "old_steps": 100,
+    "new_max_steps": 20000,
+    "lr": 0.01,
+    "exact_cpu_replay": true
+  },
+  "natural": {
+    "steps": 1000,
+    "rng_seeds": [
+      7,
+      17,
+      29
+    ],
+    "fit_windows": [
+      22,
+      42,
+      82
+    ],
+    "reader_a": "ridge",
+    "reader_b": "kernel",
+    "fit_groups_same_between_readers": true
+  },
+  "scope": "Historical results were already exposed. New confirmation units 0."
+}

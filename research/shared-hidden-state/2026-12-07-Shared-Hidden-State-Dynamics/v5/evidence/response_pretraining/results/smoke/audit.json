@@ -1,0 +1,84 @@
+{
+  "study": "GSE139944",
+  "cache": "/root/autodl-tmp/lcw_drug_scaffold.JHPyYVsE/sci-wells-2048.npz",
+  "cache_sha256": "6156db66b9a9c926d02443c6873f56a460b5411d990985e3fdc39db31c0dc9f4",
+  "raw": "/root/autodl-tmp/datatset/sci-Plex3/srivatsan_2020_sciplex3.h5ad",
+  "raw_bytes": 2526631614,
+  "raw_obs_aligned_and_unique": true,
+  "raw_gene_axis_verified": true,
+  "physical_well_key": [
+    "plate",
+    "well"
+  ],
+  "well_names_reused_across_plates": true,
+  "study_count": 1,
+  "cells_all": 799317,
+  "genes_masked": [
+    "ENSG00000291237"
+  ],
+  "genes_observed": 2047,
+  "treated_wells": 4888,
+  "treated_cells": 745217,
+  "control_wells": 104,
+  "control_cells": 17578,
+  "plate_reference_groups": 52,
+  "control_wells_per_group": {
+    "2": 52
+  },
+  "control_cells_per_well_range": [
+    52,
+    347
+  ],
+  "unmatched_rows": [
+    {
+      "cell_line": "",
+      "replicate": "",
+      "plate": "",
+      "hours": "nan",
+      "perturbation": "",
+      "nM": "nan",
+      "well": "",
+      "source_id": -1,
+      "is_control": false,
+      "cells": 36522
+    }
+  ],
+  "replicates": [
+    "rep1",
+    "rep2"
+  ],
+  "line_hours": [
+    {
+      "cell_line": "A549",
+      "hours": "24.0",
+      "wells": 1504
+    },
+    {
+      "cell_line": "A549",
+      "hours": "72.0",
+      "wells": 376
+    },
+    {
+      "cell_line": "K562",
+      "hours": "24.0",
+      "wells": 1504
+    },
+    {
+      "cell_line": "MCF7",
+      "hours": "24.0",
+      "wells": 1504
+    }
+  ],
+  "strict_swap": "DATA_BLOCKED on replicate holdouts: one treatment endpoint per train background/action/dose/hour",
+  "strict_strata_with_two_treatment_wells_in_one_replicate": 0,
+  "verified_dependencies": [
+    "raw cell identity",
+    "physical vehicle wells",
+    "plate",
+    "reported replicate"
+  ],
+  "unresolved_dependencies": [
+    "culture batches upstream of reported replicate",
+    "sequencing/library links across reported replicates"
+  ]
+}

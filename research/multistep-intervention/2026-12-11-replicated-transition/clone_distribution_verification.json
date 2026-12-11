@@ -1,0 +1,5798 @@
+{
+  "passed": true,
+  "registered_folds": 40,
+  "raw_readouts": 5,
+  "original_loss_rows": 4461,
+  "original_half_rows": 4461,
+  "coverage": {
+    "branch": {
+      "scenario_instances": 133,
+      "unique_measured_groups": 105,
+      "groups_one_cell": 0,
+      "groups_two_cells": 21,
+      "groups_up_to_four_cells": 44,
+      "median_cells": 6.0,
+      "rows_with_one_cell_component": 0,
+      "rows_with_up_to_two_cell_component": 42,
+      "complete_split_instances": 133,
+      "split_only_clone_macro": {
+        "quarter_half_disagreement": 0.05657550905871835,
+        "truth_energy": 0.18530294325434218,
+        "cross_half_truth_energy": 0.13258360626585722
+      }
+    },
+    "clone_by_branch": {
+      "scenario_instances": 124,
+      "unique_measured_groups": 99,
+      "groups_one_cell": 0,
+      "groups_two_cells": 21,
+      "groups_up_to_four_cells": 43,
+      "median_cells": 6.0,
+      "rows_with_one_cell_component": 0,
+      "rows_with_up_to_two_cell_component": 82,
+      "complete_split_instances": 124,
+      "split_only_clone_macro": {
+        "quarter_half_disagreement": 0.11500446755166586,
+        "truth_energy": 0.1425316196774619,
+        "cross_half_truth_energy": 0.02925367578990853
+      }
+    },
+    "endpoint": {
+      "scenario_instances": 129,
+      "unique_measured_groups": 129,
+      "groups_one_cell": 0,
+      "groups_two_cells": 26,
+      "groups_up_to_four_cells": 54,
+      "median_cells": 6.0,
+      "rows_with_one_cell_component": 0,
+      "rows_with_up_to_two_cell_component": 26,
+      "complete_split_instances": 129,
+      "split_only_clone_macro": {
+        "quarter_half_disagreement": 0.027099561032064106,
+        "truth_energy": 0.5857296072900138,
+        "cross_half_truth_energy": 0.5579720602293328
+      }
+    }
+  },
+  "matched": {
+    "branch": {
+      "replicated_AB_vs_zero": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.43046828367992707,
+          "other_minus_own_mse": 0.04972435062284872,
+          "wins": 34,
+          "ties": 0,
+          "losses": 13
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.3453913175189063,
+            "other_minus_own_mse": -0.011540804125020586,
+            "wins": 3,
+            "ties": 0,
+            "losses": 13
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.49656869989126873,
+            "other_minus_own_mse": 0.15049575143775984,
+            "wins": 9,
+            "ties": 0,
+            "losses": 0
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.3493101911649897,
+            "other_minus_own_mse": 0.045878939593310714,
+            "wins": 12,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3684218787165386,
+            "other_minus_own_mse": 0.005593615503532598,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.5267419572381388,
+            "other_minus_own_mse": 0.17440656592745954,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.5036738100000567,
+            "other_minus_own_mse": 0.10521530498082061,
+            "wins": 11,
+            "ties": 0,
+            "losses": 1
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.5158149137151201,
+            "other_minus_own_mse": 0.043555248385884926,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 97,
+        "row_ties": 0,
+        "row_losses": 36
+      },
+      "replicated_AB_vs_shared_AB": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.36381291816488004,
+          "other_minus_own_mse": -0.003218753207847762,
+          "wins": 22,
+          "ties": 0,
+          "losses": 25
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.3565907253199271,
+            "other_minus_own_mse": -0.003679020958274872,
+            "wins": 6,
+            "ties": 0,
+            "losses": 10
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.2984345972434942,
+            "other_minus_own_mse": -0.007021513442058434,
+            "wins": 3,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.2725955556248692,
+            "other_minus_own_mse": -0.001830333111979741,
+            "wins": 12,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3526031559319438,
+            "other_minus_own_mse": -0.005812079640324585,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.3626299981533941,
+            "other_minus_own_mse": 0.02844999197312495,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.3821538142133033,
+            "other_minus_own_mse": -0.002430464181376674,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.4615117232394713,
+            "other_minus_own_mse": -0.009516706137585486,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 1,
+        "row_wins": 60,
+        "row_ties": 0,
+        "row_losses": 73
+      },
+      "replicated_AB_vs_uniform_AB": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.36673116745258016,
+          "other_minus_own_mse": -0.0010868434503610266,
+          "wins": 22,
+          "ties": 0,
+          "losses": 25
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.3586593162318607,
+            "other_minus_own_mse": -0.0021994612225607066,
+            "wins": 8,
+            "ties": 0,
+            "losses": 8
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.3073448922544414,
+            "other_minus_own_mse": -0.0016238394790508215,
+            "wins": 5,
+            "ties": 0,
+            "losses": 4
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.27340797264841776,
+            "other_minus_own_mse": -0.0013867505506929322,
+            "wins": 8,
+            "ties": 0,
+            "losses": 10
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3583753428813728,
+            "other_minus_own_mse": -0.001708178828149733,
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.34955866675975444,
+            "other_minus_own_mse": 0.01914073791925138,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.38585563622576347,
+            "other_minus_own_mse": 0.0004125701080361273,
+            "wins": 5,
+            "ties": 0,
+            "losses": 7
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.4646304024872456,
+            "other_minus_own_mse": -0.0066283659095920325,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 68,
+        "row_ties": 0,
+        "row_losses": 65
+      },
+      "replicated_AB_vs_fixed25_AB": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.36705757031980235,
+          "other_minus_own_mse": -0.0008473327024168216,
+          "wins": 22,
+          "ties": 0,
+          "losses": 25
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.35788150376436245,
+            "other_minus_own_mse": -0.002756795605825133,
+            "wins": 7,
+            "ties": 0,
+            "losses": 9
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.31064282484912403,
+            "other_minus_own_mse": 0.00041424235629854047,
+            "wins": 6,
+            "ties": 0,
+            "losses": 3
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.27356575621848545,
+            "other_minus_own_mse": -0.001300447083019091,
+            "wins": 7,
+            "ties": 0,
+            "losses": 11
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3618658717897176,
+            "other_minus_own_mse": 0.0008058439526410209,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.34598618459600505,
+            "other_minus_own_mse": 0.016655916343695225,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.3851742537592825,
+            "other_minus_own_mse": -0.00011279614013247341,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.4661390702558216,
+            "other_minus_own_mse": -0.005224144006090103,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 3,
+        "row_wins": 68,
+        "row_ties": 0,
+        "row_losses": 65
+      },
+      "replicated_AB_vs_norm_AB": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.36844522026726123,
+          "other_minus_own_mse": 0.00017328770629718783,
+          "wins": 24,
+          "ties": 0,
+          "losses": 23
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.36023194549228416,
+            "other_minus_own_mse": -0.0010689117893105489,
+            "wins": 7,
+            "ties": 0,
+            "losses": 9
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.3150057819542433,
+            "other_minus_own_mse": 0.0031439203906592477,
+            "wins": 6,
+            "ties": 0,
+            "losses": 3
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.2738039296506272,
+            "other_minus_own_mse": -0.001170078166285298,
+            "wins": 8,
+            "ties": 0,
+            "losses": 10
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.363805974774313,
+            "other_minus_own_mse": 0.002213722067996812,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.3389188408489802,
+            "other_minus_own_mse": 0.01181545709481072,
+            "wins": 3,
+            "ties": 0,
+            "losses": 1
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.3862596546731722,
+            "other_minus_own_mse": 0.0007245189290856219,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.46725112186837997,
+            "other_minus_own_mse": -0.004186165937792193,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 4,
+        "row_wins": 68,
+        "row_ties": 0,
+        "row_losses": 65
+      },
+      "replicated_AB_vs_paired_AB": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.3883994609338538,
+          "other_minus_own_mse": 0.015275548622214781,
+          "wins": 30,
+          "ties": 0,
+          "losses": 17
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.37855555055584256,
+            "other_minus_own_mse": 0.012468338514170523,
+            "wins": 10,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.36673718061848815,
+            "other_minus_own_mse": 0.038411437374052594,
+            "wins": 8,
+            "ties": 0,
+            "losses": 1
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.2940876761612344,
+            "other_minus_own_mse": 0.01034889121150415,
+            "wins": 9,
+            "ties": 0,
+            "losses": 9
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3946298797772804,
+            "other_minus_own_mse": 0.02559167679953953,
+            "wins": 5,
+            "ties": 0,
+            "losses": 1
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.31615794758544524,
+            "other_minus_own_mse": -0.003094675766164549,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.3989328311732226,
+            "other_minus_own_mse": 0.010675401888730304,
+            "wins": 7,
+            "ties": 0,
+            "losses": 5
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.4874817070139355,
+            "other_minus_own_mse": 0.015128637848168588,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 84,
+        "row_ties": 0,
+        "row_losses": 49
+      },
+      "replicated_AB_vs_swap_AB": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.3673677405988508,
+          "other_minus_own_mse": -0.0006195357987888907,
+          "wins": 27,
+          "ties": 0,
+          "losses": 20
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.35846863492069414,
+            "other_minus_own_mse": -0.0023362041205606337,
+            "wins": 9,
+            "ties": 0,
+            "losses": 7
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.2994838397497016,
+            "other_minus_own_mse": -0.006394152002720065,
+            "wins": 4,
+            "ties": 0,
+            "losses": 5
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.27219600469071237,
+            "other_minus_own_mse": -0.002048005088824606,
+            "wins": 11,
+            "ties": 0,
+            "losses": 7
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.35636951546184226,
+            "other_minus_own_mse": -0.0031418336629830657,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.3809150474304213,
+            "other_minus_own_mse": 0.042045749771314464,
+            "wins": 3,
+            "ties": 0,
+            "losses": 1
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.39133831562270366,
+            "other_minus_own_mse": 0.00467367537526222,
+            "wins": 7,
+            "ties": 0,
+            "losses": 5
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.4672654676254766,
+            "other_minus_own_mse": -0.004172759589796536,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 69,
+        "row_ties": 0,
+        "row_losses": 64
+      },
+      "replicated_AB_vs_swap_B": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.3671322854959321,
+          "other_minus_own_mse": -0.0007924775780268765,
+          "wins": 24,
+          "ties": 0,
+          "losses": 23
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.36142775482845013,
+            "other_minus_own_mse": -0.00020594438213231245,
+            "wins": 8,
+            "ties": 0,
+            "losses": 8
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.30791471628213823,
+            "other_minus_own_mse": -0.0012732497708353163,
+            "wins": 3,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.2786795091792855,
+            "other_minus_own_mse": 0.0015235987779965788,
+            "wins": 13,
+            "ties": 0,
+            "losses": 5
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.35762144903116133,
+            "other_minus_own_mse": -0.0022479644063437294,
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.3309230063064282,
+            "other_minus_own_mse": 0.006459512515278636,
+            "wins": 1,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.38400068571160845,
+            "other_minus_own_mse": -0.001015475272167142,
+            "wins": 6,
+            "ties": 0,
+            "losses": 6
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.46578934824788487,
+            "other_minus_own_mse": -0.005550059883862495,
+            "wins": 1,
+            "ties": 0,
+            "losses": 3
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 60,
+        "row_ties": 0,
+        "row_losses": 73
+      },
+      "replicated_AB_affine_vs_zero": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.37283743836157407,
+          "other_rmse": 0.43046828367992707,
+          "other_minus_own_mse": 0.0462951878103216,
+          "wins": 33,
+          "ties": 0,
+          "losses": 14
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.361771931601295,
+            "other_rmse": 0.3453913175189063,
+            "other_minus_own_mse": -0.011583768277086123,
+            "wins": 4,
+            "ties": 0,
+            "losses": 12
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.309827708475072,
+            "other_rmse": 0.49656869989126873,
+            "other_minus_own_mse": 0.15058726477279066,
+            "wins": 9,
+            "ties": 0,
+            "losses": 0
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.27638053163797555,
+            "other_rmse": 0.3493101911649897,
+            "other_minus_own_mse": 0.0456314113832316,
+            "wins": 12,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3684218787165386,
+            "other_minus_own_mse": 0.005593615503532598,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.32162841238765905,
+            "other_rmse": 0.5267419572381388,
+            "other_minus_own_mse": 0.17401225386005914,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.3870554157502451,
+            "other_rmse": 0.5036738100000567,
+            "other_minus_own_mse": 0.10387541201837813,
+            "wins": 11,
+            "ties": 0,
+            "losses": 1
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5085628979853478,
+            "other_rmse": 0.5158149137151201,
+            "other_minus_own_mse": 0.00742880400368149,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 95,
+        "row_ties": 0,
+        "row_losses": 38
+      },
+      "replicated_AB_affine_vs_shared_AB_affine": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.37283743836157407,
+          "other_rmse": 0.36620299548146823,
+          "other_minus_own_mse": -0.004903121544420344,
+          "wins": 22,
+          "ties": 0,
+          "losses": 25
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.361771931601295,
+            "other_rmse": 0.35746890647626406,
+            "other_minus_own_mse": -0.003094911397196052,
+            "wins": 6,
+            "ties": 0,
+            "losses": 10
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.309827708475072,
+            "other_rmse": 0.29837245262025586,
+            "other_minus_own_mse": -0.006967088456287351,
+            "wins": 3,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.27638053163797555,
+            "other_rmse": 0.2729450057710495,
+            "other_minus_own_mse": -0.0018872220931317508,
+            "wins": 12,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3526031559319438,
+            "other_minus_own_mse": -0.005812079640324585,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.32162841238765905,
+            "other_rmse": 0.3632503744138178,
+            "other_minus_own_mse": 0.028505998856772765,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.3870554157502451,
+            "other_rmse": 0.38328124899585164,
+            "other_minus_own_mse": -0.002907379029775069,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5085628979853478,
+            "other_rmse": 0.47816309799073314,
+            "other_minus_own_mse": -0.029996272927159777,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 1,
+        "row_wins": 59,
+        "row_ties": 0,
+        "row_losses": 74
+      },
+      "replicated_AB_affine_vs_uniform_AB_affine": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.37283743836157407,
+          "other_rmse": 0.36990876989966476,
+          "other_minus_own_mse": -0.002175257395337439,
+          "wins": 22,
+          "ties": 0,
+          "losses": 25
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.361771931601295,
+            "other_rmse": 0.3587741370039708,
+            "other_minus_own_mse": -0.0021600491115880685,
+            "wins": 8,
+            "ties": 0,
+            "losses": 8
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.309827708475072,
+            "other_rmse": 0.30749654627793555,
+            "other_minus_own_mse": -0.0014390829660556328,
+            "wins": 5,
+            "ties": 0,
+            "losses": 4
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.27638053163797555,
+            "other_rmse": 0.27385392756132504,
+            "other_minus_own_mse": -0.001390224627726547,
+            "wins": 8,
+            "ties": 0,
+            "losses": 10
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3583753428813728,
+            "other_minus_own_mse": -0.001708178828149733,
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.32162841238765905,
+            "other_rmse": 0.3501934809968669,
+            "other_minus_own_mse": 0.019190638477696937,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.3870554157502451,
+            "other_rmse": 0.38738864106486015,
+            "other_minus_own_mse": 0.00025806436448393724,
+            "wins": 5,
+            "ties": 0,
+            "losses": 7
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5085628979853478,
+            "other_rmse": 0.4892926378509271,
+            "other_minus_own_mse": -0.019228935752136772,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 68,
+        "row_ties": 0,
+        "row_losses": 65
+      },
+      "replicated_AB_affine_vs_fixed25_AB_affine": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.37283743836157407,
+          "other_rmse": 0.37029527034137855,
+          "other_minus_own_mse": -0.0018891682068259523,
+          "wins": 22,
+          "ties": 0,
+          "losses": 25
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.361771931601295,
+            "other_rmse": 0.3576624635425791,
+            "other_minus_own_mse": -0.002956492667185357,
+            "wins": 7,
+            "ties": 0,
+            "losses": 9
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.309827708475072,
+            "other_rmse": 0.3110878407680136,
+            "other_minus_own_mse": 0.0007824357347908006,
+            "wins": 6,
+            "ties": 0,
+            "losses": 3
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.27638053163797555,
+            "other_rmse": 0.27401702374124276,
+            "other_minus_own_mse": -0.0013008689684812164,
+            "wins": 7,
+            "ties": 0,
+            "losses": 11
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3618658717897176,
+            "other_minus_own_mse": 0.0008058439526410209,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.32162841238765905,
+            "other_rmse": 0.34666810495585504,
+            "other_minus_own_mse": 0.01673393933867766,
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.3870554157502451,
+            "other_rmse": 0.38668730627838904,
+            "other_minus_own_mse": -0.00028482202475843386,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5085628979853478,
+            "other_rmse": 0.49179064732707883,
+            "other_minus_own_mse": -0.016778180408868026,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 3,
+        "row_wins": 70,
+        "row_ties": 0,
+        "row_losses": 63
+      },
+      "replicated_AB_affine_vs_norm_AB_affine": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.37283743836157407,
+          "other_rmse": 0.3723955980496566,
+          "other_minus_own_mse": -0.0003292739972591422,
+          "wins": 24,
+          "ties": 0,
+          "losses": 23
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.361771931601295,
+            "other_rmse": 0.3602126502530675,
+            "other_minus_own_mse": -0.0011257770921933577,
+            "wins": 7,
+            "ties": 0,
+            "losses": 9
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.309827708475072,
+            "other_rmse": 0.3153366134059644,
+            "other_minus_own_mse": 0.0034439708154284285,
+            "wins": 6,
+            "ties": 0,
+            "losses": 3
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.27638053163797555,
+            "other_rmse": 0.274283755681216,
+            "other_minus_own_mse": -0.0011546196378970175,
+            "wins": 8,
+            "ties": 0,
+            "losses": 10
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.363805974774313,
+            "other_minus_own_mse": 0.002213722067996812,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.32162841238765905,
+            "other_rmse": 0.3395644589942478,
+            "other_minus_own_mse": 0.011859186157050141,
+            "wins": 3,
+            "ties": 0,
+            "losses": 1
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.3870554157502451,
+            "other_rmse": 0.38811683748632864,
+            "other_minus_own_mse": 0.0008227846787941627,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5085628979853478,
+            "other_rmse": 0.49825744275913786,
+            "other_minus_own_mse": -0.010375741942379751,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 4,
+        "row_wins": 70,
+        "row_ties": 0,
+        "row_losses": 63
+      },
+      "replicated_AB_affine_vs_paired_AB_affine": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.37283743836157407,
+          "other_rmse": 0.39717324229555195,
+          "other_minus_own_mse": 0.018738828951540675,
+          "wins": 31,
+          "ties": 0,
+          "losses": 16
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.361771931601295,
+            "other_rmse": 0.3763189559084133,
+            "other_minus_own_mse": 0.010737026081466247,
+            "wins": 10,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.309827708475072,
+            "other_rmse": 0.374755363839699,
+            "other_minus_own_mse": 0.044448373787711,
+            "wins": 8,
+            "ties": 0,
+            "losses": 1
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.27638053163797555,
+            "other_rmse": 0.2977516802054792,
+            "other_minus_own_mse": 0.012269864796695963,
+            "wins": 10,
+            "ties": 0,
+            "losses": 8
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.3949120515724004,
+            "other_minus_own_mse": 0.025814463263630915,
+            "wins": 5,
+            "ties": 0,
+            "losses": 1
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.32162841238765905,
+            "other_rmse": 0.3188393956866608,
+            "other_minus_own_mse": -0.0017862754131710065,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.3870554157502451,
+            "other_rmse": 0.4018686874304351,
+            "other_minus_own_mse": 0.011686547075465646,
+            "wins": 7,
+            "ties": 0,
+            "losses": 5
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5085628979853478,
+            "other_rmse": 0.5556597423847143,
+            "other_minus_own_mse": 0.05012152809979177,
+            "wins": 3,
+            "ties": 0,
+            "losses": 1
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 84,
+        "row_ties": 0,
+        "row_losses": 49
+      },
+      "replicated_AB_affine_vs_swap_AB_affine": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.37283743836157407,
+          "other_rmse": 0.3710946040601126,
+          "other_minus_own_mse": -0.001296550281488854,
+          "wins": 26,
+          "ties": 0,
+          "losses": 21
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.361771931601295,
+            "other_rmse": 0.3587462130883488,
+            "other_minus_own_mse": -0.0021800850893011034,
+            "wins": 9,
+            "ties": 0,
+            "losses": 7
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.309827708475072,
+            "other_rmse": 0.3000309914387991,
+            "other_minus_own_mse": -0.005974613115165488,
+            "wins": 4,
+            "ties": 0,
+            "losses": 5
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.27638053163797555,
+            "other_rmse": 0.27155619470438136,
+            "other_minus_own_mse": -0.002643431386166135,
+            "wins": 11,
+            "ties": 0,
+            "losses": 7
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.35636951546184226,
+            "other_minus_own_mse": -0.0031418336629830657,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.32162841238765905,
+            "other_rmse": 0.38130265233506905,
+            "other_minus_own_mse": 0.041946877022752446,
+            "wins": 3,
+            "ties": 0,
+            "losses": 1
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.3870554157502451,
+            "other_rmse": 0.3932428919849158,
+            "other_minus_own_mse": 0.004828077235065071,
+            "wins": 6,
+            "ties": 0,
+            "losses": 6
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5085628979853478,
+            "other_rmse": 0.4966749817194207,
+            "other_minus_own_mse": -0.011950183741268418,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 68,
+        "row_ties": 0,
+        "row_losses": 65
+      },
+      "replicated_AB_affine_vs_swap_B_affine": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.37283743836157407,
+          "other_rmse": 0.37043676868410136,
+          "other_minus_own_mse": -0.001784355850902163,
+          "wins": 25,
+          "ties": 0,
+          "losses": 22
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.361771931601295,
+            "other_rmse": 0.3612850080784383,
+            "other_minus_own_mse": -0.00035207343229483947,
+            "wins": 8,
+            "ties": 0,
+            "losses": 8
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.309827708475072,
+            "other_rmse": 0.30813955603044174,
+            "other_minus_own_mse": -0.0010432229482764492,
+            "wins": 4,
+            "ties": 0,
+            "losses": 5
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.27638053163797555,
+            "other_rmse": 0.27874267543821685,
+            "other_minus_own_mse": 0.0013112808419650864,
+            "wins": 12,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.35762144903116133,
+            "other_minus_own_mse": -0.0022479644063437294,
+            "wins": 0,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.32162841238765905,
+            "other_rmse": 0.33142281085924147,
+            "other_minus_own_mse": 0.0063962439028344975,
+            "wins": 1,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.3870554157502451,
+            "other_rmse": 0.3855190942369745,
+            "other_minus_own_mse": -0.0011869228402978747,
+            "wins": 5,
+            "ties": 0,
+            "losses": 7
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5085628979853478,
+            "other_rmse": 0.49211137903337204,
+            "other_minus_own_mse": -0.01646261183312809,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 61,
+        "row_ties": 0,
+        "row_losses": 72
+      },
+      "bounded_vs_own_affine": {
+        "instances": 133,
+        "clone_contexts": 69,
+        "clones": 47,
+        "unique_clone_or_pairs": 69,
+        "by_clone": {
+          "own_rmse": 0.3682099844266766,
+          "other_rmse": 0.37283743836157407,
+          "other_minus_own_mse": 0.003429162812527119,
+          "wins": 21,
+          "ties": 18,
+          "losses": 8
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.3617125465649022,
+            "other_rmse": 0.361771931601295,
+            "other_minus_own_mse": 4.2964152065535013e-05,
+            "wins": 1,
+            "ties": 14,
+            "losses": 1
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.30997535752692507,
+            "other_rmse": 0.309827708475072,
+            "other_minus_own_mse": -9.151333503080832e-05,
+            "wins": 2,
+            "ties": 4,
+            "losses": 3
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.275932365007099,
+            "other_rmse": 0.27638053163797555,
+            "other_minus_own_mse": 0.00024752821007910614,
+            "wins": 10,
+            "ties": 5,
+            "losses": 3
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.36075069676092275,
+            "other_rmse": 0.36075069676092275,
+            "other_minus_own_mse": 0.0,
+            "wins": 0,
+            "ties": 6,
+            "losses": 0
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.3210148339058581,
+            "other_rmse": 0.32162841238765905,
+            "other_minus_own_mse": 0.0003943120674003873,
+            "wins": 2,
+            "ties": 2,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.38532064816092143,
+            "other_rmse": 0.3870554157502451,
+            "other_minus_own_mse": 0.001339892962442496,
+            "wins": 10,
+            "ties": 1,
+            "losses": 1
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.47170941990281673,
+            "other_rmse": 0.5085628979853478,
+            "other_minus_own_mse": 0.036126444382203436,
+            "wins": 3,
+            "ties": 0,
+            "losses": 1
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 43,
+        "row_ties": 75,
+        "row_losses": 15
+      }
+    },
+    "clone_by_branch": {
+      "replicated_AB_vs_zero": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.3775336007264279,
+          "other_minus_own_mse": 0.0026167158290533277,
+          "wins": 25,
+          "ties": 0,
+          "losses": 20
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.41682688067416185,
+            "other_minus_own_mse": 0.003862982370600626,
+            "wins": 10,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.300304035488547,
+            "other_minus_own_mse": 0.012034341665733568,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.3172861047235835,
+            "other_minus_own_mse": 0.0005505956833915698,
+            "wins": 11,
+            "ties": 0,
+            "losses": 7
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.32141508628816556,
+            "other_minus_own_mse": 0.006840400338807954,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.732037997394691,
+            "other_minus_own_mse": 0.1316836624973615,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.3423247329027264,
+            "other_minus_own_mse": 0.002577846990220037,
+            "wins": 7,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.39094650617754806,
+            "other_minus_own_mse": -0.08268125258653178,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 72,
+        "row_ties": 0,
+        "row_losses": 52
+      },
+      "replicated_AB_vs_shared_AB": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.37735958115513324,
+          "other_minus_own_mse": 0.0024853496411690206,
+          "wins": 25,
+          "ties": 0,
+          "losses": 20
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.41670475783408467,
+            "other_minus_own_mse": 0.0037611891196118363,
+            "wins": 10,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.29975146121817076,
+            "other_minus_own_mse": 0.011702766437455594,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.31737548159495177,
+            "other_minus_own_mse": 0.0006073197503543526,
+            "wins": 11,
+            "ties": 0,
+            "losses": 7
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3214150862881656,
+            "other_minus_own_mse": 0.006840400338807961,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.732037997394691,
+            "other_minus_own_mse": 0.1316836624973615,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.34394838841846836,
+            "other_minus_own_mse": 0.0036921181289586904,
+            "wins": 7,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.3798037940995191,
+            "other_minus_own_mse": -0.09126950126657353,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 72,
+        "row_ties": 0,
+        "row_losses": 52
+      },
+      "replicated_AB_vs_uniform_AB": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.37604559665671294,
+          "other_minus_own_mse": 0.0014953869164946792,
+          "wins": 23,
+          "ties": 0,
+          "losses": 22
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.4144696086184825,
+            "other_minus_own_mse": 0.0019033903864067525,
+            "wins": 10,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.2980143999211711,
+            "other_minus_own_mse": 0.010664410495402768,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.3156212364280175,
+            "other_minus_own_mse": -0.000503111682922679,
+            "wins": 6,
+            "ties": 0,
+            "losses": 12
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3213866213762352,
+            "other_minus_own_mse": 0.006822103044810563,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.6931119202465084,
+            "other_minus_own_mse": 0.076208166855534,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.34107811301591645,
+            "other_minus_own_mse": 0.0017259034117953307,
+            "wins": 7,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.416107002348352,
+            "other_minus_own_mse": -0.06237538587563196,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 70,
+        "row_ties": 0,
+        "row_losses": 54
+      },
+      "replicated_AB_vs_fixed25_AB": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.3777714715797713,
+          "other_minus_own_mse": 0.002796380891137417,
+          "wins": 25,
+          "ties": 0,
+          "losses": 20
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.41676420662573965,
+            "other_minus_own_mse": 0.003810737842430943,
+            "wins": 8,
+            "ties": 0,
+            "losses": 8
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.30183549124427855,
+            "other_minus_own_mse": 0.012956491709702006,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.31630360215045994,
+            "other_minus_own_mse": -7.190783391675134e-05,
+            "wins": 8,
+            "ties": 0,
+            "losses": 10
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.32104188195049976,
+            "other_minus_own_mse": 0.006600632611497657,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.6875359173352129,
+            "other_minus_own_mse": 0.06850967049370457,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.3410171120652549,
+            "other_minus_own_mse": 0.0016842949546237106,
+            "wins": 6,
+            "ties": 0,
+            "losses": 5
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.4287166465355184,
+            "other_minus_own_mse": -0.05172246026230279,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 68,
+        "row_ties": 0,
+        "row_losses": 56
+      },
+      "replicated_AB_vs_norm_AB": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.3764228118123224,
+          "other_minus_own_mse": 0.0017792294042865598,
+          "wins": 23,
+          "ties": 0,
+          "losses": 22
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.41486903882492154,
+            "other_minus_own_mse": 0.0022346532935629965,
+            "wins": 9,
+            "ties": 0,
+            "losses": 7
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.29829230897587683,
+            "other_minus_own_mse": 0.010830129529187047,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.31527475522825715,
+            "other_minus_own_mse": -0.0007217052830357375,
+            "wins": 4,
+            "ties": 0,
+            "losses": 14
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3221442118535235,
+            "other_minus_own_mse": 0.007309635875906835,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.6658329547257915,
+            "other_minus_own_mse": 0.03913755646660977,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.3404677098753739,
+            "other_minus_own_mse": 0.0013098857010788903,
+            "wins": 4,
+            "ties": 0,
+            "losses": 7
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.44578997185145,
+            "other_minus_own_mse": -0.03679172427564684,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 69,
+        "row_ties": 0,
+        "row_losses": 55
+      },
+      "replicated_AB_vs_paired_AB": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.40620729259115873,
+          "other_minus_own_mse": 0.02508946070583075,
+          "wins": 31,
+          "ties": 0,
+          "losses": 14
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.4501049278207678,
+            "other_minus_own_mse": 0.03271277996658729,
+            "wins": 13,
+            "ties": 0,
+            "losses": 3
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.365016217471366,
+            "other_minus_own_mse": 0.0550886669521306,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.3453322050366052,
+            "other_minus_own_mse": 0.019134455268170755,
+            "wins": 10,
+            "ties": 0,
+            "losses": 8
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3294520516820231,
+            "other_minus_own_mse": 0.012071397002673439,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.557613644535669,
+            "other_minus_own_mse": -0.0932629905599168,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.34173181028888744,
+            "other_minus_own_mse": 0.0021722543966172553,
+            "wins": 6,
+            "ties": 0,
+            "losses": 5
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.5964731920839075,
+            "other_minus_own_mse": 0.12025984559580258,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 72,
+        "row_ties": 0,
+        "row_losses": 52
+      },
+      "replicated_AB_vs_swap_AB": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.37969088860701256,
+          "other_minus_own_mse": 0.004250267042774274,
+          "wins": 25,
+          "ties": 0,
+          "losses": 20
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.407574828344986,
+            "other_minus_own_mse": -0.0037644253815064727,
+            "wins": 8,
+            "ties": 0,
+            "losses": 8
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.2998223905349403,
+            "other_minus_own_mse": 0.011745293801113336,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.31788527167734243,
+            "other_minus_own_mse": 0.0009311693821045935,
+            "wins": 10,
+            "ties": 0,
+            "losses": 8
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3649136642190168,
+            "other_minus_own_mse": 0.03669472497892836,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.7215907231292308,
+            "other_minus_own_mse": 0.11649720457389809,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.35375966933141956,
+            "other_minus_own_mse": 0.010537527878772409,
+            "wins": 9,
+            "ties": 0,
+            "losses": 2
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.3937527246571734,
+            "other_minus_own_mse": -0.08047921510401557,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 68,
+        "row_ties": 0,
+        "row_losses": 56
+      },
+      "replicated_AB_vs_swap_B": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.3699258931948033,
+          "other_minus_own_mse": -0.003069737392435519,
+          "wins": 18,
+          "ties": 0,
+          "losses": 27
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.4110938563267548,
+            "other_minus_own_mse": -0.0008835073723487327,
+            "wins": 6,
+            "ties": 0,
+            "losses": 10
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.29279480710274974,
+            "other_minus_own_mse": 0.007580627001363508,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.32183352840781915,
+            "other_minus_own_mse": 0.0034569434401533223,
+            "wins": 9,
+            "ties": 0,
+            "losses": 9
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.33094497274609574,
+            "other_minus_own_mse": 0.013057317631093074,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.607079813811813,
+            "other_minus_own_mse": -0.03565006679448257,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.32498524228893294,
+            "other_minus_own_mse": -0.008992968061106455,
+            "wins": 3,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.4158673127693684,
+            "other_minus_own_mse": -0.06257480144894773,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 3,
+        "row_wins": 59,
+        "row_ties": 0,
+        "row_losses": 65
+      },
+      "replicated_AB_affine_vs_zero": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.3756585091879566,
+          "other_rmse": 0.3775336007264279,
+          "other_minus_own_mse": 0.0014123041521437812,
+          "wins": 25,
+          "ties": 0,
+          "losses": 20
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.4118475225747216,
+            "other_rmse": 0.41682688067416185,
+            "other_minus_own_mse": 0.004126266601616095,
+            "wins": 10,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.2793424577913498,
+            "other_rmse": 0.300304035488547,
+            "other_minus_own_mse": 0.012150305005794459,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.31634154030577666,
+            "other_rmse": 0.3172861047235835,
+            "other_minus_own_mse": 0.0005985021276334564,
+            "wins": 11,
+            "ties": 0,
+            "losses": 7
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.32141508628816556,
+            "other_minus_own_mse": 0.006840400338807954,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.732037997394691,
+            "other_minus_own_mse": 0.1316836624973615,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33670141529511616,
+            "other_rmse": 0.3423247329027264,
+            "other_minus_own_mse": 0.0038183796951886586,
+            "wins": 7,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5210214618556567,
+            "other_rmse": 0.39094650617754806,
+            "other_minus_own_mse": -0.11862419302177388,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 72,
+        "row_ties": 0,
+        "row_losses": 52
+      },
+      "replicated_AB_affine_vs_shared_AB_affine": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.3756585091879566,
+          "other_rmse": 0.3775336007264279,
+          "other_minus_own_mse": 0.0014123041521437831,
+          "wins": 25,
+          "ties": 0,
+          "losses": 20
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.4118475225747216,
+            "other_rmse": 0.4168268806741618,
+            "other_minus_own_mse": 0.004126266601616089,
+            "wins": 10,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.2793424577913498,
+            "other_rmse": 0.300304035488547,
+            "other_minus_own_mse": 0.012150305005794452,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.31634154030577666,
+            "other_rmse": 0.3172861047235835,
+            "other_minus_own_mse": 0.0005985021276334638,
+            "wins": 11,
+            "ties": 0,
+            "losses": 7
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3214150862881656,
+            "other_minus_own_mse": 0.006840400338807961,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.732037997394691,
+            "other_minus_own_mse": 0.1316836624973615,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33670141529511616,
+            "other_rmse": 0.3423247329027264,
+            "other_minus_own_mse": 0.003818379695188666,
+            "wins": 7,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5210214618556567,
+            "other_rmse": 0.390946506177548,
+            "other_minus_own_mse": -0.1186241930217739,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 72,
+        "row_ties": 0,
+        "row_losses": 52
+      },
+      "replicated_AB_affine_vs_uniform_AB_affine": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.3756585091879566,
+          "other_rmse": 0.3762317402607918,
+          "other_minus_own_mse": 0.0004310068543458476,
+          "wins": 23,
+          "ties": 0,
+          "losses": 22
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.4118475225747216,
+            "other_rmse": 0.4141778259859414,
+            "other_minus_own_mse": 0.0019248896875049557,
+            "wins": 10,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.2793424577913498,
+            "other_rmse": 0.2983829045482333,
+            "other_minus_own_mse": 0.011000149001728061,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.31634154030577666,
+            "other_rmse": 0.31556766607342035,
+            "other_minus_own_mse": -0.0004890182520055752,
+            "wins": 7,
+            "ties": 0,
+            "losses": 11
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3213866213762352,
+            "other_minus_own_mse": 0.006822103044810563,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.6931119202465084,
+            "other_minus_own_mse": 0.076208166855534,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33670141529511616,
+            "other_rmse": 0.3390689018086413,
+            "other_minus_own_mse": 0.0015998771119837634,
+            "wins": 6,
+            "ties": 0,
+            "losses": 5
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5210214618556567,
+            "other_rmse": 0.43034254125232085,
+            "other_minus_own_mse": -0.08626866090270002,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 71,
+        "row_ties": 0,
+        "row_losses": 53
+      },
+      "replicated_AB_affine_vs_fixed25_AB_affine": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.3756585091879566,
+          "other_rmse": 0.3781430079791499,
+          "other_minus_own_mse": 0.0018728189582013725,
+          "wins": 24,
+          "ties": 0,
+          "losses": 21
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.4118475225747216,
+            "other_rmse": 0.4160655902906515,
+            "other_minus_own_mse": 0.0034921935729724865,
+            "wins": 8,
+            "ties": 0,
+            "losses": 8
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.2793424577913498,
+            "other_rmse": 0.3024684882697973,
+            "other_minus_own_mse": 0.013454977671304462,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.31634154030577666,
+            "other_rmse": 0.3161453501579109,
+            "other_minus_own_mse": -0.0001240876965632243,
+            "wins": 8,
+            "ties": 0,
+            "losses": 10
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.32104188195049976,
+            "other_minus_own_mse": 0.006600632611497657,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.6875359173352129,
+            "other_minus_own_mse": 0.06850967049370457,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33670141529511616,
+            "other_rmse": 0.3389964664150446,
+            "other_minus_own_mse": 0.0015507611801521839,
+            "wins": 5,
+            "ties": 0,
+            "losses": 6
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5210214618556567,
+            "other_rmse": 0.4483158925065282,
+            "other_minus_own_mse": -0.07047622424028052,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 70,
+        "row_ties": 0,
+        "row_losses": 54
+      },
+      "replicated_AB_affine_vs_norm_AB_affine": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.3756585091879566,
+          "other_rmse": 0.3772333993864876,
+          "other_minus_own_mse": 0.0011857220873671911,
+          "wins": 23,
+          "ties": 0,
+          "losses": 22
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.4118475225747216,
+            "other_rmse": 0.41451798593357103,
+            "other_minus_own_mse": 0.0022067788114884107,
+            "wins": 9,
+            "ties": 0,
+            "losses": 7
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.2793424577913498,
+            "other_rmse": 0.2985899407997567,
+            "other_minus_own_mse": 0.011123744021890158,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.31634154030577666,
+            "other_rmse": 0.3152405660379208,
+            "other_minus_own_mse": -0.0006953556471226085,
+            "wins": 4,
+            "ties": 0,
+            "losses": 14
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3221442118535235,
+            "other_minus_own_mse": 0.007309635875906835,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.6658329547257915,
+            "other_minus_own_mse": 0.03913755646660977,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33670141529511616,
+            "other_rmse": 0.33825546326102174,
+            "other_minus_own_mse": 0.001048915364194142,
+            "wins": 4,
+            "ties": 0,
+            "losses": 7
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5210214618556567,
+            "other_rmse": 0.4715882736413589,
+            "other_minus_own_mse": -0.04906786387816825,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 69,
+        "row_ties": 0,
+        "row_losses": 55
+      },
+      "replicated_AB_affine_vs_paired_AB_affine": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.3756585091879566,
+          "other_rmse": 0.4153628820595775,
+          "other_minus_own_mse": 0.03140700826752038,
+          "wins": 31,
+          "ties": 0,
+          "losses": 14
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.4118475225747216,
+            "other_rmse": 0.44892340911648954,
+            "other_minus_own_mse": 0.031913845401835214,
+            "wins": 13,
+            "ties": 0,
+            "losses": 3
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.2793424577913498,
+            "other_rmse": 0.37007167276616865,
+            "other_minus_own_mse": 0.05892083425903819,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.31634154030577666,
+            "other_rmse": 0.35130234978270514,
+            "other_minus_own_mse": 0.02334137083981877,
+            "wins": 10,
+            "ties": 0,
+            "losses": 8
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3295353757335235,
+            "other_minus_own_mse": 0.01212630650501351,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.5582105552543649,
+            "other_minus_own_mse": -0.09259694313488176,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33670141529511616,
+            "other_rmse": 0.33997567573357707,
+            "other_minus_own_mse": 0.0022156170287680414,
+            "wins": 6,
+            "ties": 0,
+            "losses": 5
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5210214618556567,
+            "other_rmse": 0.7091266966417107,
+            "other_minus_own_mse": 0.23139730817577922,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 73,
+        "row_ties": 0,
+        "row_losses": 51
+      },
+      "replicated_AB_affine_vs_swap_AB_affine": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.3756585091879566,
+          "other_rmse": 0.37823915389335083,
+          "other_minus_own_mse": 0.0019455420126398557,
+          "wins": 27,
+          "ties": 0,
+          "losses": 18
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.4118475225747216,
+            "other_rmse": 0.40680990306422093,
+            "other_minus_own_mse": -0.004124084619814998,
+            "wins": 8,
+            "ties": 0,
+            "losses": 8
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.2793424577913498,
+            "other_rmse": 0.2960512443763293,
+            "other_minus_own_mse": 0.009614130571860993,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.31634154030577666,
+            "other_rmse": 0.3156015822239893,
+            "other_minus_own_mse": -0.00046761142074582446,
+            "wins": 9,
+            "ties": 0,
+            "losses": 9
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.3649136642190168,
+            "other_minus_own_mse": 0.03669472497892836,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.7215906383928443,
+            "other_minus_own_mse": 0.11649708228392439,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33670141529511616,
+            "other_rmse": 0.352963150875411,
+            "other_minus_own_mse": 0.011215142814163893,
+            "wins": 11,
+            "ties": 0,
+            "losses": 0
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5210214618556567,
+            "other_rmse": 0.3845994372907802,
+            "other_minus_own_mse": -0.12354663654982066,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 4,
+        "row_wins": 72,
+        "row_ties": 0,
+        "row_losses": 52
+      },
+      "replicated_AB_affine_vs_swap_B_affine": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.3756585091879566,
+          "other_rmse": 0.37106129832822204,
+          "other_minus_own_mse": -0.003432828408292288,
+          "wins": 18,
+          "ties": 0,
+          "losses": 27
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.4118475225747216,
+            "other_rmse": 0.4108836727508271,
+            "other_minus_own_mse": -0.000792989317727042,
+            "wins": 6,
+            "ties": 0,
+            "losses": 10
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.2793424577913498,
+            "other_rmse": 0.2932603282559076,
+            "other_minus_own_mse": 0.007969411403850617,
+            "wins": 5,
+            "ties": 0,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.31634154030577666,
+            "other_rmse": 0.3214263970356171,
+            "other_minus_own_mse": 0.0032429585882668634,
+            "wins": 9,
+            "ties": 0,
+            "losses": 9
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.33094497274609574,
+            "other_minus_own_mse": 0.013057317631093074,
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.607071829719344,
+            "other_minus_own_mse": -0.0356597606934759,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33670141529511616,
+            "other_rmse": 0.32701584224284147,
+            "other_minus_own_mse": -0.00642848198393931,
+            "wins": 3,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.5210214618556567,
+            "other_rmse": 0.432494663085116,
+            "other_minus_own_mse": -0.08441173011709745,
+            "wins": 0,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 3,
+        "row_wins": 59,
+        "row_ties": 0,
+        "row_losses": 65
+      },
+      "bounded_vs_own_affine": {
+        "instances": 124,
+        "clone_contexts": 60,
+        "clones": 45,
+        "unique_clone_or_pairs": 64,
+        "by_clone": {
+          "own_rmse": 0.37405200687659534,
+          "other_rmse": 0.3756585091879566,
+          "other_minus_own_mse": 0.0012044116769095467,
+          "wins": 13,
+          "ties": 13,
+          "losses": 19
+        },
+        "by_context": {
+          "cistocis__cistococl2": {
+            "own_rmse": 0.41216703662708315,
+            "other_rmse": 0.4118475225747216,
+            "other_minus_own_mse": -0.00026328423101546855,
+            "wins": 1,
+            "ties": 9,
+            "losses": 6
+          },
+          "cistocis__cistodabtram": {
+            "own_rmse": 0.27954994556424606,
+            "other_rmse": 0.2793424577913498,
+            "other_minus_own_mse": -0.00011596334006089084,
+            "wins": 2,
+            "ties": 3,
+            "losses": 2
+          },
+          "cistococl2__cistodabtram": {
+            "own_rmse": 0.3164172507422331,
+            "other_rmse": 0.31634154030577666,
+            "other_minus_own_mse": -4.7906444241886446e-05,
+            "wins": 6,
+            "ties": 3,
+            "losses": 9
+          },
+          "cocl2tocis__cocl2tococl2": {
+            "own_rmse": 0.31059178571691326,
+            "other_rmse": 0.31059178571691326,
+            "other_minus_own_mse": 0.0,
+            "wins": 0,
+            "ties": 4,
+            "losses": 0
+          },
+          "cocl2tocis__cocl2todabtram": {
+            "own_rmse": 0.6357640813480014,
+            "other_rmse": 0.6357640813480014,
+            "other_minus_own_mse": 0.0,
+            "wins": 0,
+            "ties": 2,
+            "losses": 0
+          },
+          "cocl2tococl2__cocl2todabtram": {
+            "own_rmse": 0.33853858829785255,
+            "other_rmse": 0.33670141529511616,
+            "other_minus_own_mse": -0.001240532704968622,
+            "wins": 5,
+            "ties": 0,
+            "losses": 6
+          },
+          "dabtramtocis__dabtramtococl2": {
+            "own_rmse": 0.4853044645157959,
+            "other_rmse": 0.5210214618556567,
+            "other_minus_own_mse": 0.0359429404352421,
+            "wins": 2,
+            "ties": 0,
+            "losses": 0
+          }
+        },
+        "context_wins": 1,
+        "row_wins": 30,
+        "row_ties": 58,
+        "row_losses": 36
+      }
+    },
+    "endpoint": {
+      "replicated_AB_vs_zero": {
+        "instances": 0
+      },
+      "replicated_AB_vs_shared_AB": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.2989984597288522,
+          "other_rmse": 0.29721178048431784,
+          "other_minus_own_mse": -0.0010652364615677385,
+          "wins": 28,
+          "ties": 0,
+          "losses": 41
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26358650362176306,
+            "other_rmse": 0.2603300209738112,
+            "other_minus_own_mse": -0.0017061250713207134,
+            "wins": 6,
+            "ties": 3,
+            "losses": 10
+          },
+          "cistococl2": {
+            "own_rmse": 0.3217302845529034,
+            "other_rmse": 0.3176445212612714,
+            "other_minus_own_mse": -0.0026123341111899015,
+            "wins": 9,
+            "ties": 0,
+            "losses": 20
+          },
+          "cistodabtram": {
+            "own_rmse": 0.2029753677501471,
+            "other_rmse": 0.20272031770004448,
+            "other_minus_own_mse": -0.00010347270490049793,
+            "wins": 10,
+            "ties": 0,
+            "losses": 13
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.26479928143211984,
+            "other_minus_own_mse": 0.006691257691145331,
+            "wins": 5,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4095916090406671,
+            "other_minus_own_mse": -0.00291648281246475,
+            "wins": 5,
+            "ties": 0,
+            "losses": 13
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.19885918947810266,
+            "other_rmse": 0.20057698491543902,
+            "other_minus_own_mse": 0.000686149637880321,
+            "wins": 11,
+            "ties": 0,
+            "losses": 9
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5079789949795737,
+            "other_rmse": 0.5063793068348765,
+            "other_minus_own_mse": -0.0016226569498877842,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.21503593680327618,
+            "other_rmse": 0.21186838901687674,
+            "other_minus_own_mse": -0.001352239852255967,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 50,
+        "row_ties": 3,
+        "row_losses": 76
+      },
+      "replicated_AB_vs_uniform_AB": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.2989984597288522,
+          "other_rmse": 0.29813153221084915,
+          "other_minus_own_mse": -0.0005176684218374734,
+          "wins": 30,
+          "ties": 0,
+          "losses": 39
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26358650362176306,
+            "other_rmse": 0.26312400644223877,
+            "other_minus_own_mse": -0.00024360212533039617,
+            "wins": 8,
+            "ties": 3,
+            "losses": 8
+          },
+          "cistococl2": {
+            "own_rmse": 0.3217302845529034,
+            "other_rmse": 0.3199595929988114,
+            "other_minus_own_mse": -0.0011362348465271948,
+            "wins": 7,
+            "ties": 0,
+            "losses": 22
+          },
+          "cistodabtram": {
+            "own_rmse": 0.2029753677501471,
+            "other_rmse": 0.2003432452341333,
+            "other_minus_own_mse": -0.001061584002363374,
+            "wins": 7,
+            "ties": 0,
+            "losses": 16
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.2613254161959289,
+            "other_minus_own_mse": 0.0048635713941537935,
+            "wins": 4,
+            "ties": 0,
+            "losses": 4
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4140335008204798,
+            "other_minus_own_mse": 0.0007419707926747892,
+            "wins": 9,
+            "ties": 0,
+            "losses": 9
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.19885918947810266,
+            "other_rmse": 0.19950660958404984,
+            "other_minus_own_mse": 0.0002579100278345642,
+            "wins": 12,
+            "ties": 0,
+            "losses": 8
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5079789949795737,
+            "other_rmse": 0.5046467375628707,
+            "other_minus_own_mse": -0.00337432960760888,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.21503593680327618,
+            "other_rmse": 0.2136004945728595,
+            "other_minus_own_mse": -0.0006152828350924037,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "context_wins": 3,
+        "row_wins": 51,
+        "row_ties": 3,
+        "row_losses": 75
+      },
+      "replicated_AB_vs_fixed25_AB": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.2989984597288522,
+          "other_rmse": 0.2976807167277277,
+          "other_minus_own_mse": -0.000786269808692408,
+          "wins": 32,
+          "ties": 0,
+          "losses": 37
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26358650362176306,
+            "other_rmse": 0.26137594954307697,
+            "other_minus_own_mse": -0.0011604578920005766,
+            "wins": 5,
+            "ties": 3,
+            "losses": 11
+          },
+          "cistococl2": {
+            "own_rmse": 0.3217302845529034,
+            "other_rmse": 0.3200013283058418,
+            "other_minus_own_mse": -0.001109525880989048,
+            "wins": 9,
+            "ties": 0,
+            "losses": 20
+          },
+          "cistodabtram": {
+            "own_rmse": 0.2029753677501471,
+            "other_rmse": 0.19895379488955825,
+            "other_minus_own_mse": -0.001616387412351042,
+            "wins": 10,
+            "ties": 0,
+            "losses": 13
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.26166411123359057,
+            "other_minus_own_mse": 0.005040705351843184,
+            "wins": 4,
+            "ties": 0,
+            "losses": 4
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4147687823821967,
+            "other_minus_own_mse": 0.0013513738298225825,
+            "wins": 11,
+            "ties": 0,
+            "losses": 7
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.19885918947810266,
+            "other_rmse": 0.19873725813809434,
+            "other_minus_own_mse": -4.84794676403925e-05,
+            "wins": 8,
+            "ties": 0,
+            "losses": 12
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5079789949795737,
+            "other_rmse": 0.5043411996569676,
+            "other_minus_own_mse": -0.003682613669028547,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.21503593680327618,
+            "other_rmse": 0.21363182903125857,
+            "other_minus_own_mse": -0.0006018957416216914,
+            "wins": 1,
+            "ties": 0,
+            "losses": 5
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 50,
+        "row_ties": 3,
+        "row_losses": 76
+      },
+      "replicated_AB_vs_norm_AB": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.2989984597288522,
+          "other_rmse": 0.2981242979225737,
+          "other_minus_own_mse": -0.0005219819083985945,
+          "wins": 30,
+          "ties": 0,
+          "losses": 39
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26358650362176306,
+            "other_rmse": 0.2643578354978099,
+            "other_minus_own_mse": 0.0004072202975414201,
+            "wins": 9,
+            "ties": 3,
+            "losses": 7
+          },
+          "cistococl2": {
+            "own_rmse": 0.3217302845529034,
+            "other_rmse": 0.3208475679089368,
+            "other_minus_own_mse": -0.0005672141654123749,
+            "wins": 9,
+            "ties": 0,
+            "losses": 20
+          },
+          "cistodabtram": {
+            "own_rmse": 0.2029753677501471,
+            "other_rmse": 0.19928740630617478,
+            "other_minus_own_mse": -0.00148352960106507,
+            "wins": 8,
+            "ties": 0,
+            "losses": 15
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.25968821371098705,
+            "other_minus_own_mse": 0.004010566584581611,
+            "wins": 5,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.41474020699786607,
+            "other_minus_own_mse": 0.0013276702916453305,
+            "wins": 10,
+            "ties": 0,
+            "losses": 8
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.19885918947810266,
+            "other_rmse": 0.19832539542170624,
+            "other_minus_own_mse": -0.00021201477071179875,
+            "wins": 9,
+            "ties": 0,
+            "losses": 11
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5079789949795737,
+            "other_rmse": 0.5037512808274273,
+            "other_minus_own_mse": -0.004277306405184251,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.21503593680327618,
+            "other_rmse": 0.2136798081386718,
+            "other_minus_own_mse": -0.0005813937106829995,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "context_wins": 3,
+        "row_wins": 54,
+        "row_ties": 3,
+        "row_losses": 72
+      },
+      "replicated_AB_vs_paired_AB": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.2989984597288522,
+          "other_rmse": 0.30554449474328826,
+          "other_minus_own_mse": 0.0039573593477052315,
+          "wins": 41,
+          "ties": 0,
+          "losses": 28
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26358650362176306,
+            "other_rmse": 0.2761902617400134,
+            "other_minus_own_mse": 0.0068032157884713815,
+            "wins": 13,
+            "ties": 3,
+            "losses": 3
+          },
+          "cistococl2": {
+            "own_rmse": 0.3217302845529034,
+            "other_rmse": 0.33186099645270145,
+            "other_minus_own_mse": 0.0066213449680877215,
+            "wins": 19,
+            "ties": 0,
+            "losses": 10
+          },
+          "cistodabtram": {
+            "own_rmse": 0.2029753677501471,
+            "other_rmse": 0.20004500936111783,
+            "other_minus_own_mse": -0.0011809941430177366,
+            "wins": 11,
+            "ties": 0,
+            "losses": 12
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.25953258295610127,
+            "other_minus_own_mse": 0.00392975986004391,
+            "wins": 5,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.43264317588452,
+            "other_minus_own_mse": 0.016498348630456225,
+            "wins": 13,
+            "ties": 0,
+            "losses": 5
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.19885918947810266,
+            "other_rmse": 0.1978732788065378,
+            "other_minus_own_mse": -0.0003911427742380936,
+            "wins": 8,
+            "ties": 0,
+            "losses": 12
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5079789949795737,
+            "other_rmse": 0.5005932703579419,
+            "other_minus_own_mse": -0.007449037012798236,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.21503593680327618,
+            "other_rmse": 0.2126678702185451,
+            "other_minus_own_mse": -0.0010128310935706459,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          }
+        },
+        "context_wins": 4,
+        "row_wins": 74,
+        "row_ties": 3,
+        "row_losses": 52
+      },
+      "replicated_AB_vs_swap_AB": {
+        "instances": 128,
+        "clone_contexts": 128,
+        "clones": 68,
+        "unique_clone_or_pairs": 128,
+        "by_clone": {
+          "own_rmse": 0.2953404270817563,
+          "other_rmse": 0.3001514537439281,
+          "other_minus_own_mse": 0.00286492731575919,
+          "wins": 45,
+          "ties": 0,
+          "losses": 23
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26358650362176306,
+            "other_rmse": 0.2828276186386631,
+            "other_minus_own_mse": 0.010513616973271382,
+            "wins": 13,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistococl2": {
+            "own_rmse": 0.3217302845529034,
+            "other_rmse": 0.31919152993885314,
+            "other_minus_own_mse": -0.0016271432137864113,
+            "wins": 17,
+            "ties": 0,
+            "losses": 12
+          },
+          "cistodabtram": {
+            "own_rmse": 0.2029753677501471,
+            "other_rmse": 0.21022921903253292,
+            "other_minus_own_mse": 0.002997324621721249,
+            "wins": 13,
+            "ties": 0,
+            "losses": 10
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.27820504340560964,
+            "other_minus_own_mse": 0.01397064442049548,
+            "wins": 6,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4045422113132932,
+            "other_minus_own_mse": -0.007027368274738278,
+            "wins": 7,
+            "ties": 0,
+            "losses": 11
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.19885918947810266,
+            "other_rmse": 0.20217123643774051,
+            "other_minus_own_mse": 0.0013282316028768522,
+            "wins": 13,
+            "ties": 0,
+            "losses": 7
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5120578728284284,
+            "other_rmse": 0.5380194417367298,
+            "other_minus_own_mse": 0.02726165456112748,
+            "wins": 4,
+            "ties": 0,
+            "losses": 1
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.21503593680327618,
+            "other_rmse": 0.20465592479355565,
+            "other_minus_own_mse": -0.00435640656375709,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 75,
+        "row_ties": 0,
+        "row_losses": 53
+      },
+      "replicated_AB_vs_swap_B": {
+        "instances": 128,
+        "clone_contexts": 128,
+        "clones": 68,
+        "unique_clone_or_pairs": 128,
+        "by_clone": {
+          "own_rmse": 0.2953404270817563,
+          "other_rmse": 0.29907470370108685,
+          "other_minus_own_mse": 0.0022197105250586807,
+          "wins": 41,
+          "ties": 0,
+          "losses": 27
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26358650362176306,
+            "other_rmse": 0.2679947074775819,
+            "other_minus_own_mse": 0.0023433183444490097,
+            "wins": 10,
+            "ties": 0,
+            "losses": 9
+          },
+          "cistococl2": {
+            "own_rmse": 0.3217302845529034,
+            "other_rmse": 0.32310189496089664,
+            "other_minus_own_mse": 0.00088445852883008,
+            "wins": 15,
+            "ties": 0,
+            "losses": 14
+          },
+          "cistodabtram": {
+            "own_rmse": 0.2029753677501471,
+            "other_rmse": 0.20730555945193088,
+            "other_minus_own_mse": 0.0017765950663705906,
+            "wins": 11,
+            "ties": 0,
+            "losses": 12
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.26064396921746,
+            "other_minus_own_mse": 0.004507876933610561,
+            "wins": 5,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4182091681744752,
+            "other_minus_own_mse": 0.0042171393361989905,
+            "wins": 12,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.19885918947810266,
+            "other_rmse": 0.19846220067126527,
+            "other_minus_own_mse": -0.00015773214460636215,
+            "wins": 10,
+            "ties": 0,
+            "losses": 10
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5120578728284284,
+            "other_rmse": 0.5159875976374366,
+            "other_minus_own_mse": 0.00403993579007837,
+            "wins": 3,
+            "ties": 0,
+            "losses": 2
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.21503593680327618,
+            "other_rmse": 0.21133800663794947,
+            "other_minus_own_mse": -0.0015767010671606102,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 68,
+        "row_ties": 0,
+        "row_losses": 60
+      },
+      "replicated_AB_affine_vs_zero": {
+        "instances": 0
+      },
+      "replicated_AB_affine_vs_shared_AB_affine": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.30616873288583285,
+          "other_rmse": 0.30236794800727723,
+          "other_minus_own_mse": -0.0023129170147849643,
+          "wins": 27,
+          "ties": 0,
+          "losses": 42
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26360579875209383,
+            "other_rmse": 0.2603496113277552,
+            "other_minus_own_mse": -0.0017060970172162054,
+            "wins": 6,
+            "ties": 3,
+            "losses": 10
+          },
+          "cistococl2": {
+            "own_rmse": 0.3222985992189242,
+            "other_rmse": 0.31876641730229366,
+            "other_minus_own_mse": -0.002264358258740663,
+            "wins": 9,
+            "ties": 0,
+            "losses": 20
+          },
+          "cistodabtram": {
+            "own_rmse": 0.20329305172701745,
+            "other_rmse": 0.20299207549743548,
+            "other_minus_own_mse": -0.00012228216572725408,
+            "wins": 10,
+            "ties": 0,
+            "losses": 13
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.26479928143211984,
+            "other_minus_own_mse": 0.006691257691145331,
+            "wins": 5,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4095916090406671,
+            "other_minus_own_mse": -0.00291648281246475,
+            "wins": 5,
+            "ties": 0,
+            "losses": 13
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.20089945337352497,
+            "other_rmse": 0.20205490168469473,
+            "other_minus_own_mse": 0.00046559292903052127,
+            "wins": 10,
+            "ties": 0,
+            "losses": 10
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5572292465414916,
+            "other_rmse": 0.5318670419846585,
+            "other_minus_own_mse": -0.027621882851687887,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.28507313848650523,
+            "other_rmse": 0.27884191173910916,
+            "other_minus_own_mse": -0.0035138825442250425,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 50,
+        "row_ties": 3,
+        "row_losses": 76
+      },
+      "replicated_AB_affine_vs_uniform_AB_affine": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.30616873288583285,
+          "other_rmse": 0.30405234660211505,
+          "other_minus_own_mse": -0.0012914635226637418,
+          "wins": 28,
+          "ties": 0,
+          "losses": 41
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26360579875209383,
+            "other_rmse": 0.26314449473518975,
+            "other_minus_own_mse": -0.00024299202629108184,
+            "wins": 8,
+            "ties": 3,
+            "losses": 8
+          },
+          "cistococl2": {
+            "own_rmse": 0.3222985992189242,
+            "other_rmse": 0.3203203665907408,
+            "other_minus_own_mse": -0.0012712498056541175,
+            "wins": 6,
+            "ties": 0,
+            "losses": 23
+          },
+          "cistodabtram": {
+            "own_rmse": 0.20329305172701745,
+            "other_rmse": 0.20066565723826438,
+            "other_minus_own_mse": -0.0010613588856191872,
+            "wins": 7,
+            "ties": 0,
+            "losses": 16
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.2613254161959289,
+            "other_minus_own_mse": 0.0048635713941537935,
+            "wins": 4,
+            "ties": 0,
+            "losses": 4
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4140335008204798,
+            "other_minus_own_mse": 0.0007419707926747892,
+            "wins": 9,
+            "ties": 0,
+            "losses": 9
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.20089945337352497,
+            "other_rmse": 0.20155509456679455,
+            "other_minus_own_mse": 0.0002638657800483557,
+            "wins": 11,
+            "ties": 0,
+            "losses": 9
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5572292465414916,
+            "other_rmse": 0.5394485586853683,
+            "other_minus_own_mse": -0.019499685733477188,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.28507313848650523,
+            "other_rmse": 0.28420972841542047,
+            "other_minus_own_mse": -0.0004915245605791214,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 3,
+        "row_wins": 51,
+        "row_ties": 3,
+        "row_losses": 75
+      },
+      "replicated_AB_affine_vs_fixed25_AB_affine": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.30616873288583285,
+          "other_rmse": 0.3035648376082795,
+          "other_minus_own_mse": -0.0015876823647753835,
+          "wins": 32,
+          "ties": 0,
+          "losses": 37
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26360579875209383,
+            "other_rmse": 0.2615102793644219,
+            "other_minus_own_mse": -0.0011003909224714225,
+            "wins": 5,
+            "ties": 3,
+            "losses": 11
+          },
+          "cistococl2": {
+            "own_rmse": 0.3222985992189242,
+            "other_rmse": 0.3203107670328972,
+            "other_minus_own_mse": -0.0012773995812777788,
+            "wins": 9,
+            "ties": 0,
+            "losses": 20
+          },
+          "cistodabtram": {
+            "own_rmse": 0.20329305172701745,
+            "other_rmse": 0.1993419317465003,
+            "other_minus_own_mse": -0.0015908591280574134,
+            "wins": 10,
+            "ties": 0,
+            "losses": 13
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.26166411123359057,
+            "other_minus_own_mse": 0.005040705351843184,
+            "wins": 4,
+            "ties": 0,
+            "losses": 4
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4147687823821967,
+            "other_minus_own_mse": 0.0013513738298225825,
+            "wins": 11,
+            "ties": 0,
+            "losses": 7
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.20089945337352497,
+            "other_rmse": 0.2007486689296271,
+            "other_minus_own_mse": -6.056228876411434e-05,
+            "wins": 7,
+            "ties": 0,
+            "losses": 13
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5572292465414916,
+            "other_rmse": 0.5385737777558042,
+            "other_minus_own_mse": -0.020442719115039976,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.28507313848650523,
+            "other_rmse": 0.2842563331691875,
+            "other_minus_own_mse": -0.0004650313397540579,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 2,
+        "row_wins": 52,
+        "row_ties": 3,
+        "row_losses": 74
+      },
+      "replicated_AB_affine_vs_norm_AB_affine": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.30616873288583285,
+          "other_rmse": 0.3045368108858373,
+          "other_minus_own_mse": -0.0009966238124002557,
+          "wins": 30,
+          "ties": 0,
+          "losses": 39
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26360579875209383,
+            "other_rmse": 0.26437896162117935,
+            "other_minus_own_mse": 0.0004082182121636647,
+            "wins": 9,
+            "ties": 3,
+            "losses": 7
+          },
+          "cistococl2": {
+            "own_rmse": 0.3222985992189242,
+            "other_rmse": 0.32110789383062793,
+            "other_minus_own_mse": -0.0007661075781388853,
+            "wins": 8,
+            "ties": 0,
+            "losses": 21
+          },
+          "cistodabtram": {
+            "own_rmse": 0.20329305172701745,
+            "other_rmse": 0.19965833995142013,
+            "other_minus_own_mse": -0.0014646121683269458,
+            "wins": 8,
+            "ties": 0,
+            "losses": 15
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.25968821371098705,
+            "other_minus_own_mse": 0.004010566584581611,
+            "wins": 5,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.41474020699786607,
+            "other_minus_own_mse": 0.0013276702916453305,
+            "wins": 10,
+            "ties": 0,
+            "losses": 8
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.20089945337352497,
+            "other_rmse": 0.20088516072252544,
+            "other_minus_own_mse": -5.742567266257652e-06,
+            "wins": 9,
+            "ties": 0,
+            "losses": 11
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5572292465414916,
+            "other_rmse": 0.5434785806351989,
+            "other_minus_own_mse": -0.01513546559194801,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.28507313848650523,
+            "other_rmse": 0.2854510848040992,
+            "other_minus_own_mse": 0.0002156275292908742,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 4,
+        "row_wins": 55,
+        "row_ties": 3,
+        "row_losses": 71
+      },
+      "replicated_AB_affine_vs_paired_AB_affine": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.30616873288583285,
+          "other_rmse": 0.3155416562611485,
+          "other_minus_own_mse": 0.005827243839112346,
+          "wins": 43,
+          "ties": 0,
+          "losses": 26
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26360579875209383,
+            "other_rmse": 0.27722607332325216,
+            "other_minus_own_mse": 0.007366278594499813,
+            "wins": 13,
+            "ties": 3,
+            "losses": 3
+          },
+          "cistococl2": {
+            "own_rmse": 0.3222985992189242,
+            "other_rmse": 0.3327705729789708,
+            "other_minus_own_mse": 0.006859867182271806,
+            "wins": 19,
+            "ties": 0,
+            "losses": 10
+          },
+          "cistodabtram": {
+            "own_rmse": 0.20329305172701745,
+            "other_rmse": 0.20366866269692693,
+            "other_minus_own_mse": 0.0001528592842707986,
+            "wins": 11,
+            "ties": 0,
+            "losses": 12
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.25953258295610127,
+            "other_minus_own_mse": 0.00392975986004391,
+            "wins": 5,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.43287238817721396,
+            "other_minus_own_mse": 0.016696735437257144,
+            "wins": 13,
+            "ties": 0,
+            "losses": 5
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.20089945337352497,
+            "other_rmse": 0.2020402003210934,
+            "other_minus_own_mse": 0.00045965218000642086,
+            "wins": 9,
+            "ties": 0,
+            "losses": 11
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5572292465414916,
+            "other_rmse": 0.565869634826381,
+            "other_minus_own_mse": 0.009704010417343359,
+            "wins": 3,
+            "ties": 0,
+            "losses": 3
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.28507313848650523,
+            "other_rmse": 0.3080416089958055,
+            "other_minus_own_mse": 0.01362293858617857,
+            "wins": 4,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "context_wins": 8,
+        "row_wins": 77,
+        "row_ties": 3,
+        "row_losses": 49
+      },
+      "replicated_AB_affine_vs_swap_AB_affine": {
+        "instances": 128,
+        "clone_contexts": 128,
+        "clones": 68,
+        "unique_clone_or_pairs": 128,
+        "by_clone": {
+          "own_rmse": 0.3020638173724208,
+          "other_rmse": 0.30683247924263485,
+          "other_minus_own_mse": 0.002903620552582781,
+          "wins": 44,
+          "ties": 0,
+          "losses": 24
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26360579875209383,
+            "other_rmse": 0.2829775833440883,
+            "other_minus_own_mse": 0.01058829553953106,
+            "wins": 13,
+            "ties": 0,
+            "losses": 6
+          },
+          "cistococl2": {
+            "own_rmse": 0.3222985992189242,
+            "other_rmse": 0.31920993471542025,
+            "other_minus_own_mse": -0.001981404637457812,
+            "wins": 17,
+            "ties": 0,
+            "losses": 12
+          },
+          "cistodabtram": {
+            "own_rmse": 0.20329305172701745,
+            "other_rmse": 0.2117353845884482,
+            "other_minus_own_mse": 0.0035038082063342645,
+            "wins": 13,
+            "ties": 0,
+            "losses": 10
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.27820504340560964,
+            "other_minus_own_mse": 0.01397064442049548,
+            "wins": 6,
+            "ties": 0,
+            "losses": 2
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4045422113132932,
+            "other_minus_own_mse": -0.007027368274738278,
+            "wins": 7,
+            "ties": 0,
+            "losses": 11
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.20089945337352497,
+            "other_rmse": 0.20555958255070678,
+            "other_minus_own_mse": 0.001894151612639695,
+            "wins": 13,
+            "ties": 0,
+            "losses": 7
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.565598579644733,
+            "other_rmse": 0.5977482712653139,
+            "other_minus_own_mse": 0.03740124250453193,
+            "wins": 4,
+            "ties": 0,
+            "losses": 1
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.28507313848650523,
+            "other_rmse": 0.2555919390383728,
+            "other_minus_own_mse": -0.015939454985150887,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "context_wins": 5,
+        "row_wins": 75,
+        "row_ties": 0,
+        "row_losses": 53
+      },
+      "replicated_AB_affine_vs_swap_B_affine": {
+        "instances": 128,
+        "clone_contexts": 128,
+        "clones": 68,
+        "unique_clone_or_pairs": 128,
+        "by_clone": {
+          "own_rmse": 0.3020638173724208,
+          "other_rmse": 0.3046715443100135,
+          "other_minus_own_mse": 0.0015822001466493565,
+          "wins": 41,
+          "ties": 0,
+          "losses": 27
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26360579875209383,
+            "other_rmse": 0.2680043428135462,
+            "other_minus_own_mse": 0.0023383106311913823,
+            "wins": 10,
+            "ties": 0,
+            "losses": 9
+          },
+          "cistococl2": {
+            "own_rmse": 0.3222985992189242,
+            "other_rmse": 0.323488415133332,
+            "other_minus_own_mse": 0.0007683676669942217,
+            "wins": 15,
+            "ties": 0,
+            "losses": 14
+          },
+          "cistodabtram": {
+            "own_rmse": 0.20329305172701745,
+            "other_rmse": 0.20753793118820327,
+            "other_minus_own_mse": 0.001743928001395597,
+            "wins": 11,
+            "ties": 0,
+            "losses": 12
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.26064396921746,
+            "other_minus_own_mse": 0.004507876933610561,
+            "wins": 5,
+            "ties": 0,
+            "losses": 3
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4182091681744752,
+            "other_minus_own_mse": 0.0042171393361989905,
+            "wins": 12,
+            "ties": 0,
+            "losses": 6
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.20089945337352497,
+            "other_rmse": 0.2016314282120593,
+            "other_minus_own_mse": 0.00029464247705368086,
+            "wins": 11,
+            "ties": 0,
+            "losses": 9
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.565598579644733,
+            "other_rmse": 0.5519666861461028,
+            "other_minus_own_mse": -0.015234530681029068,
+            "wins": 3,
+            "ties": 0,
+            "losses": 2
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.28507313848650523,
+            "other_rmse": 0.28110142846961267,
+            "other_minus_own_mse": -0.0022486811988894147,
+            "wins": 2,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 69,
+        "row_ties": 0,
+        "row_losses": 59
+      },
+      "bounded_vs_own_affine": {
+        "instances": 129,
+        "clone_contexts": 129,
+        "clones": 69,
+        "unique_clone_or_pairs": 129,
+        "by_clone": {
+          "own_rmse": 0.2989984597288522,
+          "other_rmse": 0.30616873288583285,
+          "other_minus_own_mse": 0.004339214076690409,
+          "wins": 35,
+          "ties": 34,
+          "losses": 0
+        },
+        "by_context": {
+          "cistocis": {
+            "own_rmse": 0.26358650362176306,
+            "other_rmse": 0.26360579875209383,
+            "other_minus_own_mse": 1.0172244183689163e-05,
+            "wins": 1,
+            "ties": 18,
+            "losses": 0
+          },
+          "cistococl2": {
+            "own_rmse": 0.3217302845529034,
+            "other_rmse": 0.3222985992189242,
+            "other_minus_own_mse": 0.0003660110599884906,
+            "wins": 2,
+            "ties": 27,
+            "losses": 0
+          },
+          "cistodabtram": {
+            "own_rmse": 0.2029753677501471,
+            "other_rmse": 0.20329305172701745,
+            "other_minus_own_mse": 0.0001290649671763425,
+            "wins": 13,
+            "ties": 10,
+            "losses": 0
+          },
+          "cocl2tocis": {
+            "own_rmse": 0.2518479734995334,
+            "other_rmse": 0.2518479734995334,
+            "other_minus_own_mse": 0.0,
+            "wins": 0,
+            "ties": 8,
+            "losses": 0
+          },
+          "cocl2tococl2": {
+            "own_rmse": 0.4131365016662017,
+            "other_rmse": 0.4131365016662017,
+            "other_minus_own_mse": 0.0,
+            "wins": 0,
+            "ties": 18,
+            "losses": 0
+          },
+          "cocl2todabtram": {
+            "own_rmse": 0.19885918947810266,
+            "other_rmse": 0.20089945337352497,
+            "other_minus_own_mse": 0.0008156131258932071,
+            "wins": 13,
+            "ties": 7,
+            "losses": 0
+          },
+          "dabtramtocis": {
+            "own_rmse": 0.5079789949795737,
+            "other_rmse": 0.5572292465414916,
+            "other_minus_own_mse": 0.052461773860740635,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0
+          },
+          "dabtramtococl2": {
+            "own_rmse": 0.21503593680327618,
+            "other_rmse": 0.28507313848650523,
+            "other_minus_own_mse": 0.03502624016968359,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0
+          }
+        },
+        "context_wins": 6,
+        "row_wins": 41,
+        "row_ties": 88,
+        "row_losses": 0
+      }
+    }
+  },
+  "train_register": [
+    {
+      "held": "cistocis",
+      "fold": 0,
+      "training_cuts": 64,
+      "training_endpoints": 81,
+      "training_routes": 7,
+      "held_clones": 17,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.43037841017668266,
+          "norm_matched": 0.5937497654569743
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.20234889681680396,
+          "norm_matched": 0.22312374605175847
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.19548176133467293,
+          "norm_matched": 0.32329683265200126
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.43037841017668266,
+          "norm_matched": 0.5937497654569743
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.20234889681680396,
+          "norm_matched": 0.22312374605175847
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.19548176133467293,
+          "norm_matched": 0.32329683265200126
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.43037841017668266,
+          "norm_matched": 0.5937497654569743
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.20234889681680396,
+          "norm_matched": 0.22312374605175847
+        }
+      ]
+    },
+    {
+      "held": "cistocis",
+      "fold": 1,
+      "training_cuts": 68,
+      "training_endpoints": 90,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.0,
+          "norm_matched": 0.0
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.023056700997985548,
+          "norm_matched": 0.04621511992087768
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.023056700997985978,
+          "norm_matched": 0.04621511992087847
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.0,
+          "norm_matched": 0.0
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.023056700997985548,
+          "norm_matched": 0.04621511992087768
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.023056700997985978,
+          "norm_matched": 0.04621511992087847
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.0,
+          "norm_matched": 0.0
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.023056700997985548,
+          "norm_matched": 0.04621511992087768
+        }
+      ]
+    },
+    {
+      "held": "cistocis",
+      "fold": 2,
+      "training_cuts": 71,
+      "training_endpoints": 93,
+      "training_routes": 7,
+      "held_clones": 13,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.19290186430651124,
+          "norm_matched": 0.2982009313081468
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.24845128594784932,
+          "norm_matched": 0.33140251130923987
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11721136416975024,
+          "norm_matched": 0.17379090412120457
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.19290186430651124,
+          "norm_matched": 0.2982009313081468
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.24845128594784932,
+          "norm_matched": 0.33140251130923987
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11721136416975024,
+          "norm_matched": 0.17379090412120457
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.19290186430651124,
+          "norm_matched": 0.2982009313081468
+        }
+      ]
+    },
+    {
+      "held": "cistocis",
+      "fold": 3,
+      "training_cuts": 65,
+      "training_endpoints": 85,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.004330810428689355,
+          "norm_matched": 0.007151797806484443
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.11640067789056027,
+          "norm_matched": 0.1629319417523624
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.10864545972317144,
+          "norm_matched": 0.17054997946835035
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.004330810428689355,
+          "norm_matched": 0.007151797806484443
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.11640067789056027,
+          "norm_matched": 0.1629319417523624
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.10864545972317144,
+          "norm_matched": 0.17054997946835035
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.004330810428689355,
+          "norm_matched": 0.007151797806484443
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.11640067789056027,
+          "norm_matched": 0.1629319417523624
+        }
+      ]
+    },
+    {
+      "held": "cistocis",
+      "fold": 4,
+      "training_cuts": 68,
+      "training_endpoints": 91,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.12429631974405397,
+          "norm_matched": 0.16025688095450188
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.05344788164946003,
+          "norm_matched": 0.08492732828352574
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.005574566374940649,
+          "norm_matched": 0.01779104547703554
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.12429631974405397,
+          "norm_matched": 0.16025688095450188
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.05344788164946003,
+          "norm_matched": 0.08492732828352574
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.005574566374940649,
+          "norm_matched": 0.01779104547703554
+        }
+      ]
+    },
+    {
+      "held": "cistococl2",
+      "fold": 0,
+      "training_cuts": 64,
+      "training_endpoints": 75,
+      "training_routes": 7,
+      "held_clones": 17,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.18619930956595399,
+          "norm_matched": 0.2234370857658809
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.05310339458969844,
+          "norm_matched": 0.046719989739014686
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.15048016461962427,
+          "norm_matched": 0.1850959864013809
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.18619930956595399,
+          "norm_matched": 0.2234370857658809
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.05310339458969844,
+          "norm_matched": 0.046719989739014686
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.15048016461962427,
+          "norm_matched": 0.1850959864013809
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.18619930956595399,
+          "norm_matched": 0.2234370857658809
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.05310339458969844,
+          "norm_matched": 0.046719989739014686
+        }
+      ]
+    },
+    {
+      "held": "cistococl2",
+      "fold": 1,
+      "training_cuts": 68,
+      "training_endpoints": 80,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.03297205014206688,
+          "norm_matched": 0.10377134512636174
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.10317930338173306,
+          "norm_matched": 0.14948964921597482
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.07960818940022815,
+          "norm_matched": 0.1260259057885728
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.03297205014206688,
+          "norm_matched": 0.10377134512636174
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.10317930338173306,
+          "norm_matched": 0.14948964921597482
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.07960818940022815,
+          "norm_matched": 0.1260259057885728
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.03297205014206688,
+          "norm_matched": 0.10377134512636174
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.10317930338173306,
+          "norm_matched": 0.14948964921597482
+        }
+      ]
+    },
+    {
+      "held": "cistococl2",
+      "fold": 2,
+      "training_cuts": 71,
+      "training_endpoints": 85,
+      "training_routes": 7,
+      "held_clones": 13,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.11030887639091869,
+          "norm_matched": 0.24408550479146038
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.047124630610895335,
+          "norm_matched": 0.05371215942810981
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11636237147355999,
+          "norm_matched": 0.16223921352833098
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.11030887639091869,
+          "norm_matched": 0.24408550479146038
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.047124630610895335,
+          "norm_matched": 0.05371215942810981
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11636237147355999,
+          "norm_matched": 0.16223921352833098
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.11030887639091869,
+          "norm_matched": 0.24408550479146038
+        }
+      ]
+    },
+    {
+      "held": "cistococl2",
+      "fold": 3,
+      "training_cuts": 65,
+      "training_endpoints": 77,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.17215780634601358,
+          "norm_matched": 0.19110208105479734
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.30951390804183304,
+          "norm_matched": 0.38172150215584416
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.18670142194577388,
+          "norm_matched": 0.30207556881484154
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.17215780634601358,
+          "norm_matched": 0.19110208105479734
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.30951390804183304,
+          "norm_matched": 0.38172150215584416
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.18670142194577388,
+          "norm_matched": 0.30207556881484154
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.17215780634601358,
+          "norm_matched": 0.19110208105479734
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.30951390804183304,
+          "norm_matched": 0.38172150215584416
+        }
+      ]
+    },
+    {
+      "held": "cistococl2",
+      "fold": 4,
+      "training_cuts": 68,
+      "training_endpoints": 83,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.254897455287856,
+          "norm_matched": 0.37228504418485914
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.30729656717340825,
+          "norm_matched": 0.41879099653108987
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.1426963529871787,
+          "norm_matched": 0.16839336422999213
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.254897455287856,
+          "norm_matched": 0.37228504418485914
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.30729656717340825,
+          "norm_matched": 0.41879099653108987
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.1426963529871787,
+          "norm_matched": 0.16839336422999213
+        }
+      ]
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 0,
+      "training_cuts": 64,
+      "training_endpoints": 77,
+      "training_routes": 7,
+      "held_clones": 17,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3228733032265415,
+          "norm_matched": 0.565721429693373
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.15576682435886488,
+          "norm_matched": 0.18761446413471508
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.15046554927393269,
+          "norm_matched": 0.23743706624958313
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3228733032265415,
+          "norm_matched": 0.565721429693373
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.15576682435886488,
+          "norm_matched": 0.18761446413471508
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.15046554927393269,
+          "norm_matched": 0.23743706624958313
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3228733032265415,
+          "norm_matched": 0.565721429693373
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.15576682435886488,
+          "norm_matched": 0.18761446413471508
+        }
+      ]
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 1,
+      "training_cuts": 68,
+      "training_endpoints": 88,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.21935940234149762,
+          "norm_matched": 0.529527707154591
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.14550874516141826,
+          "norm_matched": 0.2016481643339726
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.12580404495504816,
+          "norm_matched": 0.14567821000066547
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.21935940234149762,
+          "norm_matched": 0.529527707154591
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.14550874516141826,
+          "norm_matched": 0.2016481643339726
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.12580404495504816,
+          "norm_matched": 0.14567821000066547
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.21935940234149762,
+          "norm_matched": 0.529527707154591
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.14550874516141826,
+          "norm_matched": 0.2016481643339726
+        }
+      ]
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 2,
+      "training_cuts": 71,
+      "training_endpoints": 90,
+      "training_routes": 7,
+      "held_clones": 13,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3144931527919197,
+          "norm_matched": 0.5139195586394848
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.37041272378896545,
+          "norm_matched": 0.5165051847618071
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.09365995982390436,
+          "norm_matched": 0.14818395239426943
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3144931527919197,
+          "norm_matched": 0.5139195586394848
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.37041272378896545,
+          "norm_matched": 0.5165051847618071
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.09365995982390436,
+          "norm_matched": 0.14818395239426943
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3144931527919197,
+          "norm_matched": 0.5139195586394848
+        }
+      ]
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 3,
+      "training_cuts": 65,
+      "training_endpoints": 83,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3258062303012247,
+          "norm_matched": 0.4622672011306317
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1839325237815826,
+          "norm_matched": 0.215913032371005
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.14106822901696126,
+          "norm_matched": 0.22483963787821468
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3258062303012247,
+          "norm_matched": 0.4622672011306317
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1839325237815826,
+          "norm_matched": 0.215913032371005
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.14106822901696126,
+          "norm_matched": 0.22483963787821468
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3258062303012247,
+          "norm_matched": 0.4622672011306317
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1839325237815826,
+          "norm_matched": 0.215913032371005
+        }
+      ]
+    },
+    {
+      "held": "cistodabtram",
+      "fold": 4,
+      "training_cuts": 68,
+      "training_endpoints": 86,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.24010233414723822,
+          "norm_matched": 0.37904668055638846
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.2858776109578097,
+          "norm_matched": 0.43201196878706577
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.1400294445775636,
+          "norm_matched": 0.22688730342453822
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.24010233414723822,
+          "norm_matched": 0.37904668055638846
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.2858776109578097,
+          "norm_matched": 0.43201196878706577
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.1400294445775636,
+          "norm_matched": 0.22688730342453822
+        }
+      ]
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 0,
+      "training_cuts": 64,
+      "training_endpoints": 90,
+      "training_routes": 7,
+      "held_clones": 17,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.29293936746869303,
+          "norm_matched": 0.49503913120933796
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.29600588847372256,
+          "norm_matched": 0.2974767414553646
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.19825281223601854,
+          "norm_matched": 0.27611669909759023
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.29293936746869303,
+          "norm_matched": 0.49503913120933796
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.29600588847372256,
+          "norm_matched": 0.2974767414553646
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.19825281223601854,
+          "norm_matched": 0.27611669909759023
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.29293936746869303,
+          "norm_matched": 0.49503913120933796
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.29600588847372256,
+          "norm_matched": 0.2974767414553646
+        }
+      ]
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 1,
+      "training_cuts": 68,
+      "training_endpoints": 100,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11214202980696486,
+          "norm_matched": 0.22516824255863838
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11214202980696486,
+          "norm_matched": 0.22516824255863838
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        }
+      ]
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 2,
+      "training_cuts": 71,
+      "training_endpoints": 102,
+      "training_routes": 7,
+      "held_clones": 13,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3722483995897417,
+          "norm_matched": 0.5861863886046723
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.3274500264110074,
+          "norm_matched": 0.6017488567103261
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.2561188141705911,
+          "norm_matched": 0.2884027945413104
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3722483995897417,
+          "norm_matched": 0.5861863886046723
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.3274500264110074,
+          "norm_matched": 0.6017488567103261
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.2561188141705911,
+          "norm_matched": 0.2884027945413104
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3722483995897417,
+          "norm_matched": 0.5861863886046723
+        }
+      ]
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 3,
+      "training_cuts": 65,
+      "training_endpoints": 94,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3244007204312601,
+          "norm_matched": 0.46168353978036925
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.10893653229377372,
+          "norm_matched": 0.2514363902948855
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.13161593674824537,
+          "norm_matched": 0.2183003952340265
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3244007204312601,
+          "norm_matched": 0.46168353978036925
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.10893653229377372,
+          "norm_matched": 0.2514363902948855
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.13161593674824537,
+          "norm_matched": 0.2183003952340265
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3244007204312601,
+          "norm_matched": 0.46168353978036925
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.10893653229377372,
+          "norm_matched": 0.2514363902948855
+        }
+      ]
+    },
+    {
+      "held": "cocl2tocis",
+      "fold": 4,
+      "training_cuts": 68,
+      "training_endpoints": 98,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.20839813388028117,
+          "norm_matched": 0.40762417751148156
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.13206735230655053,
+          "norm_matched": 0.07413483266138961
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.09892691171004035,
+          "norm_matched": 0.27260630208172354
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.20839813388028117,
+          "norm_matched": 0.40762417751148156
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.13206735230655053,
+          "norm_matched": 0.07413483266138961
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.09892691171004035,
+          "norm_matched": 0.27260630208172354
+        }
+      ]
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 0,
+      "training_cuts": 64,
+      "training_endpoints": 83,
+      "training_routes": 7,
+      "held_clones": 17,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.27585090894247266,
+          "norm_matched": 0.4563170997546639
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.2858979256184996,
+          "norm_matched": 0.33270346263238104
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.09837481842523726,
+          "norm_matched": 0.23304663555438673
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.27585090894247266,
+          "norm_matched": 0.4563170997546639
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.2858979256184996,
+          "norm_matched": 0.33270346263238104
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.09837481842523726,
+          "norm_matched": 0.23304663555438673
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.27585090894247266,
+          "norm_matched": 0.4563170997546639
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.2858979256184996,
+          "norm_matched": 0.33270346263238104
+        }
+      ]
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 1,
+      "training_cuts": 68,
+      "training_endpoints": 91,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.20233191828327363,
+          "norm_matched": 0.4119876081316834
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.19980086050356077,
+          "norm_matched": 0.2843607711959672
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.02146018189628895,
+          "norm_matched": 0.034856140125794265
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.20233191828327363,
+          "norm_matched": 0.4119876081316834
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.19980086050356077,
+          "norm_matched": 0.2843607711959672
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.02146018189628895,
+          "norm_matched": 0.034856140125794265
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.20233191828327363,
+          "norm_matched": 0.4119876081316834
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.19980086050356077,
+          "norm_matched": 0.2843607711959672
+        }
+      ]
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 2,
+      "training_cuts": 71,
+      "training_endpoints": 93,
+      "training_routes": 7,
+      "held_clones": 13,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.32161423480345747,
+          "norm_matched": 0.5331621645184996
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.2976876815854719,
+          "norm_matched": 0.585831445249846
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.09070700589474118,
+          "norm_matched": 0.0735064961840746
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.32161423480345747,
+          "norm_matched": 0.5331621645184996
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.2976876815854719,
+          "norm_matched": 0.585831445249846
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.09070700589474118,
+          "norm_matched": 0.0735064961840746
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.32161423480345747,
+          "norm_matched": 0.5331621645184996
+        }
+      ]
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 3,
+      "training_cuts": 65,
+      "training_endpoints": 86,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.23213617984407456,
+          "norm_matched": 0.39359174042806216
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1301082938744374,
+          "norm_matched": 0.22048154198969214
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.219361459721004,
+          "norm_matched": 0.32467551831817903
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.23213617984407456,
+          "norm_matched": 0.39359174042806216
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1301082938744374,
+          "norm_matched": 0.22048154198969214
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.219361459721004,
+          "norm_matched": 0.32467551831817903
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.23213617984407456,
+          "norm_matched": 0.39359174042806216
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1301082938744374,
+          "norm_matched": 0.22048154198969214
+        }
+      ]
+    },
+    {
+      "held": "cocl2tococl2",
+      "fold": 4,
+      "training_cuts": 68,
+      "training_endpoints": 91,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.1883279495745088,
+          "norm_matched": 0.39206014647653037
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.26675364280356995,
+          "norm_matched": 0.1567832350795186
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.15526986688762462,
+          "norm_matched": 0.3292407753151499
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.1883279495745088,
+          "norm_matched": 0.39206014647653037
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.26675364280356995,
+          "norm_matched": 0.1567832350795186
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.15526986688762462,
+          "norm_matched": 0.3292407753151499
+        }
+      ]
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 0,
+      "training_cuts": 64,
+      "training_endpoints": 82,
+      "training_routes": 7,
+      "held_clones": 17,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.22743798078446714,
+          "norm_matched": 0.4038245148023454
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.3061300563166962,
+          "norm_matched": 0.3618888957717239
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11287121646847842,
+          "norm_matched": 0.26195293948391823
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.22743798078446714,
+          "norm_matched": 0.4038245148023454
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.3061300563166962,
+          "norm_matched": 0.3618888957717239
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11287121646847842,
+          "norm_matched": 0.26195293948391823
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.22743798078446714,
+          "norm_matched": 0.4038245148023454
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.3061300563166962,
+          "norm_matched": 0.3618888957717239
+        }
+      ]
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 1,
+      "training_cuts": 68,
+      "training_endpoints": 90,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.20233191828327363,
+          "norm_matched": 0.4119876081316834
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.19980086050356077,
+          "norm_matched": 0.2843607711959672
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.02146018189628895,
+          "norm_matched": 0.034856140125794265
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.20233191828327363,
+          "norm_matched": 0.4119876081316834
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.19980086050356077,
+          "norm_matched": 0.2843607711959672
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.02146018189628895,
+          "norm_matched": 0.034856140125794265
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.20233191828327363,
+          "norm_matched": 0.4119876081316834
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.19980086050356077,
+          "norm_matched": 0.2843607711959672
+        }
+      ]
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 2,
+      "training_cuts": 71,
+      "training_endpoints": 93,
+      "training_routes": 7,
+      "held_clones": 13,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.2951179327407068,
+          "norm_matched": 0.4887657967458948
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.4738106588983662,
+          "norm_matched": 0.6418447339195965
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11648059624162518,
+          "norm_matched": 0.163581000103801
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.2951179327407068,
+          "norm_matched": 0.4887657967458948
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.4738106588983662,
+          "norm_matched": 0.6418447339195965
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11648059624162518,
+          "norm_matched": 0.163581000103801
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.2951179327407068,
+          "norm_matched": 0.4887657967458948
+        }
+      ]
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 3,
+      "training_cuts": 65,
+      "training_endpoints": 83,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.36276111799297145,
+          "norm_matched": 0.48303422925097794
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.11793233703297332,
+          "norm_matched": 0.2065165230736661
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.26505414421325957,
+          "norm_matched": 0.4681161457633014
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.36276111799297145,
+          "norm_matched": 0.48303422925097794
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.11793233703297332,
+          "norm_matched": 0.2065165230736661
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.26505414421325957,
+          "norm_matched": 0.4681161457633014
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.36276111799297145,
+          "norm_matched": 0.48303422925097794
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.11793233703297332,
+          "norm_matched": 0.2065165230736661
+        }
+      ]
+    },
+    {
+      "held": "cocl2todabtram",
+      "fold": 4,
+      "training_cuts": 68,
+      "training_endpoints": 88,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.18832794957450885,
+          "norm_matched": 0.3920601464765305
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.26675364280356995,
+          "norm_matched": 0.1567832350795186
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.15526986688762456,
+          "norm_matched": 0.32924077531514984
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.18832794957450885,
+          "norm_matched": 0.3920601464765305
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.26675364280356995,
+          "norm_matched": 0.1567832350795186
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.15526986688762456,
+          "norm_matched": 0.32924077531514984
+        }
+      ]
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 0,
+      "training_cuts": 64,
+      "training_endpoints": 91,
+      "training_routes": 7,
+      "held_clones": 17,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3285097556914943,
+          "norm_matched": 0.5690758828322029
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.28454750455269806,
+          "norm_matched": 0.3027400432228055
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.2219157040594184,
+          "norm_matched": 0.29615603577588495
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3285097556914943,
+          "norm_matched": 0.5690758828322029
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.28454750455269806,
+          "norm_matched": 0.3027400432228055
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.2219157040594184,
+          "norm_matched": 0.29615603577588495
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3285097556914943,
+          "norm_matched": 0.5690758828322029
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.28454750455269806,
+          "norm_matched": 0.3027400432228055
+        }
+      ]
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 1,
+      "training_cuts": 68,
+      "training_endpoints": 102,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11214202980696486,
+          "norm_matched": 0.22516824255863838
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11214202980696486,
+          "norm_matched": 0.22516824255863838
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        }
+      ]
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 2,
+      "training_cuts": 71,
+      "training_endpoints": 104,
+      "training_routes": 7,
+      "held_clones": 13,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3654441191848477,
+          "norm_matched": 0.5928742135240638
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.44185194064882294,
+          "norm_matched": 0.6226791789353125
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.0999266670980494,
+          "norm_matched": 0.15134581009806555
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3654441191848477,
+          "norm_matched": 0.5928742135240638
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.44185194064882294,
+          "norm_matched": 0.6226791789353125
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.0999266670980494,
+          "norm_matched": 0.15134581009806555
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3654441191848477,
+          "norm_matched": 0.5928742135240638
+        }
+      ]
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 3,
+      "training_cuts": 65,
+      "training_endpoints": 96,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.2586229986373175,
+          "norm_matched": 0.3857973530179903
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.12667411243772797,
+          "norm_matched": 0.28517100891796016
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11862170323445298,
+          "norm_matched": 0.21545753548440374
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.2586229986373175,
+          "norm_matched": 0.3857973530179903
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.12667411243772797,
+          "norm_matched": 0.28517100891796016
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11862170323445298,
+          "norm_matched": 0.21545753548440374
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.2586229986373175,
+          "norm_matched": 0.3857973530179903
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.12667411243772797,
+          "norm_matched": 0.28517100891796016
+        }
+      ]
+    },
+    {
+      "held": "dabtramtocis",
+      "fold": 4,
+      "training_cuts": 68,
+      "training_endpoints": 99,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3889748947783819,
+          "norm_matched": 0.43442353692799185
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.004647445708252639,
+          "norm_matched": 0.010593091766839296
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.12690445136421769,
+          "norm_matched": 0.26774323741903705
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3889748947783819,
+          "norm_matched": 0.43442353692799185
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.004647445708252639,
+          "norm_matched": 0.010593091766839296
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.12690445136421769,
+          "norm_matched": 0.26774323741903705
+        }
+      ]
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 0,
+      "training_cuts": 64,
+      "training_endpoints": 93,
+      "training_routes": 7,
+      "held_clones": 17,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3285097556914943,
+          "norm_matched": 0.5690758828322029
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.28454750455269806,
+          "norm_matched": 0.3027400432228055
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.2219157040594184,
+          "norm_matched": 0.29615603577588495
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3285097556914943,
+          "norm_matched": 0.5690758828322029
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.28454750455269806,
+          "norm_matched": 0.3027400432228055
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.2219157040594184,
+          "norm_matched": 0.29615603577588495
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3285097556914943,
+          "norm_matched": 0.5690758828322029
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.28454750455269806,
+          "norm_matched": 0.3027400432228055
+        }
+      ]
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 1,
+      "training_cuts": 68,
+      "training_endpoints": 101,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11214202980696486,
+          "norm_matched": 0.22516824255863838
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11214202980696486,
+          "norm_matched": 0.22516824255863838
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.21135170608105597,
+          "norm_matched": 0.45440175433547997
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.1730302417752676,
+          "norm_matched": 0.2185540529294726
+        }
+      ]
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 2,
+      "training_cuts": 71,
+      "training_endpoints": 103,
+      "training_routes": 7,
+      "held_clones": 13,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3654441191848477,
+          "norm_matched": 0.5928742135240638
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.44185194064882294,
+          "norm_matched": 0.6226791789353125
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.0999266670980494,
+          "norm_matched": 0.15134581009806555
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3654441191848477,
+          "norm_matched": 0.5928742135240638
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.44185194064882294,
+          "norm_matched": 0.6226791789353125
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.0999266670980494,
+          "norm_matched": 0.15134581009806555
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3654441191848477,
+          "norm_matched": 0.5928742135240638
+        }
+      ]
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 3,
+      "training_cuts": 65,
+      "training_endpoints": 96,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.2586229986373175,
+          "norm_matched": 0.3857973530179903
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.12667411243772797,
+          "norm_matched": 0.28517100891796016
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11862170323445298,
+          "norm_matched": 0.21545753548440374
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.2586229986373175,
+          "norm_matched": 0.3857973530179903
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.12667411243772797,
+          "norm_matched": 0.28517100891796016
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.11862170323445298,
+          "norm_matched": 0.21545753548440374
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.2586229986373175,
+          "norm_matched": 0.3857973530179903
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.12667411243772797,
+          "norm_matched": 0.28517100891796016
+        }
+      ]
+    },
+    {
+      "held": "dabtramtococl2",
+      "fold": 4,
+      "training_cuts": 68,
+      "training_endpoints": 99,
+      "training_routes": 7,
+      "held_clones": 16,
+      "uniform_scalings": [
+        {
+          "action": "cis",
+          "gate_mean": 0.3889748947783819,
+          "norm_matched": 0.43442353692799185
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.004647445708252639,
+          "norm_matched": 0.010593091766839296
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.12690445136421769,
+          "norm_matched": 0.26774323741903705
+        },
+        {
+          "action": "cis",
+          "gate_mean": 0.3889748947783819,
+          "norm_matched": 0.43442353692799185
+        },
+        {
+          "action": "cocl2",
+          "gate_mean": 0.004647445708252639,
+          "norm_matched": 0.010593091766839296
+        },
+        {
+          "action": "dabtram",
+          "gate_mean": 0.12690445136421769,
+          "norm_matched": 0.26774323741903705
+        }
+      ]
+    }
+  ],
+  "meaning": "All comparisons use identical eligible raw endpoints and held-route/clone scenarios. Positive other-minus-own MSE favors the gate. Clone-level counts average over scenarios and contexts first. Row counts may repeat a biological pair in opposite held-route scenarios. swap_AB exchanges both marker contributions at fixed own prefix; swap_B retains own A and exchanges the incremental B contribution. Both exchange partners are held clones at the same prefix. norm_AB matches the training gated operator's Frobenius norm per action; fixed25_AB takes one quarter of the unrestricted paired operator. Uniform_AB uses the original training mean row gate. Affine controls are unbounded diagnostics, not probabilities. Six empirical CDF points are dependent and the hashed disjoint-cell halves come from the same library, not replicate cultures."
+}

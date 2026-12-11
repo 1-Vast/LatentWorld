@@ -1,0 +1,19 @@
+{
+  "cpu_threads": 3,
+  "seeds": [7, 17, 29],
+  "steps": [100, 1000, 5000, 20000],
+  "temporal_label_fractions": [0.25, 0.5, 1.0],
+  "representation_updates_per_seed_per_arm": 20000,
+  "readout_penalty": 100,
+  "learning_rate": 0.01,
+  "arms": [
+    ["response", 8, 24],
+    ["response", 32, 24],
+    ["response", 64, 24],
+    ["response", 128, 24],
+    ["response", 8, 128],
+    ["response", 128, 128],
+    ["reconstruction", 8, 24],
+    ["shuffled", 8, 24]
+  ]
+}

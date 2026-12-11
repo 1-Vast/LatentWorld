@@ -1,0 +1,3262 @@
+{
+  "admission": [
+    {
+      "accession": "GSM7765112",
+      "donor": 1,
+      "day": 1,
+      "arm": "Control",
+      "matrix_cells": 8176,
+      "panel_genes": 2047
+    },
+    {
+      "accession": "GSM7765113",
+      "donor": 2,
+      "day": 1,
+      "arm": "Control",
+      "matrix_cells": 8713,
+      "panel_genes": 2046
+    },
+    {
+      "accession": "GSM7765116",
+      "donor": 1,
+      "day": 3,
+      "arm": "Control",
+      "matrix_cells": 4280,
+      "panel_genes": 2047
+    },
+    {
+      "accession": "GSM7765117",
+      "donor": 2,
+      "day": 3,
+      "arm": "Control",
+      "matrix_cells": 7080,
+      "panel_genes": 2046
+    },
+    {
+      "accession": "GSM7765120",
+      "donor": 1,
+      "day": 5,
+      "arm": "Control",
+      "matrix_cells": 16032,
+      "panel_genes": 2047
+    },
+    {
+      "accession": "GSM7765121",
+      "donor": 2,
+      "day": 5,
+      "arm": "Control",
+      "matrix_cells": 7638,
+      "panel_genes": 2046
+    },
+    {
+      "accession": "GSM7765124",
+      "donor": 1,
+      "day": 10,
+      "arm": "Control",
+      "matrix_cells": 13141,
+      "panel_genes": 2047
+    },
+    {
+      "accession": "GSM7765125",
+      "donor": 2,
+      "day": 10,
+      "arm": "Control",
+      "matrix_cells": 10819,
+      "panel_genes": 2046
+    },
+    {
+      "accession": "GSM7765114",
+      "donor": 1,
+      "day": 1,
+      "arm": "FMB",
+      "matrix_cells": 11405,
+      "panel_genes": 2047
+    },
+    {
+      "accession": "GSM7765115",
+      "donor": 2,
+      "day": 1,
+      "arm": "FMB",
+      "matrix_cells": 11060,
+      "panel_genes": 2046
+    },
+    {
+      "accession": "GSM7765118",
+      "donor": 1,
+      "day": 3,
+      "arm": "FMB",
+      "matrix_cells": 9547,
+      "panel_genes": 2047
+    },
+    {
+      "accession": "GSM7765119",
+      "donor": 2,
+      "day": 3,
+      "arm": "FMB",
+      "matrix_cells": 7340,
+      "panel_genes": 2046
+    },
+    {
+      "accession": "GSM7765122",
+      "donor": 1,
+      "day": 5,
+      "arm": "FMB",
+      "matrix_cells": 7890,
+      "panel_genes": 2047
+    },
+    {
+      "accession": "GSM7765123",
+      "donor": 2,
+      "day": 5,
+      "arm": "FMB",
+      "matrix_cells": 8590,
+      "panel_genes": 2046
+    },
+    {
+      "accession": "GSM7765126",
+      "donor": 1,
+      "day": 10,
+      "arm": "FMB",
+      "matrix_cells": 16008,
+      "panel_genes": 2047
+    },
+    {
+      "accession": "GSM7765127",
+      "donor": 2,
+      "day": 10,
+      "arm": "FMB",
+      "matrix_cells": 10013,
+      "panel_genes": 2046
+    }
+  ],
+  "scores": {
+    "Control": [
+      {
+        "stage": null,
+        "encoder": "pretrained",
+        "batches": [
+          1,
+          2
+        ],
+        "windows": 4,
+        "horizon": 2,
+        "measured_genes": 2046,
+        "metrics": [
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.9774142760341656,
+              "predicted": 0.5864107636894225,
+              "no_first_update": 0.6862141214216344,
+              "rollout": 0.399274169475265
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.20418737532998105,
+                "predicted": 0.4470111433799389,
+                "no_first_update": 1.176386042060584,
+                "rollout": 0.12153706875800564
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 1.7506411767383503,
+                "predicted": 0.7258103839989062,
+                "no_first_update": 0.19604220078268508,
+                "rollout": 0.6770112701925243
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 1.8224594132323857,
+              "predicted": 1.1813163818284622,
+              "no_first_update": 1.2004739112510017,
+              "rollout": 0.7316038595752217
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.25382108691732846,
+                "predicted": 0.9174210864675757,
+                "no_first_update": 2.0514217561390278,
+                "rollout": 0.11578323265134453
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 3.3910977395474435,
+                "predicted": 1.4452116771893488,
+                "no_first_update": 0.349526066362975,
+                "rollout": 1.3474244864990985
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.9774142760341656,
+              "predicted": 0.39537105880762735,
+              "no_first_update": 0.6862141214216344,
+              "rollout": 0.8032525482418442
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.20418737532998105,
+                "predicted": 0.5855179507425705,
+                "no_first_update": 1.176386042060584,
+                "rollout": 0.06833423629829799
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 1.7506411767383503,
+                "predicted": 0.20522416687268422,
+                "no_first_update": 0.19604220078268508,
+                "rollout": 1.5381708601853905
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 1.8224594132323857,
+              "predicted": 0.6554387388343692,
+              "no_first_update": 1.2004739112510017,
+              "rollout": 1.5626839835767572
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.25382108691732846,
+                "predicted": 0.9436375259482395,
+                "no_first_update": 2.0514217561390278,
+                "rollout": 0.05641578728898955
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 3.3910977395474435,
+                "predicted": 0.3672399517204991,
+                "no_first_update": 0.349526066362975,
+                "rollout": 3.068952179864525
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.9774142760341656,
+              "predicted": 2.084509254883662,
+              "no_first_update": 0.6862141214216344,
+              "rollout": 1.2864122222245618
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.20418737532998105,
+                "predicted": 2.3485655521897684,
+                "no_first_update": 1.176386042060584,
+                "rollout": 2.386591467532693
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 1.7506411767383503,
+                "predicted": 1.8204529575775548,
+                "no_first_update": 0.19604220078268508,
+                "rollout": 0.18623297691643012
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 1.8224594132323857,
+              "predicted": 4.2400728444694336,
+              "no_first_update": 1.2004739112510017,
+              "rollout": 2.3596264594084313
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.25382108691732846,
+                "predicted": 4.8480471606519115,
+                "no_first_update": 2.0514217561390278,
+                "rollout": 4.3599368317580565
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 3.3910977395474435,
+                "predicted": 3.632098528286957,
+                "no_first_update": 0.349526066362975,
+                "rollout": 0.3593160870588059
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.9774142760341656,
+              "predicted": 6.514394023536274,
+              "no_first_update": 0.6862141214216344,
+              "rollout": 0.6668872778885895
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.20418737532998105,
+                "predicted": 9.919842878356537,
+                "no_first_update": 1.176386042060584,
+                "rollout": 0.4389272361994763
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 1.7506411767383503,
+                "predicted": 3.1089451687160126,
+                "no_first_update": 0.19604220078268508,
+                "rollout": 0.8948473195777027
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 1.8224594132323857,
+              "predicted": 13.169218885773343,
+              "no_first_update": 1.2004739112510017,
+              "rollout": 1.228788827212575
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.25382108691732846,
+                "predicted": 20.1392168687872,
+                "no_first_update": 2.0514217561390278,
+                "rollout": 0.6739371184528744
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 3.3910977395474435,
+                "predicted": 6.199220902759483,
+                "no_first_update": 0.349526066362975,
+                "rollout": 1.7836405359722753
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.9774142760341656,
+              "predicted": 0.9495775860550795,
+              "no_first_update": 0.6862141214216344,
+              "rollout": 5.706308043813024
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.20418737532998105,
+                "predicted": 1.3645985431470915,
+                "no_first_update": 1.176386042060584,
+                "rollout": 10.231354344528432
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 1.7506411767383503,
+                "predicted": 0.5345566289630677,
+                "no_first_update": 0.19604220078268508,
+                "rollout": 1.1812617430976184
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 1.8224594132323857,
+              "predicted": 1.9463903346987728,
+              "no_first_update": 1.2004739112510017,
+              "rollout": 10.926960144465626
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.25382108691732846,
+                "predicted": 2.831109549398173,
+                "no_first_update": 2.0514217561390278,
+                "rollout": 19.580616496127025
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 3.3910977395474435,
+                "predicted": 1.0616711199993734,
+                "no_first_update": 0.349526066362975,
+                "rollout": 2.2733037928042283
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.9774142760341656,
+              "predicted": 7.182189871976144,
+              "no_first_update": 0.6862141214216344,
+              "rollout": 0.720186626038704
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.20418737532998105,
+                "predicted": 11.189460615241677,
+                "no_first_update": 1.176386042060584,
+                "rollout": 1.3130407972718883
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 1.7506411767383503,
+                "predicted": 3.17491912871061,
+                "no_first_update": 0.19604220078268508,
+                "rollout": 0.1273324548055198
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 1.8224594132323857,
+              "predicted": 14.509816509511891,
+              "no_first_update": 1.2004739112510017,
+              "rollout": 1.2746942443825902
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.25382108691732846,
+                "predicted": 22.689073160107675,
+                "no_first_update": 2.0514217561390278,
+                "rollout": 2.310246688979248
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 3.3910977395474435,
+                "predicted": 6.330559858916105,
+                "no_first_update": 0.349526066362975,
+                "rollout": 0.23914179978593272
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.2489569175610668,
+              "predicted": 1.586551668227749,
+              "no_first_update": 0.5530691205609771,
+              "rollout": 1.2280758780721062
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.14713958981979244,
+                "predicted": 2.857872820071649,
+                "no_first_update": 0.9240971764990086,
+                "rollout": 2.347196321722981
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.3507742453023412,
+                "predicted": 0.31523051638384936,
+                "no_first_update": 0.1820410646229458,
+                "rollout": 0.10895543442123165
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.7108861731281062,
+              "predicted": 4.287221982727646,
+              "no_first_update": 1.5073211846987165,
+              "rollout": 3.2097743224294115
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.3723454948253428,
+                "predicted": 7.635539566552395,
+                "no_first_update": 2.5114694228641996,
+                "rollout": 6.291062621625645
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 1.0494268514308696,
+                "predicted": 0.9389043989028957,
+                "no_first_update": 0.5031729465332331,
+                "rollout": 0.12848602323317732
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.2489569175610668,
+              "predicted": 0.5114777506505804,
+              "no_first_update": 0.5530691205609771,
+              "rollout": 0.10988233336031196
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.14713958981979244,
+                "predicted": 0.7531419107761025,
+                "no_first_update": 0.9240971764990086,
+                "rollout": 0.05454294001688528
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.3507742453023412,
+                "predicted": 0.26981359052505843,
+                "no_first_update": 0.1820410646229458,
+                "rollout": 0.16522172670373864
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.7108861731281062,
+              "predicted": 1.422999656447867,
+              "no_first_update": 1.5073211846987165,
+              "rollout": 0.12208064449860347
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.3723454948253428,
+                "predicted": 2.0509058523264763,
+                "no_first_update": 2.5114694228641996,
+                "rollout": 0.06412927870761848
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 1.0494268514308696,
+                "predicted": 0.795093460569258,
+                "no_first_update": 0.5031729465332331,
+                "rollout": 0.18003201028958846
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.2489569175610668,
+              "predicted": 1.5268185750299017,
+              "no_first_update": 0.5530691205609771,
+              "rollout": 1.1195828489623656
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.14713958981979244,
+                "predicted": 2.6375509222756497,
+                "no_first_update": 0.9240971764990086,
+                "rollout": 2.1287150708359857
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.3507742453023412,
+                "predicted": 0.4160862277841539,
+                "no_first_update": 0.1820410646229458,
+                "rollout": 0.11045062708874528
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.7108861731281062,
+              "predicted": 4.1525484417527,
+              "no_first_update": 1.5073211846987165,
+              "rollout": 2.9652872833144257
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.3723454948253428,
+                "predicted": 7.055966867036189,
+                "no_first_update": 2.5114694228641996,
+                "rollout": 5.7145368582993905
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 1.0494268514308696,
+                "predicted": 1.2491300164692105,
+                "no_first_update": 0.5031729465332331,
+                "rollout": 0.2160377083294615
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.2489569175610668,
+              "predicted": 0.5646702533912449,
+              "no_first_update": 0.5530691205609771,
+              "rollout": 0.10220476718696798
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.14713958981979244,
+                "predicted": 0.8662628595129259,
+                "no_first_update": 0.9240971764990086,
+                "rollout": 0.06166333841855302
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.3507742453023412,
+                "predicted": 0.26307764726956384,
+                "no_first_update": 0.1820410646229458,
+                "rollout": 0.142746195955383
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.7108861731281062,
+              "predicted": 1.5646994184955536,
+              "no_first_update": 1.5073211846987165,
+              "rollout": 0.12481269614016394
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.3723454948253428,
+                "predicted": 2.3559432030334344,
+                "no_first_update": 2.5114694228641996,
+                "rollout": 0.1004102610490518
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 1.0494268514308696,
+                "predicted": 0.7734556339576729,
+                "no_first_update": 0.5031729465332331,
+                "rollout": 0.14921513123127603
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.2489569175610668,
+              "predicted": 0.956042293069396,
+              "no_first_update": 0.5530691205609771,
+              "rollout": 1.1477362038717618
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.14713958981979244,
+                "predicted": 1.6565562239200853,
+                "no_first_update": 0.9240971764990086,
+                "rollout": 2.116532140094713
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.3507742453023412,
+                "predicted": 0.2555283622187067,
+                "no_first_update": 0.1820410646229458,
+                "rollout": 0.1789402676488104
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.7108861731281062,
+              "predicted": 2.6070649025590207,
+              "no_first_update": 1.5073211846987165,
+              "rollout": 3.0873246782988453
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.3723454948253428,
+                "predicted": 4.465036974860406,
+                "no_first_update": 2.5114694228641996,
+                "rollout": 5.682361389361411
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 1.0494268514308696,
+                "predicted": 0.7490928302576348,
+                "no_first_update": 0.5031729465332331,
+                "rollout": 0.49228796723628004
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.2489569175610668,
+              "predicted": 0.5394135440944098,
+              "no_first_update": 0.5530691205609771,
+              "rollout": 0.0816400671582942
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.14713958981979244,
+                "predicted": 0.8556953665096713,
+                "no_first_update": 0.9240971764990086,
+                "rollout": 0.05700073764678773
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.3507742453023412,
+                "predicted": 0.22313172167914813,
+                "no_first_update": 0.1820410646229458,
+                "rollout": 0.10627939666980067
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.7108861731281062,
+              "predicted": 1.485228774475611,
+              "no_first_update": 1.5073211846987165,
+              "rollout": 0.10643898719165733
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.3723454948253428,
+                "predicted": 2.3274961943802253,
+                "no_first_update": 2.5114694228641996,
+                "rollout": 0.08013191544054359
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 1.0494268514308696,
+                "predicted": 0.6429613545709961,
+                "no_first_update": 0.5031729465332331,
+                "rollout": 0.13274605894277108
+              }
+            }
+          }
+        ]
+      },
+      {
+        "stage": null,
+        "encoder": "random",
+        "batches": [
+          1,
+          2
+        ],
+        "windows": 4,
+        "horizon": 2,
+        "measured_genes": 2046,
+        "metrics": [
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.06534344536755766,
+              "predicted": 0.05988141356252705,
+              "no_first_update": 0.0732727653012194,
+              "rollout": 0.0891450263369654
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.07664650361755199,
+                "predicted": 0.06868593600009307,
+                "no_first_update": 0.08894942408182216,
+                "rollout": 0.07032447339688423
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 0.054040387117563336,
+                "predicted": 0.05107689112496101,
+                "no_first_update": 0.05759610652061663,
+                "rollout": 0.10796557927704659
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 0.08410580948721469,
+              "predicted": 0.0681040806844349,
+              "no_first_update": 0.10726303529216738,
+              "rollout": 0.12344081033214124
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.08706879599961925,
+                "predicted": 0.05870836314866289,
+                "no_first_update": 0.1210644905838526,
+                "rollout": 0.06616729210784988
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 0.08114282297481012,
+                "predicted": 0.07749979822020689,
+                "no_first_update": 0.09346158000048214,
+                "rollout": 0.18071432855643257
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.06534344536755766,
+              "predicted": 0.10761195386548494,
+              "no_first_update": 0.0732727653012194,
+              "rollout": 0.13893816267991205
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.07664650361755199,
+                "predicted": 0.15102432358760723,
+                "no_first_update": 0.08894942408182216,
+                "rollout": 0.21885092272948314
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 0.054040387117563336,
+                "predicted": 0.06419958414336265,
+                "no_first_update": 0.05759610652061663,
+                "rollout": 0.0590254026303409
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 0.08410580948721469,
+              "predicted": 0.13125912963984776,
+              "no_first_update": 0.10726303529216738,
+              "rollout": 0.2565881139786335
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.08706879599961925,
+                "predicted": 0.16360869836609493,
+                "no_first_update": 0.1210644905838526,
+                "rollout": 0.42351880592959723
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 0.08114282297481012,
+                "predicted": 0.09890956091360058,
+                "no_first_update": 0.09346158000048214,
+                "rollout": 0.08965742202766983
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.7665837422230172,
+              "predicted": 2.00800300663745,
+              "no_first_update": 1.556548776710342,
+              "rollout": 4.687559478809067
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.08184486383344691,
+                "predicted": 3.9622665788961022,
+                "no_first_update": 3.0508881299645796,
+                "rollout": 0.24184537422698432
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 1.4513226206125875,
+                "predicted": 0.05373943437879824,
+                "no_first_update": 0.06220942345610464,
+                "rollout": 9.133273583391151
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 1.498785044840775,
+              "predicted": 4.10467698362161,
+              "no_first_update": 3.1911384869581507,
+              "rollout": 9.206938646061083
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.10195942292564898,
+                "predicted": 8.128696282113914,
+                "no_first_update": 6.278716186840739,
+                "rollout": 0.4743454604115591
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 2.895610666755901,
+                "predicted": 0.08065768512930774,
+                "no_first_update": 0.10356078707556297,
+                "rollout": 17.93953183171061
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.7665837422230172,
+              "predicted": 2.1791520221106624,
+              "no_first_update": 1.556548776710342,
+              "rollout": 2.6602802683046134
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.08184486383344691,
+                "predicted": 3.541310593493663,
+                "no_first_update": 3.0508881299645796,
+                "rollout": 0.8381893894513843
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 1.4513226206125875,
+                "predicted": 0.8169934507276614,
+                "no_first_update": 0.06220942345610464,
+                "rollout": 4.482371147157844
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 1.498785044840775,
+              "predicted": 4.4172350969967304,
+              "no_first_update": 3.1911384869581507,
+              "rollout": 5.2541177428866
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.10195942292564898,
+                "predicted": 7.274962412645925,
+                "no_first_update": 6.278716186840739,
+                "rollout": 1.740492207282707
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 2.895610666755901,
+                "predicted": 1.5595077813475364,
+                "no_first_update": 0.10356078707556297,
+                "rollout": 8.767743278490494
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.08428971778484025,
+              "predicted": 0.1154753234385553,
+              "no_first_update": 0.0725293228147359,
+              "rollout": 0.19797450310551304
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.08690646946824893,
+                "predicted": 0.12423458022902144,
+                "no_first_update": 0.07177207626708852,
+                "rollout": 0.3436249137982759
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 0.08167296610143156,
+                "predicted": 0.10671606664808916,
+                "no_first_update": 0.07328656936238329,
+                "rollout": 0.05232409241275011
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 0.09791564763393827,
+              "predicted": 0.1491983267494766,
+              "no_first_update": 0.09353513666393316,
+              "rollout": 0.2910684335444768
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.06468575025452888,
+                "predicted": 0.1200531538673754,
+                "no_first_update": 0.07151675413557694,
+                "rollout": 0.500883146043426
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 0.13114554501334763,
+                "predicted": 0.17834349963157783,
+                "no_first_update": 0.11555351919228937,
+                "rollout": 0.08125372104552757
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.1072484627366066,
+              "observed": 0.08428971778484025,
+              "predicted": 0.09959767138705654,
+              "no_first_update": 0.0725293228147359,
+              "rollout": 0.08072679096741926
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.12979774177074432,
+                "observed": 0.08690646946824893,
+                "predicted": 0.12977762184067304,
+                "no_first_update": 0.07177207626708852,
+                "rollout": 0.09397465213945272
+              },
+              "donor1/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.08469918370246887,
+                "observed": 0.08167296610143156,
+                "predicted": 0.06941772093344006,
+                "no_first_update": 0.07328656936238329,
+                "rollout": 0.06747892979538578
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.1072484627366066,
+              "observed": 0.09791564763393827,
+              "predicted": 0.11866518165081213,
+              "no_first_update": 0.09353513666393316,
+              "rollout": 0.09457392070361216
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.12979772686958313,
+                "observed": 0.06468575025452888,
+                "predicted": 0.12890514272661416,
+                "no_first_update": 0.07151675413557694,
+                "rollout": 0.07427489585941768
+              },
+              "donor1/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.08469918370246887,
+                "observed": 0.13114554501334763,
+                "predicted": 0.10842522057501011,
+                "no_first_update": 0.11555351919228937,
+                "rollout": 0.11487294554780662
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.08895009837790861,
+              "predicted": 0.1658142093775778,
+              "no_first_update": 0.13503329925977303,
+              "rollout": 0.29519344516883306
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.07353744602397014,
+                "predicted": 0.1906966013173941,
+                "no_first_update": 0.14027256688253717,
+                "rollout": 0.4571649471497911
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.10436275073184711,
+                "predicted": 0.14093181743776156,
+                "no_first_update": 0.12979403163700892,
+                "rollout": 0.13322194318787497
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.12432385595593959,
+              "predicted": 0.23334787258368017,
+              "no_first_update": 0.172216431917917,
+              "rollout": 0.5373440592225343
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.07638809785316766,
+                "predicted": 0.31966698065143706,
+                "no_first_update": 0.20930702490087147,
+                "rollout": 0.9362193747567181
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 0.1722596140587115,
+                "predicted": 0.14702876451592328,
+                "no_first_update": 0.13512583893496252,
+                "rollout": 0.13846874368835044
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.08895009837790861,
+              "predicted": 0.18890455819508975,
+              "no_first_update": 0.13503329925977303,
+              "rollout": 0.23740374785141988
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.07353744602397014,
+                "predicted": 0.23059962649669266,
+                "no_first_update": 0.14027256688253717,
+                "rollout": 0.3434767779532239
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.10436275073184711,
+                "predicted": 0.1472094898934869,
+                "no_first_update": 0.12979403163700892,
+                "rollout": 0.13133071774961583
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.12432385595593959,
+              "predicted": 0.28209086609631034,
+              "no_first_update": 0.172216431917917,
+              "rollout": 0.4028940539617042
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.07638809785316766,
+                "predicted": 0.4093576025291756,
+                "no_first_update": 0.20930702490087147,
+                "rollout": 0.6692047671955671
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 0.1722596140587115,
+                "predicted": 0.15482412966344522,
+                "no_first_update": 0.13512583893496252,
+                "rollout": 0.13658334072784128
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.09436594423926378,
+              "predicted": 0.1303481718600294,
+              "no_first_update": 0.11687874531704888,
+              "rollout": 0.9054998524947968
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.06663706351556498,
+                "predicted": 0.14191140796950363,
+                "no_first_update": 0.11220187774194783,
+                "rollout": 1.138369917380117
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.12209482496296259,
+                "predicted": 0.11878493575055517,
+                "no_first_update": 0.12155561289214994,
+                "rollout": 0.6726297876094769
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.09729278461401726,
+              "predicted": 0.1700846513294183,
+              "no_first_update": 0.13956009789847557,
+              "rollout": 2.5470252032894662
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.06550270758649683,
+                "predicted": 0.2128187558569541,
+                "no_first_update": 0.15036285906603544,
+                "rollout": 3.0856650005126935
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 0.1290828616415377,
+                "predicted": 0.1273505468018825,
+                "no_first_update": 0.12875733673091572,
+                "rollout": 2.008385406066238
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.09436594423926378,
+              "predicted": 0.22633590177167223,
+              "no_first_update": 0.11687874531704888,
+              "rollout": 0.6698606436519018
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.06663706351556498,
+                "predicted": 0.25864880356618425,
+                "no_first_update": 0.11220187774194783,
+                "rollout": 0.8110297554890058
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.12209482496296259,
+                "predicted": 0.19402299997716027,
+                "no_first_update": 0.12155561289214994,
+                "rollout": 0.5286915318147978
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.09729278461401726,
+              "predicted": 0.34956409543707373,
+              "no_first_update": 0.13956009789847557,
+              "rollout": 1.8966898767754834
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.06550270758649683,
+                "predicted": 0.4732261838684774,
+                "no_first_update": 0.15036285906603544,
+                "rollout": 2.2071522509658967
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 0.1290828616415377,
+                "predicted": 0.22590200700567006,
+                "no_first_update": 0.12875733673091572,
+                "rollout": 1.5862275025850698
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.1557811807433813,
+              "predicted": 0.14171351961966788,
+              "no_first_update": 0.14439578275785286,
+              "rollout": 0.12966642776981638
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.20260833138010603,
+                "predicted": 0.07156857797085744,
+                "no_first_update": 0.055162489947392576,
+                "rollout": 0.1374873152598526
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.10895403010665651,
+                "predicted": 0.21185846126847838,
+                "no_first_update": 0.23362907556831317,
+                "rollout": 0.12184554027978016
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.37046616655501763,
+              "predicted": 0.3392183294953418,
+              "no_first_update": 0.3670648891748611,
+              "rollout": 0.2363178734479108
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.5337345821755763,
+                "predicted": 0.07313595252258419,
+                "no_first_update": 0.05646733260045531,
+                "rollout": 0.34370529688370777
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 0.207197750934459,
+                "predicted": 0.6053007064680995,
+                "no_first_update": 0.6776624457492668,
+                "rollout": 0.1289304500121138
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.0887119323015213,
+              "persistence": 0.14179858565330505,
+              "observed": 0.1557811807433813,
+              "predicted": 0.11959548461520265,
+              "no_first_update": 0.14439578275785286,
+              "rollout": 0.08366266911495797
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07288006693124771,
+                "persistence": 0.08230811357498169,
+                "observed": 0.20260833138010603,
+                "predicted": 0.055717988825779205,
+                "no_first_update": 0.055162489947392576,
+                "rollout": 0.054496114434948194
+              },
+              "donor2/days3-5-10": {
+                "common": 0.10454381257295609,
+                "persistence": 0.20128904283046722,
+                "observed": 0.10895403010665651,
+                "predicted": 0.1834729804046261,
+                "no_first_update": 0.23362907556831317,
+                "rollout": 0.11282922379496772
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.12475810945034027,
+              "persistence": 0.14179858565330505,
+              "observed": 0.37046616655501763,
+              "predicted": 0.2907148533168801,
+              "no_first_update": 0.3670648891748611,
+              "rollout": 0.09286930872469433
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07529156655073166,
+                "persistence": 0.08230811357498169,
+                "observed": 0.5337345821755763,
+                "predicted": 0.07324990039148727,
+                "no_first_update": 0.05646733260045531,
+                "rollout": 0.05933000356812117
+              },
+              "donor2/days3-5-10": {
+                "common": 0.1742246448993683,
+                "persistence": 0.20128904283046722,
+                "observed": 0.207197750934459,
+                "predicted": 0.5081798062422728,
+                "no_first_update": 0.6776624457492668,
+                "rollout": 0.12640861388126745
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "FMB": [
+      {
+        "stage": null,
+        "encoder": "pretrained",
+        "batches": [
+          1,
+          2
+        ],
+        "windows": 4,
+        "horizon": 2,
+        "measured_genes": 2046,
+        "metrics": [
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.10495044745277515,
+              "predicted": 0.15968951890276062,
+              "no_first_update": 0.07761280302403727,
+              "rollout": 5.271808146431726
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.0760448214128801,
+                "predicted": 0.12564132683908943,
+                "no_first_update": 0.07447856148768407,
+                "rollout": 6.9345762487628715
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1338560734926702,
+                "predicted": 0.19373771096643186,
+                "no_first_update": 0.08074704456039043,
+                "rollout": 3.6090400441005803
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.11192819678664022,
+              "predicted": 0.21568787311621795,
+              "no_first_update": 0.05905884782078308,
+              "rollout": 13.66174188215195
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.050944183208599315,
+                "predicted": 0.12169808241767505,
+                "no_first_update": 0.054588803919357984,
+                "rollout": 18.110401964115393
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1729122103646811,
+                "predicted": 0.30967766381476086,
+                "no_first_update": 0.06352889172220817,
+                "rollout": 9.213081800188514
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.10495044745277515,
+              "predicted": 0.07776537322594926,
+              "no_first_update": 0.07761280302403727,
+              "rollout": 9.864381532821245
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.0760448214128801,
+                "predicted": 0.07447883718994956,
+                "no_first_update": 0.07447856148768407,
+                "rollout": 12.035313363479078
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1338560734926702,
+                "predicted": 0.08105190926194895,
+                "no_first_update": 0.08074704456039043,
+                "rollout": 7.693449702163412
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.11192819678664022,
+              "predicted": 0.06445792021644574,
+              "no_first_update": 0.05905884782078308,
+              "rollout": 25.41220628705028
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.050944183208599315,
+                "predicted": 0.0649669736302688,
+                "no_first_update": 0.054588803919357984,
+                "rollout": 31.204734173990325
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1729122103646811,
+                "predicted": 0.06394886680262267,
+                "no_first_update": 0.06352889172220817,
+                "rollout": 19.61967840011024
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.10495044745277515,
+              "predicted": 0.19414125961327064,
+              "no_first_update": 0.07761280302403727,
+              "rollout": 6.771956507052937
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.0760448214128801,
+                "predicted": 0.15912732461021262,
+                "no_first_update": 0.07447856148768407,
+                "rollout": 9.127680404167785
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1338560734926702,
+                "predicted": 0.22915519461632866,
+                "no_first_update": 0.08074704456039043,
+                "rollout": 4.416232609938087
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.11192819678664022,
+              "predicted": 0.28963628639364175,
+              "no_first_update": 0.05905884782078308,
+              "rollout": 17.511336785392665
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.050944183208599315,
+                "predicted": 0.1869760340030086,
+                "no_first_update": 0.054588803919357984,
+                "rollout": 23.748922912900966
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1729122103646811,
+                "predicted": 0.39229653878427484,
+                "no_first_update": 0.06352889172220817,
+                "rollout": 11.273750657884365
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.10495044745277515,
+              "predicted": 0.10609800929057794,
+              "no_first_update": 0.07761280302403727,
+              "rollout": 11.585667161724734
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.0760448214128801,
+                "predicted": 0.10669232957801503,
+                "no_first_update": 0.07447856148768407,
+                "rollout": 13.905432605408434
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1338560734926702,
+                "predicted": 0.10550368900314089,
+                "no_first_update": 0.08074704456039043,
+                "rollout": 9.26590171804104
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.11192819678664022,
+              "predicted": 0.09935223271304487,
+              "no_first_update": 0.05905884782078308,
+              "rollout": 29.804316532821957
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.050944183208599315,
+                "predicted": 0.08770223515921571,
+                "no_first_update": 0.054588803919357984,
+                "rollout": 35.99169091533646
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1729122103646811,
+                "predicted": 0.11100223026687403,
+                "no_first_update": 0.06352889172220817,
+                "rollout": 23.61694215030745
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.10495044745277515,
+              "predicted": 0.2916234502556147,
+              "no_first_update": 0.07761280302403727,
+              "rollout": 6.752589617598692
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.0760448214128801,
+                "predicted": 0.24991292771233972,
+                "no_first_update": 0.07447856148768407,
+                "rollout": 8.972871268648229
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1338560734926702,
+                "predicted": 0.33333397279888977,
+                "no_first_update": 0.08074704456039043,
+                "rollout": 4.532307966549156
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.11192819678664022,
+              "predicted": 0.5084095128885145,
+              "no_first_update": 0.05905884782078308,
+              "rollout": 17.460627917593445
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.050944183208599315,
+                "predicted": 0.37793967002346096,
+                "no_first_update": 0.054588803919357984,
+                "rollout": 23.351397851716108
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1729122103646811,
+                "predicted": 0.6388793557535682,
+                "no_first_update": 0.06352889172220817,
+                "rollout": 11.569857983470781
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.10495044745277515,
+              "predicted": 0.13696102903877766,
+              "no_first_update": 0.07761280302403727,
+              "rollout": 8.483788552753662
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.0760448214128801,
+                "predicted": 0.12624345468347561,
+                "no_first_update": 0.07447856148768407,
+                "rollout": 10.943502355040152
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1338560734926702,
+                "predicted": 0.14767860339407965,
+                "no_first_update": 0.08074704456039043,
+                "rollout": 6.02407475046717
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.11192819678664022,
+              "predicted": 0.16340806923561552,
+              "no_first_update": 0.05905884782078308,
+              "rollout": 21.88938993461297
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.050944183208599315,
+                "predicted": 0.12282422048604776,
+                "no_first_update": 0.054588803919357984,
+                "rollout": 28.407213468811687
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.1729122103646811,
+                "predicted": 0.2039919179851832,
+                "no_first_update": 0.06352889172220817,
+                "rollout": 15.371566400414258
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08694553315438867,
+              "predicted": 0.08355608644210087,
+              "no_first_update": 0.12619238618960496,
+              "rollout": 0.09534815925186649
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.06965916191656538,
+                "predicted": 0.06644318240375915,
+                "no_first_update": 0.14778170301196253,
+                "rollout": 0.06643349197336859
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.10423190439221196,
+                "predicted": 0.10066899048044262,
+                "no_first_update": 0.10460306936724736,
+                "rollout": 0.1242628265303644
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.0829627410536828,
+              "predicted": 0.0740589099561242,
+              "no_first_update": 0.1584663688062817,
+              "rollout": 0.08674607308527703
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.061620610792189924,
+                "predicted": 0.05649333169499103,
+                "no_first_update": 0.21152210070119515,
+                "rollout": 0.05669860887429861
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.1043048713151757,
+                "predicted": 0.09162448821725738,
+                "no_first_update": 0.10541063691136827,
+                "rollout": 0.11679353729625547
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08694553315438867,
+              "predicted": 0.0995738545849495,
+              "no_first_update": 0.12619238618960496,
+              "rollout": 0.10812581386398502
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.06965916191656538,
+                "predicted": 0.09223784397957224,
+                "no_first_update": 0.14778170301196253,
+                "rollout": 0.07319405145522014
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.10423190439221196,
+                "predicted": 0.10690986519032676,
+                "no_first_update": 0.10460306936724736,
+                "rollout": 0.14305757627274993
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.0829627410536828,
+              "predicted": 0.11195486139362489,
+              "no_first_update": 0.1584663688062817,
+              "rollout": 0.10783868502902179
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.061620610792189924,
+                "predicted": 0.11191774390897151,
+                "no_first_update": 0.21152210070119515,
+                "rollout": 0.06803324490378657
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.1043048713151757,
+                "predicted": 0.11199197887827828,
+                "no_first_update": 0.10541063691136827,
+                "rollout": 0.14764412515425698
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08694553315438867,
+              "predicted": 0.08982899613545278,
+              "no_first_update": 0.12619238618960496,
+              "rollout": 0.14140989640949753
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.06965916191656538,
+                "predicted": 0.07432205377168438,
+                "no_first_update": 0.14778170301196253,
+                "rollout": 0.09177211328660677
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.10423190439221196,
+                "predicted": 0.10533593849922117,
+                "no_first_update": 0.10460306936724736,
+                "rollout": 0.19104767953238824
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.0829627410536828,
+              "predicted": 0.08883324772901258,
+              "no_first_update": 0.1584663688062817,
+              "rollout": 0.171103411262696
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.061620610792189924,
+                "predicted": 0.07011673591139704,
+                "no_first_update": 0.21152210070119515,
+                "rollout": 0.1109548423510189
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.1043048713151757,
+                "predicted": 0.10754975954662813,
+                "no_first_update": 0.10541063691136827,
+                "rollout": 0.23125198017437312
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08694553315438867,
+              "predicted": 0.11049773221600144,
+              "no_first_update": 0.12619238618960496,
+              "rollout": 0.11565467529973858
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.06965916191656538,
+                "predicted": 0.10070243245468166,
+                "no_first_update": 0.14778170301196253,
+                "rollout": 0.06710668564589142
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.10423190439221196,
+                "predicted": 0.1202930319773212,
+                "no_first_update": 0.10460306936724736,
+                "rollout": 0.16420266495358574
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.0829627410536828,
+              "predicted": 0.13779983901268292,
+              "no_first_update": 0.1584663688062817,
+              "rollout": 0.12125682645126924
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.061620610792189924,
+                "predicted": 0.12936956690251802,
+                "no_first_update": 0.21152210070119515,
+                "rollout": 0.058585073704416825
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.1043048713151757,
+                "predicted": 0.14623011112284787,
+                "no_first_update": 0.10541063691136827,
+                "rollout": 0.1839285791981217
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08694553315438867,
+              "predicted": 0.0844548854766037,
+              "no_first_update": 0.12619238618960496,
+              "rollout": 0.10843099235185158
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.06965916191656538,
+                "predicted": 0.06812913753128028,
+                "no_first_update": 0.14778170301196253,
+                "rollout": 0.07354722009435874
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.10423190439221196,
+                "predicted": 0.10078063342192714,
+                "no_first_update": 0.10460306936724736,
+                "rollout": 0.14331476460934442
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.0829627410536828,
+              "predicted": 0.0765998804475946,
+              "no_first_update": 0.1584663688062817,
+              "rollout": 0.10838095779211841
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.061620610792189924,
+                "predicted": 0.060992117163506124,
+                "no_first_update": 0.21152210070119515,
+                "rollout": 0.06868421026907139
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.1043048713151757,
+                "predicted": 0.0922076437316831,
+                "no_first_update": 0.10541063691136827,
+                "rollout": 0.14807770531516543
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08694553315438867,
+              "predicted": 0.09326489942891238,
+              "no_first_update": 0.12619238618960496,
+              "rollout": 0.12454299909178153
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.06965916191656538,
+                "predicted": 0.06934614519335991,
+                "no_first_update": 0.14778170301196253,
+                "rollout": 0.06676049421292485
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.10423190439221196,
+                "predicted": 0.11718365366446484,
+                "no_first_update": 0.10460306936724736,
+                "rollout": 0.1823255039706382
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.0829627410536828,
+              "predicted": 0.10116043087334083,
+              "no_first_update": 0.1584663688062817,
+              "rollout": 0.1367341800093596
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.061620610792189924,
+                "predicted": 0.06372809992079971,
+                "no_first_update": 0.21152210070119515,
+                "rollout": 0.057705871453412154
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.1043048713151757,
+                "predicted": 0.13859276182588195,
+                "no_first_update": 0.10541063691136827,
+                "rollout": 0.21576248856530705
+              }
+            }
+          }
+        ]
+      },
+      {
+        "stage": null,
+        "encoder": "random",
+        "batches": [
+          1,
+          2
+        ],
+        "windows": 4,
+        "horizon": 2,
+        "measured_genes": 2046,
+        "metrics": [
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.07618490923101671,
+              "predicted": 0.08843137143030952,
+              "no_first_update": 0.07586373102626609,
+              "rollout": 0.07952502303090701
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.07416994088283436,
+                "predicted": 0.08541788453852399,
+                "no_first_update": 0.07417092237756273,
+                "rollout": 0.07932412165307261
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.07819987757919905,
+                "predicted": 0.09144485832209505,
+                "no_first_update": 0.07755653967496944,
+                "rollout": 0.07972592440874139
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.06409434737733202,
+              "predicted": 0.10043980763699138,
+              "no_first_update": 0.060056842467001124,
+              "rollout": 0.06314079810416438
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.05921376318831074,
+                "predicted": 0.11861972194025414,
+                "no_first_update": 0.05863890734297497,
+                "rollout": 0.05079766264210937
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.06897493156635331,
+                "predicted": 0.08225989333372863,
+                "no_first_update": 0.061474777591027284,
+                "rollout": 0.0754839335662194
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.07618490923101671,
+              "predicted": 0.08680228448201807,
+              "no_first_update": 0.07586373102626609,
+              "rollout": 0.10782522887616466
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.07416994088283436,
+                "predicted": 0.07671953506923533,
+                "no_first_update": 0.07417092237756273,
+                "rollout": 0.1304017789484643
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.07819987757919905,
+                "predicted": 0.09688503389480077,
+                "no_first_update": 0.07755653967496944,
+                "rollout": 0.08524867880386502
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 7,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.06409434737733202,
+              "predicted": 0.07181181267095539,
+              "no_first_update": 0.060056842467001124,
+              "rollout": 0.10068516357694746
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.05921376318831074,
+                "predicted": 0.05052137297516335,
+                "no_first_update": 0.05863890734297497,
+                "rollout": 0.1306608250478993
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.06897493156635331,
+                "predicted": 0.09310225236674743,
+                "no_first_update": 0.061474777591027284,
+                "rollout": 0.07070950210599562
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 7.800202694299313,
+              "predicted": 53.30883732218498,
+              "no_first_update": 10.893549112776899,
+              "rollout": 8.10601653364786
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 9.765069072536564,
+                "predicted": 25.342503724739657,
+                "no_first_update": 11.92561079178464,
+                "rollout": 2.7529143011729516
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 5.8353363160620635,
+                "predicted": 81.27517091963031,
+                "no_first_update": 9.861487433769156,
+                "rollout": 13.459118766122767
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 18.893517975697158,
+              "predicted": 132.78023740011503,
+              "no_first_update": 26.586332756355453,
+              "rollout": 20.775853007375073
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 23.54803984839016,
+                "predicted": 62.21674811673442,
+                "no_first_update": 28.89234513172619,
+                "rollout": 7.2885739788939965
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 14.23899610300416,
+                "predicted": 203.3437266834956,
+                "no_first_update": 24.280320380984715,
+                "rollout": 34.26313203585615
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 7.800202694299313,
+              "predicted": 33.73367561240534,
+              "no_first_update": 10.893549112776899,
+              "rollout": 1.7621693618596679
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 9.765069072536564,
+                "predicted": 22.174361557376432,
+                "no_first_update": 11.92561079178464,
+                "rollout": 1.810240178097843
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 5.8353363160620635,
+                "predicted": 45.292989667434256,
+                "no_first_update": 9.861487433769156,
+                "rollout": 1.714098545621493
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 17,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 18.893517975697158,
+              "predicted": 83.68157925381225,
+              "no_first_update": 26.586332756355453,
+              "rollout": 4.589599255013035
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 23.54803984839016,
+                "predicted": 54.33355089083143,
+                "no_first_update": 28.89234513172619,
+                "rollout": 4.820211053537801
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 14.23899610300416,
+                "predicted": 113.02960761679306,
+                "no_first_update": 24.280320380984715,
+                "rollout": 4.358987456488269
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.07892084145564604,
+              "predicted": 0.08141137599669719,
+              "no_first_update": 0.08304098661836905,
+              "rollout": 0.6636040000057707
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.07715339971883373,
+                "predicted": 0.08517924089528904,
+                "no_first_update": 0.08388813766780644,
+                "rollout": 1.1673816108750006
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.08068828319245837,
+                "predicted": 0.07764351109810533,
+                "no_first_update": 0.08219383556893163,
+                "rollout": 0.1598263891365409
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.05692307507551457,
+              "predicted": 0.05854228314993172,
+              "no_first_update": 0.06001219007756456,
+              "rollout": 1.7152334995605127
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.05039643359232912,
+                "predicted": 0.055769288312670716,
+                "no_first_update": 0.05438928559561509,
+                "rollout": 3.120846670242801
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.0634497165587,
+                "predicted": 0.06131527798719272,
+                "no_first_update": 0.06563509455951402,
+                "rollout": 0.3096203288782245
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.0686914399266243,
+              "observed": 0.07892084145564604,
+              "predicted": 0.09511225383432614,
+              "no_first_update": 0.08304098661836905,
+              "rollout": 0.37697611160177447
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.05767352133989334,
+                "observed": 0.07715339971883373,
+                "predicted": 0.0979661202359878,
+                "no_first_update": 0.08388813766780644,
+                "rollout": 0.6196545112990669
+              },
+              "donor1/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.07970935106277466,
+                "observed": 0.08068828319245837,
+                "predicted": 0.09225838743266447,
+                "no_first_update": 0.08219383556893163,
+                "rollout": 0.13429771190448198
+              }
+            }
+          },
+          {
+            "batch": 1,
+            "seed": 29,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.0686914399266243,
+              "observed": 0.05692307507551457,
+              "predicted": 0.07863435757229736,
+              "no_first_update": 0.06001219007756456,
+              "rollout": 0.9447463870224752
+            },
+            "unit_mse": {
+              "donor1/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.05767352133989334,
+                "observed": 0.05039643359232912,
+                "predicted": 0.07341882339544481,
+                "no_first_update": 0.05438928559561509,
+                "rollout": 1.6507641846931016
+              },
+              "donor1/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.07970935106277466,
+                "observed": 0.0634497165587,
+                "predicted": 0.08384989174914993,
+                "no_first_update": 0.06563509455951402,
+                "rollout": 0.23872858935184882
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08828732676942672,
+              "predicted": 0.10002352450581461,
+              "no_first_update": 0.09860682999580858,
+              "rollout": 0.10019936002464896
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.07401830308996825,
+                "predicted": 0.09954600719021187,
+                "no_first_update": 0.0906552892723527,
+                "rollout": 0.07049448304661196
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.10255635044888516,
+                "predicted": 0.10050104182141736,
+                "no_first_update": 0.10655837071926445,
+                "rollout": 0.129904237002686
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08050158846260877,
+              "predicted": 0.10720307937446916,
+              "no_first_update": 0.09988081190023966,
+              "rollout": 0.09447873958039561
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.07384170945123739,
+                "predicted": 0.12699008769144177,
+                "no_first_update": 0.10864443730524058,
+                "rollout": 0.06311341618694691
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.08716146747398015,
+                "predicted": 0.08741607105749653,
+                "no_first_update": 0.09111718649523878,
+                "rollout": 0.1258440629738443
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08828732676942672,
+              "predicted": 0.09268265153774856,
+              "no_first_update": 0.09860682999580858,
+              "rollout": 0.10527995361445401
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.07401830308996825,
+                "predicted": 0.08502336663788017,
+                "no_first_update": 0.0906552892723527,
+                "rollout": 0.0678854863247819
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.10255635044888516,
+                "predicted": 0.10034193643761699,
+                "no_first_update": 0.10655837071926445,
+                "rollout": 0.1426744209041261
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 7,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.08050158846260877,
+              "predicted": 0.0928403587089389,
+              "no_first_update": 0.09988081190023966,
+              "rollout": 0.1027731365911966
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.07384170945123739,
+                "predicted": 0.09695915671324343,
+                "no_first_update": 0.10864443730524058,
+                "rollout": 0.05854765031923213
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.08716146747398015,
+                "predicted": 0.0887215607046344,
+                "no_first_update": 0.09111718649523878,
+                "rollout": 0.1469986228631611
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.14280700727306078,
+              "predicted": 0.2126906869782493,
+              "no_first_update": 0.09539987486320348,
+              "rollout": 0.3403720195629644
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.09308297531484311,
+                "predicted": 0.2228961000470478,
+                "no_first_update": 0.06644619419884881,
+                "rollout": 0.46538612069489443
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.19253103923127848,
+                "predicted": 0.20248527390945084,
+                "no_first_update": 0.12435355552755811,
+                "rollout": 0.2153579184310344
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.17377979903453347,
+              "predicted": 0.3147417898666806,
+              "no_first_update": 0.0868471086195594,
+              "rollout": 0.597843672197162
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.11366424421782277,
+                "predicted": 0.37778820282054,
+                "no_first_update": 0.056757045609681304,
+                "rollout": 0.8352455013998206
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.23389535385124421,
+                "predicted": 0.25169537691282134,
+                "no_first_update": 0.11693717162943747,
+                "rollout": 0.36044184299450316
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.14280700727306078,
+              "predicted": 0.2997038866962183,
+              "no_first_update": 0.09539987486320348,
+              "rollout": 0.12299675839182572
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.09308297531484311,
+                "predicted": 0.3718094762770519,
+                "no_first_update": 0.06644619419884881,
+                "rollout": 0.1392700137294429
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.19253103923127848,
+                "predicted": 0.2275982971153847,
+                "no_first_update": 0.12435355552755811,
+                "rollout": 0.10672350305420854
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 17,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.17377979903453347,
+              "predicted": 0.4875429213563689,
+              "no_first_update": 0.0868471086195594,
+              "rollout": 0.15985143802038732
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.11366424421782277,
+                "predicted": 0.6780844832736468,
+                "no_first_update": 0.056757045609681304,
+                "rollout": 0.208228004906659
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.23389535385124421,
+                "predicted": 0.2970013594390911,
+                "no_first_update": 0.11693717162943747,
+                "rollout": 0.11147487113411562
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.26356636895497304,
+              "predicted": 0.430388971536514,
+              "no_first_update": 0.28044673805279996,
+              "rollout": 0.08476006125260627
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.3975567132016088,
+                "predicted": 0.2785472183184687,
+                "no_first_update": 0.13894050094583135,
+                "rollout": 0.06641766203133169
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.12957602470833735,
+                "predicted": 0.5822307247545594,
+                "no_first_update": 0.42195297515976854,
+                "rollout": 0.10310246047388083
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "bptt",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.4276054812181759,
+              "predicted": 0.7252697112867933,
+              "no_first_update": 0.43245257776162205,
+              "rollout": 0.07868373108275682
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.7298994844653309,
+                "predicted": 0.4901684857164721,
+                "no_first_update": 0.20755703405750997,
+                "rollout": 0.05655115112140986
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.12531147797102088,
+                "predicted": 0.9603709368571143,
+                "no_first_update": 0.6573481214657342,
+                "rollout": 0.10081631104410377
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "direct",
+            "task": "absolute",
+            "mse": {
+              "common": 0.09351625293493271,
+              "persistence": 0.10376406461000443,
+              "observed": 0.26356636895497304,
+              "predicted": 0.8211850312576533,
+              "no_first_update": 0.28044673805279996,
+              "rollout": 0.15189383960194044
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07649890333414078,
+                "persistence": 0.06783720850944519,
+                "observed": 0.3975567132016088,
+                "predicted": 0.9011737535433464,
+                "no_first_update": 0.13894050094583135,
+                "rollout": 0.16725969360765458
+              },
+              "donor2/days3-5-10": {
+                "common": 0.11053360998630524,
+                "persistence": 0.13969092071056366,
+                "observed": 0.12957602470833735,
+                "predicted": 0.7411963089719603,
+                "no_first_update": 0.42195297515976854,
+                "rollout": 0.1365279855962263
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "seed": 29,
+            "arm": "direct",
+            "task": "disjoint_delta",
+            "mse": {
+              "common": 0.10041143745183945,
+              "persistence": 0.10376406461000443,
+              "observed": 0.4276054812181759,
+              "predicted": 1.5020691840963716,
+              "no_first_update": 0.43245257776162205,
+              "rollout": 0.21711499890684113
+            },
+            "unit_mse": {
+              "donor2/days1-3-5": {
+                "common": 0.07910484075546265,
+                "persistence": 0.06783720850944519,
+                "observed": 0.7298994844653309,
+                "predicted": 1.7407418242487054,
+                "no_first_update": 0.20755703405750997,
+                "rollout": 0.24950155583759784
+              },
+              "donor2/days3-5-10": {
+                "common": 0.12171801924705505,
+                "persistence": 0.13969092071056366,
+                "observed": 0.12531147797102088,
+                "predicted": 1.263396543944037,
+                "no_first_update": 0.6573481214657342,
+                "rollout": 0.18472844197608448
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

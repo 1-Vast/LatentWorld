@@ -58,3 +58,11 @@
 - [物理时钟在未见间隔中是否带来可测收益](2026-12-11-held-duration/REPORT.md)
 - [Held recovery durations: provisional results](2026-12-11-held-recovery-generator/REPORT.md)
 
+### 分主题补充研究
+
+- [有时间戳的不配对快照与共享分布状态](shared-hidden-state/2026-12-11-diffusionot-shared-space/REPORT.md)
+- [当次培养的实测中点与同供体另一次培养](shared-hidden-state/2026-12-11-aliquot-innovation/REPORT.md)
+- [从同一预测中态比较两个实际诱导时机](shared-hidden-state/2026-12-11-diffusionot-shared-space/REWIND_TIMECOURSE_RESULTS.md)
+- [序贯给药中的暴露记忆与真实后缀监督](multistep-intervention/2026-12-11-serial-dose-state/REPORT.md)
+- [后段动作预测与状态压缩误差归因](shared-hidden-state/2026-12-11-readout-identifiability/REPORT.md)
+- [预测隐状态、动作传播和实证边界](information/REPORT.md)

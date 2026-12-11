@@ -1,0 +1,1296 @@
+{
+  "units": "Original log(nuclear/whole-image intensity) per study. RMSE and signed curves use this scale; MSE and cross-half inner products use squared units. R\u00b2 is dimensionless.",
+  "averaging": "Arithmetic mean of defined well scores within date, then arithmetic mean of defined date scores within study. RMSE and R\u00b2 are averaged as reported; R\u00b2 is not recomputed from pooled MSE. A zero within-well null MSE makes R\u00b2 undefined. Null entries are unavailable; coverage counts are summed well-specific observations and can repeat windows, events or tracks.",
+  "weights_sha256": "ebcd8f7b22e8cbb6b7b0036847bf191c233287c479fd06a1078f2c964fff4689",
+  "summary_sha256": {
+    "transfer_irregular/summary.json": "4d4d381ddac27454dd6edad093915477ee5da2db5f99fc17471f29f657e13ef1",
+    "memory_irregular/summary.json": "3fd208a7d258a57091ac71123e9f4a1b59c9a10d004cc944248b603143c65496",
+    "shape_irregular/summary.json": "34145ba6b6fee9bc388f63057d41457ada3c7bc97f7147cd480b6c40a7997e8e",
+    "transfer_beas1/summary.json": "93e2b0218b44378f49290ec6f5a3fe01fd042c99ebc2fd70c8d5bc8e5c725785",
+    "memory_beas1/summary.json": "51aaa77ccc3617a385f702a2a8dcc0d581c2c143a400c33f3def0e369d64df8d",
+    "shape_beas1/summary.json": "dedac95d4ef0d13f8b3cc4e273da7ebf9c37563fb171b64143e7bcf96b725ca4",
+    "transfer_beas2/summary.json": "657efad5e0757401878c24f9bea8967fa1d0f9ebe29abb9c6dd458558caaeef0",
+    "memory_beas2/summary.json": "88207aa2730f4edcb9d18d39a9facc7c126e64601c64b0c67ff3c69f1502a7be",
+    "shape_beas2/summary.json": "5b8215a78d4e4665120deadf9188d927bc79236bf0b0efb8e54b8bd6133b6472"
+  },
+  "cohorts": {
+    "MCF10A_irregular": {
+      "registered_date_count": 4,
+      "dates": {
+        "2019-11-09": {
+          "wells": [
+            "irregular/min20_optmean_rep2"
+          ],
+          "strata": {
+            "paired/all": {
+              "values": {
+                "centered_null_mse": 0.0044413917494239286,
+                "centered_r2.blind": 0.051565082601902845,
+                "centered_mse.blind": 0.004212371016997474,
+                "centered_r2.own": 0.539869817371841,
+                "centered_mse.own": 0.0020436183967856305,
+                "centered_r2.field": 0.051565082601902845,
+                "centered_mse.field": 0.004212371016997474,
+                "centered_r2.swap": -0.30614475516216055,
+                "centered_mse.swap": 0.005801100539130557,
+                "centered_r2.direct": 0.5398698173718413,
+                "centered_mse.direct": 0.00204361839678563
+              },
+              "coverage": {
+                "windows": 32,
+                "cell_windows": 3072,
+                "proposed_pairs": 37
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep2"
+              ],
+              "r2_defined_wells": [
+                "irregular/min20_optmean_rep2"
+              ],
+              "null_mse_by_well": {
+                "irregular/min20_optmean_rep2": 0.0044413917494239286
+              }
+            },
+            "roll48/two_or_more": {
+              "values": {
+                "centered_null_mse": 0.003897352548512189,
+                "centered_r2.blind": 0.36082088291794123,
+                "centered_mse.blind": 0.0024911063609155326,
+                "centered_r2.own": 0.54070435081005,
+                "centered_mse.own": 0.0017900370688910122,
+                "centered_r2.field": 0.36082088291794134,
+                "centered_mse.field": 0.002491106360915532,
+                "centered_r2.swap": 0.21445817803649336,
+                "centered_mse.swap": 0.003061533421792381,
+                "centered_r2.direct": 0.539605932862373,
+                "centered_mse.direct": 0.0017943179908787225
+              },
+              "coverage": {
+                "windows": 19,
+                "cell_windows": 1824,
+                "complete_48min_windows_all_pulse_counts": 48
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep2"
+              ],
+              "r2_defined_wells": [
+                "irregular/min20_optmean_rep2"
+              ],
+              "null_mse_by_well": {
+                "irregular/min20_optmean_rep2": 0.003897352548512189
+              }
+            },
+            "local_matched_fixed/120/curve_rmse": {
+              "values": {
+                "carry": 0.11646704070168165,
+                "additive": 0.09929661145007891,
+                "state_jump": 0.09974823331123416,
+                "interval": 0.10020924032188802,
+                "fir": 0.07882847502881922
+              },
+              "coverage": {
+                "windows": 33,
+                "cell_windows": 3168,
+                "distinct_tracks": 96
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep2"
+              ]
+            },
+            "fixed/branch": {
+              "values": {
+                "pair_curve_rmse.carry": 0.14457463690221736,
+                "pair_curve_rmse.additive": 0.07738791230522069,
+                "pair_curve_rmse.state_jump": 0.08316448432197894,
+                "pair_curve_rmse.interval": 0.06773461867697796,
+                "pair_curve_rmse.fir": 0.05199200847578105,
+                "observed_plus2": -0.046686802059412,
+                "observed_plus6": -0.18974003195762634
+              },
+              "coverage": {
+                "proposed_pairs": 37,
+                "cross_target_excluded": 0,
+                "pairs": 37,
+                "cell_pairs": 3552
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep2"
+              ]
+            },
+            "shape/plus1_to_9": {
+              "values": {
+                "cross_half_inner_product": 0.02319167856891537,
+                "cross_half_in_source_shape": 0.019946865568793833,
+                "cross_half_outside_source_shape": 0.0032448130001215374,
+                "rmse.source_oracle": 0.05713603759425755,
+                "rmse.empirical_half": 0.01133832333725355
+              },
+              "coverage": {
+                "splittable_pairs": 37,
+                "fixed_pairs_below_four_tracks": 0
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep2"
+              ]
+            }
+          }
+        },
+        "2019-11-14": {
+          "wells": [
+            "irregular/min20_optmean_rep1"
+          ],
+          "strata": {
+            "paired/all": {
+              "values": {
+                "centered_null_mse": 0.009215567951443893,
+                "centered_r2.blind": 0.11480283146907255,
+                "centered_mse.blind": 0.008157594657022494,
+                "centered_r2.own": 0.6273291512548692,
+                "centered_mse.own": 0.003434373530133022,
+                "centered_r2.field": 0.11480283146907255,
+                "centered_mse.field": 0.008157594657022494,
+                "centered_r2.swap": -0.1681645927676403,
+                "centered_mse.swap": 0.010765300183120972,
+                "centered_r2.direct": 0.6273291512548693,
+                "centered_mse.direct": 0.0034343735301330214
+              },
+              "coverage": {
+                "windows": 29,
+                "cell_windows": 2784,
+                "proposed_pairs": 37
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep1"
+              ],
+              "r2_defined_wells": [
+                "irregular/min20_optmean_rep1"
+              ],
+              "null_mse_by_well": {
+                "irregular/min20_optmean_rep1": 0.009215567951443893
+              }
+            },
+            "roll48/two_or_more": {
+              "values": {
+                "centered_null_mse": 0.007627787334578378,
+                "centered_r2.blind": 0.46844263502648475,
+                "centered_mse.blind": 0.004054606536146836,
+                "centered_r2.own": 0.6420307266532267,
+                "centered_mse.own": 0.0027305134894027427,
+                "centered_r2.field": 0.46844263502648475,
+                "centered_mse.field": 0.004054606536146836,
+                "centered_r2.swap": 0.3327456173129584,
+                "centered_mse.swap": 0.00508967452920213,
+                "centered_r2.direct": 0.6409297705338923,
+                "centered_mse.direct": 0.0027389113485457284
+              },
+              "coverage": {
+                "windows": 21,
+                "cell_windows": 2016,
+                "complete_48min_windows_all_pulse_counts": 48
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep1"
+              ],
+              "r2_defined_wells": [
+                "irregular/min20_optmean_rep1"
+              ],
+              "null_mse_by_well": {
+                "irregular/min20_optmean_rep1": 0.007627787334578378
+              }
+            },
+            "local_matched_fixed/120/curve_rmse": {
+              "values": {
+                "carry": 0.1293380089792685,
+                "additive": 0.113493952312902,
+                "state_jump": 0.11421186509405391,
+                "interval": 0.1139117345730451,
+                "fir": 0.09543012253390962
+              },
+              "coverage": {
+                "windows": 33,
+                "cell_windows": 3168,
+                "distinct_tracks": 96
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep1"
+              ]
+            },
+            "fixed/branch": {
+              "values": {
+                "pair_curve_rmse.carry": 0.14518364614524135,
+                "pair_curve_rmse.additive": 0.08035399128879493,
+                "pair_curve_rmse.state_jump": 0.07794936840313069,
+                "pair_curve_rmse.interval": 0.07087980132150977,
+                "pair_curve_rmse.fir": 0.0490982793182649,
+                "observed_plus2": -0.04551657661795616,
+                "observed_plus6": -0.1884104460477829
+              },
+              "coverage": {
+                "proposed_pairs": 37,
+                "cross_target_excluded": 0,
+                "pairs": 37,
+                "cell_pairs": 3552
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep1"
+              ]
+            },
+            "shape/plus1_to_9": {
+              "values": {
+                "cross_half_inner_product": 0.023309997108883453,
+                "cross_half_in_source_shape": 0.01992541954260355,
+                "cross_half_outside_source_shape": 0.0033845775662799046,
+                "rmse.source_oracle": 0.058475213799073146,
+                "rmse.empirical_half": 0.0209653856291803
+              },
+              "coverage": {
+                "splittable_pairs": 37,
+                "fixed_pairs_below_four_tracks": 0
+              },
+              "scored_wells": [
+                "irregular/min20_optmean_rep1"
+              ]
+            }
+          }
+        },
+        "2020-01-31": {
+          "wells": [
+            "irregular/min10_optmean_rep1"
+          ],
+          "strata": {
+            "paired/all": {
+              "values": {
+                "centered_null_mse": 0.004718841821159003,
+                "centered_r2.blind": 0.061444006156402775,
+                "centered_mse.blind": 0.004428897275248618,
+                "centered_r2.own": 0.2514187842070268,
+                "centered_mse.own": 0.0035324363476179348,
+                "centered_r2.field": 0.061444006156402775,
+                "centered_mse.field": 0.004428897275248618,
+                "centered_r2.swap": -0.058734307641231887,
+                "centered_mse.swap": 0.004995999728393267,
+                "centered_r2.direct": 0.2514187842070268,
+                "centered_mse.direct": 0.0035324363476179348
+              },
+              "coverage": {
+                "windows": 64,
+                "cell_windows": 6144,
+                "proposed_pairs": 69
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep1"
+              ],
+              "r2_defined_wells": [
+                "irregular/min10_optmean_rep1"
+              ],
+              "null_mse_by_well": {
+                "irregular/min10_optmean_rep1": 0.004718841821159003
+              }
+            },
+            "roll48/two_or_more": {
+              "values": {
+                "centered_null_mse": 0.006403924530604854,
+                "centered_r2.blind": -0.09676528671346474,
+                "centered_mse.blind": 0.007023602123900223,
+                "centered_r2.own": -0.09112538542829207,
+                "centered_mse.own": 0.006987484621709917,
+                "centered_r2.field": -0.09676528671346474,
+                "centered_mse.field": 0.007023602123900223,
+                "centered_r2.swap": -0.2115180451128058,
+                "centered_mse.swap": 0.007758470128368336,
+                "centered_r2.direct": -0.08320971711070002,
+                "centered_mse.direct": 0.006936793279194757
+              },
+              "coverage": {
+                "windows": 80,
+                "cell_windows": 7680,
+                "complete_48min_windows_all_pulse_counts": 85
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep1"
+              ],
+              "r2_defined_wells": [
+                "irregular/min10_optmean_rep1"
+              ],
+              "null_mse_by_well": {
+                "irregular/min10_optmean_rep1": 0.006403924530604854
+              }
+            },
+            "local_matched_fixed/120/curve_rmse": {
+              "values": {
+                "carry": 0.13513023997640594,
+                "additive": 0.1400338200905158,
+                "state_jump": 0.1379584109584971,
+                "interval": 0.13697535704707559,
+                "fir": 0.11797242182278493
+              },
+              "coverage": {
+                "windows": 33,
+                "cell_windows": 3168,
+                "distinct_tracks": 96
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep1"
+              ]
+            },
+            "fixed/branch": {
+              "values": {
+                "pair_curve_rmse.carry": 0.1052144181134368,
+                "pair_curve_rmse.additive": 0.05534541517346426,
+                "pair_curve_rmse.state_jump": 0.05761532717295779,
+                "pair_curve_rmse.interval": 0.05859742328722361,
+                "pair_curve_rmse.fir": 0.049429172747385286,
+                "observed_plus2": -0.01358851045370102,
+                "observed_plus6": -0.14320115745067596
+              },
+              "coverage": {
+                "proposed_pairs": 69,
+                "cross_target_excluded": 1,
+                "pairs": 68,
+                "cell_pairs": 6528
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep1"
+              ]
+            },
+            "shape/plus1_to_9": {
+              "values": {
+                "cross_half_inner_product": 0.012270379384104151,
+                "cross_half_in_source_shape": 0.009680539982160286,
+                "cross_half_outside_source_shape": 0.0025898394019438654,
+                "rmse.source_oracle": 0.051039731075002245,
+                "rmse.empirical_half": 0.010612199250614301
+              },
+              "coverage": {
+                "splittable_pairs": 68,
+                "fixed_pairs_below_four_tracks": 0
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep1"
+              ]
+            }
+          }
+        },
+        "2021-04-06": {
+          "wells": [
+            "irregular/min10_optmean_rep2"
+          ],
+          "strata": {
+            "paired/all": {
+              "values": {
+                "centered_null_mse": 0.0037073466470853114,
+                "centered_r2.blind": 0.07086422378011326,
+                "centered_mse.blind": 0.0034446284046558053,
+                "centered_r2.own": 0.34183359991057416,
+                "centered_mse.own": 0.0024400509965957426,
+                "centered_r2.field": 0.07086422378011326,
+                "centered_mse.field": 0.0034446284046558053,
+                "centered_r2.swap": -0.1481475296738557,
+                "centered_mse.swap": 0.004256580894495652,
+                "centered_r2.direct": 0.34183359991057427,
+                "centered_mse.direct": 0.002440050996595742
+              },
+              "coverage": {
+                "windows": 48,
+                "cell_windows": 4608,
+                "proposed_pairs": 55
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep2"
+              ],
+              "r2_defined_wells": [
+                "irregular/min10_optmean_rep2"
+              ],
+              "null_mse_by_well": {
+                "irregular/min10_optmean_rep2": 0.0037073466470853114
+              }
+            },
+            "roll48/two_or_more": {
+              "values": {
+                "centered_null_mse": 0.003813819371390383,
+                "centered_r2.blind": 0.10827179722279867,
+                "centered_mse.blind": 0.003400890293766822,
+                "centered_r2.own": 0.0045587666232546065,
+                "centered_mse.own": 0.0037964330589329667,
+                "centered_r2.field": 0.10827179722279867,
+                "centered_mse.field": 0.003400890293766822,
+                "centered_r2.swap": -0.1143292593779579,
+                "centered_mse.swap": 0.004249850515522754,
+                "centered_r2.direct": 0.024228883389060263,
+                "centered_mse.direct": 0.003721414786574026
+              },
+              "coverage": {
+                "windows": 74,
+                "cell_windows": 7104,
+                "complete_48min_windows_all_pulse_counts": 76
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep2"
+              ],
+              "r2_defined_wells": [
+                "irregular/min10_optmean_rep2"
+              ],
+              "null_mse_by_well": {
+                "irregular/min10_optmean_rep2": 0.003813819371390383
+              }
+            },
+            "local_matched_fixed/120/curve_rmse": {
+              "values": {
+                "carry": 0.1031584987318797,
+                "additive": 0.10651307149621891,
+                "state_jump": 0.10356923839601433,
+                "interval": 0.10224364866703313,
+                "fir": 0.0849235369356985
+              },
+              "coverage": {
+                "windows": 35,
+                "cell_windows": 3360,
+                "distinct_tracks": 96
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep2"
+              ]
+            },
+            "fixed/branch": {
+              "values": {
+                "pair_curve_rmse.carry": 0.09141052812109587,
+                "pair_curve_rmse.additive": 0.045130023198825406,
+                "pair_curve_rmse.state_jump": 0.048169058695927004,
+                "pair_curve_rmse.interval": 0.04439581401336915,
+                "pair_curve_rmse.fir": 0.03447714111510342,
+                "observed_plus2": -0.012352287769317627,
+                "observed_plus6": -0.1276450753211975
+              },
+              "coverage": {
+                "proposed_pairs": 55,
+                "cross_target_excluded": 3,
+                "pairs": 52,
+                "cell_pairs": 4992
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep2"
+              ]
+            },
+            "shape/plus1_to_9": {
+              "values": {
+                "cross_half_inner_product": 0.009268747208921227,
+                "cross_half_in_source_shape": 0.0074101178684442,
+                "cross_half_outside_source_shape": 0.0018586293404770264,
+                "rmse.source_oracle": 0.04324870977803631,
+                "rmse.empirical_half": 0.007770312826324626
+              },
+              "coverage": {
+                "splittable_pairs": 52,
+                "fixed_pairs_below_four_tracks": 0
+              },
+              "scored_wells": [
+                "irregular/min10_optmean_rep2"
+              ]
+            }
+          }
+        }
+      },
+      "date_macro": {
+        "paired/all": {
+          "values": {
+            "centered_null_mse": 0.0055207870422780345,
+            "centered_r2.blind": 0.07466903600187286,
+            "centered_mse.blind": 0.005060872838481098,
+            "centered_r2.own": 0.4401128381860778,
+            "centered_mse.own": 0.0028626198177830824,
+            "centered_r2.field": 0.07466903600187286,
+            "centered_mse.field": 0.005060872838481098,
+            "centered_r2.swap": -0.1702977963112221,
+            "centered_mse.swap": 0.006454745336285112,
+            "centered_r2.direct": 0.44011283818607794,
+            "centered_mse.direct": 0.002862619817783082
+          },
+          "coverage": {
+            "windows": 173,
+            "cell_windows": 16608,
+            "proposed_pairs": 198
+          },
+          "scored_dates": [
+            "2019-11-09",
+            "2019-11-14",
+            "2020-01-31",
+            "2021-04-06"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 4,
+          "r2_defined_dates": [
+            "2019-11-09",
+            "2019-11-14",
+            "2020-01-31",
+            "2021-04-06"
+          ],
+          "r2_defined_date_count": 4,
+          "r2_defined_well_count": 4
+        },
+        "roll48/two_or_more": {
+          "values": {
+            "centered_null_mse": 0.005435720946271451,
+            "centered_r2.blind": 0.21019250711343998,
+            "centered_mse.blind": 0.004242551328682353,
+            "centered_r2.own": 0.2740421146645598,
+            "centered_mse.own": 0.0038261170597341594,
+            "centered_r2.field": 0.21019250711344,
+            "centered_mse.field": 0.004242551328682353,
+            "centered_r2.swap": 0.05533912271467201,
+            "centered_mse.swap": 0.0050398821487214005,
+            "centered_r2.direct": 0.2803887174186564,
+            "centered_mse.direct": 0.0037978593512983084
+          },
+          "coverage": {
+            "windows": 194,
+            "cell_windows": 18624,
+            "complete_48min_windows_all_pulse_counts": 257
+          },
+          "scored_dates": [
+            "2019-11-09",
+            "2019-11-14",
+            "2020-01-31",
+            "2021-04-06"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 4,
+          "r2_defined_dates": [
+            "2019-11-09",
+            "2019-11-14",
+            "2020-01-31",
+            "2021-04-06"
+          ],
+          "r2_defined_date_count": 4,
+          "r2_defined_well_count": 4
+        },
+        "local_matched_fixed/120/curve_rmse": {
+          "values": {
+            "carry": 0.12102344709730894,
+            "additive": 0.1148343638374289,
+            "state_jump": 0.11387193693994987,
+            "interval": 0.11333499515226046,
+            "fir": 0.09428863908030306
+          },
+          "coverage": {
+            "windows": 134,
+            "cell_windows": 12864,
+            "distinct_tracks": 384
+          },
+          "scored_dates": [
+            "2019-11-09",
+            "2019-11-14",
+            "2020-01-31",
+            "2021-04-06"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 4
+        },
+        "fixed/branch": {
+          "values": {
+            "pair_curve_rmse.carry": 0.12159580732049785,
+            "pair_curve_rmse.additive": 0.06455433549157633,
+            "pair_curve_rmse.state_jump": 0.0667245596484986,
+            "pair_curve_rmse.interval": 0.06040191432477012,
+            "pair_curve_rmse.fir": 0.04624915041413367,
+            "observed_plus2": -0.029536044225096703,
+            "observed_plus6": -0.16224917769432068
+          },
+          "coverage": {
+            "proposed_pairs": 198,
+            "cross_target_excluded": 4,
+            "pairs": 194,
+            "cell_pairs": 18624
+          },
+          "scored_dates": [
+            "2019-11-09",
+            "2019-11-14",
+            "2020-01-31",
+            "2021-04-06"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 4
+        },
+        "shape/plus1_to_9": {
+          "values": {
+            "cross_half_inner_product": 0.017010200567706052,
+            "cross_half_in_source_shape": 0.014240735740500467,
+            "cross_half_outside_source_shape": 0.0027694648272055837,
+            "rmse.source_oracle": 0.052474923061592314,
+            "rmse.empirical_half": 0.012671555260843195
+          },
+          "coverage": {
+            "splittable_pairs": 194,
+            "fixed_pairs_below_four_tracks": 0
+          },
+          "scored_dates": [
+            "2019-11-09",
+            "2019-11-14",
+            "2020-01-31",
+            "2021-04-06"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 4
+        }
+      }
+    },
+    "BEAS_2B": {
+      "registered_date_count": 4,
+      "dates": {
+        "2024-10-22": {
+          "wells": [
+            "beas1/2024-10-22",
+            "beas2/2024-10-22"
+          ],
+          "strata": {
+            "paired/all": {
+              "values": {
+                "centered_null_mse": 0.004396849178978807,
+                "centered_r2.blind": 0.07810468525946684,
+                "centered_mse.blind": 0.0040535759436554205,
+                "centered_r2.own": 0.24772084931713734,
+                "centered_mse.own": 0.003313723136421566,
+                "centered_r2.field": 0.0781046852594669,
+                "centered_mse.field": 0.0040535759436554205,
+                "centered_r2.swap": -0.19137827631707682,
+                "centered_mse.swap": 0.005227001784909171,
+                "centered_r2.direct": 0.2477208493171375,
+                "centered_mse.direct": 0.003313723136421565
+              },
+              "coverage": {
+                "windows": 32,
+                "cell_windows": 3039,
+                "proposed_pairs": 60
+              },
+              "scored_wells": [
+                "beas1/2024-10-22",
+                "beas2/2024-10-22"
+              ],
+              "r2_defined_wells": [
+                "beas1/2024-10-22",
+                "beas2/2024-10-22"
+              ],
+              "null_mse_by_well": {
+                "beas1/2024-10-22": 0.003627518261712142,
+                "beas2/2024-10-22": 0.005166180096245471
+              }
+            },
+            "roll48/two_or_more": {
+              "values": {
+                "centered_null_mse": 0.004387146658183713,
+                "centered_r2.blind": 0.17164938717429679,
+                "centered_mse.blind": 0.0036258965553266002,
+                "centered_r2.own": 0.136348673052896,
+                "centered_mse.own": 0.003790674251638239,
+                "centered_r2.field": 0.17164938717429679,
+                "centered_mse.field": 0.0036258965553266002,
+                "centered_r2.swap": -0.023948507199630376,
+                "centered_mse.swap": 0.004482788301254946,
+                "centered_r2.direct": 0.15620565206001213,
+                "centered_mse.direct": 0.0037012691984707555
+              },
+              "coverage": {
+                "windows": 96,
+                "cell_windows": 9147,
+                "complete_48min_windows_all_pulse_counts": 102
+              },
+              "scored_wells": [
+                "beas1/2024-10-22",
+                "beas2/2024-10-22"
+              ],
+              "r2_defined_wells": [
+                "beas1/2024-10-22",
+                "beas2/2024-10-22"
+              ],
+              "null_mse_by_well": {
+                "beas1/2024-10-22": 0.0036029690687432105,
+                "beas2/2024-10-22": 0.005171324247624215
+              }
+            },
+            "local_matched_fixed/120/curve_rmse": {
+              "values": {
+                "carry": 0.09729638280398942,
+                "additive": 0.10427815646984148,
+                "state_jump": 0.10116043019681466,
+                "interval": 0.09997328893813737,
+                "fir": 0.08758617072041344
+              },
+              "coverage": {
+                "windows": 48,
+                "cell_windows": 4298,
+                "distinct_tracks": 180
+              },
+              "scored_wells": [
+                "beas1/2024-10-22",
+                "beas2/2024-10-22"
+              ]
+            },
+            "fixed/branch": {
+              "values": {
+                "pair_curve_rmse.carry": 0.05463615935743201,
+                "pair_curve_rmse.additive": 0.07164903196115724,
+                "pair_curve_rmse.state_jump": 0.09658907307529324,
+                "pair_curve_rmse.interval": 0.052937993077658556,
+                "pair_curve_rmse.fir": 0.03511725273822225,
+                "observed_plus2": 0.014516855239220486,
+                "observed_plus6": -0.059871485648780906
+              },
+              "coverage": {
+                "proposed_pairs": 60,
+                "cross_target_excluded": 10,
+                "pairs": 50,
+                "cell_pairs": 4468
+              },
+              "scored_wells": [
+                "beas1/2024-10-22",
+                "beas2/2024-10-22"
+              ]
+            },
+            "shape/plus1_to_9": {
+              "values": {
+                "cross_half_inner_product": 0.003445652440990022,
+                "cross_half_in_source_shape": 0.0020345049579966507,
+                "cross_half_outside_source_shape": 0.0014111474829933712,
+                "rmse.source_oracle": 0.03703913074017824,
+                "rmse.empirical_half": 0.01099699559103302
+              },
+              "coverage": {
+                "splittable_pairs": 50,
+                "fixed_pairs_below_four_tracks": 0
+              },
+              "scored_wells": [
+                "beas1/2024-10-22",
+                "beas2/2024-10-22"
+              ]
+            }
+          }
+        },
+        "2024-11-27": {
+          "wells": [
+            "beas1/2024-11-27",
+            "beas2/2024-11-27"
+          ],
+          "strata": {
+            "paired/all": {
+              "values": {
+                "centered_null_mse": 0.009709436765739068,
+                "centered_r2.blind": 0.054382429918965136,
+                "centered_mse.blind": 0.009178746130729797,
+                "centered_r2.own": 0.12216851245855598,
+                "centered_mse.own": 0.00851652322607301,
+                "centered_r2.field": 0.054382429918965136,
+                "centered_mse.field": 0.009178746130729797,
+                "centered_r2.swap": -0.15424687958116934,
+                "centered_mse.swap": 0.011195067640816458,
+                "centered_r2.direct": 0.12216851245855587,
+                "centered_mse.direct": 0.008516523226073013
+              },
+              "coverage": {
+                "windows": 32,
+                "cell_windows": 3072,
+                "proposed_pairs": 60
+              },
+              "scored_wells": [
+                "beas1/2024-11-27",
+                "beas2/2024-11-27"
+              ],
+              "r2_defined_wells": [
+                "beas1/2024-11-27",
+                "beas2/2024-11-27"
+              ],
+              "null_mse_by_well": {
+                "beas1/2024-11-27": 0.010204794484264324,
+                "beas2/2024-11-27": 0.00921407904721381
+              }
+            },
+            "roll48/two_or_more": {
+              "values": {
+                "centered_null_mse": 0.011935788876440995,
+                "centered_r2.blind": 0.08062920690171121,
+                "centered_mse.blind": 0.010983349253524797,
+                "centered_r2.own": 0.08140499869252266,
+                "centered_mse.own": 0.010968021248524197,
+                "centered_r2.field": 0.08062920690171116,
+                "centered_mse.field": 0.010983349253524798,
+                "centered_r2.swap": -0.06351477295587649,
+                "centered_mse.swap": 0.012705088073728048,
+                "centered_r2.direct": 0.0940332642167993,
+                "centered_mse.direct": 0.010817622960301157
+              },
+              "coverage": {
+                "windows": 96,
+                "cell_windows": 9216,
+                "complete_48min_windows_all_pulse_counts": 102
+              },
+              "scored_wells": [
+                "beas1/2024-11-27",
+                "beas2/2024-11-27"
+              ],
+              "r2_defined_wells": [
+                "beas1/2024-11-27",
+                "beas2/2024-11-27"
+              ],
+              "null_mse_by_well": {
+                "beas1/2024-11-27": 0.012483816430944027,
+                "beas2/2024-11-27": 0.011387761321937964
+              }
+            },
+            "local_matched_fixed/120/curve_rmse": {
+              "values": {
+                "carry": 0.15400884878668702,
+                "additive": 0.1635284779515917,
+                "state_jump": 0.160261765991923,
+                "interval": 0.16058598991268913,
+                "fir": 0.15411843985503043
+              },
+              "coverage": {
+                "windows": 48,
+                "cell_windows": 4608,
+                "distinct_tracks": 192
+              },
+              "scored_wells": [
+                "beas1/2024-11-27",
+                "beas2/2024-11-27"
+              ]
+            },
+            "fixed/branch": {
+              "values": {
+                "pair_curve_rmse.carry": 0.06833831691764122,
+                "pair_curve_rmse.additive": 0.08058092977292844,
+                "pair_curve_rmse.state_jump": 0.09516559023527778,
+                "pair_curve_rmse.interval": 0.06434752875633537,
+                "pair_curve_rmse.fir": 0.03303369052516082,
+                "observed_plus2": 0.026572037893640158,
+                "observed_plus6": -0.07168891036050029
+              },
+              "coverage": {
+                "proposed_pairs": 60,
+                "cross_target_excluded": 10,
+                "pairs": 50,
+                "cell_pairs": 4800
+              },
+              "scored_wells": [
+                "beas1/2024-11-27",
+                "beas2/2024-11-27"
+              ]
+            },
+            "shape/plus1_to_9": {
+              "values": {
+                "cross_half_inner_product": 0.005227886645624638,
+                "cross_half_in_source_shape": 0.002368525519416029,
+                "cross_half_outside_source_shape": 0.00285936112620861,
+                "rmse.source_oracle": 0.05349136364759938,
+                "rmse.empirical_half": 0.01362185311934539
+              },
+              "coverage": {
+                "splittable_pairs": 50,
+                "fixed_pairs_below_four_tracks": 0
+              },
+              "scored_wells": [
+                "beas1/2024-11-27",
+                "beas2/2024-11-27"
+              ]
+            }
+          }
+        },
+        "2024-12-23": {
+          "wells": [
+            "beas1/2024-12-23",
+            "beas2/2024-12-23"
+          ],
+          "strata": {
+            "paired/all": {
+              "values": {
+                "centered_null_mse": 0.009188807088479821,
+                "centered_r2.blind": 0.07214655257053942,
+                "centered_mse.blind": 0.008442005403794122,
+                "centered_r2.own": 0.2022025097704887,
+                "centered_mse.own": 0.007170288734532113,
+                "centered_r2.field": 0.07214655257053948,
+                "centered_mse.field": 0.00844200540379412,
+                "centered_r2.swap": -0.1846561500355708,
+                "centered_mse.swap": 0.010805508435922625,
+                "centered_r2.direct": 0.20220250977048843,
+                "centered_mse.direct": 0.007170288734532116
+              },
+              "coverage": {
+                "windows": 32,
+                "cell_windows": 2863,
+                "proposed_pairs": 60
+              },
+              "scored_wells": [
+                "beas1/2024-12-23",
+                "beas2/2024-12-23"
+              ],
+              "r2_defined_wells": [
+                "beas1/2024-12-23",
+                "beas2/2024-12-23"
+              ],
+              "null_mse_by_well": {
+                "beas1/2024-12-23": 0.005206789281285764,
+                "beas2/2024-12-23": 0.013170824895673876
+              }
+            },
+            "roll48/two_or_more": {
+              "values": {
+                "centered_null_mse": 0.009806589437245095,
+                "centered_r2.blind": 0.1642653419473848,
+                "centered_mse.blind": 0.008080385460611805,
+                "centered_r2.own": 0.14213056062362284,
+                "centered_mse.own": 0.008331536485104044,
+                "centered_r2.field": 0.1642653419473848,
+                "centered_mse.field": 0.008080385460611805,
+                "centered_r2.swap": -0.012570332224956293,
+                "centered_mse.swap": 0.00986854828974126,
+                "centered_r2.direct": 0.15962599513702652,
+                "centered_mse.direct": 0.00815142815730494
+              },
+              "coverage": {
+                "windows": 96,
+                "cell_windows": 8857,
+                "complete_48min_windows_all_pulse_counts": 102
+              },
+              "scored_wells": [
+                "beas1/2024-12-23",
+                "beas2/2024-12-23"
+              ],
+              "r2_defined_wells": [
+                "beas1/2024-12-23",
+                "beas2/2024-12-23"
+              ],
+              "null_mse_by_well": {
+                "beas1/2024-12-23": 0.006279471990607753,
+                "beas2/2024-12-23": 0.013333706883882438
+              }
+            },
+            "local_matched_fixed/120/curve_rmse": {
+              "values": {
+                "carry": 0.1284082440379952,
+                "additive": 0.13469424621792392,
+                "state_jump": 0.13160410011842175,
+                "interval": 0.1306518581721179,
+                "fir": 0.1280205393747342
+              },
+              "coverage": {
+                "windows": 48,
+                "cell_windows": 2931,
+                "distinct_tracks": 126
+              },
+              "scored_wells": [
+                "beas1/2024-12-23",
+                "beas2/2024-12-23"
+              ]
+            },
+            "fixed/branch": {
+              "values": {
+                "pair_curve_rmse.carry": 0.06221986264568885,
+                "pair_curve_rmse.additive": 0.07525216161006312,
+                "pair_curve_rmse.state_jump": 0.10006169839956801,
+                "pair_curve_rmse.interval": 0.05689337346266629,
+                "pair_curve_rmse.fir": 0.035171537964732755,
+                "observed_plus2": 0.013852573058222916,
+                "observed_plus6": -0.06813412811896727
+              },
+              "coverage": {
+                "proposed_pairs": 60,
+                "cross_target_excluded": 10,
+                "pairs": 50,
+                "cell_pairs": 2992
+              },
+              "scored_wells": [
+                "beas1/2024-12-23",
+                "beas2/2024-12-23"
+              ]
+            },
+            "shape/plus1_to_9": {
+              "values": {
+                "cross_half_inner_product": 0.0043525767982748285,
+                "cross_half_in_source_shape": 0.002604009826468184,
+                "cross_half_outside_source_shape": 0.0017485669718066451,
+                "rmse.source_oracle": 0.04198403887325933,
+                "rmse.empirical_half": 0.01997631209626887
+              },
+              "coverage": {
+                "splittable_pairs": 50,
+                "fixed_pairs_below_four_tracks": 0
+              },
+              "scored_wells": [
+                "beas1/2024-12-23",
+                "beas2/2024-12-23"
+              ]
+            }
+          }
+        },
+        "2025-02-04": {
+          "wells": [
+            "beas1/2025-02-04",
+            "beas2/2025-02-04"
+          ],
+          "strata": {
+            "paired/all": {
+              "values": {
+                "centered_null_mse": 0.010389054396495437,
+                "centered_r2.blind": 0.08625860243184336,
+                "centered_mse.blind": 0.009450261868393414,
+                "centered_r2.own": 0.23075113906335543,
+                "centered_mse.own": 0.00785797542445463,
+                "centered_r2.field": 0.08625860243184336,
+                "centered_mse.field": 0.009450261868393414,
+                "centered_r2.swap": -0.11715205924732774,
+                "centered_mse.swap": 0.01161590297607707,
+                "centered_r2.direct": 0.23075113906335543,
+                "centered_mse.direct": 0.00785797542445463
+              },
+              "coverage": {
+                "windows": 32,
+                "cell_windows": 2821,
+                "proposed_pairs": 60
+              },
+              "scored_wells": [
+                "beas1/2025-02-04",
+                "beas2/2025-02-04"
+              ],
+              "r2_defined_wells": [
+                "beas1/2025-02-04",
+                "beas2/2025-02-04"
+              ],
+              "null_mse_by_well": {
+                "beas1/2025-02-04": 0.007665052850876957,
+                "beas2/2025-02-04": 0.013113055942113918
+              }
+            },
+            "roll48/two_or_more": {
+              "values": {
+                "centered_null_mse": 0.010256357082653255,
+                "centered_r2.blind": 0.16559113654162128,
+                "centered_mse.blind": 0.008485887565509661,
+                "centered_r2.own": 0.15518883380152487,
+                "centered_mse.own": 0.008603588438698604,
+                "centered_r2.field": 0.1655911365416214,
+                "centered_mse.field": 0.00848588756550966,
+                "centered_r2.swap": -0.015802883272471036,
+                "centered_mse.swap": 0.010396217321065628,
+                "centered_r2.direct": 0.17515842037915896,
+                "centered_mse.direct": 0.008394025096369457
+              },
+              "coverage": {
+                "windows": 96,
+                "cell_windows": 8778,
+                "complete_48min_windows_all_pulse_counts": 102
+              },
+              "scored_wells": [
+                "beas1/2025-02-04",
+                "beas2/2025-02-04"
+              ],
+              "r2_defined_wells": [
+                "beas1/2025-02-04",
+                "beas2/2025-02-04"
+              ],
+              "null_mse_by_well": {
+                "beas1/2025-02-04": 0.007847711761075188,
+                "beas2/2025-02-04": 0.012665002404231322
+              }
+            },
+            "local_matched_fixed/120/curve_rmse": {
+              "values": {
+                "carry": 0.14272602314763988,
+                "additive": 0.14029729641330974,
+                "state_jump": 0.1381013802632284,
+                "interval": 0.13666494087631953,
+                "fir": 0.1424695666672407
+              },
+              "coverage": {
+                "windows": 48,
+                "cell_windows": 2569,
+                "distinct_tracks": 111
+              },
+              "scored_wells": [
+                "beas1/2025-02-04",
+                "beas2/2025-02-04"
+              ]
+            },
+            "fixed/branch": {
+              "values": {
+                "pair_curve_rmse.carry": 0.06075775795589773,
+                "pair_curve_rmse.additive": 0.0772134066513036,
+                "pair_curve_rmse.state_jump": 0.12146083557419597,
+                "pair_curve_rmse.interval": 0.058887200892544164,
+                "pair_curve_rmse.fir": 0.049156861285833645,
+                "observed_plus2": 0.013291191029867196,
+                "observed_plus6": -0.06708599055457484
+              },
+              "coverage": {
+                "proposed_pairs": 60,
+                "cross_target_excluded": 10,
+                "pairs": 50,
+                "cell_pairs": 2623
+              },
+              "scored_wells": [
+                "beas1/2025-02-04",
+                "beas2/2025-02-04"
+              ]
+            },
+            "shape/plus1_to_9": {
+              "values": {
+                "cross_half_inner_product": 0.003848586164167587,
+                "cross_half_in_source_shape": 0.002242231771592045,
+                "cross_half_outside_source_shape": 0.001606354392575542,
+                "rmse.source_oracle": 0.04234617429680204,
+                "rmse.empirical_half": 0.032758805504885434
+              },
+              "coverage": {
+                "splittable_pairs": 50,
+                "fixed_pairs_below_four_tracks": 0
+              },
+              "scored_wells": [
+                "beas1/2025-02-04",
+                "beas2/2025-02-04"
+              ]
+            }
+          }
+        }
+      },
+      "date_macro": {
+        "paired/all": {
+          "values": {
+            "centered_null_mse": 0.008421036857423283,
+            "centered_r2.blind": 0.07272306754520369,
+            "centered_mse.blind": 0.0077811473366431886,
+            "centered_r2.own": 0.20071075265238436,
+            "centered_mse.own": 0.00671462763037033,
+            "centered_r2.field": 0.07272306754520372,
+            "centered_mse.field": 0.007781147336643188,
+            "centered_r2.swap": -0.16185834129528617,
+            "centered_mse.swap": 0.009710870209431332,
+            "centered_r2.direct": 0.2007107526523843,
+            "centered_mse.direct": 0.006714627630370331
+          },
+          "coverage": {
+            "windows": 128,
+            "cell_windows": 11795,
+            "proposed_pairs": 240
+          },
+          "scored_dates": [
+            "2024-10-22",
+            "2024-11-27",
+            "2024-12-23",
+            "2025-02-04"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 8,
+          "r2_defined_dates": [
+            "2024-10-22",
+            "2024-11-27",
+            "2024-12-23",
+            "2025-02-04"
+          ],
+          "r2_defined_date_count": 4,
+          "r2_defined_well_count": 8
+        },
+        "roll48/two_or_more": {
+          "values": {
+            "centered_null_mse": 0.009096470513630765,
+            "centered_r2.blind": 0.14553376814125352,
+            "centered_mse.blind": 0.007793879708743215,
+            "centered_r2.own": 0.1287682665426416,
+            "centered_mse.own": 0.00792345510599127,
+            "centered_r2.field": 0.14553376814125352,
+            "centered_mse.field": 0.007793879708743215,
+            "centered_r2.swap": -0.028959123913233548,
+            "centered_mse.swap": 0.00936316049644747,
+            "centered_r2.direct": 0.14625583294824923,
+            "centered_mse.direct": 0.0077660863531115775
+          },
+          "coverage": {
+            "windows": 384,
+            "cell_windows": 35998,
+            "complete_48min_windows_all_pulse_counts": 408
+          },
+          "scored_dates": [
+            "2024-10-22",
+            "2024-11-27",
+            "2024-12-23",
+            "2025-02-04"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 8,
+          "r2_defined_dates": [
+            "2024-10-22",
+            "2024-11-27",
+            "2024-12-23",
+            "2025-02-04"
+          ],
+          "r2_defined_date_count": 4,
+          "r2_defined_well_count": 8
+        },
+        "local_matched_fixed/120/curve_rmse": {
+          "values": {
+            "carry": 0.13060987469407787,
+            "additive": 0.13569954426316672,
+            "state_jump": 0.13278191914259696,
+            "interval": 0.13196901947481599,
+            "fir": 0.1280486791543547
+          },
+          "coverage": {
+            "windows": 192,
+            "cell_windows": 14406,
+            "distinct_tracks": 609
+          },
+          "scored_dates": [
+            "2024-10-22",
+            "2024-11-27",
+            "2024-12-23",
+            "2025-02-04"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 8
+        },
+        "fixed/branch": {
+          "values": {
+            "pair_curve_rmse.carry": 0.06148802421916495,
+            "pair_curve_rmse.additive": 0.0761738824988631,
+            "pair_curve_rmse.state_jump": 0.10331929932108375,
+            "pair_curve_rmse.interval": 0.058266524047301094,
+            "pair_curve_rmse.fir": 0.038119835628487364,
+            "observed_plus2": 0.01705816430523769,
+            "observed_plus6": -0.06669512867070583
+          },
+          "coverage": {
+            "proposed_pairs": 240,
+            "cross_target_excluded": 40,
+            "pairs": 200,
+            "cell_pairs": 14883
+          },
+          "scored_dates": [
+            "2024-10-22",
+            "2024-11-27",
+            "2024-12-23",
+            "2025-02-04"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 8
+        },
+        "shape/plus1_to_9": {
+          "values": {
+            "cross_half_inner_product": 0.004218675512264269,
+            "cross_half_in_source_shape": 0.002312318018868227,
+            "cross_half_outside_source_shape": 0.001906357493396042,
+            "rmse.source_oracle": 0.04371517688945975,
+            "rmse.empirical_half": 0.019338491577883178
+          },
+          "coverage": {
+            "splittable_pairs": 200,
+            "fixed_pairs_below_four_tracks": 0
+          },
+          "scored_dates": [
+            "2024-10-22",
+            "2024-11-27",
+            "2024-12-23",
+            "2025-02-04"
+          ],
+          "scored_date_count": 4,
+          "scored_well_count": 8
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "sctie": {
+    "sha256": "f1a755fcaf3b1c590bdac90da6751274e91a6b810b7ba8d6afa9e6ecabc45177",
+    "rna_dim": 256,
+    "aux_dim": 128,
+    "files": [
+      {
+        "file": "GSM6938498_Day_2-1_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 1454,
+        "sample": "2-1",
+        "splits": {
+          "train": 1024
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 256
+      },
+      {
+        "file": "GSM6938499_Day_2-2_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 1831,
+        "sample": "2-2",
+        "splits": {
+          "train": 1024
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 256
+      },
+      {
+        "file": "GSM6938500_Day_2-3_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 2087,
+        "sample": "2-3",
+        "splits": {
+          "dev": 1024
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 256
+      },
+      {
+        "file": "GSM6938501_Day_4-1_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 1797,
+        "sample": "4-1",
+        "splits": {
+          "train": 1024
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 256
+      },
+      {
+        "file": "GSM6938502_Day_4-2_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 1546,
+        "sample": "4-2",
+        "splits": {
+          "dev": 1024
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 256
+      },
+      {
+        "file": "GSM6938503_Day_6-1_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 2810,
+        "sample": "6-1",
+        "splits": {
+          "test": 1024
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 256
+      },
+      {
+        "file": "GSM6938504_Day_6-2_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 3989,
+        "sample": "6-2",
+        "splits": {
+          "test": 1024
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 256
+      }
+    ]
+  },
+  "pbmc": {
+    "sha256": "01ada029ecc28fd297e82c5d3ab1946b79f5be9aebd1e9b1255f4b5c09457743",
+    "rna_dim": 256,
+    "aux_dim": 128,
+    "files": [
+      {
+        "file": "pbmc_granulocyte_sorted_3k_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 2714,
+        "sample": "PBMC3k",
+        "splits": {
+          "dev": 678,
+          "test": 679,
+          "train": 1357
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 256
+      }
+    ]
+  },
+  "pbmc_transfer": {
+    "sha256": "015b5d014a9c5afcb589331102af437fea7ee48e5f632c187f458c0e75a3f5b2",
+    "rna_dim": 247,
+    "aux_dim": 128,
+    "files": [
+      {
+        "file": "pbmc_granulocyte_sorted_3k_filtered_feature_bc_matrix.h5",
+        "eligible_cells": 2714,
+        "sample": "PBMC3k",
+        "splits": {
+          "dev": 678,
+          "test": 679,
+          "train": 1357
+        },
+        "atac_bins_observed": 128,
+        "rna_features_observed": 247
+      }
+    ]
+  },
+  "bmmc": {
+    "source": "2026-12-02-joint-dynamics/state/bmmc.npz",
+    "source_sha256": "f6fb39fb621afbfc79aafb1701ab2dc5415ff597c78c3403c3d9f7ac545299c7",
+    "sha256": "e27ea45427e15f908e31c214a103a9827931f4e0d267143b1f0ac4528a619c57",
+    "n": 3600,
+    "groups_by_split": {
+      "dev": [
+        "site3:11466",
+        "site3:28045"
+      ],
+      "test": [
+        "site4:13272",
+        "site4:15078",
+        "site4:19593"
+      ],
+      "train": [
+        "site1:10886",
+        "site1:18303",
+        "site2:12710",
+        "site2:16710"
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "source": "/root/autodl-tmp/datatset/CELLxGENE Census/Tabula_Sapiens 2.0 _All Cells.h5ad",
+  "source_bytes": 45013733785,
+  "source_title": "Tabula Sapiens - All Cells",
+  "citation": "Publication: https://doi.org/10.1126/science.abl4896 Dataset Version: https://datasets.cellxgene.cziscience.com/1c88f927-bcbb-4bb1-9881-281842945a2d.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/e5f58829-1a66-40b5-a624-9046778e74f5",
+  "source_shape": [
+    1136218,
+    60606
+  ],
+  "genes": 2048,
+  "missing_from_atlas": [],
+  "frozen_axis_source": "/root/autodl-tmp/lcw_corpora_20261204/large/temporal/edges.npz",
+  "axis_sha256": "b8eb8a2153cf5d0ca55435975546193e9e2d1d1a7c1368d40afbe69378cec6a8",
+  "metadata_sha256": "a7e6ae01d8b8272e889a01b76dfdfec4cb9362933aee058a1727cf840ec8cf0d",
+  "expression_sha256": "a0277b36a095e0628559155915435eedbb49ce91d9f35673d788e69c65d81006",
+  "excluded_no_library": 0,
+  "groups": {
+    "train": {
+      "cells": 818188,
+      "donors": [
+        "TSP1",
+        "TSP10",
+        "TSP11",
+        "TSP13",
+        "TSP14",
+        "TSP15",
+        "TSP17",
+        "TSP19",
+        "TSP2",
+        "TSP20",
+        "TSP21",
+        "TSP26",
+        "TSP27",
+        "TSP28",
+        "TSP3",
+        "TSP5",
+        "TSP6",
+        "TSP9"
+      ],
+      "samples": 520,
+      "tissues": 69
+    },
+    "validation": {
+      "cells": 224712,
+      "donors": [
+        "TSP25",
+        "TSP4",
+        "TSP8"
+      ],
+      "samples": 84,
+      "tissues": 36
+    },
+    "test": {
+      "cells": 93318,
+      "donors": [
+        "TSP12",
+        "TSP30",
+        "TSP7"
+      ],
+      "samples": 54,
+      "tissues": 12
+    }
+  },
+  "normalization": "log1p(raw count * 10000 / sum of all non-ERCC raw counts per cell)"
+}

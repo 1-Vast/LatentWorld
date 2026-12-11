@@ -1,0 +1,491 @@
+{
+  "seed": 7,
+  "steps": 300,
+  "clouds_sha256": "575b914bc1d4c7b2b8b8da2f9691083302807d7a49c8f421576e5425e9cb816c",
+  "audit_sha256": "117ea37d1afee3a5f35bf69cc1ad1b3fdddec4cefae22654b4c4bccaffc0b841",
+  "checkpoint_sha256": "6d7d5f68529611f2a0251a4c5f05aac229d30d5aecf6592d5b2008d6c76f04bb",
+  "script_sha256": "08c9f783c27b12b17d2fd1a75869996a42ae42e93ed6fed090af87905ff5290a",
+  "torch": "2.5.1+cu121",
+  "folds": [
+    {
+      "fold": 0,
+      "rows": [
+        {
+          "donor": "Donor1",
+          "arm": "structured",
+          "rmse": 0.4495941400527954
+        },
+        {
+          "donor": "Donor5",
+          "arm": "structured",
+          "rmse": 0.42718741297721863
+        },
+        {
+          "donor": "Donor9",
+          "arm": "structured",
+          "rmse": 0.4015156924724579
+        },
+        {
+          "donor": "Donor1",
+          "arm": "latent_mean_shift",
+          "rmse": 0.45484659075737
+        },
+        {
+          "donor": "Donor5",
+          "arm": "latent_mean_shift",
+          "rmse": 0.42923039197921753
+        },
+        {
+          "donor": "Donor9",
+          "arm": "latent_mean_shift",
+          "rmse": 0.4054873287677765
+        },
+        {
+          "donor": "Donor1",
+          "arm": "rna_mean_shift",
+          "rmse": 0.07326827198266983
+        },
+        {
+          "donor": "Donor5",
+          "arm": "rna_mean_shift",
+          "rmse": 0.13298459351062775
+        },
+        {
+          "donor": "Donor9",
+          "arm": "rna_mean_shift",
+          "rmse": 0.09569097310304642
+        },
+        {
+          "donor": "Donor1",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.45320895314216614
+        },
+        {
+          "donor": "Donor5",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.4318445920944214
+        },
+        {
+          "donor": "Donor9",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.4073842167854309
+        },
+        {
+          "donor": "Donor1",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.4502408504486084
+        },
+        {
+          "donor": "Donor5",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.42963775992393494
+        },
+        {
+          "donor": "Donor9",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.4036587178707123
+        }
+      ],
+      "curve": [
+        {
+          "step": 1,
+          "latent_mse": 0.0008924473077058792,
+          "expression_mse": 0.1908811777830124
+        },
+        {
+          "step": 50,
+          "latent_mse": 0.0010392246767878532,
+          "expression_mse": 0.18844923377037048
+        },
+        {
+          "step": 100,
+          "latent_mse": 0.0036893486976623535,
+          "expression_mse": 0.16994549334049225
+        },
+        {
+          "step": 150,
+          "latent_mse": 0.001730235991999507,
+          "expression_mse": 0.16299188137054443
+        },
+        {
+          "step": 200,
+          "latent_mse": 0.0009842065628618002,
+          "expression_mse": 0.16733227670192719
+        },
+        {
+          "step": 250,
+          "latent_mse": 0.0021767504513263702,
+          "expression_mse": 0.17297060787677765
+        },
+        {
+          "step": 300,
+          "latent_mse": 0.002869067247956991,
+          "expression_mse": 0.17906227707862854
+        }
+      ],
+      "seconds": 7.758743926882744,
+      "parameters": 35056,
+      "weights_sha256": "d70e8f652a0ef27a00cfed94efc2a776c4a02a073eaf81344af754063a6b50da"
+    },
+    {
+      "fold": 1,
+      "rows": [
+        {
+          "donor": "Donor2",
+          "arm": "structured",
+          "rmse": 0.3862748444080353
+        },
+        {
+          "donor": "Donor6",
+          "arm": "structured",
+          "rmse": 0.4256022572517395
+        },
+        {
+          "donor": "Donor10",
+          "arm": "structured",
+          "rmse": 0.43787071108818054
+        },
+        {
+          "donor": "Donor2",
+          "arm": "latent_mean_shift",
+          "rmse": 0.39132604002952576
+        },
+        {
+          "donor": "Donor6",
+          "arm": "latent_mean_shift",
+          "rmse": 0.43006226420402527
+        },
+        {
+          "donor": "Donor10",
+          "arm": "latent_mean_shift",
+          "rmse": 0.445400208234787
+        },
+        {
+          "donor": "Donor2",
+          "arm": "rna_mean_shift",
+          "rmse": 0.09531209617853165
+        },
+        {
+          "donor": "Donor6",
+          "arm": "rna_mean_shift",
+          "rmse": 0.06220266968011856
+        },
+        {
+          "donor": "Donor10",
+          "arm": "rna_mean_shift",
+          "rmse": 0.0947900116443634
+        },
+        {
+          "donor": "Donor2",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.3870161473751068
+        },
+        {
+          "donor": "Donor6",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.4316035509109497
+        },
+        {
+          "donor": "Donor10",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.4469519853591919
+        },
+        {
+          "donor": "Donor2",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.3796418607234955
+        },
+        {
+          "donor": "Donor6",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.42976048588752747
+        },
+        {
+          "donor": "Donor10",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.43840593099594116
+        }
+      ],
+      "curve": [
+        {
+          "step": 1,
+          "latent_mse": 0.0019726911559700966,
+          "expression_mse": 0.20704935491085052
+        },
+        {
+          "step": 50,
+          "latent_mse": 0.001718949293717742,
+          "expression_mse": 0.1890726089477539
+        },
+        {
+          "step": 100,
+          "latent_mse": 0.0026546660810709,
+          "expression_mse": 0.17994526028633118
+        },
+        {
+          "step": 150,
+          "latent_mse": 0.0013013370335102081,
+          "expression_mse": 0.17472617328166962
+        },
+        {
+          "step": 200,
+          "latent_mse": 0.0022514937445521355,
+          "expression_mse": 0.17665621638298035
+        },
+        {
+          "step": 250,
+          "latent_mse": 0.002795410342514515,
+          "expression_mse": 0.17336952686309814
+        },
+        {
+          "step": 300,
+          "latent_mse": 0.0025506773963570595,
+          "expression_mse": 0.17242051661014557
+        }
+      ],
+      "seconds": 7.209215335547924,
+      "parameters": 35056,
+      "weights_sha256": "6c4bd06ed07d6a8a4e2a3ed6fb1c6faaae8807beb7bb5e5876de6b003c9251e5"
+    },
+    {
+      "fold": 2,
+      "rows": [
+        {
+          "donor": "Donor3",
+          "arm": "structured",
+          "rmse": 0.451193243265152
+        },
+        {
+          "donor": "Donor7",
+          "arm": "structured",
+          "rmse": 0.4142124056816101
+        },
+        {
+          "donor": "Donor11",
+          "arm": "structured",
+          "rmse": 0.4044250249862671
+        },
+        {
+          "donor": "Donor3",
+          "arm": "latent_mean_shift",
+          "rmse": 0.456589013338089
+        },
+        {
+          "donor": "Donor7",
+          "arm": "latent_mean_shift",
+          "rmse": 0.41685354709625244
+        },
+        {
+          "donor": "Donor11",
+          "arm": "latent_mean_shift",
+          "rmse": 0.41060808300971985
+        },
+        {
+          "donor": "Donor3",
+          "arm": "rna_mean_shift",
+          "rmse": 0.10522236675024033
+        },
+        {
+          "donor": "Donor7",
+          "arm": "rna_mean_shift",
+          "rmse": 0.09086586534976959
+        },
+        {
+          "donor": "Donor11",
+          "arm": "rna_mean_shift",
+          "rmse": 0.06211601570248604
+        },
+        {
+          "donor": "Donor3",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.45573335886001587
+        },
+        {
+          "donor": "Donor7",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.41875678300857544
+        },
+        {
+          "donor": "Donor11",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.4104540944099426
+        },
+        {
+          "donor": "Donor3",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.4515557289123535
+        },
+        {
+          "donor": "Donor7",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.41716232895851135
+        },
+        {
+          "donor": "Donor11",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.40325161814689636
+        }
+      ],
+      "curve": [
+        {
+          "step": 1,
+          "latent_mse": 0.001978732645511627,
+          "expression_mse": 0.19325590133666992
+        },
+        {
+          "step": 50,
+          "latent_mse": 0.0010557034984230995,
+          "expression_mse": 0.1948324590921402
+        },
+        {
+          "step": 100,
+          "latent_mse": 0.0021400083787739277,
+          "expression_mse": 0.17368844151496887
+        },
+        {
+          "step": 150,
+          "latent_mse": 0.0014599638525396585,
+          "expression_mse": 0.17476902902126312
+        },
+        {
+          "step": 200,
+          "latent_mse": 0.0026154941879212856,
+          "expression_mse": 0.1630706787109375
+        },
+        {
+          "step": 250,
+          "latent_mse": 0.0021709525026381016,
+          "expression_mse": 0.18034420907497406
+        },
+        {
+          "step": 300,
+          "latent_mse": 0.002939432393759489,
+          "expression_mse": 0.17523877322673798
+        }
+      ],
+      "seconds": 7.244299326092005,
+      "parameters": 35056,
+      "weights_sha256": "3fa8d696dda739f6e90487ae28e742583415f5a5edde096d0041c84857a70a99"
+    },
+    {
+      "fold": 3,
+      "rows": [
+        {
+          "donor": "Donor4",
+          "arm": "structured",
+          "rmse": 0.43831995129585266
+        },
+        {
+          "donor": "Donor8",
+          "arm": "structured",
+          "rmse": 0.41806402802467346
+        },
+        {
+          "donor": "Donor12",
+          "arm": "structured",
+          "rmse": 0.3994155824184418
+        },
+        {
+          "donor": "Donor4",
+          "arm": "latent_mean_shift",
+          "rmse": 0.44689294695854187
+        },
+        {
+          "donor": "Donor8",
+          "arm": "latent_mean_shift",
+          "rmse": 0.423568457365036
+        },
+        {
+          "donor": "Donor12",
+          "arm": "latent_mean_shift",
+          "rmse": 0.4033292233943939
+        },
+        {
+          "donor": "Donor4",
+          "arm": "rna_mean_shift",
+          "rmse": 0.09800390899181366
+        },
+        {
+          "donor": "Donor8",
+          "arm": "rna_mean_shift",
+          "rmse": 0.08581903576850891
+        },
+        {
+          "donor": "Donor12",
+          "arm": "rna_mean_shift",
+          "rmse": 0.07500918954610825
+        },
+        {
+          "donor": "Donor4",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.44129085540771484
+        },
+        {
+          "donor": "Donor8",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.42071449756622314
+        },
+        {
+          "donor": "Donor12",
+          "arm": "oracle_decode_mean",
+          "rmse": 0.4003193974494934
+        },
+        {
+          "donor": "Donor4",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.4318305552005768
+        },
+        {
+          "donor": "Donor8",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.41577276587486267
+        },
+        {
+          "donor": "Donor12",
+          "arm": "oracle_mean_decode",
+          "rmse": 0.3939804434776306
+        }
+      ],
+      "curve": [
+        {
+          "step": 1,
+          "latent_mse": 0.0014355364255607128,
+          "expression_mse": 0.1942201852798462
+        },
+        {
+          "step": 50,
+          "latent_mse": 0.0010802033357322216,
+          "expression_mse": 0.1950393170118332
+        },
+        {
+          "step": 100,
+          "latent_mse": 0.0032142659183591604,
+          "expression_mse": 0.1791350543498993
+        },
+        {
+          "step": 150,
+          "latent_mse": 0.001470702700316906,
+          "expression_mse": 0.1755664050579071
+        },
+        {
+          "step": 200,
+          "latent_mse": 0.0024662066716700792,
+          "expression_mse": 0.16465647518634796
+        },
+        {
+          "step": 250,
+          "latent_mse": 0.002416495932266116,
+          "expression_mse": 0.18127170205116272
+        },
+        {
+          "step": 300,
+          "latent_mse": 0.0028848289512097836,
+          "expression_mse": 0.1742420643568039
+        }
+      ],
+      "seconds": 7.269810874015093,
+      "parameters": 35056,
+      "weights_sha256": "a316f9d73cc1660df0c68e5d4aa792e53fbccecfb18c3512a41d47f93f958885"
+    }
+  ]
+}

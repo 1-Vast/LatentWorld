@@ -1,0 +1,19 @@
+{
+  "steps": 600,
+  "batch_size": 128,
+  "log_every": 100,
+  "seeds": [19, 73, 101],
+  "line_holdout_seeds": [19],
+  "learning_rate": 0.0005,
+  "ridge_alpha": 100.0,
+  "encoder": {"genes": 2048, "width": 256, "latent": 64, "depth": 4, "mode": "ae"},
+  "joint_weights": {"static": 0.5, "endpoint": 1.0, "difference": 1.0},
+  "primary_unit": "reported replicate block",
+  "primary_metric": "absolute treatment endpoint RMSE on measured genes",
+  "differential_metric": "RMSE on held treated well minus separate matched vehicle well",
+  "test_replicates": ["rep1", "rep2"],
+  "test_backgrounds_24h": ["A549", "K562", "MCF7"],
+  "practical_threshold": "No independent repeatability data for a confirmatory effect-size threshold; descriptive development benchmark",
+  "study": "GSE139944",
+  "expression": "physical well mean of per-cell log1p(CP10k)"
+}

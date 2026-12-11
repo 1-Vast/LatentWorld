@@ -1,0 +1,369 @@
+{
+  "script_sha256": "e16ca5578b1f2fa1c374c2267865ee971b8e5c3ea0be38497e8e5d19e3ea8d02",
+  "panel_sha256": "b9e09780663a9d4af0173112c57667712833258e3d18db72fc21f2cf83c2b3a7",
+  "wm_panel_sha256": [
+    "9a13ecac3744fa78e271501a5d342cb99961ca8b102ece9715f980a79f20f026",
+    "928a0fc871bc7bcb64d0fe35e3bdf6c68d2bffcaa79ae244dea40caaa3fd8268",
+    "399b72347724789b02a6c088045ab74f9052a75910c1c4c880549f4a9b0b67f6",
+    "27c05452c75f096e9f115a0266b4231ec43912491b4468237138652bb37e53f2",
+    "510e2d72ea443387a769174e120ff1df0c947a0554a300690eed2a449ede8d03"
+  ],
+  "primary_source_fold": 0,
+  "primary_test": "W4 both arms in numbers 1 and 2; I4 only in number 3.",
+  "input": "WM989 supplies a fixed RNA gene list only. No WM drug, field or assay parameter is transferred.",
+  "gate": "If the two calibration numbers' C3-I3 vectors have positive dot product on this score axis, use the secant3 rotation from d2 toward d3 (single_flow). Otherwise use the early3 isotropic field fit only through W2. The boundary is fixed at zero.",
+  "training_diagnostics": [
+    {
+      "source_fold": 0,
+      "held_number": 1,
+      "other_numbers": [
+        2,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": 3.308268969114164,
+      "d3_cosine": 0.9177792996182529,
+      "gate_open": true
+    },
+    {
+      "source_fold": 0,
+      "held_number": 2,
+      "other_numbers": [
+        1,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -2.0088158845794393,
+      "d3_cosine": -0.42502691772845463,
+      "gate_open": false
+    },
+    {
+      "source_fold": 0,
+      "held_number": 3,
+      "other_numbers": [
+        1,
+        2
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -1.4712618671169166,
+      "d3_cosine": -0.3585146938634824,
+      "gate_open": false
+    },
+    {
+      "source_fold": 1,
+      "held_number": 1,
+      "other_numbers": [
+        2,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": 3.308268969114164,
+      "d3_cosine": 0.9177792996182529,
+      "gate_open": true
+    },
+    {
+      "source_fold": 1,
+      "held_number": 2,
+      "other_numbers": [
+        1,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -2.0088158845794393,
+      "d3_cosine": -0.42502691772845463,
+      "gate_open": false
+    },
+    {
+      "source_fold": 1,
+      "held_number": 3,
+      "other_numbers": [
+        1,
+        2
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -1.4712618671169166,
+      "d3_cosine": -0.3585146938634824,
+      "gate_open": false
+    },
+    {
+      "source_fold": 2,
+      "held_number": 1,
+      "other_numbers": [
+        2,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": 3.308268969114164,
+      "d3_cosine": 0.9177792996182528,
+      "gate_open": true
+    },
+    {
+      "source_fold": 2,
+      "held_number": 2,
+      "other_numbers": [
+        1,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -2.0088158845794393,
+      "d3_cosine": -0.4250269177284546,
+      "gate_open": false
+    },
+    {
+      "source_fold": 2,
+      "held_number": 3,
+      "other_numbers": [
+        1,
+        2
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -1.4712618671169166,
+      "d3_cosine": -0.3585146938634822,
+      "gate_open": false
+    },
+    {
+      "source_fold": 3,
+      "held_number": 1,
+      "other_numbers": [
+        2,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": 3.2982776573726684,
+      "d3_cosine": 0.9183101141424813,
+      "gate_open": true
+    },
+    {
+      "source_fold": 3,
+      "held_number": 2,
+      "other_numbers": [
+        1,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -2.068045810317551,
+      "d3_cosine": -0.43298747943448623,
+      "gate_open": false
+    },
+    {
+      "source_fold": 3,
+      "held_number": 3,
+      "other_numbers": [
+        1,
+        2
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -1.5167560833658251,
+      "d3_cosine": -0.36760797986986493,
+      "gate_open": false
+    },
+    {
+      "source_fold": 4,
+      "held_number": 1,
+      "other_numbers": [
+        2,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": 3.2613630965787896,
+      "d3_cosine": 0.9174455572864262,
+      "gate_open": true
+    },
+    {
+      "source_fold": 4,
+      "held_number": 2,
+      "other_numbers": [
+        1,
+        3
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -1.9818827961638785,
+      "d3_cosine": -0.4181980687027923,
+      "gate_open": false
+    },
+    {
+      "source_fold": 4,
+      "held_number": 3,
+      "other_numbers": [
+        1,
+        2
+      ],
+      "score_genes": 64,
+      "d3_cross_product": -1.446963193916712,
+      "d3_cosine": -0.35340173114725015,
+      "gate_open": false
+    }
+  ],
+  "calibration": "All models use only the other two numbers' acute 20 h and weeks 1, 2, 3. Week 3 here tests an unseen number on actions/times already observed in calibration. Week 4 outcomes are never calibration inputs.",
+  "clock": "One time unit is seven days. Acute-to-W1 interval is 148/168. A within-number difference across sampling times assumes archival labels correspond; no tracked culture or single-cell path is known.",
+  "mechanism": "W3 gives ON for both branches. The signed planar generator is constrained by the W2/W3 same-action secant. Reverse and zero-angle controls match planar attenuation. OFF has one mean transition only: pooled scalar or borrowed ON operator are separate hypotheses.",
+  "baselines": "Direct RNA templates can use both training W3 arms; last-action pools both W3 ON arms. Zero change is scored directly on measured deltas.",
+  "fold0_W4": {
+    "secant3_ordinary_off_pooled_single_flow": {
+      "branch": 0.27957898345727555,
+      "change_from_W1": 0.34770195965855827,
+      "change_from_previous": 0.2666162091929814,
+      "endpoint": 0.28103007496704685
+    },
+    "secant3_same_norm_no_angle_off_pooled_single_flow": {
+      "branch": 0.3226804083177154,
+      "change_from_W1": 0.3582384653438894,
+      "change_from_previous": 0.22904268413293744,
+      "endpoint": 0.2804885937801474
+    },
+    "secant3_rotate_off_pooled_single_flow": {
+      "branch": 0.25995582633001163,
+      "change_from_W1": 0.3291819827237248,
+      "change_from_previous": 0.27371199439487237,
+      "endpoint": 0.2768829158669745
+    },
+    "secant3_reverse_off_pooled_single_flow": {
+      "branch": 0.28153322166843836,
+      "change_from_W1": 0.38509843827207224,
+      "change_from_previous": 0.2878639587960304,
+      "endpoint": 0.2938343627036828
+    },
+    "secant3_rotate_off_borrow_single_flow": {
+      "branch": 0.2588737134910043,
+      "change_from_W1": 0.3259441515934806,
+      "change_from_previous": 0.26740946804181764,
+      "endpoint": 0.27241904049624666
+    },
+    "early3_rotate_off_pooled_single_flow": {
+      "branch": 0.2772533014646799,
+      "change_from_W1": 0.32974755570556313,
+      "change_from_previous": 0.26662424290363096,
+      "endpoint": 0.2503006632638521
+    },
+    "wk3_mean3_rotate_off_pooled_single_flow": {
+      "branch": 0.27774621205527433,
+      "change_from_W1": 0.3415664565150596,
+      "change_from_previous": 0.2648999527973596,
+      "endpoint": 0.2553946757792037
+    },
+    "secant3_rotate_off_pooled_matched_W1": {
+      "branch": 0.2607662947638315,
+      "change_from_W1": 0.3214375527673236,
+      "change_from_previous": 0.2748454357719482,
+      "endpoint": 0.2767793230160979
+    },
+    "direct_W3_path_hold": {
+      "branch": 0.2685851243250905,
+      "change_from_W1": 0.23019755649017337,
+      "change_from_previous": 0.23933626117941775,
+      "endpoint": 0.22900271685752746
+    },
+    "direct_W3_mean_add_week2": {
+      "branch": 0.30996699749485823,
+      "change_from_W1": 0.22011398906489993,
+      "change_from_previous": 0.24717233114224227,
+      "endpoint": 0.20711234481233923
+    },
+    "direct_W3_path_add_week2": {
+      "branch": 0.39125301215136943,
+      "change_from_W1": 0.2394450719363471,
+      "change_from_previous": 0.24717233114224227,
+      "endpoint": 0.2285337779354954
+    },
+    "direct_W3_path_latest_moves": {
+      "branch": 0.27996041064474536,
+      "change_from_W1": 0.23630670963729827,
+      "change_from_previous": 0.25000928629085006,
+      "endpoint": 0.23346435733208384
+    },
+    "direct_last_action": {
+      "branch": 0.2267583460111971,
+      "change_from_W1": 0.2482326873727338,
+      "change_from_previous": 0.29484482849140264,
+      "endpoint": 0.24436748873622532
+    },
+    "direct_zero_branch_hold_W1": {
+      "branch": 0.31379027071006443,
+      "change_from_W1": 0.2888177605686737,
+      "change_from_previous": 0.23933626117941775,
+      "endpoint": 0.29268793577198604
+    },
+    "zero_change": {
+      "change_from_W1": 0.2888177605686737,
+      "change_from_previous": 0.23933626117941775
+    },
+    "gated_off_pooled": {
+      "branch": 0.27281809343417945,
+      "change_from_W1": 0.32615129474746246,
+      "change_from_previous": 0.2589905719125059,
+      "endpoint": 0.26166240621990583
+    },
+    "gated_off_borrow": {
+      "branch": 0.2737184641625096,
+      "change_from_W1": 0.32895909568340875,
+      "change_from_previous": 0.2568033281948472,
+      "endpoint": 0.2627751645504543
+    }
+  },
+  "fold0_individual_branch_RMSE": {
+    "secant3_ordinary_off_pooled_single_flow": {
+      "1": 0.29288682962234247,
+      "2": 0.2656051976445115
+    },
+    "secant3_same_norm_no_angle_off_pooled_single_flow": {
+      "1": 0.33546285011628774,
+      "2": 0.309370276555509
+    },
+    "secant3_rotate_off_pooled_single_flow": {
+      "1": 0.27355302849449126,
+      "2": 0.2456070110712037
+    },
+    "secant3_reverse_off_pooled_single_flow": {
+      "1": 0.2909176054134863,
+      "2": 0.2718250479012248
+    },
+    "secant3_rotate_off_borrow_single_flow": {
+      "1": 0.27534601946524073,
+      "2": 0.24127944097641726
+    },
+    "early3_rotate_off_pooled_single_flow": {
+      "1": 0.28789331003735424,
+      "2": 0.266188332542704
+    },
+    "wk3_mean3_rotate_off_pooled_single_flow": {
+      "1": 0.2909613093865793,
+      "2": 0.2638701064200985
+    },
+    "secant3_rotate_off_pooled_matched_W1": {
+      "1": 0.2755005191299222,
+      "2": 0.24514808775280772
+    },
+    "direct_W3_path_hold": {
+      "1": 0.24511252003942502,
+      "2": 0.29016510909716753
+    },
+    "direct_W3_mean_add_week2": {
+      "1": 0.3026468510991966,
+      "2": 0.31711821548390373
+    },
+    "direct_W3_path_add_week2": {
+      "1": 0.4604912579803947,
+      "2": 0.3067664263876881
+    },
+    "direct_W3_path_latest_moves": {
+      "1": 0.3462289265723025,
+      "2": 0.1920447694193727
+    },
+    "direct_last_action": {
+      "1": 0.21196146294552848,
+      "2": 0.24064711342016742
+    },
+    "direct_zero_branch_hold_W1": {
+      "1": 0.32195664042152344,
+      "2": 0.3054056149992611
+    },
+    "gated_off_pooled": {
+      "1": 0.27355302849449126,
+      "2": 0.27208117320317
+    },
+    "gated_off_borrow": {
+      "1": 0.27534601946524073,
+      "2": 0.27208117320317
+    }
+  }
+}

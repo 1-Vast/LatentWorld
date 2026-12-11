@@ -1,0 +1,314 @@
+{
+  "input": "same-well D0, D28, actual action; D14 hidden",
+  "days": [
+    0,
+    14,
+    28
+  ],
+  "outputs": {
+    "all": {
+      "menus": 27,
+      "wells": 243,
+      "methods": {
+        "observed_D0": {
+          "log_channel_rmse": 1.2811815564329245,
+          "log_total_rmse": 1.1625193400180398,
+          "resistant_fraction_rmse": 0.35101140513744905
+        },
+        "linear_between_endpoints": {
+          "log_channel_rmse": 0.5769560799957343,
+          "log_total_rmse": 0.6776402991246581,
+          "resistant_fraction_rmse": 0.08665218584640147
+        },
+        "D0_only_forecast": {
+          "log_channel_rmse": 0.6273035715228652,
+          "log_total_rmse": 0.4714438330055735,
+          "resistant_fraction_rmse": 0.15403979628741526
+        },
+        "same_input_direct": {
+          "log_channel_rmse": 0.22020653196829784,
+          "log_total_rmse": 0.2034936438546282,
+          "resistant_fraction_rmse": 0.03234414432761752
+        },
+        "ridge_only": {
+          "log_channel_rmse": 0.20988474322244827,
+          "log_total_rmse": 0.1954102225725743,
+          "resistant_fraction_rmse": 0.022568473679434393
+        },
+        "smooth": {
+          "log_channel_rmse": 0.3128584823556696,
+          "log_total_rmse": 0.2539289226808624,
+          "resistant_fraction_rmse": 0.04620164150345276
+        },
+        "reset": {
+          "log_channel_rmse": 0.3069124914916276,
+          "log_total_rmse": 0.25664571615647147,
+          "resistant_fraction_rmse": 0.04378642306196847
+        },
+        "wrong_action": {
+          "log_channel_rmse": 0.7593486524324188,
+          "log_total_rmse": 0.6122953192333874,
+          "resistant_fraction_rmse": 0.11318298193820335
+        }
+      }
+    },
+    "MCF7_DoxoR": {
+      "menus": 9,
+      "wells": 81,
+      "methods": {
+        "observed_D0": {
+          "log_channel_rmse": 1.3335757616636204,
+          "log_total_rmse": 1.2624012996527099,
+          "resistant_fraction_rmse": 0.3508002287674343
+        },
+        "linear_between_endpoints": {
+          "log_channel_rmse": 0.7538225848859395,
+          "log_total_rmse": 0.90870734898697,
+          "resistant_fraction_rmse": 0.10273044856676954
+        },
+        "D0_only_forecast": {
+          "log_channel_rmse": 0.48827658454343104,
+          "log_total_rmse": 0.3948237253399017,
+          "resistant_fraction_rmse": 0.05107116958355924
+        },
+        "same_input_direct": {
+          "log_channel_rmse": 0.16412091755515315,
+          "log_total_rmse": 0.08169006662444046,
+          "resistant_fraction_rmse": 0.019887561100290656
+        },
+        "ridge_only": {
+          "log_channel_rmse": 0.16412091755515315,
+          "log_total_rmse": 0.08169006662444046,
+          "resistant_fraction_rmse": 0.019887561100290656
+        },
+        "smooth": {
+          "log_channel_rmse": 0.30124700090032225,
+          "log_total_rmse": 0.18687707741152537,
+          "resistant_fraction_rmse": 0.0423867452581202
+        },
+        "reset": {
+          "log_channel_rmse": 0.2999405382537912,
+          "log_total_rmse": 0.18787789656921183,
+          "resistant_fraction_rmse": 0.04295227408656755
+        },
+        "wrong_action": {
+          "log_channel_rmse": 0.3178917662653609,
+          "log_total_rmse": 0.21840195466300172,
+          "resistant_fraction_rmse": 0.05410477207277464
+        }
+      }
+    },
+    "MCF7_PacliR": {
+      "menus": 9,
+      "wells": 81,
+      "methods": {
+        "observed_D0": {
+          "log_channel_rmse": 1.4655847177665413,
+          "log_total_rmse": 1.4595046726095384,
+          "resistant_fraction_rmse": 0.3618463449986613
+        },
+        "linear_between_endpoints": {
+          "log_channel_rmse": 0.5564517864533735,
+          "log_total_rmse": 0.6855499132157195,
+          "resistant_fraction_rmse": 0.08422944919530582
+        },
+        "D0_only_forecast": {
+          "log_channel_rmse": 0.6027006967980556,
+          "log_total_rmse": 0.5690750838689993,
+          "resistant_fraction_rmse": 0.019487071305406212
+        },
+        "same_input_direct": {
+          "log_channel_rmse": 0.28297564795797514,
+          "log_total_rmse": 0.30068584484945765,
+          "resistant_fraction_rmse": 0.015873901818178278
+        },
+        "ridge_only": {
+          "log_channel_rmse": 0.28297564795797514,
+          "log_total_rmse": 0.30068584484945765,
+          "resistant_fraction_rmse": 0.015873901818178278
+        },
+        "smooth": {
+          "log_channel_rmse": 0.389268411402132,
+          "log_total_rmse": 0.3736539472483666,
+          "resistant_fraction_rmse": 0.04405145601583208
+        },
+        "reset": {
+          "log_channel_rmse": 0.38306068481339084,
+          "log_total_rmse": 0.38026551964981187,
+          "resistant_fraction_rmse": 0.037503526158612105
+        },
+        "wrong_action": {
+          "log_channel_rmse": 0.6186884213748086,
+          "log_total_rmse": 0.5471172048234282,
+          "resistant_fraction_rmse": 0.05475428723446493
+        }
+      }
+    },
+    "T47D_PacliR": {
+      "menus": 9,
+      "wells": 81,
+      "methods": {
+        "observed_D0": {
+          "log_channel_rmse": 0.9989572886686069,
+          "log_total_rmse": 0.574928445125139,
+          "resistant_fraction_rmse": 0.3400491754401485
+        },
+        "linear_between_endpoints": {
+          "log_channel_rmse": 0.3474879488570247,
+          "log_total_rmse": 0.28611430474595434,
+          "resistant_fraction_rmse": 0.0698402374094162
+        },
+        "D0_only_forecast": {
+          "log_channel_rmse": 0.7608332009065898,
+          "log_total_rmse": 0.4324877314620319,
+          "resistant_fraction_rmse": 0.2611451056598812
+        },
+        "same_input_direct": {
+          "log_channel_rmse": 0.1961169478860348,
+          "log_total_rmse": 0.16475358870071727,
+          "resistant_fraction_rmse": 0.04990926939363368
+        },
+        "ridge_only": {
+          "log_channel_rmse": 0.15856835559555338,
+          "log_total_rmse": 0.1321749635129566,
+          "resistant_fraction_rmse": 0.029673425269203607
+        },
+        "smooth": {
+          "log_channel_rmse": 0.2266310620340914,
+          "log_total_rmse": 0.1374750121492334,
+          "resistant_fraction_rmse": 0.051639210704164926
+        },
+        "reset": {
+          "log_channel_rmse": 0.21421021815757793,
+          "log_total_rmse": 0.13304548624658954,
+          "resistant_fraction_rmse": 0.05000340198574221
+        },
+        "wrong_action": {
+          "log_channel_rmse": 1.1162439652917402,
+          "log_total_rmse": 0.8818616809063238,
+          "resistant_fraction_rmse": 0.18029366009283246
+        }
+      }
+    }
+  },
+  "hidden_midpoint_label_overwrite_max_difference": 0.0,
+  "selection": [
+    {
+      "line": "MCF7_DoxoR",
+      "dose": 0,
+      "h": 0.5,
+      "direct": [
+        "ridge",
+        0.1
+      ],
+      "ridge_only": [
+        "ridge",
+        0.1
+      ]
+    },
+    {
+      "line": "MCF7_DoxoR",
+      "dose": 1,
+      "h": 0.5,
+      "direct": [
+        "ridge",
+        0.1
+      ],
+      "ridge_only": [
+        "ridge",
+        0.1
+      ]
+    },
+    {
+      "line": "MCF7_DoxoR",
+      "dose": 2,
+      "h": 0.5,
+      "direct": [
+        "ridge",
+        0.1
+      ],
+      "ridge_only": [
+        "ridge",
+        0.1
+      ]
+    },
+    {
+      "line": "MCF7_PacliR",
+      "dose": 0,
+      "h": 0.5,
+      "direct": [
+        "ridge",
+        1.0
+      ],
+      "ridge_only": [
+        "ridge",
+        1.0
+      ]
+    },
+    {
+      "line": "MCF7_PacliR",
+      "dose": 1,
+      "h": 0.5,
+      "direct": [
+        "ridge",
+        1.0
+      ],
+      "ridge_only": [
+        "ridge",
+        1.0
+      ]
+    },
+    {
+      "line": "MCF7_PacliR",
+      "dose": 2,
+      "h": 0.5,
+      "direct": [
+        "ridge",
+        1.0
+      ],
+      "ridge_only": [
+        "ridge",
+        1.0
+      ]
+    },
+    {
+      "line": "T47D_PacliR",
+      "dose": 0,
+      "h": 0.5,
+      "direct": [
+        "nn",
+        0.5
+      ],
+      "ridge_only": [
+        "ridge",
+        1.0
+      ]
+    },
+    {
+      "line": "T47D_PacliR",
+      "dose": 1,
+      "h": 2.0,
+      "direct": [
+        "nn",
+        0.5
+      ],
+      "ridge_only": [
+        "ridge",
+        10.0
+      ]
+    },
+    {
+      "line": "T47D_PacliR",
+      "dose": 2,
+      "h": 1.0,
+      "direct": [
+        "ridge",
+        1.0
+      ],
+      "ridge_only": [
+        "ridge",
+        1.0
+      ]
+    }
+  ]
+}

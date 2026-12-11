@@ -1,0 +1,70 @@
+{
+  "question": "Does reversing the ridge training pairs as in the paper release recover the published single-action OOD rankings?",
+  "evidence": {
+    "author_confirmation": "https://github.com/bm2-lab/scPerturBench/issues/13#issuecomment-5661050311",
+    "source_fix": "https://github.com/bm2-lab/scPerturBench/commit/d532feb8153f0f4a42e585feb6cb886e593e1aab",
+    "original_source_tag": "v1.0-paper-release",
+    "fixed_tag": "v1.0.1-baseline-direction-fix",
+    "published_result_commit": "7a2f3378c217a09c5eb04f7d491453c583d3bf97"
+  },
+  "scope": "Forensic replay only. Incorrectly fits treated-to-vehicle, then predicts from the held vehicle. Not a valid predictive comparator.",
+  "signed_PCC": "Pearson across the 5000 gene positions on each query after subtracting that query vehicle.",
+  "full_endpoint_mse": "Raw per-query mean squared error in the 5000 measured log-normalized positions.",
+  "full_receipt_file_sha256": "5e4e08fa34d26b50a497813ed31c2575e5c1fc15e3b3252693c4a76928e6093e",
+  "replay_script_sha256": "0e41f4bbc36a6ff86e8a938aa84fc5b868a2152922b49b8564c840e6ef5285fb",
+  "verification": "Two seeds, recomputing every reported mean, query-wise Pearson, and MAE using independent Python statistics routines.",
+  "datasets": {
+    "KaggleCrossCell": {
+      "query_count": 24,
+      "fits": 48,
+      "seed_results": {
+        "42": {
+          "mse": 0.06172835389206397,
+          "pcc": 0.058188273778017,
+          "paper_mse": 0.0618625,
+          "paper_pcc": 0.05974166666666667,
+          "mse_pearson_across_queries": 0.9995507842887662,
+          "mse_mae_vs_paper": 0.000963274113588334,
+          "pcc_pearson_across_queries": 0.9987433176508649,
+          "pcc_mae_vs_paper": 0.009875539340361613
+        },
+        "1": {
+          "mse": 0.06145933563049784,
+          "pcc": 0.058762832925121584,
+          "paper_mse": 0.0618625,
+          "paper_pcc": 0.05974166666666667,
+          "mse_pearson_across_queries": 0.999622609926637,
+          "mse_mae_vs_paper": 0.0010105054956205943,
+          "pcc_pearson_across_queries": 0.9992095427988452,
+          "pcc_mae_vs_paper": 0.008393709702738153
+        }
+      }
+    },
+    "sciplex3": {
+      "query_count": 27,
+      "fits": 54,
+      "seed_results": {
+        "42": {
+          "mse": 0.04607930827299079,
+          "pcc": 0.20974710152811665,
+          "paper_mse": 0.04618148148148148,
+          "paper_pcc": 0.21014074074074074,
+          "mse_pearson_across_queries": 0.9958811795572936,
+          "mse_mae_vs_paper": 0.00046326163356525947,
+          "pcc_pearson_across_queries": 0.9998501632428453,
+          "pcc_mae_vs_paper": 0.0029974211312976742
+        },
+        "1": {
+          "mse": 0.04606354926272349,
+          "pcc": 0.21000312325431314,
+          "paper_mse": 0.04618148148148148,
+          "paper_pcc": 0.21014074074074074,
+          "mse_pearson_across_queries": 0.9960563616646407,
+          "mse_mae_vs_paper": 0.0004611061857438511,
+          "pcc_pearson_across_queries": 0.9998468982503236,
+          "pcc_mae_vs_paper": 0.0026351000887438417
+        }
+      }
+    }
+  }
+}

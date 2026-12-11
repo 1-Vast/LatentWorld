@@ -1,0 +1,696 @@
+{
+  "folds": [
+    {
+      "component": "2fdae4bcabd4aefc",
+      "edges": 10,
+      "supported": 10,
+      "studies": [
+        "Cuomo"
+      ],
+      "training_edges": 242
+    },
+    {
+      "component": "3745d0a822bdf6b0",
+      "edges": 14,
+      "supported": 14,
+      "studies": [
+        "Cuomo"
+      ],
+      "training_edges": 238
+    },
+    {
+      "component": "8c1cadb1737430cf",
+      "edges": 228,
+      "supported": 110,
+      "studies": [
+        "Cuomo",
+        "Jerber"
+      ],
+      "training_edges": 24
+    }
+  ],
+  "alpha_train_oof": {
+    "all": {
+      "edges": 134,
+      "components": 3,
+      "common_mse": 0.016575129323311913,
+      "alignment": 0.0025538720867275175,
+      "correction_mse": 0.004543671060374759,
+      "excess_mse": -0.000564073113080276,
+      "relative_rmse_change": -0.017162930513950125,
+      "rmse": 0.12653480236769502,
+      "common_rmse": 0.12874443414498318,
+      "cosine": 0.29428439749842766,
+      "alpha_oracle_descriptive": 0.5620723975817201,
+      "alpha_frozen": 0.5620723975817201
+    },
+    "Cuomo": {
+      "edges": 134,
+      "components": 3,
+      "common_mse": 0.016575129323311913,
+      "alignment": 0.0025538720867275175,
+      "correction_mse": 0.004543671060374759,
+      "excess_mse": -0.000564073113080276,
+      "relative_rmse_change": -0.017162930513950125,
+      "rmse": 0.12653480236769502,
+      "common_rmse": 0.12874443414498318,
+      "cosine": 0.29428439749842766,
+      "alpha_oracle_descriptive": 0.5620723975817201,
+      "alpha_frozen": 0.5620723975817201
+    },
+    "Jerber": {
+      "edges": 0,
+      "components": 0,
+      "alpha_frozen": null
+    }
+  },
+  "fits": {
+    "mean": {
+      "df": 6.0,
+      "lambda_ridge": 0.9146450351814384,
+      "rank": 16,
+      "scores": {
+        "development": {
+          "all": {
+            "edges": 33,
+            "cultures": 4,
+            "common_mse": 0.017910539895454578,
+            "alignment": 0.002215039980075117,
+            "correction_mse": 0.0018784038618349479,
+            "excess_mse": -0.0025516760983152857,
+            "relative_rmse_change": -0.07396968153203254,
+            "rmse": 0.12393088314515996,
+            "common_rmse": 0.1338302652446545,
+            "cosine": 0.3818851268998365,
+            "alpha_oracle_descriptive": 1.1792139193705238,
+            "own_minus_swap_mse": 0.0027644835665732895,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.10747554808040405,
+              -0.028564920489986823
+            ]
+          },
+          "Cuomo": {
+            "edges": 8,
+            "cultures": 2,
+            "common_mse": 0.014839317820428613,
+            "alignment": 0.0011616183448392727,
+            "correction_mse": 0.0014875770332083292,
+            "excess_mse": -0.0008356596564702162,
+            "relative_rmse_change": -0.028564920489986823,
+            "rmse": 0.11833705321647314,
+            "common_rmse": 0.12181673867095857,
+            "cosine": 0.24723887653660087,
+            "alpha_oracle_descriptive": 0.7808794562618073,
+            "own_minus_swap_mse": 0.003156526730907219,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.044467747390549484,
+              -0.006600064768802705
+            ]
+          },
+          "Jerber": {
+            "edges": 25,
+            "cultures": 2,
+            "common_mse": 0.020981761970480555,
+            "alignment": 0.0032684616153109613,
+            "correction_mse": 0.0022692306904615665,
+            "excess_mse": -0.004267692540160356,
+            "relative_rmse_change": -0.10747554808040427,
+            "rmse": 0.12928290463290262,
+            "common_rmse": 0.14485082661303855,
+            "cosine": 0.4736778608465164,
+            "alpha_oracle_descriptive": 1.4403390669135314,
+            "own_minus_swap_mse": 0.0023724404022393603,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.11634129890085709,
+              -0.09634734969575287
+            ]
+          }
+        },
+        "historical_dev": {
+          "all": {
+            "edges": 43,
+            "cultures": 5,
+            "common_mse": 0.015902175230808852,
+            "alignment": 0.0016877894904530392,
+            "correction_mse": 0.0015348064762491771,
+            "excess_mse": -0.0018407725046569012,
+            "relative_rmse_change": -0.05965751952207732,
+            "rmse": 0.11858078565329186,
+            "common_rmse": 0.12610382718541438,
+            "cosine": 0.34163566254614447,
+            "alpha_oracle_descriptive": 1.0996757679689548,
+            "own_minus_swap_mse": 0.002003839642686967,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.11011333811262092,
+              -0.03240562670078906
+            ]
+          },
+          "Cuomo": {
+            "edges": 24,
+            "cultures": 3,
+            "common_mse": 0.014436750656496465,
+            "alignment": 0.0014126923244976936,
+            "correction_mse": 0.0013745754360063405,
+            "excess_mse": -0.0014508092129890467,
+            "relative_rmse_change": -0.05157718591544436,
+            "rmse": 0.11395587498460717,
+            "common_rmse": 0.12015303015944485,
+            "cosine": 0.31712360394879485,
+            "alpha_oracle_descriptive": 1.027729935726261,
+            "own_minus_swap_mse": 0.002440497024225777,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.1413300053035429,
+              -0.018654273076457728
+            ]
+          },
+          "Jerber": {
+            "edges": 19,
+            "cultures": 2,
+            "common_mse": 0.018100312092277412,
+            "alignment": 0.0021004352393860577,
+            "correction_mse": 0.001775153036613431,
+            "excess_mse": -0.0024257174421586846,
+            "relative_rmse_change": -0.06941697171119465,
+            "rmse": 0.12519822143352807,
+            "common_rmse": 0.13453740034755174,
+            "cosine": 0.3705513198214532,
+            "alpha_oracle_descriptive": 1.1832417803217619,
+            "own_minus_swap_mse": 0.0013488535703787506,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.07490658817051188,
+              -0.06069448338932326
+            ]
+          }
+        }
+      }
+    },
+    "diag": {
+      "df": 6.0,
+      "lambda_ridge": 3.0377382046608794,
+      "rank": 32,
+      "scores": {
+        "development": {
+          "all": {
+            "edges": 33,
+            "cultures": 4,
+            "common_mse": 0.017910539895454578,
+            "alignment": 0.0013876089380693828,
+            "correction_mse": 0.0009401430802244274,
+            "excess_mse": -0.0018350747959143382,
+            "relative_rmse_change": -0.052612970171214246,
+            "rmse": 0.1267890574913318,
+            "common_rmse": 0.1338302652446545,
+            "cosine": 0.33815496858346406,
+            "alpha_oracle_descriptive": 1.4759550617956343,
+            "own_minus_swap_mse": 0.003216907224438795,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.07489319805672645,
+              -0.028686255738554434
+            ]
+          },
+          "Cuomo": {
+            "edges": 8,
+            "cultures": 2,
+            "common_mse": 0.014839317820428613,
+            "alignment": 0.0007441230295012987,
+            "correction_mse": 0.0006365526057187578,
+            "excess_mse": -0.0008516934532838397,
+            "relative_rmse_change": -0.02912121276433477,
+            "rmse": 0.11826928750586423,
+            "common_rmse": 0.12181673867095857,
+            "cosine": 0.24211440382591393,
+            "alpha_oracle_descriptive": 1.1689890557608804,
+            "own_minus_swap_mse": 0.005304637699561665,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.04324367928632966,
+              -0.01921688425392354
+            ]
+          },
+          "Jerber": {
+            "edges": 25,
+            "cultures": 2,
+            "common_mse": 0.020981761970480555,
+            "alignment": 0.002031094846637468,
+            "correction_mse": 0.0012437335547300973,
+            "excess_mse": -0.0028184561385448384,
+            "relative_rmse_change": -0.06958550026229904,
+            "rmse": 0.13477130937976273,
+            "common_rmse": 0.14485082661303855,
+            "cosine": 0.39759924466231533,
+            "alpha_oracle_descriptive": 1.6330626756132152,
+            "own_minus_swap_mse": 0.0011291767493159255,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.08054413504051061,
+              -0.05585867461721983
+            ]
+          }
+        },
+        "historical_dev": {
+          "all": {
+            "edges": 43,
+            "cultures": 5,
+            "common_mse": 0.015902175230808852,
+            "alignment": 0.0012547286559472983,
+            "correction_mse": 0.0016909482696253603,
+            "excess_mse": -0.0008185090422692363,
+            "relative_rmse_change": -0.026075729050597074,
+            "rmse": 0.1228155779554842,
+            "common_rmse": 0.12610382718541438,
+            "cosine": 0.2419671384576799,
+            "alpha_oracle_descriptive": 0.7420266358741364,
+            "own_minus_swap_mse": 0.0009182770757244164,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.06464220504349405,
+              0.0025507000095947863
+            ]
+          },
+          "Cuomo": {
+            "edges": 24,
+            "cultures": 3,
+            "common_mse": 0.014436750656496465,
+            "alignment": 0.0011627482641384864,
+            "correction_mse": 0.002121819018674162,
+            "excess_mse": -0.00020367750960281067,
+            "relative_rmse_change": -0.007079190160685589,
+            "rmse": 0.11930244401056356,
+            "common_rmse": 0.12015303015944485,
+            "cosine": 0.21008585044088882,
+            "alpha_oracle_descriptive": 0.547995966623506,
+            "own_minus_swap_mse": 0.0009450101957927302,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.0966805417363894,
+              0.033151377489991196
+            ]
+          },
+          "Jerber": {
+            "edges": 19,
+            "cultures": 2,
+            "common_mse": 0.018100312092277412,
+            "alignment": 0.001392699243660517,
+            "correction_mse": 0.0010446421460521564,
+            "excess_mse": -0.0017407563412688775,
+            "relative_rmse_change": -0.04930169097721537,
+            "rmse": 0.12790447901073884,
+            "common_rmse": 0.13453740034755174,
+            "cosine": 0.32028052845760924,
+            "alpha_oracle_descriptive": 1.3331830894662975,
+            "own_minus_swap_mse": 0.0008781773956219453,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.05114504150729027,
+              -0.048152182048927794
+            ]
+          }
+        }
+      }
+    },
+    "full": {
+      "df": 6.000000000000113,
+      "lambda_ridge": 18.54258649492992,
+      "rank": 152,
+      "scores": {
+        "development": {
+          "all": {
+            "edges": 33,
+            "cultures": 4,
+            "common_mse": 0.017910539895454578,
+            "alignment": 0.0009733401735945487,
+            "correction_mse": 0.0005099719374811778,
+            "excess_mse": -0.0014367084097079196,
+            "relative_rmse_change": -0.040946199058076393,
+            "rmse": 0.1283504245639517,
+            "common_rmse": 0.1338302652446545,
+            "cosine": 0.3220602834258423,
+            "alpha_oracle_descriptive": 1.9086151649873344,
+            "own_minus_swap_mse": 0.002446268666422465,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.0695589691866435,
+              -0.011332870851117782
+            ]
+          },
+          "Cuomo": {
+            "edges": 8,
+            "cultures": 2,
+            "common_mse": 0.014839317820428613,
+            "alignment": 0.00021254678434411503,
+            "correction_mse": 9.065529631003278e-05,
+            "excess_mse": -0.0003344382723781973,
+            "relative_rmse_change": -0.011332870851117893,
+            "rmse": 0.12043620530409622,
+            "common_rmse": 0.12181673867095857,
+            "cosine": 0.18325295216525156,
+            "alpha_oracle_descriptive": 2.3445600311891823,
+            "own_minus_swap_mse": 0.0034258103988776406,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.023834223713059988,
+              -0.002551298105346489
+            ]
+          },
+          "Jerber": {
+            "edges": 25,
+            "cultures": 2,
+            "common_mse": 0.020981761970480555,
+            "alignment": 0.0017341335628449823,
+            "correction_mse": 0.0009292885786523226,
+            "excess_mse": -0.002538978547037642,
+            "relative_rmse_change": -0.06245471245182821,
+            "rmse": 0.1358042098885116,
+            "common_rmse": 0.14485082661303855,
+            "cosine": 0.3927229361732273,
+            "alpha_oracle_descriptive": 1.8660872442442649,
+            "own_minus_swap_mse": 0.0014667269339672898,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.07779425253421202,
+              -0.04333812269639448
+            ]
+          }
+        },
+        "historical_dev": {
+          "all": {
+            "edges": 43,
+            "cultures": 5,
+            "common_mse": 0.015902175230808852,
+            "alignment": 0.0007982186557792681,
+            "correction_mse": 0.0007460493663403727,
+            "excess_mse": -0.0008503879452181635,
+            "relative_rmse_change": -0.027105454147252517,
+            "rmse": 0.12268572567984708,
+            "common_rmse": 0.12610382718541438,
+            "cosine": 0.231744706870217,
+            "alpha_oracle_descriptive": 1.069927395950758,
+            "own_minus_swap_mse": 0.0006842516481256268,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.04788227873525208,
+              -0.015600326125986386
+            ]
+          },
+          "Cuomo": {
+            "edges": 24,
+            "cultures": 3,
+            "common_mse": 0.014436750656496465,
+            "alignment": 0.00031322513146376125,
+            "correction_mse": 0.00030055287086271483,
+            "excess_mse": -0.00032589739206480766,
+            "relative_rmse_change": -0.01135150391741968,
+            "rmse": 0.11878911256690007,
+            "common_rmse": 0.12015303015944485,
+            "cosine": 0.1503700804308879,
+            "alpha_oracle_descriptive": 1.0421631660501915,
+            "own_minus_swap_mse": 0.00020419629340619782,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.02233137307394939,
+              -0.0020157514728437187
+            ]
+          },
+          "Jerber": {
+            "edges": 19,
+            "cultures": 2,
+            "common_mse": 0.018100312092277412,
+            "alignment": 0.001525708942252528,
+            "correction_mse": 0.0014142941095568588,
+            "excess_mse": -0.001637123774948197,
+            "relative_rmse_change": -0.04629525941886037,
+            "rmse": 0.12830895649692275,
+            "common_rmse": 0.13453740034755174,
+            "cosine": 0.3015496257262177,
+            "alpha_oracle_descriptive": 1.0787776969039196,
+            "own_minus_swap_mse": 0.0014043346802047703,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.053603071604752306,
+              -0.03471009200513653
+            ]
+          }
+        }
+      }
+    },
+    "set": {
+      "df": 5.999999999999892,
+      "lambda_ridge": 5.143824178563782,
+      "rank": 64,
+      "scores": {
+        "development": {
+          "all": {
+            "edges": 33,
+            "cultures": 4,
+            "common_mse": 0.017910539895454578,
+            "alignment": 0.002065709032253277,
+            "correction_mse": 0.0019381019124368145,
+            "excess_mse": -0.0021933161520697395,
+            "relative_rmse_change": -0.06322869486313099,
+            "rmse": 0.12536835224004836,
+            "common_rmse": 0.1338302652446545,
+            "cosine": 0.3506117808800138,
+            "alpha_oracle_descriptive": 1.0658412847114007,
+            "own_minus_swap_mse": 0.002096673331849142,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.09662148632490719,
+              -0.02667833650187157
+            ]
+          },
+          "Cuomo": {
+            "edges": 8,
+            "cultures": 2,
+            "common_mse": 0.014839317820428613,
+            "alignment": 0.0009158196763068768,
+            "correction_mse": 0.0010504243657358237,
+            "excess_mse": -0.00078121498687793,
+            "relative_rmse_change": -0.02667833650187157,
+            "rmse": 0.1185668707251342,
+            "common_rmse": 0.12181673867095857,
+            "cosine": 0.23196401023415802,
+            "alpha_oracle_descriptive": 0.8718568477468094,
+            "own_minus_swap_mse": 0.0021442026313498253,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.0444235220749285,
+              -0.014272139728514932
+            ]
+          },
+          "Jerber": {
+            "edges": 25,
+            "cultures": 2,
+            "common_mse": 0.020981761970480555,
+            "alignment": 0.0032155983881996786,
+            "correction_mse": 0.0028257794591378055,
+            "excess_mse": -0.0036054173172615517,
+            "relative_rmse_change": -0.08996471191361777,
+            "rmse": 0.13181936372634714,
+            "common_rmse": 0.14485082661303855,
+            "cosine": 0.41761077196813856,
+            "alpha_oracle_descriptive": 1.1379509387405675,
+            "own_minus_swap_mse": 0.0020491440323484604,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.10606989171714998,
+              -0.06992366706355524
+            ]
+          }
+        },
+        "historical_dev": {
+          "all": {
+            "edges": 43,
+            "cultures": 5,
+            "common_mse": 0.015902175230808852,
+            "alignment": 0.0013998758780350005,
+            "correction_mse": 0.0015826903139236298,
+            "excess_mse": -0.0012170614421463711,
+            "relative_rmse_change": -0.039028759206068075,
+            "rmse": 0.12118215127923122,
+            "common_rmse": 0.12610382718541438,
+            "cosine": 0.27903796142565357,
+            "alpha_oracle_descriptive": 0.8844913409273251,
+            "own_minus_swap_mse": 0.001235010369429047,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.06630912184970694,
+              -0.019087855326330283
+            ]
+          },
+          "Cuomo": {
+            "edges": 24,
+            "cultures": 3,
+            "common_mse": 0.014436750656496465,
+            "alignment": 0.0009081410036571995,
+            "correction_mse": 0.001031518499683522,
+            "excess_mse": -0.0007847635076308772,
+            "relative_rmse_change": -0.027559120206829824,
+            "rmse": 0.11684171835806587,
+            "common_rmse": 0.12015303015944485,
+            "cosine": 0.23533149111828433,
+            "alpha_oracle_descriptive": 0.8803923574185285,
+            "own_minus_swap_mse": 0.0013720389588469269,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.08083877628166647,
+              -0.006274921919443788
+            ]
+          },
+          "Jerber": {
+            "edges": 19,
+            "cultures": 2,
+            "common_mse": 0.018100312092277412,
+            "alignment": 0.0021374781896017006,
+            "correction_mse": 0.0024094480352837904,
+            "excess_mse": -0.0018655083439196108,
+            "relative_rmse_change": -0.05293346707709112,
+            "rmse": 0.12741586929561718,
+            "common_rmse": 0.13453740034755174,
+            "cosine": 0.32366808494834853,
+            "alpha_oracle_descriptive": 0.8871235894282083,
+            "own_minus_swap_mse": 0.0010294674853022264,
+            "bootstrap_relative_rmse_change_ci95": [
+              -0.058723914865077,
+              -0.04373552895090371
+            ]
+          }
+        }
+      }
+    },
+    "global": {
+      "scores": {
+        "development": {
+          "all": {
+            "edges": 33,
+            "cultures": 4,
+            "common_mse": 0.017910539895454578,
+            "alignment": 0.0011610780284648143,
+            "correction_mse": 0.000612295583404224,
+            "excess_mse": -0.0017098604735254048,
+            "relative_rmse_change": -0.04893045400217155,
+            "rmse": 0.1272818896070025,
+            "common_rmse": 0.1338302652446545,
+            "cosine": 0.3506117808800139,
+            "alpha_oracle_descriptive": 1.896270461415849
+          },
+          "Cuomo": {
+            "edges": 8,
+            "cultures": 2,
+            "common_mse": 0.014839317820428613,
+            "alignment": 0.000514756961214321,
+            "correction_mse": 0.0003318557170358277,
+            "excess_mse": -0.0006976582053928144,
+            "relative_rmse_change": -0.023790068501033823,
+            "rmse": 0.11891871011340394,
+            "common_rmse": 0.12181673867095857,
+            "cosine": 0.23196401023415805,
+            "alpha_oracle_descriptive": 1.5511468833871165
+          },
+          "Jerber": {
+            "edges": 25,
+            "cultures": 2,
+            "common_mse": 0.020981761970480555,
+            "alignment": 0.0018073990957153073,
+            "correction_mse": 0.0008927354497726203,
+            "excess_mse": -0.0027220627416579945,
+            "relative_rmse_change": -0.0671198935573365,
+            "rmse": 0.1351284545490792,
+            "common_rmse": 0.14485082661303855,
+            "cosine": 0.4176107719681384,
+            "alpha_oracle_descriptive": 2.024562927545503
+          }
+        },
+        "historical_dev": {
+          "all": {
+            "edges": 43,
+            "cultures": 5,
+            "common_mse": 0.015902175230808852,
+            "alignment": 0.000786831591083948,
+            "correction_mse": 0.0005000120390437295,
+            "excess_mse": -0.0010736511431241667,
+            "relative_rmse_change": -0.034347884830675746,
+            "rmse": 0.12177242745254233,
+            "common_rmse": 0.12610382718541438,
+            "cosine": 0.2790379614256535,
+            "alpha_oracle_descriptive": 1.573625292280481
+          },
+          "Cuomo": {
+            "edges": 24,
+            "cultures": 3,
+            "common_mse": 0.014436750656496465,
+            "alignment": 0.0005104409912678717,
+            "correction_mse": 0.0003258828741166949,
+            "excess_mse": -0.0006949991084190487,
+            "relative_rmse_change": -0.024367366794400325,
+            "rmse": 0.11722521720209102,
+            "common_rmse": 0.12015303015944485,
+            "cosine": 0.23533149111828428,
+            "alpha_oracle_descriptive": 1.566332666763853
+          },
+          "Jerber": {
+            "edges": 19,
+            "cultures": 2,
+            "common_mse": 0.018100312092277412,
+            "alignment": 0.0012014174908080624,
+            "correction_mse": 0.0007612057864342813,
+            "excess_mse": -0.0016416291951818433,
+            "relative_rmse_change": -0.04642576678376731,
+            "rmse": 0.12829139837532197,
+            "common_rmse": 0.13453740034755174,
+            "cosine": 0.3236680849483485,
+            "alpha_oracle_descriptive": 1.5783084051894378
+          }
+        }
+      }
+    },
+    "by_study": {
+      "scores": {
+        "development": {
+          "all": {
+            "edges": 8,
+            "cultures": 2,
+            "common_mse": 0.014839317820428613,
+            "alignment": 0.000514756961214321,
+            "correction_mse": 0.0003318557170358277,
+            "excess_mse": -0.0006976582053928144,
+            "relative_rmse_change": -0.023790068501033823,
+            "rmse": 0.11891871011340394,
+            "common_rmse": 0.12181673867095857,
+            "cosine": 0.23196401023415805,
+            "alpha_oracle_descriptive": 1.5511468833871165
+          },
+          "Cuomo": {
+            "edges": 8,
+            "cultures": 2,
+            "common_mse": 0.014839317820428613,
+            "alignment": 0.000514756961214321,
+            "correction_mse": 0.0003318557170358277,
+            "excess_mse": -0.0006976582053928144,
+            "relative_rmse_change": -0.023790068501033823,
+            "rmse": 0.11891871011340394,
+            "common_rmse": 0.12181673867095857,
+            "cosine": 0.23196401023415805,
+            "alpha_oracle_descriptive": 1.5511468833871165
+          }
+        },
+        "historical_dev": {
+          "all": {
+            "edges": 24,
+            "cultures": 3,
+            "common_mse": 0.014436750656496465,
+            "alignment": 0.0005104409912678717,
+            "correction_mse": 0.0003258828741166949,
+            "excess_mse": -0.0006949991084190487,
+            "relative_rmse_change": -0.024367366794400325,
+            "rmse": 0.11722521720209102,
+            "common_rmse": 0.12015303015944485,
+            "cosine": 0.23533149111828428,
+            "alpha_oracle_descriptive": 1.566332666763853
+          },
+          "Cuomo": {
+            "edges": 24,
+            "cultures": 3,
+            "common_mse": 0.014436750656496465,
+            "alignment": 0.0005104409912678717,
+            "correction_mse": 0.0003258828741166949,
+            "excess_mse": -0.0006949991084190487,
+            "relative_rmse_change": -0.024367366794400325,
+            "rmse": 0.11722521720209102,
+            "common_rmse": 0.12015303015944485,
+            "cosine": 0.23533149111828428,
+            "alpha_oracle_descriptive": 1.566332666763853
+          }
+        }
+      }
+    }
+  },
+  "label_edges": 252,
+  "evaluated_edges": {
+    "development": 33,
+    "historical_dev": 43
+  }
+}

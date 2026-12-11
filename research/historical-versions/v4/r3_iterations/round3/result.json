@@ -1,0 +1,127 @@
+{
+  "torch": "2.12.0+cpu",
+  "summary": {
+    "stable": {
+      "linear": {
+        "protected_rmse": 0.035115374038413825,
+        "auxiliary_rmse": 0.3443990824722454
+      },
+      "attention": {
+        "protected_rmse": 0.1322574493813317,
+        "auxiliary_rmse": 0.2685463971403539
+      },
+      "unrestricted_hybrid": {
+        "protected_rmse": 0.09041480325742991,
+        "auxiliary_rmse": 0.2854697930076431
+      },
+      "protected_hybrid": {
+        "protected_rmse": 0.035115374038413825,
+        "auxiliary_rmse": 0.24399819634299064
+      }
+    },
+    "changed": {
+      "linear": {
+        "protected_rmse": 0.2910653951380044,
+        "auxiliary_rmse": 0.3443990824722454
+      },
+      "attention": {
+        "protected_rmse": 0.2904333786424543,
+        "auxiliary_rmse": 0.2685463971403539
+      },
+      "unrestricted_hybrid": {
+        "protected_rmse": 0.3097102311055278,
+        "auxiliary_rmse": 0.2854697930076431
+      },
+      "protected_hybrid": {
+        "protected_rmse": 0.2910653951380044,
+        "auxiliary_rmse": 0.24399819634299064
+      }
+    }
+  },
+  "selection": [
+    {
+      "seed": 7,
+      "arm": "linear",
+      "step": 120,
+      "validation_mse": 0.03014129400253296,
+      "trainable_parameters": 2
+    },
+    {
+      "seed": 7,
+      "arm": "attention",
+      "step": 60,
+      "validation_mse": 0.01109631359577179,
+      "trainable_parameters": 1186
+    },
+    {
+      "seed": 7,
+      "arm": "unrestricted_hybrid",
+      "step": 60,
+      "validation_mse": 0.00907112006098032,
+      "trainable_parameters": 1188
+    },
+    {
+      "seed": 7,
+      "arm": "protected_hybrid",
+      "step": 120,
+      "validation_mse": 0.00959992129355669,
+      "trainable_parameters": 1188
+    },
+    {
+      "seed": 17,
+      "arm": "linear",
+      "step": 120,
+      "validation_mse": 0.029775941744446754,
+      "trainable_parameters": 2
+    },
+    {
+      "seed": 17,
+      "arm": "attention",
+      "step": 120,
+      "validation_mse": 0.009098884649574757,
+      "trainable_parameters": 1186
+    },
+    {
+      "seed": 17,
+      "arm": "unrestricted_hybrid",
+      "step": 120,
+      "validation_mse": 0.004134788643568754,
+      "trainable_parameters": 1188
+    },
+    {
+      "seed": 17,
+      "arm": "protected_hybrid",
+      "step": 120,
+      "validation_mse": 0.005974495783448219,
+      "trainable_parameters": 1188
+    },
+    {
+      "seed": 29,
+      "arm": "linear",
+      "step": 120,
+      "validation_mse": 0.028140192851424217,
+      "trainable_parameters": 2
+    },
+    {
+      "seed": 29,
+      "arm": "attention",
+      "step": 60,
+      "validation_mse": 0.007380709517747164,
+      "trainable_parameters": 1186
+    },
+    {
+      "seed": 29,
+      "arm": "unrestricted_hybrid",
+      "step": 90,
+      "validation_mse": 0.00789733324199915,
+      "trainable_parameters": 1188
+    },
+    {
+      "seed": 29,
+      "arm": "protected_hybrid",
+      "step": 120,
+      "validation_mse": 0.00911820586770773,
+      "trainable_parameters": 1188
+    }
+  ]
+}

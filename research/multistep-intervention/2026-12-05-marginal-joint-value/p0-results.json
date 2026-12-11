@@ -1,0 +1,200 @@
+{
+  "synthetic": true,
+  "note": "closed-form/enumerated quantities, no learning",
+  "seed": 20261205,
+  "claims": {
+    "H_A_marginal_preserved": {
+      "sup_err_after_5_steps": 5.551115123125783e-17,
+      "sinkhorn_residual": 1.1102230246251565e-16,
+      "max_beta_change_per_step": 0.36162673107744336,
+      "verdict": "pass"
+    },
+    "H_B_average_utility_zero_gain": {
+      "J_marginal_only": [
+        0.3838795752656329,
+        0.5514395126423848
+      ],
+      "J_marginal_preserving_belief": [
+        0.38387957526563293,
+        0.5514395126423848
+      ],
+      "abs_gain": 5.551115123125783e-17,
+      "argmax_marginal": 1,
+      "argmax_belief": 1,
+      "unconstrained_mixture_gain": [
+        0.024927500736655173,
+        0.007198019952535661
+      ],
+      "unconstrained_marginal_error": 0.10989847043880713,
+      "verdict": "pass"
+    },
+    "H_C_observation_is_the_channel": {
+      "identity_residual_max": 2.168404344971009e-18,
+      "per_observation": [
+        {
+          "obs": 0,
+          "d_prior": 0.011376967098073535,
+          "d_post": 0.009929029970833477,
+          "d_post_minus_prior": -0.0014479371272400586,
+          "cov_over_EL": -0.0014479371272400564,
+          "identity_residual": 2.168404344971009e-18,
+          "marginal_drift": 0.01745605926365007
+        },
+        {
+          "obs": 1,
+          "d_prior": 0.011376967098073535,
+          "d_post": 0.013504351480325968,
+          "d_post_minus_prior": 0.0021273843822524324,
+          "cov_over_EL": 0.002127384382252434,
+          "identity_residual": 1.734723475976807e-18,
+          "marginal_drift": 0.02564734832371307
+        }
+      ],
+      "marginal_drift_max": 0.02564734832371307,
+      "gap_change_share_of_prior_gap": 0.1869904662563947,
+      "near_tie_utility": {
+        "prior_gap": 0.00033644841026272965,
+        "per_observation": [
+          {
+            "obs": 0,
+            "gap_prior": 0.00033644841026272965,
+            "gap_post": -0.0033880123306401153
+          },
+          {
+            "obs": 1,
+            "gap_prior": 0.00033644841026272965,
+            "gap_post": 0.0058086194482496675
+          }
+        ],
+        "ranking_flipped": true,
+        "max_info_gain": 0.005472171037986938
+      },
+      "verdict": "pass"
+    },
+    "H_D_nonlinear_population_channel": {
+      "n_cells": 8,
+      "q": 0.6,
+      "per_action": {
+        "action_0": {
+          "per_mode_prob": [
+            0.16905661895144855,
+            0.6772270138497027
+          ],
+          "mean_prob": 0.4113035462102475,
+          "J_mixture_kernel": 0.36612065741766525,
+          "J_mean_matched_single": 0.1916627088495386,
+          "abs_gap": 0.17445794856812666
+        },
+        "action_1": {
+          "per_mode_prob": [
+            0.3145574145715721,
+            0.7344498481917567
+          ],
+          "mean_prob": 0.5147218728810232,
+          "J_mixture_kernel": 0.448316593090122,
+          "J_mean_matched_single": 0.3959309310658694,
+          "abs_gap": 0.0523856620242526
+        }
+      },
+      "max_gap": 0.17445794856812666,
+      "mean_per_cell_prob_gap": 5.551115123125783e-17,
+      "argmax_mixture": 1,
+      "argmax_mean_matched": 1,
+      "argmax_differs": false,
+      "verdict": "pass"
+    },
+    "H_E_reprojection_cost": {
+      "true_outcome_probs_for_heldout_sister": {
+        "0": 0.7311010430032763,
+        "1": 0.26889895699672356
+      },
+      "expected_nll_honest": 0.5821606399290524,
+      "expected_nll_reprojected": 0.5821618061708409,
+      "cost_nats": 1.1662417884750198e-06,
+      "realised_single_outcome_nll": {
+        "honest": 1.3134195944923654,
+        "reprojected": 1.3109031516139351
+      },
+      "marginal_drift_removed": 1.1102230246251565e-16,
+      "verdict": "pass"
+    },
+    "H_F_constraint_self_defeating": {
+      "max_dev_of_K_c_from_P_row": 1.6653345369377348e-16,
+      "solved_K": [
+        [
+          0.3232786042665742,
+          0.312896077741279,
+          0.07330219137447408,
+          0.29052312661767266
+        ],
+        [
+          0.323278604266574,
+          0.3128960777412791,
+          0.07330219137447419,
+          0.29052312661767266
+        ]
+      ],
+      "reference_row": [
+        0.3232786042665741,
+        0.31289607774127914,
+        0.07330219137447413,
+        0.29052312661767266
+      ],
+      "verdict": "pass"
+    },
+    "H_H_identifiability": {
+      "two_state_marginal_gap_any_horizon": 0.0,
+      "two_state_paired_nll_identity": 62.79777526347397,
+      "two_state_paired_nll_swap": 627.9777526347398,
+      "mmd_rotated_vs_unrotated": 0.0010787862267402915,
+      "mmd_null_two_draws": 0.0009457561299568429,
+      "matched_trajectory_msd_static_vs_rotation": 0.12405104830705073,
+      "verdict": "pass"
+    },
+    "H_I_marginal_blind_joint_visible": {
+      "marginal_gap_between_two_lineage_mechanisms": 5.551115123125783e-17,
+      "marginal_gap_to_reference": 5.551115123125783e-17,
+      "sister_both_target_true_mechanism": 0.2352489175388242,
+      "sister_both_target_sharpened_mechanism": 0.21500903460441834,
+      "sister_statistic_gap": 0.020239882934405873,
+      "label_permutation_is_a_symmetry": {
+        "marginal_gap": 0.0,
+        "sister_gap": 0.0
+      },
+      "verdict": "pass"
+    },
+    "H_J_selection_channel": {
+      "grid_cells": 30,
+      "argmax_disagreements": 0,
+      "disagreement_rate": 0.0,
+      "note": "post-review extension; identical per-cell means by construction",
+      "verdict": "channel empty on this grid"
+    },
+    "H_K_advantage_change_upper_bound": {
+      "d_spread": 0.09793593894024118,
+      "per_observation": [
+        {
+          "obs": 0,
+          "delta": -0.0014479371272400586,
+          "tv": 0.22680333368519817,
+          "mutual_information": 0.0011473244290335083,
+          "tv_bound": 0.022212197439236712,
+          "pinsker_bound": 0.0023456878262423445,
+          "slack_tv": 15.340581452991552,
+          "slack_pinsker": 1.6200204982059587
+        },
+        {
+          "obs": 1,
+          "delta": 0.0021273843822524324,
+          "tv": 0.33323123003578,
+          "mutual_information": 0.0011473244290335083,
+          "tv_bound": 0.03263531339776561,
+          "pinsker_bound": 0.0023456878262423445,
+          "slack_tv": 15.340581452991579,
+          "slack_pinsker": 1.1026158910496358
+        }
+      ],
+      "verdict": "pass"
+    }
+  }
+}

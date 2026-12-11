@@ -1,0 +1,883 @@
+{
+  "scope": "Independent algebraic replay and held lineage/period reconstruction; no optimizer rerun. Geometry uses test responses only for post-fit diagnostics. The constraint equals a reweighting of within-stage variances of action-centered prediction errors, which the audit checks for every field. It gives no direct supervision in the null space of the frozen reader.",
+  "panel_sha256": "3d3c8635271629c9506838793c5027025107f5479cada3881f57f47bdfa92f93",
+  "verification_script_sha256": "c293162e321999041bb4037620fc6503ca42208ce49d55a8905f81bc9da64d56",
+  "leave_lineages_and_cycle": {
+    "folds": 61,
+    "menu_methods": 19,
+    "future_methods": 31,
+    "verified_interaction_rmse": {
+      "plain_open": 0.22489064219614335,
+      "branch_open": 0.25734465273518675,
+      "direct_branch": 0.18829817039709013,
+      "common": 0.1830530535457605
+    },
+    "mean_train_constraint_by_fitted_field": {
+      "plain": [
+        0.9833516833424756,
+        0.7715817176843871
+      ],
+      "branch": [
+        0.9833516833424756,
+        0.6298346547149032
+      ]
+    },
+    "train_technical_agreement": {
+      "unique_training_pairs": 79,
+      "stages": 7,
+      "drug_pairs": 1128,
+      "positive_cross_product_drug_pairs": 1122,
+      "observed_energy": 0.031668295239870206,
+      "same_drugpair_across_replicates": 0.02372469500496019,
+      "cross_over_observed": 0.7491623665012107,
+      "per_drugpair_cross_product_quantiles": [
+        -0.003909428311807181,
+        0.009871675266109634,
+        0.016686845274387477,
+        0.027135999400042667,
+        0.21431922191954422
+      ],
+      "cross_over_observed_by_drug_against_47_others": {
+        "(S)-Crizotinib": 0.7109891474514644,
+        "5-R-Rivaroxaban": 0.7306650116355659,
+        "ABBV-744": 0.7302810070870978,
+        "AdipoRon": 0.7199648584395429,
+        "Agomelatine": 0.7646076171752872,
+        "Autophinib": 0.7513772682460377,
+        "CK-869": 0.7040671014063611,
+        "Camptothecin": 0.7679320142755534,
+        "Canrenone": 0.7509246174638244,
+        "Cilengitide": 0.6629279313899953,
+        "Cinacalcet": 0.6859644544372067,
+        "Cyclophosphamide": 0.774388288099771,
+        "Decitabine": 0.788466238041614,
+        "Docetaxel": 0.8144752921556474,
+        "Doxorubicin (hydrochloride)": 0.6914237854296834,
+        "Enzastaurin": 0.6767347433498658,
+        "Erlotinib": 0.7313288236557768,
+        "Etoposide": 0.6788224381396506,
+        "FX-11": 0.5654915120260608,
+        "Floxuridine": 0.77250198413508,
+        "GI254023X": 0.6508368586959422,
+        "Galanthamine": 0.8127990402240269,
+        "Gemcitabine": 0.7423265035836967,
+        "Genipin": 0.6592436053282624,
+        "Ibrutinib": 0.7961131967410194,
+        "Irinotecan": 0.719695450777466,
+        "Lapatinib": 0.743257854227472,
+        "Loxapine": 0.7501676916329414,
+        "ML-210": 0.8402836410803541,
+        "Midostaurin": 0.6685944130240322,
+        "Mycophenolate Mofetil": 0.6992911706682418,
+        "Na Thiosulfate": 0.8688846697434931,
+        "Olaparib": 0.6110729987736618,
+        "PFI-4": 0.8870064528845577,
+        "Paclitaxel": 0.7193279933249797,
+        "Paxilline": 0.7645517655712368,
+        "Pazopanib": 0.6977527144292639,
+        "Quizartinib": 0.7126761485279038,
+        "Ruxolitinib": 0.7229865281896576,
+        "SN-38": 0.760042301597964,
+        "SP2509": 0.7376798598219345,
+        "Selumetinib": 0.7636315784147972,
+        "Temozolomide": 0.8043818319869426,
+        "Topotecan (Hydrochloride)": 0.6345555298343996,
+        "Trametinib": 0.6567913518743392,
+        "Triptolide": 0.762468534050009,
+        "Vincristine (sulfate)": 0.6766418212692771,
+        "Vorinostat": 0.7264466956201948
+      },
+      "common_reference": "DMSO and STS shared within technical replicates; between-replicate agreement is descriptive."
+    },
+    "held_geometry": {
+      "held_pair_stages": 79,
+      "stage_zero_pairs": 15,
+      "grouping": "Within actual stage, excluding shared WT; at least three pairs with varying ranks. No inferential p values.",
+      "measures": {
+        "three_reading_energy": {
+          "origin": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.7785714285714285,
+                "far_minus_near_measured_energy": 0.02152219523734867
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.10259740259740259,
+                "far_minus_near_measured_energy": -0.005064424564391969
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.1964285714285714,
+                "far_minus_near_measured_energy": 0.0040112880997256704
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.2,
+                "far_minus_near_measured_energy": -0.005810671271134597
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.6,
+                "far_minus_near_measured_energy": 0.002462030325015326
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.05694805194805193,
+            "informative_pairs": 63
+          },
+          "plain_state": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.6142857142857142,
+                "far_minus_near_measured_energy": 0.022826481022339615
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.28181818181818186,
+                "far_minus_near_measured_energy": 0.011083218867570868
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.06071428571428571,
+                "far_minus_near_measured_energy": -0.009284079397442933
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.7714285714285715,
+                "far_minus_near_measured_energy": 0.01670982960461659
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.3714285714285715,
+                "far_minus_near_measured_energy": 0.0038809612332106527
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.3956493506493507,
+            "informative_pairs": 63
+          },
+          "branch_state": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.7714285714285712,
+                "far_minus_near_measured_energy": 0.02357799965047006
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.3025974025974026,
+                "far_minus_near_measured_energy": 0.0134840689747118
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.3107142857142856,
+                "far_minus_near_measured_energy": -0.013950528912262502
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.8285714285714287,
+                "far_minus_near_measured_energy": 0.031490549010140964
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.028571428571428574,
+                "far_minus_near_measured_energy": 0.004272865761093765
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.3240909090909091,
+            "informative_pairs": 63
+          },
+          "plain_readout": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.4678571428571427,
+                "far_minus_near_measured_energy": 0.018760973585547194
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.24415584415584415,
+                "far_minus_near_measured_energy": 0.007671665618397432
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.04285714285714285,
+                "far_minus_near_measured_energy": -0.006955922814996109
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.3714285714285715,
+                "far_minus_near_measured_energy": 0.01627813668387401
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.4285714285714286,
+                "far_minus_near_measured_energy": 0.0038809612332106527
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.29383116883116883,
+            "informative_pairs": 63
+          },
+          "branch_readout": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.7071428571428571,
+                "far_minus_near_measured_energy": 0.024090048525010448
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.3025974025974026,
+                "far_minus_near_measured_energy": 0.019823341872942178
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.175,
+                "far_minus_near_measured_energy": -0.011092491053643364
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.08571428571428573,
+                "far_minus_near_measured_energy": 0.005810671271134597
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.2571428571428572,
+                "far_minus_near_measured_energy": -0.00786177312633195
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.13266233766233762,
+            "informative_pairs": 63
+          }
+        },
+        "cross_reading_energy": {
+          "origin": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.7142857142857142,
+                "far_minus_near_measured_energy": 0.014257307190661267
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.274025974025974,
+                "far_minus_near_measured_energy": -0.0010222524040154404
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.3107142857142856,
+                "far_minus_near_measured_energy": 0.0018003013238693556
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.2,
+                "far_minus_near_measured_energy": -0.0007682154559008302
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.6,
+                "far_minus_near_measured_energy": 0.002217583502139851
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.055519480519480545,
+            "informative_pairs": 63
+          },
+          "plain_state": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.5607142857142856,
+                "far_minus_near_measured_energy": 0.015526595982421522
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.36233766233766235,
+                "far_minus_near_measured_energy": 0.015660402485212076
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.10357142857142855,
+                "far_minus_near_measured_energy": -0.008686083012546572
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.7714285714285715,
+                "far_minus_near_measured_energy": 0.017236322992975502
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.3714285714285715,
+                "far_minus_near_measured_energy": 0.003650956462921136
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.39246753246753247,
+            "informative_pairs": 63
+          },
+          "branch_state": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.7249999999999999,
+                "far_minus_near_measured_energy": 0.016115642738260424
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.4194805194805195,
+                "far_minus_near_measured_energy": 0.014955201954642713
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.3107142857142856,
+                "far_minus_near_measured_energy": -0.01246605780552994
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.8285714285714287,
+                "far_minus_near_measured_energy": 0.027976027116776946
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.028571428571428574,
+                "far_minus_near_measured_energy": 0.003998648807451226
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.3381818181818182,
+            "informative_pairs": 63
+          },
+          "plain_readout": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.4428571428571427,
+                "far_minus_near_measured_energy": 0.011789596068862686
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.24675324675324672,
+                "far_minus_near_measured_energy": 0.008432970213053274
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.175,
+                "far_minus_near_measured_energy": -0.010404712190930938
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.3714285714285715,
+                "far_minus_near_measured_energy": 0.01539438264290352
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.4285714285714286,
+                "far_minus_near_measured_energy": 0.003650956462921136
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.2629220779220779,
+            "informative_pairs": 63
+          },
+          "branch_readout": {
+            "by_stage": [
+              {
+                "stage": 3,
+                "pairs": 15,
+                "spearman": 0.682142857142857,
+                "far_minus_near_measured_energy": 0.016486509331515152
+              },
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.43506493506493504,
+                "far_minus_near_measured_energy": 0.02125970935606141
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.2571428571428571,
+                "far_minus_near_measured_energy": -0.010837593270263169
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.08571428571428573,
+                "far_minus_near_measured_energy": 0.0007682154559008302
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.2571428571428572,
+                "far_minus_near_measured_energy": -0.00832554087850303
+              }
+            ],
+            "eligible_stages": 5,
+            "equal_stage_spearman": 0.1377272727272727,
+            "informative_pairs": 63
+          }
+        }
+      }
+    }
+  },
+  "past_only": {
+    "folds": 31,
+    "menu_methods": 19,
+    "future_methods": 31,
+    "verified_interaction_rmse": {
+      "plain_open": 0.26582244568667046,
+      "branch_open": 0.25645708047910515,
+      "direct_branch": 0.19749429235122676,
+      "common": 0.18871978836994613
+    },
+    "mean_train_constraint_by_fitted_field": {
+      "plain": [
+        0.8695467849836288,
+        0.6637008753275998
+      ],
+      "branch": [
+        0.8695467849836288,
+        0.5930710646862052
+      ]
+    },
+    "train_technical_agreement": {
+      "unique_training_pairs": 72,
+      "stages": 6,
+      "drug_pairs": 1128,
+      "positive_cross_product_drug_pairs": 1120,
+      "observed_energy": 0.032422417340699165,
+      "same_drugpair_across_replicates": 0.024171993050716108,
+      "cross_over_observed": 0.7455333387610653,
+      "per_drugpair_cross_product_quantiles": [
+        -0.004333769567889674,
+        0.011431196814189665,
+        0.018313398257562497,
+        0.029295353599029572,
+        0.12777251442023455
+      ],
+      "cross_over_observed_by_drug_against_47_others": {
+        "(S)-Crizotinib": 0.7195352587985836,
+        "5-R-Rivaroxaban": 0.7330918401253558,
+        "ABBV-744": 0.7418657993100345,
+        "AdipoRon": 0.7219901164212295,
+        "Agomelatine": 0.7681547592277531,
+        "Autophinib": 0.7343320428080575,
+        "CK-869": 0.7161357039459485,
+        "Camptothecin": 0.7909984708146044,
+        "Canrenone": 0.7532585207794579,
+        "Cilengitide": 0.7135203025418009,
+        "Cinacalcet": 0.68753681661328,
+        "Cyclophosphamide": 0.7657690366854759,
+        "Decitabine": 0.7921721172051163,
+        "Docetaxel": 0.8065494913128122,
+        "Doxorubicin (hydrochloride)": 0.6852425582582149,
+        "Enzastaurin": 0.6951727701290811,
+        "Erlotinib": 0.7392181553375404,
+        "Etoposide": 0.7088293743222016,
+        "FX-11": 0.7463677143606054,
+        "Floxuridine": 0.7735808714909788,
+        "GI254023X": 0.6529027884553635,
+        "Galanthamine": 0.8203058473000999,
+        "Gemcitabine": 0.709130950092529,
+        "Genipin": 0.6417650340091746,
+        "Ibrutinib": 0.8002025415175705,
+        "Irinotecan": 0.7310338641698196,
+        "Lapatinib": 0.6718722575611719,
+        "Loxapine": 0.7640401796934231,
+        "ML-210": 0.8529746658257544,
+        "Midostaurin": 0.6506394495822145,
+        "Mycophenolate Mofetil": 0.7009096950127472,
+        "Na Thiosulfate": 0.7624530814068325,
+        "Olaparib": 0.5988438419962585,
+        "PFI-4": 0.9005132281937352,
+        "Paclitaxel": 0.7194782653825929,
+        "Paxilline": 0.7561163043089119,
+        "Pazopanib": 0.6891739701900723,
+        "Quizartinib": 0.6822941273660523,
+        "Ruxolitinib": 0.7405815174599681,
+        "SN-38": 0.7436345071698917,
+        "SP2509": 0.7376531709733647,
+        "Selumetinib": 0.7572825779300113,
+        "Temozolomide": 0.809753591219386,
+        "Topotecan (Hydrochloride)": 0.6632056267236799,
+        "Trametinib": 0.6271630086927975,
+        "Triptolide": 0.778539363580135,
+        "Vincristine (sulfate)": 0.6481834827626569,
+        "Vorinostat": 0.6784346383013276
+      },
+      "common_reference": "DMSO and STS shared within technical replicates; between-replicate agreement is descriptive."
+    },
+    "held_geometry": {
+      "held_pair_stages": 49,
+      "stage_zero_pairs": 0,
+      "grouping": "Within actual stage, excluding shared WT; at least three pairs with varying ranks. No inferential p values.",
+      "measures": {
+        "three_reading_energy": {
+          "origin": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.10259740259740259,
+                "far_minus_near_measured_energy": -0.005064424564391969
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.1964285714285714,
+                "far_minus_near_measured_energy": 0.0040112880997256704
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.2,
+                "far_minus_near_measured_energy": -0.005810671271134597
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.6,
+                "far_minus_near_measured_energy": 0.002462030325015326
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": -0.1234577922077922,
+            "informative_pairs": 48
+          },
+          "plain_state": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.3207792207792208,
+                "far_minus_near_measured_energy": 0.014014459360102871
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": 0.4357142857142856,
+                "far_minus_near_measured_energy": 0.022747651575845525
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.8857142857142858,
+                "far_minus_near_measured_energy": 0.01670982960461659
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.5428571428571429,
+                "far_minus_near_measured_energy": 0.008279840299644327
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": 0.5462662337662338,
+            "informative_pairs": 48
+          },
+          "branch_state": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.3532467532467533,
+                "far_minus_near_measured_energy": 0.015081022231587166
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": 0.23571428571428568,
+                "far_minus_near_measured_energy": 0.0018394251988283553
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.942857142857143,
+                "far_minus_near_measured_energy": 0.031490549010140964
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.08571428571428573,
+                "far_minus_near_measured_energy": -0.0034628940598982784
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": 0.3615259740259741,
+            "informative_pairs": 48
+          },
+          "plain_readout": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.04935064935064935,
+                "far_minus_near_measured_energy": 0.012207281902685801
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": 0.4142857142857142,
+                "far_minus_near_measured_energy": 0.016889680248974494
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.08571428571428573,
+                "far_minus_near_measured_energy": 0.01627813668387401
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.6,
+                "far_minus_near_measured_energy": 0.008279840299644327
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": 0.28733766233766234,
+            "informative_pairs": 48
+          },
+          "branch_readout": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.24935064935064938,
+                "far_minus_near_measured_energy": 0.012422760935123546
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": 0.5678571428571427,
+                "far_minus_near_measured_energy": 0.023684607462980855
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.6,
+                "far_minus_near_measured_energy": 0.031490549010140964
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.08571428571428573,
+                "far_minus_near_measured_energy": -0.0034628940598982784
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": 0.3328733766233766,
+            "informative_pairs": 48
+          }
+        },
+        "cross_reading_energy": {
+          "origin": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.274025974025974,
+                "far_minus_near_measured_energy": -0.0010222524040154404
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": -0.3107142857142856,
+                "far_minus_near_measured_energy": 0.0018003013238693556
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.2,
+                "far_minus_near_measured_energy": -0.0007682154559008302
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.6,
+                "far_minus_near_measured_energy": 0.002217583502139851
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": -0.10917207792207789,
+            "informative_pairs": 48
+          },
+          "plain_state": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.34285714285714286,
+                "far_minus_near_measured_energy": 0.01272922504400023
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": 0.35357142857142854,
+                "far_minus_near_measured_energy": 0.017965973411107675
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.8857142857142858,
+                "far_minus_near_measured_energy": 0.017236322992975502
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.5428571428571429,
+                "far_minus_near_measured_energy": 0.008745365792225766
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": 0.53125,
+            "informative_pairs": 48
+          },
+          "branch_state": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.4727272727272727,
+                "far_minus_near_measured_energy": 0.016811582436824225
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": 0.2178571428571428,
+                "far_minus_near_measured_energy": 0.0031418508268257136
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.942857142857143,
+                "far_minus_near_measured_energy": 0.027976027116776946
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.08571428571428573,
+                "far_minus_near_measured_energy": -0.003231131549198395
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": 0.3869318181818182,
+            "informative_pairs": 48
+          },
+          "plain_readout": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.05454545454545454,
+                "far_minus_near_measured_energy": 0.011639493005591237
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": 0.37857142857142856,
+                "far_minus_near_measured_energy": 0.014053316753130995
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.08571428571428573,
+                "far_minus_near_measured_energy": 0.01539438264290352
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": 0.6,
+                "far_minus_near_measured_energy": 0.008745365792225766
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": 0.2797077922077922,
+            "informative_pairs": 48
+          },
+          "branch_readout": {
+            "by_stage": [
+              {
+                "stage": 4,
+                "pairs": 21,
+                "spearman": 0.2909090909090909,
+                "far_minus_near_measured_energy": 0.012525900482101084
+              },
+              {
+                "stage": 5,
+                "pairs": 15,
+                "spearman": 0.4678571428571427,
+                "far_minus_near_measured_energy": 0.019772991774541008
+              },
+              {
+                "stage": 6,
+                "pairs": 6,
+                "spearman": 0.6,
+                "far_minus_near_measured_energy": 0.027976027116776946
+              },
+              {
+                "stage": 7,
+                "pairs": 6,
+                "spearman": -0.08571428571428573,
+                "far_minus_near_measured_energy": -0.003231131549198395
+              }
+            ],
+            "eligible_stages": 4,
+            "equal_stage_spearman": 0.318262987012987,
+            "informative_pairs": 48
+          }
+        }
+      }
+    }
+  }
+}

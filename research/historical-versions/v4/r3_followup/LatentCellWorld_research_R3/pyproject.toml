@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lcw-mechanism-research"
+version = "0.3.0"
+description = "Experimental unpaired endpoint susceptibility and mechanism falsification"
+requires-python = ">=3.10"
+dependencies = ["lcw-mechanism==0.3.0", "numpy>=1.24", "scipy>=1.10"]
+
+[tool.setuptools.packages.find]
+where = ["research"]
+include = ["lcw_research*"]

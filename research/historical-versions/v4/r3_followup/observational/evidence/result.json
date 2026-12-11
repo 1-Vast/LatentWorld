@@ -1,0 +1,249 @@
+{
+  "status": "completed_exploratory_observational_pilot",
+  "input_sha256": {
+    "datatset/Cuomo 2020/cell_metadata_cols.tsv": "35c6c5bc9306fe5982040c1bf9397a45fce8cc8a513f03bb3291dd282b63d294",
+    "datatset/Cuomo 2020/log_normalised_counts.csv.zip": "f62537dffa0b4fbd01f846bc63efa9d08a2f88d697d2a6fbdbb512020ae5e843",
+    "research/phase4_r2/results/continuation/cuomo/data_receipt.json": "1ed0a3ad4f60e56f5c20a7f9b8b21ab3776a89ec8cefbfe2ea6a984f95a4baf4"
+  },
+  "software": {
+    "python": "3.14.4",
+    "numpy": "2.4.4"
+  },
+  "observed_expression_rows": 11231,
+  "observed_cell_rows": 36044,
+  "component_counts": {
+    "train": 1,
+    "validation": 1,
+    "test": 3
+  },
+  "split_component_details": {
+    "Cuomo/expt_09": {
+      "sample": 28252,
+      "plate": 114,
+      "donor": 101,
+      "experiment": 24,
+      "eligible_pairs": 70,
+      "split": "train"
+    },
+    "Cuomo/expt_43": {
+      "sample": 2279,
+      "donor": 6,
+      "plate": 8,
+      "experiment": 1,
+      "eligible_pairs": 6,
+      "split": "test"
+    },
+    "Cuomo/expt_42": {
+      "sample": 1093,
+      "donor": 6,
+      "plate": 4,
+      "experiment": 1,
+      "eligible_pairs": 6,
+      "split": "validation"
+    },
+    "Cuomo/expt_45": {
+      "sample": 2114,
+      "plate": 8,
+      "donor": 6,
+      "experiment": 1,
+      "eligible_pairs": 6,
+      "split": "test"
+    },
+    "Cuomo/expt_44": {
+      "sample": 2306,
+      "plate": 8,
+      "donor": 6,
+      "experiment": 1,
+      "eligible_pairs": 6,
+      "split": "test"
+    }
+  },
+  "test_label_invariance": true,
+  "selection": {
+    "ridge_rna": {
+      "alpha": 10.0,
+      "bandwidth_factor": null,
+      "validation_rmse": 0.3674826336955586
+    },
+    "krr_rna": {
+      "alpha": 10.0,
+      "bandwidth_factor": 0.5,
+      "validation_rmse": 0.36419487173856296
+    },
+    "ridge_rna_pca_cov": {
+      "alpha": 10.0,
+      "bandwidth_factor": null,
+      "validation_rmse": 0.36554928414798954
+    },
+    "krr_rna_pca_cov": {
+      "alpha": 10.0,
+      "bandwidth_factor": 0.5,
+      "validation_rmse": 0.3626932284966018
+    },
+    "ridge_rna_random_cov": {
+      "alpha": 10.0,
+      "bandwidth_factor": null,
+      "validation_rmse": 0.3650205031286209
+    },
+    "krr_rna_random_cov": {
+      "alpha": 10.0,
+      "bandwidth_factor": 1.0,
+      "validation_rmse": 0.3634874750795025
+    }
+  },
+  "component_rmse": {
+    "Cuomo/expt_43": {
+      "persistence": 0.4627246539484018,
+      "training_mean_shift": 0.34093689078210293,
+      "ridge_rna": 0.3143891003178165,
+      "krr_rna": 0.3175250175940831,
+      "ridge_rna_pca_cov": 0.31097759848599826,
+      "krr_rna_pca_cov": 0.3194283086021051,
+      "ridge_rna_random_cov": 0.31564697658570867,
+      "krr_rna_random_cov": 0.32442425425754046
+    },
+    "Cuomo/expt_44": {
+      "persistence": 0.48599537387730934,
+      "training_mean_shift": 0.35389882959259017,
+      "ridge_rna": 0.3520421389942559,
+      "krr_rna": 0.35648940065182316,
+      "ridge_rna_pca_cov": 0.352792922817279,
+      "krr_rna_pca_cov": 0.3528922057372792,
+      "ridge_rna_random_cov": 0.35359567625305205,
+      "krr_rna_random_cov": 0.35402528713567144
+    },
+    "Cuomo/expt_45": {
+      "persistence": 0.5435798344249129,
+      "training_mean_shift": 0.39637113679266595,
+      "ridge_rna": 0.3869525867027239,
+      "krr_rna": 0.39501862857143927,
+      "ridge_rna_pca_cov": 0.3864994270434774,
+      "krr_rna_pca_cov": 0.392037059647359,
+      "ridge_rna_random_cov": 0.39000010686962244,
+      "krr_rna_random_cov": 0.3935970155424235
+    }
+  },
+  "macro_rmse": {
+    "persistence": 0.4974332874168746,
+    "training_mean_shift": 0.36373561905578633,
+    "ridge_rna": 0.3511279420049321,
+    "krr_rna": 0.35634434893911515,
+    "ridge_rna_pca_cov": 0.3500899827822515,
+    "krr_rna_pca_cov": 0.3547858579955811,
+    "ridge_rna_random_cov": 0.3530809199027944,
+    "krr_rna_random_cov": 0.35734885231187846
+  },
+  "comparisons": [
+    {
+      "candidate": "ridge_rna_pca_cov",
+      "reference": "ridge_rna",
+      "unit_effects": {
+        "Cuomo/expt_43": {
+          "improvement": 0.003411501831818209,
+          "improvement_pct": 1.0851208990291017
+        },
+        "Cuomo/expt_44": {
+          "improvement": -0.0007507838230230712,
+          "improvement_pct": -0.21326532817007582
+        },
+        "Cuomo/expt_45": {
+          "improvement": 0.000453159659246527,
+          "improvement_pct": 0.11710986689815739
+        }
+      },
+      "macro_improvement": 0.0010379592226805734,
+      "macro_improvement_pct": 0.29560712734904016,
+      "component_range": [
+        -0.0007507838230230712,
+        0.003411501831818209
+      ],
+      "wins": 2
+    },
+    {
+      "candidate": "ridge_rna_pca_cov",
+      "reference": "ridge_rna_random_cov",
+      "unit_effects": {
+        "Cuomo/expt_43": {
+          "improvement": 0.004669378099710408,
+          "improvement_pct": 1.4793039205438174
+        },
+        "Cuomo/expt_44": {
+          "improvement": 0.0008027534357730737,
+          "improvement_pct": 0.22702580650295623
+        },
+        "Cuomo/expt_45": {
+          "improvement": 0.003500679826145048,
+          "improvement_pct": 0.8976099658647874
+        }
+      },
+      "macro_improvement": 0.0029909371205428803,
+      "macro_improvement_pct": 0.8470967848861144,
+      "component_range": [
+        0.0008027534357730737,
+        0.004669378099710408
+      ],
+      "wins": 3
+    },
+    {
+      "candidate": "krr_rna_pca_cov",
+      "reference": "krr_rna",
+      "unit_effects": {
+        "Cuomo/expt_43": {
+          "improvement": -0.0019032910080220011,
+          "improvement_pct": -0.5994145036014586
+        },
+        "Cuomo/expt_44": {
+          "improvement": 0.0035971949145439663,
+          "improvement_pct": 1.0090608326549622
+        },
+        "Cuomo/expt_45": {
+          "improvement": 0.0029815689240802468,
+          "improvement_pct": 0.7547919790170221
+        }
+      },
+      "macro_improvement": 0.0015584909435340522,
+      "macro_improvement_pct": 0.43735531324514687,
+      "component_range": [
+        -0.0019032910080220011,
+        0.0035971949145439663
+      ],
+      "wins": 2
+    },
+    {
+      "candidate": "krr_rna_pca_cov",
+      "reference": "krr_rna_random_cov",
+      "unit_effects": {
+        "Cuomo/expt_43": {
+          "improvement": 0.004995945655435374,
+          "improvement_pct": 1.5399420943014275
+        },
+        "Cuomo/expt_44": {
+          "improvement": 0.0011330813983922439,
+          "improvement_pct": 0.32005662859839745
+        },
+        "Cuomo/expt_45": {
+          "improvement": 0.0015599558950644687,
+          "improvement_pct": 0.39633326307484396
+        }
+      },
+      "macro_improvement": 0.0025629943162973623,
+      "macro_improvement_pct": 0.7172247230447182,
+      "component_range": [
+        0.0011330813983922439,
+        0.004995945655435374
+      ],
+      "wins": 3
+    }
+  ],
+  "seed": 71,
+  "evidence_sha256": {
+    "feature_mask.json": "1fdd8c1e86cd0d3c6309f80356a7c737d5071930f1033ca455a6986674e68f9f",
+    "observed_summary.json": "6c6ce0b2d3f757b050eb02668e18a7a21871641d330b9421035e80be3cf85388",
+    "observed_summary.npz": "9b87cf7ad47af83499263b30b4882b8c8035392595a3244c899c10b01fef8054",
+    "predictions.npz": "1949d5b713b074cadbb70c1998c30bac91f78ef8965982bc54d021316ec456b3",
+    "training_transform.npz": "18e98cf72921c236ade734bff9fe70f8791b54780fb9ec1277e12bdff0168341",
+    "unit_rows.csv": "6f195caa2c7842b17aea580b1e355d98463afef331671b68bbbf30c08784f06e"
+  },
+  "producer_sha256": "98a550bf74c8cbdbc10a6acec605ccbf0619213baf3fc0bb7679c2926f2709ce",
+  "protocol_sha256": "ffa59991f569ea82c3b63e4738b8d545554f6b1c6fd04d11cc636292ccdf463d"
+}

@@ -1,0 +1,77 @@
+{
+  "train": 36,
+  "test": 8,
+  "means": {
+    "RNA only": 0.8837177664254751,
+    "sister only": 0.5255760464674455,
+    "conditional shrinkage": 0.6052946717747905,
+    "fixed empirical odds": 0.6343073785517344,
+    "marginal-balanced coupling": 0.6551678282056645,
+    "single association": 0.6332194598855259,
+    "direct joint": 0.5255838192042434,
+    "balanced direct joint": 0.5629662960057275,
+    "RNA plus sister local direct": 0.5289221389383639
+  },
+  "candidate_difference_interval": {
+    "RNA only": [
+      -0.40658690033470346,
+      -0.09240306431876376
+    ],
+    "sister only": [
+      -0.11277115036787305,
+      0.37044939501177027
+    ],
+    "conditional shrinkage": [
+      -0.05408578955798999,
+      0.18093346813969463
+    ],
+    "fixed empirical odds": [
+      -0.06297492139138908,
+      0.07327811291532281
+    ],
+    "marginal-balanced coupling": [
+      0.0,
+      0.0
+    ],
+    "single association": [
+      -0.022232897249261772,
+      0.055460186919547655
+    ],
+    "direct joint": [
+      -0.11280904844227585,
+      0.37045784382293406
+    ],
+    "balanced direct joint": [
+      0.03977945183032948,
+      0.15046836893685434
+    ],
+    "RNA plus sister local direct": [
+      -0.11187685767809354,
+      0.3619556055386797
+    ]
+  },
+  "chosen": [
+    {
+      "RNA only": "frozen",
+      "sister only": "raw",
+      "conditional shrinkage": "0.6",
+      "fixed empirical odds": "0.6",
+      "marginal-balanced coupling": "0.6",
+      "single association": "4.0",
+      "direct joint": "mean",
+      "balanced direct joint": "rbf0.25-10-0.25",
+      "RNA plus sister local direct": "2.0.6"
+    },
+    {
+      "RNA only": "frozen",
+      "sister only": "raw",
+      "conditional shrinkage": "0.6",
+      "fixed empirical odds": "1",
+      "marginal-balanced coupling": "0.6",
+      "single association": "4.0",
+      "direct joint": "mean",
+      "balanced direct joint": "rbf0.25-10-0.25",
+      "RNA plus sister local direct": "2.0.6"
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "source_sha256": {
+    "src/world/physical_time.py": "9760e2bd4633e6eb0a50722e92bd03c9b5068ce82d1112b8f73ee3a4c814be55",
+    "src/world/progress.py": "515692c4f181f2e9aabbe6ec5bc460ec0e30f0e38a85349953f07c4ea3dac721",
+    "research/2026-12-02-time-model/clock_head.py": "9ce080beedcfbf6587263a32465996973d1e93e7bbdd41b2f814edb0cbc16256",
+    "research/2026-12-02-time-core/missing/production/check.py": "2222eba6c4220f23857c490fe2dfe8be5513fc73b7348589092cdfbbfc5de970",
+    "research/2026-12-02-time-core/missing/production/cuomo_beta.npz": "748b405d56366234c0095a21caf7259518eae1879b8db17dcea4c059bd3e3d7d"
+  },
+  "results": {
+    "Dox": {
+      "input": "45fee8343a78d97d1d2b21c128d993bf5fcd7e01cb2db01e0b24657e26903e56",
+      "heldout_histories": 1,
+      "heldout_groups": 1,
+      "training_histories": 1,
+      "training_dates_hours": [
+        0.0,
+        12.0,
+        24.0,
+        36.0,
+        48.0,
+        60.0,
+        72.0,
+        84.0,
+        96.0,
+        108.0,
+        120.0,
+        132.0,
+        144.0,
+        156.0,
+        168.0,
+        180.0,
+        192.0
+      ],
+      "residual_half_life_hours": 12.0,
+      "rank": 0,
+      "frozen_sha": "188f73c8f8170e37d7526c6f01701b96709423eab4642404f20e87bc3be6bb5e",
+      "n_paths": 58,
+      "methods": {
+        "known": {
+          "group_horizon_macro": 0.10239426244373627,
+          "horizon": {
+            "1": 0.11513812645617034,
+            "2": 0.11253755375981564,
+            "3": 0.094368956103091,
+            "4": 0.08753241345586808
+          },
+          "phase_mae_days": 0.0,
+          "forecast_vs_frozen_max": 2.6645352591003757e-15,
+          "phase_vs_frozen_hours_max": 5.684341886080802e-14
+        },
+        "nearest": {
+          "group_horizon_macro": 0.10412164351020216,
+          "horizon": {
+            "1": 0.11430463908686625,
+            "2": 0.11541934554908108,
+            "3": 0.09763685751767118,
+            "4": 0.08912573188719015
+          },
+          "phase_mae_days": 0.03125,
+          "forecast_vs_frozen_max": 8.881784197001252e-16,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "curve": {
+          "group_horizon_macro": 0.1074306407228436,
+          "horizon": {
+            "1": 0.11484083937638791,
+            "2": 0.11019521674192363,
+            "3": 0.10612677009422845,
+            "4": 0.09855973667883439
+          },
+          "phase_mae_days": 0.19921130121628852,
+          "forecast_vs_frozen_max": 2.6645352591003757e-15,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "beta": {
+          "group_horizon_macro": 0.13833110382109184,
+          "horizon": {
+            "1": 0.14264376200868123,
+            "2": 0.14101236993142485,
+            "3": 0.13742095781164979,
+            "4": 0.13224732553261156
+          },
+          "phase_mae_days": 0.4713817466212488,
+          "forecast_vs_frozen_max": 4.218847493575595e-15,
+          "phase_vs_frozen_hours_max": 4.263256414560601e-14
+        }
+      },
+      "checks": {
+        "sentinel": 0.0,
+        "physical_mean_hours": 2.842170943040401e-14,
+        "beta_fitted_to_public_conversion": 4.263256414560601e-14,
+        "zero": 1.7763568394002505e-15
+      }
+    },
+    "Dox_gaps": {
+      "input": "45fee8343a78d97d1d2b21c128d993bf5fcd7e01cb2db01e0b24657e26903e56",
+      "heldout_histories": 1,
+      "heldout_groups": 1,
+      "training_histories": 1,
+      "training_dates_hours": [
+        0.0,
+        24.0,
+        48.0,
+        72.0,
+        96.0,
+        120.0,
+        144.0,
+        168.0,
+        192.0
+      ],
+      "residual_half_life_hours": 24.0,
+      "rank": 0,
+      "frozen_sha": "f5e1bb20f6983d27f4962fb2ea2627865ee2438e29592242f2473020dd0977b9",
+      "n_paths": 28,
+      "methods": {
+        "known": {
+          "group_horizon_macro": 0.14227866705805264,
+          "horizon": {
+            "1": 0.15671546673346648,
+            "2": 0.1587138806352581,
+            "3": 0.12592567216835363,
+            "4": 0.12775964869513237
+          },
+          "phase_mae_days": 0.0,
+          "forecast_vs_frozen_max": 1.7763568394002505e-15,
+          "phase_vs_frozen_hours_max": 2.842170943040401e-14
+        },
+        "nearest": {
+          "group_horizon_macro": 0.1761108794425724,
+          "horizon": {
+            "1": 0.16417421061086157,
+            "2": 0.2058970776157825,
+            "3": 0.16320409577867628,
+            "4": 0.17116813376496923
+          },
+          "phase_mae_days": 0.75,
+          "forecast_vs_frozen_max": 8.881784197001252e-16,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "curve": {
+          "group_horizon_macro": 0.14861689482192852,
+          "horizon": {
+            "1": 0.1614490534827177,
+            "2": 0.15431805587656253,
+            "3": 0.14315546469245016,
+            "4": 0.13554500523598367
+          },
+          "phase_mae_days": 0.515049124100894,
+          "forecast_vs_frozen_max": 2.6645352591003757e-15,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "beta": {
+          "group_horizon_macro": 0.16574940412784198,
+          "horizon": {
+            "1": 0.16074894932768835,
+            "2": 0.18026915508929928,
+            "3": 0.1741396147434062,
+            "4": 0.147839897350974
+          },
+          "phase_mae_days": 0.5133610024414251,
+          "forecast_vs_frozen_max": 2.6645352591003757e-15,
+          "phase_vs_frozen_hours_max": 2.842170943040401e-14
+        }
+      },
+      "checks": {
+        "sentinel": 0.0,
+        "physical_mean_hours": 2.842170943040401e-14,
+        "beta_fitted_to_public_conversion": 2.842170943040401e-14,
+        "zero": 8.881784197001252e-16
+      }
+    },
+    "2i": {
+      "input": "45fee8343a78d97d1d2b21c128d993bf5fcd7e01cb2db01e0b24657e26903e56",
+      "heldout_histories": 1,
+      "heldout_groups": 1,
+      "training_histories": 1,
+      "training_dates_hours": [
+        198.0,
+        204.0,
+        210.0,
+        216.0,
+        228.0,
+        240.0,
+        252.0,
+        264.0,
+        276.0,
+        288.0,
+        300.0,
+        312.0,
+        324.0,
+        336.0,
+        348.0,
+        360.0,
+        372.0,
+        384.0,
+        396.0,
+        408.0,
+        420.0,
+        432.0
+      ],
+      "residual_half_life_hours": 12.0,
+      "rank": 0,
+      "frozen_sha": "6354fc32bab3e900df2b1539e965726b9be906ffb22e5dca257983cbbeab1071",
+      "n_paths": 78,
+      "methods": {
+        "known": {
+          "group_horizon_macro": 0.06107158331626623,
+          "horizon": {
+            "1": 0.06658439341102101,
+            "2": 0.05966987445331042,
+            "3": 0.05973870055223663,
+            "4": 0.058293364848496836
+          },
+          "phase_mae_days": 0.0,
+          "forecast_vs_frozen_max": 2.6645352591003757e-15,
+          "phase_vs_frozen_hours_max": 1.7053025658242404e-13
+        },
+        "nearest": {
+          "group_horizon_macro": 0.06621388510823167,
+          "horizon": {
+            "1": 0.07032818932616787,
+            "2": 0.06608038106984648,
+            "3": 0.06504174071756776,
+            "4": 0.06340522931934461
+          },
+          "phase_mae_days": 0.07142857142857142,
+          "forecast_vs_frozen_max": 8.881784197001252e-16,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "curve": {
+          "group_horizon_macro": 0.06754213838016174,
+          "horizon": {
+            "1": 0.07277138822124903,
+            "2": 0.06531247578310359,
+            "3": 0.06368789167506682,
+            "4": 0.06839679784122747
+          },
+          "phase_mae_days": 0.16265660103450325,
+          "forecast_vs_frozen_max": 3.552713678800501e-15,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "beta": {
+          "group_horizon_macro": 0.0895347350160786,
+          "horizon": {
+            "1": 0.10682896986653466,
+            "2": 0.07756297939336591,
+            "3": 0.08891183896120147,
+            "4": 0.08483515184321237
+          },
+          "phase_mae_days": 0.2835917162505939,
+          "forecast_vs_frozen_max": 4.440892098500626e-15,
+          "phase_vs_frozen_hours_max": 5.684341886080802e-14
+        }
+      },
+      "checks": {
+        "sentinel": 0.0,
+        "physical_mean_hours": 1.7053025658242404e-13,
+        "beta_fitted_to_public_conversion": 5.684341886080802e-14,
+        "zero": 2.6645352591003757e-15
+      }
+    },
+    "2i_gaps": {
+      "input": "45fee8343a78d97d1d2b21c128d993bf5fcd7e01cb2db01e0b24657e26903e56",
+      "heldout_histories": 1,
+      "heldout_groups": 1,
+      "training_histories": 1,
+      "training_dates_hours": [
+        198.0,
+        210.0,
+        228.0,
+        252.0,
+        276.0,
+        300.0,
+        324.0,
+        348.0,
+        372.0,
+        396.0,
+        420.0,
+        432.0
+      ],
+      "residual_half_life_hours": 24.0,
+      "rank": 0,
+      "frozen_sha": "35f05db7bcdc7ee96ba1c25953c6b5c8fb294e48b7e1de321a4482b736c349b1",
+      "n_paths": 38,
+      "methods": {
+        "known": {
+          "group_horizon_macro": 0.0970126833638883,
+          "horizon": {
+            "1": 0.1029913324279971,
+            "2": 0.10763157353446476,
+            "3": 0.07327028131727317,
+            "4": 0.10415754617581821
+          },
+          "phase_mae_days": 0.0,
+          "forecast_vs_frozen_max": 1.7763568394002505e-15,
+          "phase_vs_frozen_hours_max": 5.684341886080802e-14
+        },
+        "nearest": {
+          "group_horizon_macro": 0.13197563921022,
+          "horizon": {
+            "1": 0.12709476175616508,
+            "2": 0.1400546197166174,
+            "3": 0.11115620673377008,
+            "4": 0.14959696863432753
+          },
+          "phase_mae_days": 0.45,
+          "forecast_vs_frozen_max": 8.881784197001252e-16,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "curve": {
+          "group_horizon_macro": 0.11596810887791828,
+          "horizon": {
+            "1": 0.11844942438177293,
+            "2": 0.13184526356707443,
+            "3": 0.09065703270482636,
+            "4": 0.12292071485799941
+          },
+          "phase_mae_days": 0.33189364569748153,
+          "forecast_vs_frozen_max": 3.552713678800501e-15,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "beta": {
+          "group_horizon_macro": 0.13681219764995853,
+          "horizon": {
+            "1": 0.1335836477741908,
+            "2": 0.13537084368873925,
+            "3": 0.1432074810828614,
+            "4": 0.13508681805404266
+          },
+          "phase_mae_days": 0.7421746803661547,
+          "forecast_vs_frozen_max": 3.552713678800501e-15,
+          "phase_vs_frozen_hours_max": 2.842170943040401e-14
+        }
+      },
+      "checks": {
+        "sentinel": 0.0,
+        "physical_mean_hours": 5.684341886080802e-14,
+        "beta_fitted_to_public_conversion": 2.842170943040401e-14,
+        "zero": 8.881784197001252e-16
+      }
+    },
+    "serum": {
+      "input": "45fee8343a78d97d1d2b21c128d993bf5fcd7e01cb2db01e0b24657e26903e56",
+      "heldout_histories": 1,
+      "heldout_groups": 1,
+      "training_histories": 1,
+      "training_dates_hours": [
+        198.0,
+        204.0,
+        210.0,
+        216.0,
+        228.0,
+        240.0,
+        252.0,
+        264.0,
+        276.0,
+        288.0,
+        300.0,
+        312.0,
+        324.0,
+        336.0,
+        348.0,
+        360.0,
+        372.0,
+        384.0,
+        396.0,
+        408.0,
+        420.0,
+        432.0
+      ],
+      "residual_half_life_hours": 12.0,
+      "rank": 0,
+      "frozen_sha": "94881e3b7873c549dd1428cdf8f8a9d671069ec29c1591243ce30918d4e62047",
+      "n_paths": 78,
+      "methods": {
+        "known": {
+          "group_horizon_macro": 0.10248624662464756,
+          "horizon": {
+            "1": 0.10850644249183466,
+            "2": 0.10547986451793907,
+            "3": 0.09579833225191886,
+            "4": 0.10016034723689765
+          },
+          "phase_mae_days": 0.0,
+          "forecast_vs_frozen_max": 3.552713678800501e-15,
+          "phase_vs_frozen_hours_max": 1.1368683772161603e-13
+        },
+        "nearest": {
+          "group_horizon_macro": 0.12073230840798693,
+          "horizon": {
+            "1": 0.11945481829817234,
+            "2": 0.11217511844904468,
+            "3": 0.12198782818029134,
+            "4": 0.12931146870443935
+          },
+          "phase_mae_days": 0.30952380952380953,
+          "forecast_vs_frozen_max": 8.881784197001252e-16,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "curve": {
+          "group_horizon_macro": 0.1046151968691631,
+          "horizon": {
+            "1": 0.10815704784684528,
+            "2": 0.10133485483798794,
+            "3": 0.09977361298435303,
+            "4": 0.10919527180746613
+          },
+          "phase_mae_days": 0.23577627720424182,
+          "forecast_vs_frozen_max": 3.9968028886505635e-15,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "beta": {
+          "group_horizon_macro": 0.14630450772529882,
+          "horizon": {
+            "1": 0.16078417559122316,
+            "2": 0.15190592286619398,
+            "3": 0.13308251148948752,
+            "4": 0.1394454209542906
+          },
+          "phase_mae_days": 0.504173271525416,
+          "forecast_vs_frozen_max": 7.105427357601002e-15,
+          "phase_vs_frozen_hours_max": 5.684341886080802e-14
+        }
+      },
+      "checks": {
+        "sentinel": 0.0,
+        "physical_mean_hours": 1.1368683772161603e-13,
+        "beta_fitted_to_public_conversion": 5.684341886080802e-14,
+        "zero": 2.6645352591003757e-15
+      }
+    },
+    "serum_gaps": {
+      "input": "45fee8343a78d97d1d2b21c128d993bf5fcd7e01cb2db01e0b24657e26903e56",
+      "heldout_histories": 1,
+      "heldout_groups": 1,
+      "training_histories": 1,
+      "training_dates_hours": [
+        198.0,
+        210.0,
+        228.0,
+        252.0,
+        276.0,
+        300.0,
+        324.0,
+        348.0,
+        372.0,
+        396.0,
+        420.0,
+        432.0
+      ],
+      "residual_half_life_hours": 24.0,
+      "rank": 0,
+      "frozen_sha": "796e8d6fdd4ebe1e3b763cd311bf67d52779de9fe6d1771a2bcfeeb152d0dd61",
+      "n_paths": 38,
+      "methods": {
+        "known": {
+          "group_horizon_macro": 0.1353801789399944,
+          "horizon": {
+            "1": 0.14584208657915695,
+            "2": 0.14896347854741399,
+            "3": 0.1172231352936287,
+            "4": 0.12949201533977797
+          },
+          "phase_mae_days": 0.0,
+          "forecast_vs_frozen_max": 2.6645352591003757e-15,
+          "phase_vs_frozen_hours_max": 5.684341886080802e-14
+        },
+        "nearest": {
+          "group_horizon_macro": 0.1682403093148874,
+          "horizon": {
+            "1": 0.1716647909741437,
+            "2": 0.1742600252523669,
+            "3": 0.1588968953492461,
+            "4": 0.16813952568379287
+          },
+          "phase_mae_days": 0.65,
+          "forecast_vs_frozen_max": 8.881784197001252e-16,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "curve": {
+          "group_horizon_macro": 0.1511736694554328,
+          "horizon": {
+            "1": 0.162971205162258,
+            "2": 0.14544386698178569,
+            "3": 0.14737572048206105,
+            "4": 0.14890388519562653
+          },
+          "phase_mae_days": 0.5125184123382975,
+          "forecast_vs_frozen_max": 2.6645352591003757e-15,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "beta": {
+          "group_horizon_macro": 0.1599840820181912,
+          "horizon": {
+            "1": 0.19438476762580265,
+            "2": 0.16244405650592023,
+            "3": 0.15741550939396262,
+            "4": 0.12569199454707924
+          },
+          "phase_mae_days": 0.6176059784859126,
+          "forecast_vs_frozen_max": 3.552713678800501e-15,
+          "phase_vs_frozen_hours_max": 5.684341886080802e-14
+        }
+      },
+      "checks": {
+        "sentinel": 0.0,
+        "physical_mean_hours": 1.1368683772161603e-13,
+        "beta_fitted_to_public_conversion": 0.0,
+        "zero": 1.3322676295501878e-15
+      }
+    },
+    "cuomo": {
+      "input": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+      "heldout_histories": 18,
+      "heldout_groups": 3,
+      "training_histories": 44,
+      "training_dates_hours": [
+        0.0,
+        24.0,
+        48.0,
+        72.0
+      ],
+      "residual_half_life_hours": 96.0,
+      "rank": 16,
+      "frozen_sha": "6252e1ba2030f5b3ae9ca045742d04b54e65ee217246a6aa5c728c8162ab2fc8",
+      "n_paths": 6,
+      "methods": {
+        "known": {
+          "group_horizon_macro": 0.27512863390685166,
+          "horizon": {
+            "1": 0.26441717072730897,
+            "2": 0.2731221789603,
+            "3": 0.287846552032946
+          },
+          "phase_mae_days": 0.0,
+          "forecast_vs_frozen_max": 1.2700402408637022,
+          "phase_vs_frozen_hours_max": 3.552713678800501e-15
+        },
+        "nearest": {
+          "group_horizon_macro": 0.27512863390685166,
+          "horizon": {
+            "1": 0.26441717072730897,
+            "2": 0.2731221789603,
+            "3": 0.287846552032946
+          },
+          "phase_mae_days": 0.0,
+          "forecast_vs_frozen_max": 1.2700402408637013,
+          "phase_vs_frozen_hours_max": 0.0
+        },
+        "curve": {
+          "group_horizon_macro": 0.2720857650207543,
+          "horizon": {
+            "1": 0.25829504040878165,
+            "2": 0.27195867872108775,
+            "3": 0.28600357593239356
+          },
+          "phase_mae_days": 0.0770855039060244,
+          "forecast_vs_frozen_max": 1.2489532602461662,
+          "phase_vs_frozen_hours_max": 3.197442310920451e-14
+        },
+        "beta": {
+          "group_horizon_macro": 0.27746855764632045,
+          "horizon": {
+            "1": 0.26607283275846433,
+            "2": 0.2796309229501388,
+            "3": 0.28670191723035815
+          },
+          "phase_mae_days": 0.2555778835924597,
+          "forecast_vs_frozen_max": 1.001785491170906,
+          "phase_vs_frozen_hours_max": 2.842170943040401e-14
+        }
+      },
+      "checks": {
+        "sentinel": 0.0,
+        "physical_mean_hours": 2.842170943040401e-14,
+        "beta_fitted_to_public_conversion": 2.1316282072803006e-14,
+        "zero": 2.6645352591003757e-15
+      }
+    }
+  }
+}

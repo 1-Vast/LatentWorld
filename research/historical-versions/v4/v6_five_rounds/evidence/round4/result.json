@@ -1,0 +1,428 @@
+{
+  "primary_task": "1_3",
+  "pca_width": 8,
+  "query_count": 4,
+  "query_seed": 20261201,
+  "ridge_alpha": 1.0,
+  "cap_fraction": 0.25,
+  "cap_sensitivity": [
+    0.05,
+    0.1
+  ],
+  "practical_gain": 0.05,
+  "comparisons": {
+    "frozen_linear": {
+      "relative_reduction": -0.003951146751758783,
+      "component_wins": 0
+    },
+    "full_linear": {
+      "relative_reduction": -0.07614821799015026,
+      "component_wins": 0
+    },
+    "unbounded_attention": {
+      "relative_reduction": 0.0,
+      "component_wins": 0
+    },
+    "joint_free": {
+      "relative_reduction": 0.0004908469762263667,
+      "component_wins": 1
+    },
+    "bounded_covariance": {
+      "relative_reduction": 0.00035043044526561484,
+      "component_wins": 1
+    }
+  },
+  "wins_practical_comparison": false,
+  "design": {
+    "1_3": {
+      "train_pairs": 65,
+      "test_pairs": 18,
+      "train_units": [
+        "Cuomo/expt_09"
+      ],
+      "radius": 2.4187129799376947,
+      "training_median_shift_norm": 9.674851919750779,
+      "unbounded_attention_mean_norm": 0.26695164207925615,
+      "bounded_attention_mean_norm": 0.26695164207925615,
+      "capped_pairs_by_fraction": {
+        "0.05": 0,
+        "0.1": 0,
+        "0.25": 0
+      },
+      "zero_radius_exact": true,
+      "posthoc_training_median_radius": 0.2530837514740965,
+      "posthoc_capped_pairs": 10,
+      "source_order_max_abs": 1.0380585280245214e-14
+    },
+    "0_2": {
+      "train_pairs": 67,
+      "test_pairs": 18,
+      "train_units": [
+        "Cuomo/expt_09"
+      ],
+      "radius": 2.3700464607229983,
+      "training_median_shift_norm": 9.480185842891993,
+      "unbounded_attention_mean_norm": 0.1952147249569608,
+      "bounded_attention_mean_norm": 0.1952147249569608,
+      "capped_pairs_by_fraction": {
+        "0.05": 0,
+        "0.1": 0,
+        "0.25": 0
+      },
+      "zero_radius_exact": true,
+      "posthoc_training_median_radius": 0.3334834533762955,
+      "posthoc_capped_pairs": 1,
+      "source_order_max_abs": 1.0658141036401503e-14
+    },
+    "0_3": {
+      "train_pairs": 67,
+      "test_pairs": 18,
+      "train_units": [
+        "Cuomo/expt_09"
+      ],
+      "radius": 2.5906537888924346,
+      "training_median_shift_norm": 10.362615155569738,
+      "unbounded_attention_mean_norm": 0.2145930121013569,
+      "bounded_attention_mean_norm": 0.2145930121013569,
+      "capped_pairs_by_fraction": {
+        "0.05": 0,
+        "0.1": 0,
+        "0.25": 0
+      },
+      "zero_radius_exact": true,
+      "posthoc_training_median_radius": 0.3042883129778575,
+      "posthoc_capped_pairs": 2,
+      "source_order_max_abs": 1.0658141036401503e-14
+    }
+  },
+  "summary": {
+    "1_3": {
+      "average_shift": {
+        "rmse": 0.3167423682704382,
+        "units": {
+          "Cuomo/expt_43": 0.27708771469492127,
+          "Cuomo/expt_44": 0.3466065530705403,
+          "Cuomo/expt_45": 0.3265328370458531
+        }
+      },
+      "bounded_attention": {
+        "rmse": 0.2939877688115988,
+        "units": {
+          "Cuomo/expt_43": 0.2809399986824546,
+          "Cuomo/expt_44": 0.28875095534490364,
+          "Cuomo/expt_45": 0.31227235240743817
+        }
+      },
+      "bounded_attention_0.05": {
+        "rmse": 0.2939877688115988,
+        "units": {
+          "Cuomo/expt_43": 0.2809399986824546,
+          "Cuomo/expt_44": 0.28875095534490364,
+          "Cuomo/expt_45": 0.31227235240743817
+        }
+      },
+      "bounded_attention_0.10": {
+        "rmse": 0.2939877688115988,
+        "units": {
+          "Cuomo/expt_43": 0.2809399986824546,
+          "Cuomo/expt_44": 0.28875095534490364,
+          "Cuomo/expt_45": 0.31227235240743817
+        }
+      },
+      "bounded_covariance": {
+        "rmse": 0.29409082719111995,
+        "units": {
+          "Cuomo/expt_43": 0.2819363608232098,
+          "Cuomo/expt_44": 0.28869402999137456,
+          "Cuomo/expt_45": 0.31164209075877547
+        }
+      },
+      "frozen_linear": {
+        "rmse": 0.2928307515388411,
+        "units": {
+          "Cuomo/expt_43": 0.278383251810199,
+          "Cuomo/expt_44": 0.28801110723976386,
+          "Cuomo/expt_45": 0.31209789556656026
+        }
+      },
+      "full_linear": {
+        "rmse": 0.2731852024627797,
+        "units": {
+          "Cuomo/expt_43": 0.24280783654358515,
+          "Cuomo/expt_44": 0.2729039723932743,
+          "Cuomo/expt_45": 0.30384379845147974
+        }
+      },
+      "joint_free": {
+        "rmse": 0.2941321426844465,
+        "units": {
+          "Cuomo/expt_43": 0.27857333407446744,
+          "Cuomo/expt_44": 0.29217147435754637,
+          "Cuomo/expt_45": 0.31165161962132554
+        }
+      },
+      "permuted_bounded_attention": {
+        "rmse": 0.2941280941137891,
+        "units": {
+          "Cuomo/expt_43": 0.28086152493416255,
+          "Cuomo/expt_44": 0.2882792053656263,
+          "Cuomo/expt_45": 0.3132435520415784
+        }
+      },
+      "persistence": {
+        "rmse": 0.6221128110236293,
+        "units": {
+          "Cuomo/expt_43": 0.6049515211211949,
+          "Cuomo/expt_44": 0.6261079737292349,
+          "Cuomo/expt_45": 0.6352789382204581
+        }
+      },
+      "posthoc_training_median_cap": {
+        "rmse": 0.2936967098346268,
+        "units": {
+          "Cuomo/expt_43": 0.28032107876824147,
+          "Cuomo/expt_44": 0.2886916058067174,
+          "Cuomo/expt_45": 0.3120774449289216
+        }
+      },
+      "unbounded_attention": {
+        "rmse": 0.2939877688115988,
+        "units": {
+          "Cuomo/expt_43": 0.2809399986824546,
+          "Cuomo/expt_44": 0.28875095534490364,
+          "Cuomo/expt_45": 0.31227235240743817
+        }
+      },
+      "zero_radius": {
+        "rmse": 0.2928307515388411,
+        "units": {
+          "Cuomo/expt_43": 0.278383251810199,
+          "Cuomo/expt_44": 0.28801110723976386,
+          "Cuomo/expt_45": 0.31209789556656026
+        }
+      }
+    },
+    "0_2": {
+      "average_shift": {
+        "rmse": 0.28406189158781253,
+        "units": {
+          "Cuomo/expt_43": 0.29125431086322956,
+          "Cuomo/expt_44": 0.27584866632322286,
+          "Cuomo/expt_45": 0.28508269757698523
+        }
+      },
+      "bounded_attention": {
+        "rmse": 0.2744815819954099,
+        "units": {
+          "Cuomo/expt_43": 0.2567767260434886,
+          "Cuomo/expt_44": 0.2820630603450139,
+          "Cuomo/expt_45": 0.2846049595977272
+        }
+      },
+      "bounded_attention_0.05": {
+        "rmse": 0.2744815819954099,
+        "units": {
+          "Cuomo/expt_43": 0.2567767260434886,
+          "Cuomo/expt_44": 0.2820630603450139,
+          "Cuomo/expt_45": 0.2846049595977272
+        }
+      },
+      "bounded_attention_0.10": {
+        "rmse": 0.2744815819954099,
+        "units": {
+          "Cuomo/expt_43": 0.2567767260434886,
+          "Cuomo/expt_44": 0.2820630603450139,
+          "Cuomo/expt_45": 0.2846049595977272
+        }
+      },
+      "bounded_covariance": {
+        "rmse": 0.2756750426917077,
+        "units": {
+          "Cuomo/expt_43": 0.2570778076482358,
+          "Cuomo/expt_44": 0.2834997836598514,
+          "Cuomo/expt_45": 0.28644753676703577
+        }
+      },
+      "frozen_linear": {
+        "rmse": 0.27493025017485273,
+        "units": {
+          "Cuomo/expt_43": 0.2576480615220756,
+          "Cuomo/expt_44": 0.2822659721876326,
+          "Cuomo/expt_45": 0.28487671681485005
+        }
+      },
+      "full_linear": {
+        "rmse": 0.2523991218775803,
+        "units": {
+          "Cuomo/expt_43": 0.22877569876152545,
+          "Cuomo/expt_44": 0.2353348730060095,
+          "Cuomo/expt_45": 0.2930867938652059
+        }
+      },
+      "joint_free": {
+        "rmse": 0.2726955986185484,
+        "units": {
+          "Cuomo/expt_43": 0.26010133850273315,
+          "Cuomo/expt_44": 0.2770439248269992,
+          "Cuomo/expt_45": 0.28094153252591286
+        }
+      },
+      "permuted_bounded_attention": {
+        "rmse": 0.27429468521534217,
+        "units": {
+          "Cuomo/expt_43": 0.25582375777976935,
+          "Cuomo/expt_44": 0.2819967236825301,
+          "Cuomo/expt_45": 0.2850635741837271
+        }
+      },
+      "persistence": {
+        "rmse": 0.5812647092224021,
+        "units": {
+          "Cuomo/expt_43": 0.6301037148828446,
+          "Cuomo/expt_44": 0.5196920142338357,
+          "Cuomo/expt_45": 0.5939983985505263
+        }
+      },
+      "posthoc_training_median_cap": {
+        "rmse": 0.2744585398362483,
+        "units": {
+          "Cuomo/expt_43": 0.2567075995660038,
+          "Cuomo/expt_44": 0.2820630603450139,
+          "Cuomo/expt_45": 0.2846049595977272
+        }
+      },
+      "unbounded_attention": {
+        "rmse": 0.2744815819954099,
+        "units": {
+          "Cuomo/expt_43": 0.2567767260434886,
+          "Cuomo/expt_44": 0.2820630603450139,
+          "Cuomo/expt_45": 0.2846049595977272
+        }
+      },
+      "zero_radius": {
+        "rmse": 0.27493025017485273,
+        "units": {
+          "Cuomo/expt_43": 0.2576480615220756,
+          "Cuomo/expt_44": 0.2822659721876326,
+          "Cuomo/expt_45": 0.28487671681485005
+        }
+      }
+    },
+    "0_3": {
+      "average_shift": {
+        "rmse": 0.3018708415259532,
+        "units": {
+          "Cuomo/expt_43": 0.29829426831577704,
+          "Cuomo/expt_44": 0.31886324925935305,
+          "Cuomo/expt_45": 0.28845500700272964
+        }
+      },
+      "bounded_attention": {
+        "rmse": 0.2962137708141081,
+        "units": {
+          "Cuomo/expt_43": 0.2832399817417655,
+          "Cuomo/expt_44": 0.31991952975114574,
+          "Cuomo/expt_45": 0.28548180094941294
+        }
+      },
+      "bounded_attention_0.05": {
+        "rmse": 0.2962137708141081,
+        "units": {
+          "Cuomo/expt_43": 0.2832399817417655,
+          "Cuomo/expt_44": 0.31991952975114574,
+          "Cuomo/expt_45": 0.28548180094941294
+        }
+      },
+      "bounded_attention_0.10": {
+        "rmse": 0.2962137708141081,
+        "units": {
+          "Cuomo/expt_43": 0.2832399817417655,
+          "Cuomo/expt_44": 0.31991952975114574,
+          "Cuomo/expt_45": 0.28548180094941294
+        }
+      },
+      "bounded_covariance": {
+        "rmse": 0.29577827473392354,
+        "units": {
+          "Cuomo/expt_43": 0.28241074154243945,
+          "Cuomo/expt_44": 0.3205748664233367,
+          "Cuomo/expt_45": 0.28434921623599446
+        }
+      },
+      "frozen_linear": {
+        "rmse": 0.2961225739693589,
+        "units": {
+          "Cuomo/expt_43": 0.28394347503430734,
+          "Cuomo/expt_44": 0.3196965927960718,
+          "Cuomo/expt_45": 0.2847276540776976
+        }
+      },
+      "full_linear": {
+        "rmse": 0.27446527032849843,
+        "units": {
+          "Cuomo/expt_43": 0.2579315927831746,
+          "Cuomo/expt_44": 0.2906858584986218,
+          "Cuomo/expt_45": 0.27477835970369896
+        }
+      },
+      "joint_free": {
+        "rmse": 0.2964105922686991,
+        "units": {
+          "Cuomo/expt_43": 0.285656247266446,
+          "Cuomo/expt_44": 0.31662874307087713,
+          "Cuomo/expt_45": 0.28694678646877425
+        }
+      },
+      "permuted_bounded_attention": {
+        "rmse": 0.2960788891400772,
+        "units": {
+          "Cuomo/expt_43": 0.28351861939257905,
+          "Cuomo/expt_44": 0.3193902779514875,
+          "Cuomo/expt_45": 0.28532777007616494
+        }
+      },
+      "persistence": {
+        "rmse": 0.6501645974883852,
+        "units": {
+          "Cuomo/expt_43": 0.6785376997844873,
+          "Cuomo/expt_44": 0.6156299056852799,
+          "Cuomo/expt_45": 0.6563261869953886
+        }
+      },
+      "posthoc_training_median_cap": {
+        "rmse": 0.29619372959928403,
+        "units": {
+          "Cuomo/expt_43": 0.28323431845130437,
+          "Cuomo/expt_44": 0.3198650693971347,
+          "Cuomo/expt_45": 0.28548180094941294
+        }
+      },
+      "unbounded_attention": {
+        "rmse": 0.2962137708141081,
+        "units": {
+          "Cuomo/expt_43": 0.2832399817417655,
+          "Cuomo/expt_44": 0.31991952975114574,
+          "Cuomo/expt_45": 0.28548180094941294
+        }
+      },
+      "zero_radius": {
+        "rmse": 0.2961225739693589,
+        "units": {
+          "Cuomo/expt_43": 0.28394347503430734,
+          "Cuomo/expt_44": 0.3196965927960718,
+          "Cuomo/expt_45": 0.2847276540776976
+        }
+      }
+    }
+  },
+  "score_rows": 702,
+  "endpoint_mutation_predictions_exact": true,
+  "numpy": "1.26.4",
+  "hashes": {
+    "cuomo.npz": "4c963a13188567916594cfb4eba49994c4b7d3fc397eaf9f1b8c0ce0710af1c6",
+    "cuomo.json": "d5f9be65a5c85091e68d8f9d4f99664c719d3e023cda3efcb43fe23befa1bc09",
+    "run.py": "9f7689bf074c7e103eb7dd0c23d248dac73e9e501358523a417d6dcb99a8cefb",
+    "residual.py": "c5526414db6d514600c707fc0c354a28e440a01099d375596df58ed5db3938d6",
+    "unit_scores.csv": "193691e67abd94665b5d8c83aa0ea11d88d9ba097c7f30fddde8341b98889216"
+  }
+}

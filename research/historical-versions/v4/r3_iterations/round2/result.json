@@ -1,0 +1,248 @@
+{
+  "round": 2,
+  "python": "3.14.4",
+  "numpy": "2.4.4",
+  "rtol": 1e-08,
+  "protocol_sha256": "69b2a02cce7824d616bd0bc9f14e7c492c19232b5f34f908d2cbf0a9f8f14941",
+  "producer_sha256": "c7e33579c9e2e369b9d1c3195f0a461c0edf0821ae4e6a1bcb8a51092e7e7438",
+  "archive_sha256": "9b87cf7ad47af83499263b30b4882b8c8035392595a3244c899c10b01fef8054",
+  "manifest_sha256": "6c6ce0b2d3f757b050eb02668e18a7a21871641d330b9421035e80be3cf85388",
+  "input_source_sha256": {
+    "candidate/LatentCellWorld_src_R3/src/lcw_mechanism/world/identifiability.py": "1492a0b73f1d7eec1c6863b46cc2139870f4fd495b552fbeb5b3661a26879215",
+    "candidate/LatentCellWorld_research_R3/research/lcw_research/baselines.py": "7b7bbe5581b512d039958ccecf795801049c86809357b9c8c57890a4a04d4bd3",
+    "candidate/LatentCellWorld_research_R3/research/lcw_research/susceptibility.py": "cf3ca88082a09abea777d5f72076692556ef383e8323e40280d9c4d1fea7154a",
+    "candidate/LatentCellWorld_research_R3/research/lcw_research/run_archive.py": "1200d79bd776a81ae66343c7a780a66e98280d05ea0f9df9a57c97bc8d488034",
+    "reproduction/candidate_observation_archive/result.json": "6ab7fe17cc06a7447676f21ce9628309bca51f5c5a4a35091c40d30b62b30edb"
+  },
+  "abstract": {
+    "readout": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        -1.0,
+        -2.0
+      ]
+    ],
+    "readout_rank": 1,
+    "proportional_covariances": {
+      "latent": {
+        "shape": [
+          8,
+          2
+        ],
+        "nuisance_rank": 2,
+        "residual_rank": 2,
+        "residual_singular_values": [
+          2.23606797749979,
+          2.23606797749979
+        ],
+        "condition_full_columns": 1.0,
+        "absolute_cutoff": 5.4772255750516614e-08
+      },
+      "expression": {
+        "shape": [
+          8,
+          2
+        ],
+        "nuisance_rank": 1,
+        "residual_rank": 1,
+        "residual_singular_values": [
+          7.0710678118654755,
+          8.777083671441752e-17
+        ],
+        "condition_full_columns": null,
+        "absolute_cutoff": 1.7320508075688772e-07
+      }
+    },
+    "distinct_covariance_profiles": {
+      "latent": {
+        "shape": [
+          8,
+          2
+        ],
+        "nuisance_rank": 2,
+        "residual_rank": 2,
+        "residual_singular_values": [
+          11.357816691600547,
+          2.23606797749979
+        ],
+        "condition_full_columns": 5.079370039680118,
+        "absolute_cutoff": 1.8814887722226775e-07
+      },
+      "expression": {
+        "shape": [
+          8,
+          2
+        ],
+        "nuisance_rank": 1,
+        "residual_rank": 2,
+        "residual_singular_values": [
+          25.86992265676813,
+          0.8643504687536381
+        ],
+        "condition_full_columns": 29.929899493282644,
+        "absolute_cutoff": 4.3725196981980335e-07
+      }
+    },
+    "rank_collapse_witness": {
+      "coefficient_change": [
+        1.0,
+        1.0
+      ],
+      "latent_change_norm": 7.745966692414834,
+      "expression_change_norm": 0.0
+    },
+    "fully_aliased_nuisance": [
+      {
+        "time_column_factor": 1.0,
+        "shape": [
+          4,
+          1
+        ],
+        "nuisance_rank": 2,
+        "residual_rank": 0,
+        "residual_singular_values": [
+          2.5510982866352577e-15
+        ],
+        "condition_full_columns": null,
+        "absolute_cutoff": 7.348469228349536e-08
+      },
+      {
+        "time_column_factor": 1e-10,
+        "shape": [
+          4,
+          1
+        ],
+        "nuisance_rank": 2,
+        "residual_rank": 0,
+        "residual_singular_values": [
+          2.5510982866352577e-15
+        ],
+        "condition_full_columns": null,
+        "absolute_cutoff": 7.348469228349536e-08
+      },
+      {
+        "time_column_factor": 10000000000.0,
+        "shape": [
+          4,
+          1
+        ],
+        "nuisance_rank": 2,
+        "residual_rank": 0,
+        "residual_singular_values": [
+          2.5510982866352577e-15
+        ],
+        "condition_full_columns": null,
+        "absolute_cutoff": 7.348469228349536e-08
+      }
+    ]
+  },
+  "cuomo": {
+    "training_populations": 70,
+    "training_components": 1,
+    "observed_training_contrasts": 1,
+    "reference_semantics": "observational_stage",
+    "readout": {
+      "selection": "train-fitted Ridge, archived validation true-delta criterion",
+      "grid": [
+        0.001,
+        0.1,
+        10.0
+      ],
+      "validation_rmse": [
+        0.24554906493652603,
+        0.24260105962129078,
+        0.2952578858509573
+      ],
+      "selected_grid_index": 1,
+      "selected_alpha": 0.1,
+      "archived_validation_rmse": 0.24260105962129078,
+      "shape_input_by_output": [
+        8,
+        256
+      ],
+      "singular_values": [
+        1.6612890765931658,
+        1.0116990779809327,
+        0.8722299766078633,
+        0.8105428171550425,
+        0.7446112753803144,
+        0.7240963878187133,
+        0.7231550760194326,
+        0.5853500610152504
+      ],
+      "rank": 8
+    },
+    "latent": {
+      "shape": [
+        560,
+        8
+      ],
+      "nuisance_rank": 8,
+      "residual_rank": 8,
+      "residual_singular_values": [
+        102.52660996803218,
+        46.55436298114607,
+        41.03360989840634,
+        33.79630002080094,
+        29.925695873583273,
+        24.403384430976537,
+        16.787377522530665,
+        12.798372463143728
+      ],
+      "condition_full_columns": 8.010910001508742,
+      "absolute_cutoff": 1.3372389182727287e-06
+    },
+    "expression": {
+      "shape": [
+        17920,
+        8
+      ],
+      "nuisance_rank": 8,
+      "residual_rank": 8,
+      "residual_singular_values": [
+        77.44990967549568,
+        35.412931234132266,
+        33.7007461651438,
+        28.76911664368206,
+        24.972875811628118,
+        19.759909024233096,
+        14.64731329213244,
+        11.304223070957562
+      ],
+      "condition_full_columns": 6.851413776014155,
+      "absolute_cutoff": 1.003065161206167e-06
+    },
+    "independent_checks": {
+      "centered_singular_values": [
+        77.44990967549569,
+        35.41293123413227,
+        33.70074616514381,
+        28.76911664368207,
+        24.972875811628096,
+        19.75990902423308,
+        14.64731329213244,
+        11.304223070957566
+      ],
+      "centered_spectrum_max_abs_difference": 2.1316282072803006e-14,
+      "joint_rank": 16,
+      "background_rank": 8,
+      "mechanism_rank_increment": 8,
+      "nuisance_column_factors": [
+        1e-10,
+        7.196856730011529e-08,
+        5.1794746792312125e-05,
+        0.03727593720314938,
+        26.826957952797272,
+        19306.977288832535,
+        13894954.94373136,
+        10000000000.0
+      ],
+      "rescaled_nuisance_rank": 8,
+      "rescaled_residual_rank": 8,
+      "rescaled_spectrum_max_abs_difference": 2.842170943040401e-14
+    }
+  }
+}

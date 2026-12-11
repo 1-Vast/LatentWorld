@@ -1,0 +1,231 @@
+{
+  "Cis versus CoCl2": {
+    "conditions": [
+      "CistoCoCl2",
+      "CoCl2toCis"
+    ],
+    "all_registered": {
+      "TV": 0.9940447043482612,
+      "JSD": 0.6822931576291932
+    },
+    "baseline_and_other": {
+      "TV": 0.9718960131076806,
+      "JSD": 0.6564042582414088
+    },
+    "exact_common_output_min_mean_TV": 0.49702235217413065,
+    "exact_common_output_min_mean_KL": 0.6822931576291932,
+    "single_file_downsample_source": {
+      "TV": 0.9938878220426185,
+      "JSD": 0.6822330022877061
+    },
+    "technical": {
+      "CistoCoCl2": {
+        "libraries": 9,
+        "own_single_vs_rest": {
+          "TV": 0.09441388938587951,
+          "JSD": 0.02013181230697877
+        }
+      },
+      "CoCl2toCis": {
+        "libraries": 15,
+        "own_single_vs_rest": {
+          "TV": 0.11744462700282861,
+          "JSD": 0.019589203695124426
+        }
+      }
+    },
+    "fixed_multipliers_max_commutation_difference": 2.7755575615628914e-17,
+    "first_stage_difference": {
+      "TV": 0.9043498641187292,
+      "JSD": 0.5828901291471398
+    },
+    "read_resampling": {
+      "depth_each": 5653454,
+      "iterations": 12,
+      "TV": {
+        "true_different_orders": {
+          "median": 0.9940448794666057,
+          "min": 0.9940020737764913,
+          "max": 0.9940898077529241
+        },
+        "one_endpoint_disjoint": {
+          "median": 0.004012591240682244,
+          "min": 0.0036225641881936247,
+          "max": 0.004257927985263522
+        },
+        "other_endpoint_disjoint": {
+          "median": 0.003938565698067057,
+          "min": 0.0038373001708336177,
+          "max": 0.004136055586549391
+        },
+        "common_multinomial": {
+          "median": 0.005197619013084744,
+          "min": 0.0050312605355947,
+          "max": 0.005457371723551655
+        }
+      }
+    },
+    "each_terminal_vs_correct_first_TV": [
+      0.8042524701922928,
+      0.8819088830522152
+    ],
+    "each_terminal_vs_opposite_first_TV": [
+      0.9721458583502673,
+      0.9813425210742881
+    ],
+    "remaining_files_only": {
+      "TV": 0.9942914318292625,
+      "JSD": 0.6831528874342666
+    }
+  },
+  "Cis versus DabTram": {
+    "conditions": [
+      "CistoDabTram",
+      "DabTramtoCis"
+    ],
+    "all_registered": {
+      "TV": 0.9952810881897101,
+      "JSD": 0.6850134188739436
+    },
+    "baseline_and_other": {
+      "TV": 0.9147544209630634,
+      "JSD": 0.6287202983320694
+    },
+    "exact_common_output_min_mean_TV": 0.49764054409485503,
+    "exact_common_output_min_mean_KL": 0.6850134188739436,
+    "single_file_downsample_source": {
+      "TV": 0.9963398850855226,
+      "JSD": 0.6872041289886235
+    },
+    "technical": {
+      "CistoDabTram": {
+        "libraries": 2,
+        "own_single_vs_rest": {
+          "TV": 0.11881180798562863,
+          "JSD": 0.05611079992673165
+        }
+      },
+      "DabTramtoCis": {
+        "libraries": 25,
+        "own_single_vs_rest": {
+          "TV": 0.17392276845210083,
+          "JSD": 0.037695587222037516
+        }
+      }
+    },
+    "fixed_multipliers_max_commutation_difference": 1.1102230246251565e-16,
+    "first_stage_difference": {
+      "TV": 0.9245046459737732,
+      "JSD": 0.6051051332153762
+    },
+    "read_resampling": {
+      "depth_each": 3584186,
+      "iterations": 12,
+      "TV": {
+        "true_different_orders": {
+          "median": 0.995297398070301,
+          "min": 0.9952641966683649,
+          "max": 0.9953278094384611
+        },
+        "one_endpoint_disjoint": {
+          "median": 0.005790017593952992,
+          "min": 0.005562211336130435,
+          "max": 0.0063587659792209445
+        },
+        "other_endpoint_disjoint": {
+          "median": 0.009102485194685768,
+          "min": 0.008705184384962164,
+          "max": 0.00955865571708611
+        },
+        "common_multinomial": {
+          "median": 0.010182507269433004,
+          "min": 0.009580975987295303,
+          "max": 0.010434168316041634
+        }
+      }
+    },
+    "each_terminal_vs_correct_first_TV": [
+      0.8401537138814298,
+      0.9643293607292944
+    ],
+    "each_terminal_vs_opposite_first_TV": [
+      0.9853839983709072,
+      0.9803783208910153
+    ],
+    "remaining_files_only": {
+      "TV": 0.9953528307042405,
+      "JSD": 0.6854292736497356
+    }
+  },
+  "CoCl2 versus DabTram": {
+    "conditions": [
+      "CoCl2toDabTram",
+      "DabTramtoCoCl2"
+    ],
+    "all_registered": {
+      "TV": 0.935957007045781,
+      "JSD": 0.6209053787511039
+    },
+    "baseline_and_other": {
+      "TV": 0.8391721587089603,
+      "JSD": 0.5132022597811344
+    },
+    "exact_common_output_min_mean_TV": 0.4679785035228905,
+    "exact_common_output_min_mean_KL": 0.6209053787511039,
+    "single_file_downsample_source": {
+      "TV": 0.9360655030309286,
+      "JSD": 0.6215870031081975
+    },
+    "technical": {
+      "CoCl2toDabTram": {
+        "libraries": 1
+      },
+      "DabTramtoCoCl2": {
+        "libraries": 3,
+        "own_single_vs_rest": {
+          "TV": 0.2586348850945405,
+          "JSD": 0.09326679353324127
+        }
+      }
+    },
+    "fixed_multipliers_max_commutation_difference": 6.938893903907228e-18,
+    "first_stage_difference": {
+      "TV": 0.9432567875379221,
+      "JSD": 0.627563286035379
+    },
+    "read_resampling": {
+      "depth_each": 1883591,
+      "iterations": 12,
+      "TV": {
+        "true_different_orders": {
+          "median": 0.9359271731495851,
+          "min": 0.9356739334600771,
+          "max": 0.9361289154598849
+        },
+        "one_endpoint_disjoint": {
+          "median": 0.007241752588539657,
+          "min": 0.006917106739201875,
+          "max": 0.007698061840388916
+        },
+        "other_endpoint_disjoint": {
+          "median": 0.006938077321456728,
+          "min": 0.006573613910875556,
+          "max": 0.007204324080970869
+        },
+        "common_multinomial": {
+          "median": 0.009217765427845005,
+          "min": 0.008790124820090986,
+          "max": 0.01034725691511586
+        }
+      }
+    },
+    "each_terminal_vs_correct_first_TV": [
+      0.7866432433490503,
+      0.6922275458961581
+    ],
+    "each_terminal_vs_opposite_first_TV": [
+      0.9172352219615703,
+      0.985334586761007
+    ]
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "seed": 7,
+  "synthetic_only": true,
+  "pretrain": [
+    {
+      "step": 30,
+      "train": 1.151752233505249,
+      "val": 0.9438620507717133,
+      "jepa": 0.317078173160553,
+      "reconstruction": 0.29170843958854675,
+      "denoise": 0.7419031858444214,
+      "regularizer": 0.075315460562706,
+      "spatial": 0.13039655983448029,
+      "module": 0.18971477448940277,
+      "relation": 0.0015740083763375878,
+      "paired": 0.0,
+      "program_cycle": 0.059194181114435196,
+      "structure": 0.396231472492218,
+      "spatial_cells": 25.0
+    },
+    {
+      "step": 60,
+      "train": 0.6092401146888733,
+      "val": 0.7538575232028961,
+      "jepa": 0.16153542697429657,
+      "reconstruction": 0.14840437471866608,
+      "denoise": 0.3805263638496399,
+      "regularizer": 0.03176251798868179,
+      "spatial": 0.08385759592056274,
+      "module": 0.14188863337039948,
+      "relation": 0.0009161647758446634,
+      "paired": 0.0,
+      "program_cycle": 0.03900741785764694,
+      "structure": 0.20429378747940063,
+      "spatial_cells": 25.0
+    },
+    {
+      "step": 90,
+      "train": 0.81110018491745,
+      "val": 0.7049588561058044,
+      "jepa": 0.22464293241500854,
+      "reconstruction": 0.16591885685920715,
+      "denoise": 0.4945737421512604,
+      "regularizer": 0.008760960772633553,
+      "spatial": 0.14534811675548553,
+      "module": 0.24593280255794525,
+      "relation": 0.005958149209618568,
+      "paired": 0.0,
+      "program_cycle": 0.04338028281927109,
+      "structure": 0.2805264890193939,
+      "spatial_cells": 26.0
+    },
+    {
+      "step": 120,
+      "train": 0.6881688833236694,
+      "val": 0.6884340643882751,
+      "jepa": 0.21181489527225494,
+      "reconstruction": 0.12112607061862946,
+      "denoise": 0.4809032678604126,
+      "regularizer": 0.008714337833225727,
+      "spatial": 0.10872926563024521,
+      "module": 0.14146360754966736,
+      "relation": 0.0014568843180313706,
+      "paired": 0.0,
+      "program_cycle": 0.022748447954654694,
+      "structure": 0.19260425865650177,
+      "spatial_cells": 21.0
+    }
+  ],
+  "fit": [
+    {
+      "step": 60,
+      "train": 1.613344669342041,
+      "val_energy": 0.23988613734642664,
+      "control": 0.9447520971298218,
+      "spatial_endpoint": 0.0,
+      "flow": 0.9267716407775879,
+      "mean": 0.13950181007385254,
+      "expression": 0.144551619887352,
+      "variance": 0.04838675260543823
+    },
+    {
+      "step": 120,
+      "train": 1.3112798929214478,
+      "val_energy": 0.20540575683116913,
+      "control": 0.8019713759422302,
+      "spatial_endpoint": 0.0,
+      "flow": 0.808803379535675,
+      "mean": 0.07708099484443665,
+      "expression": 0.042599260807037354,
+      "variance": 0.06220492348074913
+    },
+    {
+      "step": 180,
+      "train": 1.2902230024337769,
+      "val_energy": 0.1966855494926373,
+      "control": 0.8588666915893555,
+      "spatial_endpoint": 0.0,
+      "flow": 0.7689315676689148,
+      "mean": 0.051335450261831284,
+      "expression": 0.07608595490455627,
+      "variance": 0.04959353432059288
+    },
+    {
+      "step": 240,
+      "train": 1.2101131677627563,
+      "val_energy": 0.1684900882343451,
+      "control": 0.8575201034545898,
+      "spatial_endpoint": 0.0,
+      "flow": 0.6506751179695129,
+      "mean": 0.08021598309278488,
+      "expression": 0.09646199643611908,
+      "variance": 0.044620417058467865
+    }
+  ],
+  "primary_metrics": {
+    "action_only_ridge_delta_correlation": 0.7309981882572174,
+    "action_only_ridge_delta_rmse": 0.3583818351229032,
+    "action_only_ridge_energy": 0.18787471018731594,
+    "action_only_ridge_mean_rmse": 0.3583818351229032,
+    "action_only_ridge_program_coverage_mean": 1.0,
+    "action_only_ridge_program_delta_correlation": 0.6695265000065168,
+    "action_only_ridge_program_delta_rmse": 0.19252200486759344,
+    "action_only_ridge_variance_rmse": 0.4039719899495443,
+    "action_shuffle_delta_correlation": 0.15674072752396268,
+    "action_shuffle_delta_rmse": 0.5735078180829685,
+    "action_shuffle_energy": 0.33822053919235867,
+    "action_shuffle_mean_rmse": 0.5735078180829685,
+    "action_shuffle_program_coverage_mean": 1.0,
+    "action_shuffle_program_delta_correlation": 0.24988828413188457,
+    "action_shuffle_program_delta_rmse": 0.2629397287964821,
+    "action_shuffle_variance_rmse": 0.3792441226541996,
+    "anchor_delta_correlation": 0.053879518372317164,
+    "anchor_delta_rmse": 0.6632863208651543,
+    "anchor_energy": 0.9679006536801656,
+    "anchor_mean_rmse": 0.6632863208651543,
+    "anchor_program_coverage_mean": 1.0,
+    "anchor_program_delta_correlation": 0.06705646092693013,
+    "anchor_program_delta_rmse": 0.32527525847156846,
+    "anchor_variance_rmse": 0.8848399172226588,
+    "effect_neighbor_latent_rms": 0.0,
+    "effect_self_latent_rms": 0.22689189265171686,
+    "model_delta_correlation": 0.21009064093232155,
+    "model_delta_rmse": 0.5394290462136269,
+    "model_energy": 0.3044455225269,
+    "model_mean_rmse": 0.5394290462136269,
+    "model_program_coverage_mean": 1.0,
+    "model_program_delta_correlation": 0.29312985043119016,
+    "model_program_delta_rmse": 0.251327417170008,
+    "model_variance_rmse": 0.381200335919857,
+    "no_action_delta_correlation": 0.18525408518811068,
+    "no_action_delta_rmse": 0.48825501650571823,
+    "no_action_energy": 0.25608975874880946,
+    "no_action_mean_rmse": 0.48825501650571823,
+    "no_action_prediction_change_rmse": 0.32184754436214763,
+    "no_action_program_coverage_mean": 1.0,
+    "no_action_program_delta_correlation": 0.15488233789801598,
+    "no_action_program_delta_rmse": 0.22816052287817,
+    "no_action_variance_rmse": 0.3555737299223741,
+    "oracle_mean_rmse": 0.15040786005556583,
+    "oracle_reconstruction_rmse": 0.41556931038697564,
+    "persistence_delta_correlation": 0.04470301978290081,
+    "persistence_delta_rmse": 0.5031875173250834,
+    "persistence_energy": 0.2815365927914778,
+    "persistence_mean_rmse": 0.5031875173250834,
+    "persistence_program_coverage_mean": 1.0,
+    "persistence_program_delta_correlation": 0.25309791788458824,
+    "persistence_program_delta_rmse": 0.23275703564286232,
+    "persistence_variance_rmse": 0.4039719874660174,
+    "ridge_delta_correlation": 0.7930868491530418,
+    "ridge_delta_rmse": 0.299941091487805,
+    "ridge_energy": 0.15456940233707428,
+    "ridge_mean_rmse": 0.299941091487805,
+    "ridge_program_coverage_mean": 1.0,
+    "ridge_program_delta_correlation": 0.8028916766246159,
+    "ridge_program_delta_rmse": 0.1504857943703731,
+    "ridge_variance_rmse": 0.40397199243307114,
+    "source_only_ridge_delta_correlation": 0.03263831526661913,
+    "source_only_ridge_delta_rmse": 0.5519528339306514,
+    "source_only_ridge_energy": 0.3132089748978615,
+    "source_only_ridge_mean_rmse": 0.5519528339306514,
+    "source_only_ridge_program_coverage_mean": 1.0,
+    "source_only_ridge_program_delta_correlation": 0.08907210516432923,
+    "source_only_ridge_program_delta_rmse": 0.2538555885354678,
+    "source_only_ridge_variance_rmse": 0.40397198498249054,
+    "source_swap_delta_correlation": 0.27826278389936,
+    "source_swap_delta_rmse": 0.542479895055294,
+    "source_swap_energy": 0.29934017919003963,
+    "source_swap_mean_rmse": 0.542479895055294,
+    "source_swap_program_coverage_mean": 1.0,
+    "source_swap_program_delta_correlation": 0.37160154059529305,
+    "source_swap_program_delta_rmse": 0.2515516032775243,
+    "source_swap_variance_rmse": 0.380008598168691,
+    "train_mean_effect_delta_correlation": -0.41364266878614825,
+    "train_mean_effect_delta_rmse": 0.6147597779830297,
+    "train_mean_effect_energy": 0.36423053344090783,
+    "train_mean_effect_mean_rmse": 0.6147597779830297,
+    "train_mean_effect_program_coverage_mean": 1.0,
+    "train_mean_effect_program_delta_correlation": -0.34723140361408394,
+    "train_mean_effect_program_delta_rmse": 0.28520477190613747,
+    "train_mean_effect_variance_rmse": 0.4039719874660174
+  },
+  "paired_bootstrap": {
+    "ridge": {
+      "mean": 0.14987612018982568,
+      "ci95": [
+        0.09228915100296338,
+        0.207463089376688
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    },
+    "persistence": {
+      "mean": 0.022908929735422134,
+      "ci95": [
+        -0.07125846793254216,
+        0.11707632740338643
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    },
+    "source_only_ridge": {
+      "mean": -0.008763452370961506,
+      "ci95": [
+        -0.06870584686597188,
+        0.051178942124048867
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    },
+    "action_only_ridge": {
+      "mean": 0.11657081233958402,
+      "ci95": [
+        0.061408004413048424,
+        0.17173362026611963
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    },
+    "train_mean_effect": {
+      "mean": -0.05978501091400782,
+      "ci95": [
+        -0.11767963071664174,
+        -0.0018903911113739014
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    },
+    "no_action": {
+      "mean": 0.04835576377809048,
+      "ci95": [
+        -0.024216619630654652,
+        0.1209281471868356
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    },
+    "anchor": {
+      "mean": -0.6634551311532657,
+      "ci95": [
+        -0.7184129282832146,
+        -0.6084973340233167
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    },
+    "action_shuffle": {
+      "mean": -0.03377501666545868,
+      "ci95": [
+        -0.06313969939947128,
+        -0.0044103339314460754
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    },
+    "source_swap": {
+      "mean": 0.005105343336860338,
+      "ci95": [
+        -0.004952891419331233,
+        0.01516357809305191
+      ],
+      "groups": 2,
+      "clusters": 2,
+      "cluster_unit": "condition",
+      "metric": "energy",
+      "direction": "model_minus_comparator; negative favors model for errors"
+    }
+  }
+}

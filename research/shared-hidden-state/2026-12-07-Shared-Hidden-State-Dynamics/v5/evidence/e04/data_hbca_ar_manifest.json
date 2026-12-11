@@ -1,0 +1,68 @@
+{
+  "source": "/root/autodl-tmp/lcw_corpora_20261204/atlas/0ba636a1-4754-4786-a8be-7ab3cf760fd6.h5ad",
+  "source_bytes": 8336693010,
+  "source_title": "HBCA - global",
+  "citation": "Publication: https://doi.org/10.1038/s41588-024-01688-9 Dataset Version: https://datasets.cellxgene.cziscience.com/59de5b19-dd7f-4315-b227-58c648f73b07.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/48259aa8-f168-4bf5-b797-af8e88da6637",
+  "source_shape": [
+    803283,
+    33604
+  ],
+  "genes": 2048,
+  "missing_from_atlas": [
+    "ENSG00000233276"
+  ],
+  "frozen_axis_source": "/root/autodl-tmp/lcw_corpora_20261204/large/temporal/edges.npz",
+  "axis_sha256": "b8eb8a2153cf5d0ca55435975546193e9e2d1d1a7c1368d40afbe69378cec6a8",
+  "metadata_sha256": "a09527f92cfb7929042a514b3c5673c0c322a2920db6f8d60a8a46c98f3dc4c8",
+  "expression_sha256": "5ec8215ed9031d139582b04cecf33de37e0382b5e41fbf001b71a3d59936720d",
+  "excluded_no_library": 0,
+  "groups": {
+    "train": {
+      "cells": 325777,
+      "donors": [
+        "HBCA_Donor_1",
+        "HBCA_Donor_10",
+        "HBCA_Donor_11",
+        "HBCA_Donor_12",
+        "HBCA_Donor_13",
+        "HBCA_Donor_14",
+        "HBCA_Donor_15",
+        "HBCA_Donor_16",
+        "HBCA_Donor_17",
+        "HBCA_Donor_18",
+        "HBCA_Donor_19",
+        "HBCA_Donor_2",
+        "HBCA_Donor_20",
+        "HBCA_Donor_21",
+        "HBCA_Donor_22",
+        "HBCA_Donor_3",
+        "HBCA_Donor_4",
+        "HBCA_Donor_5",
+        "HBCA_Donor_6",
+        "HBCA_Donor_7",
+        "HBCA_Donor_8",
+        "HBCA_Donor_9"
+      ],
+      "samples": 65,
+      "tissues": 1
+    },
+    "validation": {
+      "cells": 0,
+      "donors": [],
+      "samples": 0,
+      "tissues": 0
+    },
+    "test": {
+      "cells": 0,
+      "donors": [],
+      "samples": 0,
+      "tissues": 0
+    }
+  },
+  "sample_column": "sampleID",
+  "observation_filters": [
+    "risk_status=AR",
+    "condition=reduction_mammoplasty"
+  ],
+  "normalization": "log1p(raw count * 10000 / sum of all non-ERCC raw counts per cell)"
+}

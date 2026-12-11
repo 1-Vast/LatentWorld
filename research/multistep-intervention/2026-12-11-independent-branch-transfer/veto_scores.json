@@ -1,0 +1,550 @@
+{
+  "status": "post-hoc stress test; thresholds are descriptive CDF RMS units",
+  "primary_k": 3,
+  "aggregation": "Worst RMS is sqrt(mean of each partition/donor's squared worst RMS). Mean worst RMS also reported. Random averages all 90 three-class partitions. Eligibility counts are donor-pair observations; positive_part includes zero for safe pairs.",
+  "overall_k3": {
+    "frozen": {
+      "worst_within_rms": 0.24625015263049682,
+      "double_rmse": 0.13472081116152093,
+      "mean_worst_within_rms": 0.2452616900625546
+    },
+    "minimax": {
+      "worst_within_rms": 0.24625015263049682,
+      "double_rmse": 0.13472081116152093,
+      "mean_worst_within_rms": 0.2452616900625546
+    },
+    "random": {
+      "worst_within_rms": 0.33861398764160683,
+      "double_rmse": 0.13161899597805898,
+      "mean_worst_within_rms": 0.3356041489656622
+    }
+  },
+  "pooled_pair_counts": {
+    "0.05": {
+      "all_train_eligible": {
+        "within": 0,
+        "total": 0,
+        "above": 0,
+        "mean_positive_part": null,
+        "max_positive_part": null
+      },
+      "in_min_k_partition": {
+        "within": 0,
+        "total": 0,
+        "above": 0,
+        "mean_positive_part": null,
+        "max_positive_part": null
+      }
+    },
+    "0.10": {
+      "all_train_eligible": {
+        "within": 0,
+        "total": 2,
+        "above": 2,
+        "mean_positive_part": 0.024574045179175018,
+        "max_positive_part": 0.04064347345630839
+      },
+      "in_min_k_partition": {
+        "within": 0,
+        "total": 2,
+        "above": 2,
+        "mean_positive_part": 0.024574045179175018,
+        "max_positive_part": 0.04064347345630839
+      }
+    },
+    "0.15": {
+      "all_train_eligible": {
+        "within": 3,
+        "total": 4,
+        "above": 1,
+        "mean_positive_part": 0.01337142674895693,
+        "max_positive_part": 0.05348570699582772
+      },
+      "in_min_k_partition": {
+        "within": 3,
+        "total": 3,
+        "above": 0,
+        "mean_positive_part": 0.0,
+        "max_positive_part": 0.0
+      }
+    }
+  },
+  "donors": {
+    "D13": {
+      "k3": {
+        "frozen": {
+          "worst_within_rms": 0.2541455668290777,
+          "double_rmse": 0.15925512504986403,
+          "mean_worst_within_rms": 0.2541455668290777
+        },
+        "minimax": {
+          "worst_within_rms": 0.2541455668290777,
+          "double_rmse": 0.15925512504986403,
+          "mean_worst_within_rms": 0.2541455668290777
+        },
+        "random": {
+          "worst_within_rms": 0.35518198131009115,
+          "double_rmse": 0.15642575397224262,
+          "mean_worst_within_rms": 0.3521375458959681
+        }
+      },
+      "frozen_id": 115,
+      "minimax_id": 115,
+      "frozen_classes": [
+        [
+          "IFNb"
+        ],
+        [
+          "Th0",
+          "Th1",
+          "Th2"
+        ],
+        [
+          "Th17",
+          "iTreg"
+        ]
+      ],
+      "minimax_classes": [
+        [
+          "IFNb"
+        ],
+        [
+          "Th0",
+          "Th1",
+          "Th2"
+        ],
+        [
+          "Th17",
+          "iTreg"
+        ]
+      ],
+      "eligible": {
+        "0.05": {
+          "min_k": 6,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0"
+            ],
+            [
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 0,
+            "total": 0,
+            "above": 0,
+            "mean_positive_part": null,
+            "max_positive_part": null
+          },
+          "in_min_k_partition": {
+            "within": 0,
+            "total": 0,
+            "above": 0,
+            "mean_positive_part": null,
+            "max_positive_part": null
+          }
+        },
+        "0.10": {
+          "min_k": 5,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0",
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 0,
+            "total": 1,
+            "above": 1,
+            "mean_positive_part": 0.04064347345630839,
+            "max_positive_part": 0.04064347345630839
+          },
+          "in_min_k_partition": {
+            "within": 0,
+            "total": 1,
+            "above": 1,
+            "mean_positive_part": 0.04064347345630839,
+            "max_positive_part": 0.04064347345630839
+          }
+        },
+        "0.15": {
+          "min_k": 5,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0",
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 1,
+            "total": 2,
+            "above": 1,
+            "mean_positive_part": 0.02674285349791386,
+            "max_positive_part": 0.05348570699582772
+          },
+          "in_min_k_partition": {
+            "within": 1,
+            "total": 1,
+            "above": 0,
+            "mean_positive_part": 0.0,
+            "max_positive_part": 0.0
+          }
+        }
+      }
+    },
+    "D4": {
+      "k3": {
+        "frozen": {
+          "worst_within_rms": 0.21494371764195422,
+          "double_rmse": 0.08991387443463905,
+          "mean_worst_within_rms": 0.21494371764195422
+        },
+        "minimax": {
+          "worst_within_rms": 0.21494371764195422,
+          "double_rmse": 0.08991387443463905,
+          "mean_worst_within_rms": 0.21494371764195422
+        },
+        "random": {
+          "worst_within_rms": 0.326271466518498,
+          "double_rmse": 0.09590402085240518,
+          "mean_worst_within_rms": 0.3237683824179544
+        }
+      },
+      "frozen_id": 115,
+      "minimax_id": 115,
+      "frozen_classes": [
+        [
+          "IFNb"
+        ],
+        [
+          "Th0",
+          "Th1",
+          "Th2"
+        ],
+        [
+          "Th17",
+          "iTreg"
+        ]
+      ],
+      "minimax_classes": [
+        [
+          "IFNb"
+        ],
+        [
+          "Th0",
+          "Th1",
+          "Th2"
+        ],
+        [
+          "Th17",
+          "iTreg"
+        ]
+      ],
+      "eligible": {
+        "0.05": {
+          "min_k": 6,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0"
+            ],
+            [
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 0,
+            "total": 0,
+            "above": 0,
+            "mean_positive_part": null,
+            "max_positive_part": null
+          },
+          "in_min_k_partition": {
+            "within": 0,
+            "total": 0,
+            "above": 0,
+            "mean_positive_part": null,
+            "max_positive_part": null
+          }
+        },
+        "0.10": {
+          "min_k": 6,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0"
+            ],
+            [
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 0,
+            "total": 0,
+            "above": 0,
+            "mean_positive_part": null,
+            "max_positive_part": null
+          },
+          "in_min_k_partition": {
+            "within": 0,
+            "total": 0,
+            "above": 0,
+            "mean_positive_part": null,
+            "max_positive_part": null
+          }
+        },
+        "0.15": {
+          "min_k": 5,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0",
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 1,
+            "total": 1,
+            "above": 0,
+            "mean_positive_part": 0.0,
+            "max_positive_part": 0.0
+          },
+          "in_min_k_partition": {
+            "within": 1,
+            "total": 1,
+            "above": 0,
+            "mean_positive_part": 0.0,
+            "max_positive_part": 0.0
+          }
+        }
+      }
+    },
+    "D6": {
+      "k3": {
+        "frozen": {
+          "worst_within_rms": 0.2666957857166319,
+          "double_rmse": 0.14492201768385188,
+          "mean_worst_within_rms": 0.2666957857166319
+        },
+        "minimax": {
+          "worst_within_rms": 0.2666957857166319,
+          "double_rmse": 0.14492201768385188,
+          "mean_worst_within_rms": 0.2666957857166319
+        },
+        "random": {
+          "worst_within_rms": 0.3337229212507846,
+          "double_rmse": 0.13529258141292813,
+          "mean_worst_within_rms": 0.3309065185830641
+        }
+      },
+      "frozen_id": 115,
+      "minimax_id": 115,
+      "frozen_classes": [
+        [
+          "IFNb"
+        ],
+        [
+          "Th0",
+          "Th1",
+          "Th2"
+        ],
+        [
+          "Th17",
+          "iTreg"
+        ]
+      ],
+      "minimax_classes": [
+        [
+          "IFNb"
+        ],
+        [
+          "Th0",
+          "Th1",
+          "Th2"
+        ],
+        [
+          "Th17",
+          "iTreg"
+        ]
+      ],
+      "eligible": {
+        "0.05": {
+          "min_k": 6,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0"
+            ],
+            [
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 0,
+            "total": 0,
+            "above": 0,
+            "mean_positive_part": null,
+            "max_positive_part": null
+          },
+          "in_min_k_partition": {
+            "within": 0,
+            "total": 0,
+            "above": 0,
+            "mean_positive_part": null,
+            "max_positive_part": null
+          }
+        },
+        "0.10": {
+          "min_k": 5,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0",
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 0,
+            "total": 1,
+            "above": 1,
+            "mean_positive_part": 0.008504616902041642,
+            "max_positive_part": 0.008504616902041642
+          },
+          "in_min_k_partition": {
+            "within": 0,
+            "total": 1,
+            "above": 1,
+            "mean_positive_part": 0.008504616902041642,
+            "max_positive_part": 0.008504616902041642
+          }
+        },
+        "0.15": {
+          "min_k": 5,
+          "classes": [
+            [
+              "IFNb"
+            ],
+            [
+              "Th0",
+              "Th1"
+            ],
+            [
+              "Th17"
+            ],
+            [
+              "Th2"
+            ],
+            [
+              "iTreg"
+            ]
+          ],
+          "all_train_eligible": {
+            "within": 1,
+            "total": 1,
+            "above": 0,
+            "mean_positive_part": 0.0,
+            "max_positive_part": 0.0
+          },
+          "in_min_k_partition": {
+            "within": 1,
+            "total": 1,
+            "above": 0,
+            "mean_positive_part": 0.0,
+            "max_positive_part": 0.0
+          }
+        }
+      }
+    }
+  }
+}

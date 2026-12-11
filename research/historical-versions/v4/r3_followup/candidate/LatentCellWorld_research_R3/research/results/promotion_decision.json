@@ -1,0 +1,107 @@
+{
+  "schema": "lcwm.promotion.v1",
+  "claim": "mechanism_function",
+  "status": "insufficient",
+  "checks": [
+    {
+      "name": "candidate_sha256",
+      "status": "passed",
+      "reason": "Hash supplied; artifact itself is not independently verified"
+    },
+    {
+      "name": "preprocess_sha256",
+      "status": "insufficient",
+      "reason": "Missing provenance hash; do not invent one"
+    },
+    {
+      "name": "protocol_sha256",
+      "status": "passed",
+      "reason": "Hash supplied; artifact itself is not independently verified"
+    },
+    {
+      "name": "split_sha256",
+      "status": "insufficient",
+      "reason": "Missing provenance hash; do not invent one"
+    },
+    {
+      "name": "train_data_sha256",
+      "status": "insufficient",
+      "reason": "Missing provenance hash; do not invent one"
+    },
+    {
+      "name": "evidence_level",
+      "status": "insufficient",
+      "reason": "Scientific promotion requires unit rows and artifact manifest; report summaries alone do not qualify"
+    },
+    {
+      "name": "compute_capacity_match",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "coordinate_provenance",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "design_rank",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "intervention_semantics",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "metric_definition",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "output_support",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "representation_readout",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "split_isolation",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "train_only_preprocessing",
+      "status": "insufficient",
+      "reason": "Required check has not been supplied"
+    },
+    {
+      "name": "comparison:vs_same_information_krr",
+      "status": "insufficient",
+      "reason": "No paired unit rows"
+    },
+    {
+      "name": "comparison:necessity",
+      "status": "insufficient",
+      "reason": "No paired unit rows"
+    },
+    {
+      "name": "comparison:structure",
+      "status": "insufficient",
+      "reason": "No paired unit rows"
+    },
+    {
+      "name": "support_negative",
+      "status": "insufficient",
+      "reason": "Output support statistic absent"
+    }
+  ],
+  "paired_summaries": {},
+  "protocol_sha256": "6ff9bfaf78710aac882692a2e5a6e62697dbcd80ba71b11d0253a967bd5712d2",
+  "evidence_sha256": "67e9e4c67c9644dd586bcba9a28c695551bf4650a806701c241a7dbad60474ae",
+  "independent_experiment_verification": false,
+  "meaning": "Supplied evidence versus preregistered criteria; does not prove biological causality or authorize src overwrite"
+}

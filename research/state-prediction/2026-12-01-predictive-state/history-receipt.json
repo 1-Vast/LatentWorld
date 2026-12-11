@@ -1,0 +1,266 @@
+{
+  "archive_sha256": "10042f1391698527e32911a7af9a9cb08eba5dff93f86f1222737abe1fa92d9d",
+  "members_sha256": {
+    "evidence/records/verification.json": "1aa51cb105243b2b02880ccdc2326b5cca494a62c7452e7cb37f98e254a467c7",
+    "evidence/records/scores.csv": "aa9a166a3d448515acf4ae08ecb0877c8e7c9a17ab2c4d00a0a13ab4ec7a69a7",
+    "evidence/records/latent-baselines.json": "208093f3604cbb2bcab4ca120b700e245fc758d35e467c138d3c4d785bf144e3",
+    "evidence/records/pool-diagnosis_f2.json": "f8666d25c3b116c2fbcfb8d6669003ea7f677ea168e487ccbda1165bced84eaa",
+    "evidence/records/state-se-verification.json": "b8861fdaaf8789f7e15f5cbb8c5873106bd9ab195c984f8138d3995becd3b80d",
+    "evidence/records/confirmation.json": "9e825ecb6426b358bc538e4a4e340dc2716aad089e9a386e9fd64b7cd5076edb",
+    "evidence/records/state-interchange-cuomo.json": "950753b4aa68d109be2d92e08f5098658f5d07486082a5a589bf5ee12fdf9490",
+    "evidence/records/external-20261128/round1-cuomo-latent.json": "bce14c38c8aba858ce03391c33fa2a34623506e5db0064aee11441479c5b1080",
+    "evidence/records/drug-basis-projection.json": "c3889678660bf5d33d0ab1b297fe4c17a156308fa429a4b9b2fedd0e2d19a207",
+    "evidence/records/external-20261128/round23-continuation-test-by-drug.csv": "b3eaecc4ba0b2e98364477619cc2cfd2fe30d1e403cba9663e56d28889b57320",
+    "evidence/records/condition-specificity/neural-contrast.csv": "1be5419c533e8695567de97b413e5cfb80ab6c96d4bff5f461bf6d76c1a65576",
+    "evidence/records/interchange-middle-pairing.json": "c90c499e34e6e9648e2ddc7c19d33426d0dff82cd18d7de8510eb6f20a3a7a6a"
+  },
+  "v0_jerber": [
+    {
+      "fold": 0,
+      "pool": "pool9",
+      "relations": 18,
+      "model_rna_rmse": 0.2216830204774943,
+      "phase_mean_rna_rmse": 0.21132681585176216,
+      "model_latent_rmse": 0.05028419103666697,
+      "identity_latent_rmse": 0.15285793341658147,
+      "phase_mean_latent_rmse": 0.06945556736605714
+    },
+    {
+      "fold": 1,
+      "pool": "pool7",
+      "relations": 2,
+      "model_rna_rmse": 0.24337790560595554,
+      "phase_mean_rna_rmse": 0.21692753128836195,
+      "model_latent_rmse": 0.04583761862537683,
+      "identity_latent_rmse": 0.1492678126733365,
+      "phase_mean_latent_rmse": 0.0855824161052013
+    },
+    {
+      "fold": 2,
+      "pool": "pool5",
+      "relations": 18,
+      "model_rna_rmse": 0.6258510577708305,
+      "phase_mean_rna_rmse": 0.39317798651763003,
+      "model_latent_rmse": 0.638588916394902,
+      "identity_latent_rmse": 0.6414129886710379,
+      "phase_mean_latent_rmse": 0.3407909410801697
+    }
+  ],
+  "v0_sciplex3": [
+    {
+      "fold": 0,
+      "seed": 7,
+      "pearson_delta": 0.009206360504344965,
+      "endpoint_rmse_delta": -0.002275087769064099
+    },
+    {
+      "fold": 0,
+      "seed": 19,
+      "pearson_delta": 0.04092486853887381,
+      "endpoint_rmse_delta": 0.0035390260385728955
+    },
+    {
+      "fold": 0,
+      "seed": 31,
+      "pearson_delta": 0.037008887184321174,
+      "endpoint_rmse_delta": 0.0035752571683538015
+    },
+    {
+      "fold": 1,
+      "seed": 7,
+      "pearson_delta": 0.02094727565602353,
+      "endpoint_rmse_delta": 0.005571533072719487
+    },
+    {
+      "fold": 2,
+      "seed": 7,
+      "pearson_delta": 0.02634756436031848,
+      "endpoint_rmse_delta": -0.00165880124093154
+    }
+  ],
+  "increase_in_delta_pearson": 5,
+  "decrease_in_endpoint_rmse": 2,
+  "pool5_bypass": {
+    "pairs": 9,
+    "phase_mean": 0.18356743042994675,
+    "add_source_offset": 0.6553160228200023
+  },
+  "jerber_pools_10_12": {
+    "pool10": {
+      "phase_mean": 0.2300579329288106,
+      "se_krr": 0.19806278397073415,
+      "rna_krr": 0.20267570197918075
+    },
+    "pool11": {
+      "phase_mean": 0.24893930492166866,
+      "se_krr": 0.2391242839297214,
+      "rna_krr": 0.237070540095821
+    },
+    "pool12": {
+      "phase_mean": 0.5015557336268203,
+      "se_krr": 0.48204161830490144,
+      "rna_krr": 0.4844416794301766
+    }
+  },
+  "jerber_equal_pool_macro": {
+    "phase_mean": 0.32685099049243316,
+    "se_krr": 0.3064095620684523,
+    "rna_krr": 0.3080626405017261
+  },
+  "cuomo": {
+    "macro_over_seeds": {
+      "rollout": {
+        "rna": 0.15598151651728484,
+        "rna_gap": 0.051899111855568156,
+        "se_mean": 0.021143500440909218
+      },
+      "restart": {
+        "rna": 0.16216084635299113,
+        "rna_gap": 0.014465054257824603,
+        "se_mean": 0.024328855331987143
+      },
+      "interchange": {
+        "rna": 0.15356609085574746,
+        "rna_gap": 0.0054857585491845376,
+        "se_mean": 0.018472773475675948
+      },
+      "latent-interchange": {
+        "rna": 0.15782381138867801,
+        "rna_gap": 0.003867457926389761,
+        "se_mean": 0.020565278582378395
+      }
+    },
+    "direct_baselines": {
+      "stage_mean": {
+        "rna": 0.12514668346072236,
+        "se_mean": 0.003851280567081024
+      },
+      "se_kernel_ridge": {
+        "rna": 0.11616195745636491,
+        "se_mean": 0.0035014604148164074
+      }
+    },
+    "split": {
+      "test": {
+        "chains": 22,
+        "cultures": 4
+      },
+      "train": {
+        "chains": 50,
+        "cultures": 10
+      },
+      "valid": {
+        "chains": 11,
+        "cultures": 2
+      }
+    },
+    "midpoint_source_check": [
+      {
+        "method": "interchange",
+        "matched": 1.3964066369782888,
+        "wrong": 1.396410247960685,
+        "win": 0.5027777777777778
+      },
+      {
+        "method": "latent-interchange",
+        "matched": 0.028277150921676982,
+        "wrong": 0.028342189916962662,
+        "win": 0.5333333333333333
+      }
+    ]
+  },
+  "stage2": {
+    "rna_macro_from_per_drug_csv": {
+      "anchored_calibrated": 0.22528104000000002,
+      "anchored_unit_amplitude": 0.22526904,
+      "basis_joint": 0.7789372571428571,
+      "frozen_zero_dose": 0.7974965514285715,
+      "residual_joint": 0.7965348114285714,
+      "residual_split": 0.7955942085714286,
+      "source": 0.20575331857142856,
+      "vehicle_drift": 0.22528263571428572
+    },
+    "basis_projection_archived_summary_only": [
+      {
+        "residual": "future_minus_F0",
+        "captured": 0.999986,
+        "random": 0.0211095,
+        "training_static": 0.320539,
+        "training_drug_changes": 0.3466304,
+        "rank": 4.0,
+        "sv_min_over_max": 0.4780155,
+        "norm": 63.1557038
+      },
+      {
+        "residual": "measured_endpoint_response",
+        "captured": 0.2909233,
+        "random": 0.0205437,
+        "training_static": 0.9715102,
+        "training_drug_changes": 0.9707618,
+        "rank": 4.0,
+        "sv_min_over_max": 0.4780155,
+        "norm": 0.1742041
+      },
+      {
+        "residual": "measured_response_change",
+        "captured": 0.2836215,
+        "random": 0.0207255,
+        "training_static": 0.9645941,
+        "training_drug_changes": 0.9755287,
+        "rank": 4.0,
+        "sv_min_over_max": 0.4780155,
+        "norm": 0.1901555
+      },
+      {
+        "residual": "vehicle_corrected",
+        "captured": 0.6368009,
+        "random": 0.0207645,
+        "training_static": 0.3663093,
+        "training_drug_changes": 0.3880483,
+        "rank": 4.0,
+        "sv_min_over_max": 0.4780155,
+        "norm": 0.5819825
+      }
+    ],
+    "vehicle_mean_over_seed_replicate": {
+      "initial_reconstruction": 0.4332386602958043,
+      "persist": 0.19932891428470612,
+      "frozen_transition": 0.7976699670155843,
+      "anchored_transition": 0.5821178406476974
+    },
+    "fixed_control_joint_split_comparison": [
+      {
+        "swap": "drug_swap",
+        "method": "joint",
+        "predicted_rms": "0.021825795359194107",
+        "observed_rms": "0.17900074108465866",
+        "rms_ratio": "0.12193131283669695",
+        "skill": "0.004144971020531907"
+      },
+      {
+        "swap": "drug_swap",
+        "method": "split",
+        "predicted_rms": "0.02210869966798455",
+        "observed_rms": "0.17900074108465866",
+        "rms_ratio": "0.12351177729218567",
+        "skill": "0.004687422110688733"
+      },
+      {
+        "swap": "dose_swap",
+        "method": "joint",
+        "predicted_rms": "0.030767169270835674",
+        "observed_rms": "0.1662266962773889",
+        "rms_ratio": "0.18509162462985676",
+        "skill": "-0.030396903920354656"
+      },
+      {
+        "swap": "dose_swap",
+        "method": "split",
+        "predicted_rms": "0.029954375914556082",
+        "observed_rms": "0.1662266962773889",
+        "rms_ratio": "0.1802019566373987",
+        "skill": "-0.027895636848112026"
+      }
+    ]
+  }
+}

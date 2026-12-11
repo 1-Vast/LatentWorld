@@ -1,0 +1,1293 @@
+{
+  "experiment": "N1",
+  "numpy_version": "2.4.4",
+  "known_training_target_days": [
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5
+  ],
+  "target_poison_checks": "passed",
+  "source_sha256": {
+    "2026-12-01-multistep-intervention\\natural\\run.py": "8a3994975273a2a21295e1d9ca54a335ea7e86dbd9bdbbe8399a4739a86194a0",
+    "2026-12-01-supported-decisions\\future\\run.py": "ce4f93d829d2b1d921a3f8b4b070621f901b7c7b61ac9a705791438821c41543",
+    "2026-12-01-supported-decisions\\future\\waddington.py": "7125479062d6f78553cd885718984550ee219c1ae13d8298f225c0fc5907a4c4"
+  },
+  "raw_members": {
+    "GSM3195648_D0_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "7a0d3fe192892791ab3f66564edf5d646a510b5bb5de69a1431949a3a7ae397d",
+      "n_cells": 3495
+    },
+    "GSM3195650_D0.5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "00a7d2764189f7233e898db0b6575f19b63e3cfb003f9c046cfd3d78f5a0f8b2",
+      "n_cells": 1220
+    },
+    "GSM3195652_D1_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "c2d075a0dc68d4f209b80fb4d4a5374f6963e728b70f6e2034294e765df13db7",
+      "n_cells": 1403
+    },
+    "GSM3195654_D1.5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "273b44190856b437b0a182b81803ebac6392e693478eab7e8795829584423f70",
+      "n_cells": 1639
+    },
+    "GSM3195656_D2_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "30d98d8c25fd94408998f7f2e9cbadc5cd6529e875d7350ce1590af65d4ba708",
+      "n_cells": 4360
+    },
+    "GSM3195658_D2.5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "3e7678dcbe06d8ff6f0b12777adef21e621d8296880409ba235c16d340978f30",
+      "n_cells": 3184
+    },
+    "GSM3195660_D3_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "d76d6a8fb0e70d4d53769fa6d5ff6aae9468003f313d4e26c729ade68fa26944",
+      "n_cells": 3673
+    },
+    "GSM3195662_D3.5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "98920f585822067c5e5f854f086eb9d17cf9ad803339b43b36adf79d2305f4a5",
+      "n_cells": 4626
+    },
+    "GSM3195664_D4_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "867476a8c39107cc71ebe85f66742e2b7a4b67fd300cbacbceffc1a2bbf3ed95",
+      "n_cells": 4085
+    },
+    "GSM3195666_D4.5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "99364d8d0813090f48fe4825464095067ab05def8e01009c0656a0fc39364062",
+      "n_cells": 3551
+    },
+    "GSM3195668_D5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "99ce046f3a0dda680482772e1b6b7611df2b643b72e9b32e5c174307245b7ce5",
+      "n_cells": 4018
+    },
+    "GSM3195670_D5.5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "a6000e1242060fa57442037308318dc06c067ec8563118dcb092614d3ea843e3",
+      "n_cells": 3338
+    },
+    "GSM3195672_D6_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "a088f98fad9901a270d6ccc4619afda03ff2661862d04a0f9ebe80ca10734c0b",
+      "n_cells": 5554
+    },
+    "GSM3195674_D6.5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "5f88b20d07a29cd0ce06ed7683e18989ceb51ea6e0e5e3da14b68471922a8fd3",
+      "n_cells": 535
+    },
+    "GSM3195676_D7_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "3b9e8b698394c3ad84154f4f06878dd87bfbadc92aee010ab5ac2626903de6ff",
+      "n_cells": 3138
+    },
+    "GSM3195678_D7.5_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "d78a2cadb5bd6ef9e9ef55cba2a3b2b9b375a40054f91ee57622c24480cfbc2c",
+      "n_cells": 2591
+    },
+    "GSM3195680_D8_Dox_C1_gene_bc_mat.h5": {
+      "input_sha256": "84e202562266d96604a57770255a5f63b99b01504e79c64a59be295cdd8b9009",
+      "n_cells": 1879
+    },
+    "GSM3195677_D7_Dox_C2_gene_bc_mat.h5": {
+      "input_sha256": "3eb38624f4d599b3615ae3799aafb7e90cbb98cfd8be1ea11e14f879b13dbb7b",
+      "n_cells": 3369
+    },
+    "GSM3195679_D7.5_Dox_C2_gene_bc_mat.h5": {
+      "input_sha256": "2e7d64b9f3dfe81aa2d2085f849241222dd0df3f00f32894b1231e92c4401a32",
+      "n_cells": 2470
+    },
+    "GSM3195681_D8_Dox_C2_gene_bc_mat.h5": {
+      "input_sha256": "3e0073fdea9f02daed0ae9fa7487b95839725899fe2e30c66de108860d4a5d9b",
+      "n_cells": 2139
+    }
+  },
+  "genes": [
+    "ENSMUSG00000045128",
+    "ENSMUSG00000008668",
+    "ENSMUSG00000037742",
+    "ENSMUSG00000071415",
+    "ENSMUSG00000000740",
+    "ENSMUSG00000074129",
+    "ENSMUSG00000007892",
+    "ENSMUSG00000017404",
+    "ENSMUSG00000025508",
+    "ENSMUSG00000040952",
+    "ENSMUSG00000098274",
+    "ENSMUSG00000023944",
+    "ENSMUSG00000024608",
+    "ENSMUSG00000037563",
+    "ENSMUSG00000047675",
+    "ENSMUSG00000049517",
+    "ENSMUSG00000025794",
+    "ENSMUSG00000046364",
+    "ENSMUSG00000050708",
+    "ENSMUSG00000057841",
+    "ENSMUSG00000060938",
+    "ENSMUSG00000093674",
+    "ENSMUSG00000020460",
+    "ENSMUSG00000028234",
+    "ENSMUSG00000032518",
+    "ENSMUSG00000060126",
+    "ENSMUSG00000003429",
+    "ENSMUSG00000003970",
+    "ENSMUSG00000025290",
+    "ENSMUSG00000059070",
+    "ENSMUSG00000041453",
+    "ENSMUSG00000063457",
+    "ENSMUSG00000046330",
+    "ENSMUSG00000006333",
+    "ENSMUSG00000012848",
+    "ENSMUSG00000030744",
+    "ENSMUSG00000032399",
+    "ENSMUSG00000030432",
+    "ENSMUSG00000034892",
+    "ENSMUSG00000052146",
+    "ENSMUSG00000061787",
+    "ENSMUSG00000020372",
+    "ENSMUSG00000041841",
+    "ENSMUSG00000061983",
+    "ENSMUSG00000062328",
+    "ENSMUSG00000028495",
+    "ENSMUSG00000029614",
+    "ENSMUSG00000037805",
+    "ENSMUSG00000060636",
+    "ENSMUSG00000067274",
+    "ENSMUSG00000047215",
+    "ENSMUSG00000038900",
+    "ENSMUSG00000073702",
+    "ENSMUSG00000043716",
+    "ENSMUSG00000090862",
+    "ENSMUSG00000079641",
+    "ENSMUSG00000059291",
+    "ENSMUSG00000044533",
+    "ENSMUSG00000063696",
+    "ENSMUSG00000008683",
+    "ENSMUSG00000061477",
+    "ENSMUSG00000058546",
+    "ENSMUSG00000031320",
+    "ENSMUSG00000049775",
+    "ENSMUSG00000062006",
+    "ENSMUSG00000048758",
+    "ENSMUSG00000025362",
+    "ENSMUSG00000071866",
+    "ENSMUSG00000009927",
+    "ENSMUSG00000001025",
+    "ENSMUSG00000038274",
+    "ENSMUSG00000058600",
+    "ENSMUSG00000029580",
+    "ENSMUSG00000036781",
+    "ENSMUSG00000064357",
+    "ENSMUSG00000008682",
+    "ENSMUSG00000060036",
+    "ENSMUSG00000062825",
+    "ENSMUSG00000090733",
+    "ENSMUSG00000064358",
+    "ENSMUSG00000025967",
+    "ENSMUSG00000057113",
+    "ENSMUSG00000064341",
+    "ENSMUSG00000079435",
+    "ENSMUSG00000018293",
+    "ENSMUSG00000057863",
+    "ENSMUSG00000026238",
+    "ENSMUSG00000062647",
+    "ENSMUSG00000064354",
+    "ENSMUSG00000064370",
+    "ENSMUSG00000028081",
+    "ENSMUSG00000092341",
+    "ENSMUSG00000039001",
+    "ENSMUSG00000024661",
+    "ENSMUSG00000057322",
+    "ENSMUSG00000067288",
+    "ENSMUSG00000073676",
+    "ENSMUSG00000064351",
+    "ENSMUSG00000035242",
+    "ENSMUSG00000058558",
+    "ENSMUSG00000071644",
+    "ENSMUSG00000062997",
+    "ENSMUSG00000064363",
+    "ENSMUSG00000078812",
+    "ENSMUSG00000064345",
+    "ENSMUSG00000093904",
+    "ENSMUSG00000033307",
+    "ENSMUSG00000029430",
+    "ENSMUSG00000057666",
+    "ENSMUSG00000079523",
+    "ENSMUSG00000040681",
+    "ENSMUSG00000061315",
+    "ENSMUSG00000049751",
+    "ENSMUSG00000028936",
+    "ENSMUSG00000035885",
+    "ENSMUSG00000036371",
+    "ENSMUSG00000020267",
+    "ENSMUSG00000070493",
+    "ENSMUSG00000021660",
+    "ENSMUSG00000009013",
+    "ENSMUSG00000035530",
+    "ENSMUSG00000031818",
+    "ENSMUSG00000026728",
+    "ENSMUSG00000015656",
+    "ENSMUSG00000028367",
+    "ENSMUSG00000034994",
+    "ENSMUSG00000056201",
+    "ENSMUSG00000017778",
+    "ENSMUSG00000021270",
+    "ENSMUSG00000006057",
+    "ENSMUSG00000016559",
+    "ENSMUSG00000031633",
+    "ENSMUSG00000022283",
+    "ENSMUSG00000029642",
+    "ENSMUSG00000026234",
+    "ENSMUSG00000032959",
+    "ENSMUSG00000012405",
+    "ENSMUSG00000074884",
+    "ENSMUSG00000063316",
+    "ENSMUSG00000041959",
+    "ENSMUSG00000091537",
+    "ENSMUSG00000046434",
+    "ENSMUSG00000068523",
+    "ENSMUSG00000039221",
+    "ENSMUSG00000001175",
+    "ENSMUSG00000055839",
+    "ENSMUSG00000003873",
+    "ENSMUSG00000032966",
+    "ENSMUSG00000062683",
+    "ENSMUSG00000060743",
+    "ENSMUSG00000058799",
+    "ENSMUSG00000021131",
+    "ENSMUSG00000000184",
+    "ENSMUSG00000042541",
+    "ENSMUSG00000027566",
+    "ENSMUSG00000061904",
+    "ENSMUSG00000063229",
+    "ENSMUSG00000053317",
+    "ENSMUSG00000031490",
+    "ENSMUSG00000031167",
+    "ENSMUSG00000006304",
+    "ENSMUSG00000044894",
+    "ENSMUSG00000041571",
+    "ENSMUSG00000074656",
+    "ENSMUSG00000075706",
+    "ENSMUSG00000014313",
+    "ENSMUSG00000040385",
+    "ENSMUSG00000019505",
+    "ENSMUSG00000037601",
+    "ENSMUSG00000064360",
+    "ENSMUSG00000054766",
+    "ENSMUSG00000020738",
+    "ENSMUSG00000025393",
+    "ENSMUSG00000004264",
+    "ENSMUSG00000029623",
+    "ENSMUSG00000024048",
+    "ENSMUSG00000022890",
+    "ENSMUSG00000038717",
+    "ENSMUSG00000032366",
+    "ENSMUSG00000078974",
+    "ENSMUSG00000000088",
+    "ENSMUSG00000032330",
+    "ENSMUSG00000005732",
+    "ENSMUSG00000024248",
+    "ENSMUSG00000022205",
+    "ENSMUSG00000016252",
+    "ENSMUSG00000010376",
+    "ENSMUSG00000032294",
+    "ENSMUSG00000059796",
+    "ENSMUSG00000029761",
+    "ENSMUSG00000037894",
+    "ENSMUSG00000060019",
+    "ENSMUSG00000016319",
+    "ENSMUSG00000018585",
+    "ENSMUSG00000006728",
+    "ENSMUSG00000028691",
+    "ENSMUSG00000063882",
+    "ENSMUSG00000078713",
+    "ENSMUSG00000036751",
+    "ENSMUSG00000027907",
+    "ENSMUSG00000001056",
+    "ENSMUSG00000022354",
+    "ENSMUSG00000086503",
+    "ENSMUSG00000063856",
+    "ENSMUSG00000041697",
+    "ENSMUSG00000059534",
+    "ENSMUSG00000029632",
+    "ENSMUSG00000090841",
+    "ENSMUSG00000061518",
+    "ENSMUSG00000040824",
+    "ENSMUSG00000020219",
+    "ENSMUSG00000003072",
+    "ENSMUSG00000001525",
+    "ENSMUSG00000014294",
+    "ENSMUSG00000021486",
+    "ENSMUSG00000021807",
+    "ENSMUSG00000031068",
+    "ENSMUSG00000020163",
+    "ENSMUSG00000021996",
+    "ENSMUSG00000028692",
+    "ENSMUSG00000020803",
+    "ENSMUSG00000078578",
+    "ENSMUSG00000063480",
+    "ENSMUSG00000022312",
+    "ENSMUSG00000020018",
+    "ENSMUSG00000020849",
+    "ENSMUSG00000019362",
+    "ENSMUSG00000027133",
+    "ENSMUSG00000098178",
+    "ENSMUSG00000090553",
+    "ENSMUSG00000023175",
+    "ENSMUSG00000032231",
+    "ENSMUSG00000066551",
+    "ENSMUSG00000054428",
+    "ENSMUSG00000070436",
+    "ENSMUSG00000027620",
+    "ENSMUSG00000060143",
+    "ENSMUSG00000041881",
+    "ENSMUSG00000004980",
+    "ENSMUSG00000026087",
+    "ENSMUSG00000025980",
+    "ENSMUSG00000015120",
+    "ENSMUSG00000027404",
+    "ENSMUSG00000055302",
+    "ENSMUSG00000023067",
+    "ENSMUSG00000038690",
+    "ENSMUSG00000028639",
+    "ENSMUSG00000044627",
+    "ENSMUSG00000030417",
+    "ENSMUSG00000031231",
+    "ENSMUSG00000106918",
+    "ENSMUSG00000025068",
+    "ENSMUSG00000022956",
+    "ENSMUSG00000005161",
+    "ENSMUSG00000001289",
+    "ENSMUSG00000067038"
+  ],
+  "summary": {
+    "C1": {
+      "7.5": {
+        "clock": 0.20549187760452384,
+        "one_step": 0.2013366707864057,
+        "persistence": 0.11700423762472367
+      },
+      "8.0": {
+        "clock": 0.4279457504415662,
+        "horizon_direct": 0.43451244319401927,
+        "open_loop": 0.424665199750414,
+        "persistence": 0.4222562864290126,
+        "restart": 0.41754096747022573
+      }
+    },
+    "C2": {
+      "7.5": {
+        "clock": 0.27581989334843005,
+        "one_step": 0.2448266022404235,
+        "persistence": 0.166335667086158
+      },
+      "8.0": {
+        "clock": 0.36682238250522864,
+        "horizon_direct": 0.35127793052545486,
+        "open_loop": 0.3439454356860423,
+        "persistence": 0.37405297855016695,
+        "restart": 0.34563962819874705
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "series": "C1",
+      "seed": 7,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.2018382809066319
+    },
+    {
+      "series": "C1",
+      "seed": 7,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.20549187760452384
+    },
+    {
+      "series": "C1",
+      "seed": 7,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.11772662642602011
+    },
+    {
+      "series": "C1",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.4249096480759077
+    },
+    {
+      "series": "C1",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.4171379079170994
+    },
+    {
+      "series": "C1",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.4348220678466238
+    },
+    {
+      "series": "C1",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.4279457504415662
+    },
+    {
+      "series": "C1",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.42021953668810413
+    },
+    {
+      "series": "C1",
+      "seed": 17,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.2018960551367352
+    },
+    {
+      "series": "C1",
+      "seed": 17,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.20549187760452384
+    },
+    {
+      "series": "C1",
+      "seed": 17,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.11746049342702079
+    },
+    {
+      "series": "C1",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.42489745308280313
+    },
+    {
+      "series": "C1",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.4182147046069565
+    },
+    {
+      "series": "C1",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.4347685345217822
+    },
+    {
+      "series": "C1",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.4279457504415662
+    },
+    {
+      "series": "C1",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.4184542440607897
+    },
+    {
+      "series": "C1",
+      "seed": 29,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.20134696173037195
+    },
+    {
+      "series": "C1",
+      "seed": 29,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.20549187760452384
+    },
+    {
+      "series": "C1",
+      "seed": 29,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.11789296936829315
+    },
+    {
+      "series": "C1",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.42459026418952367
+    },
+    {
+      "series": "C1",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.41689237896400805
+    },
+    {
+      "series": "C1",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.4344783026896148
+    },
+    {
+      "series": "C1",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.4279457504415662
+    },
+    {
+      "series": "C1",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.42197091952499444
+    },
+    {
+      "series": "C1",
+      "seed": 43,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.20180585716116559
+    },
+    {
+      "series": "C1",
+      "seed": 43,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.20549187760452384
+    },
+    {
+      "series": "C1",
+      "seed": 43,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.11775530223925178
+    },
+    {
+      "series": "C1",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.4245842508465817
+    },
+    {
+      "series": "C1",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.41727758607606286
+    },
+    {
+      "series": "C1",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.43473860761854527
+    },
+    {
+      "series": "C1",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.4279457504415662
+    },
+    {
+      "series": "C1",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.4262393246957483
+    },
+    {
+      "series": "C1",
+      "seed": 71,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.20094408216098933
+    },
+    {
+      "series": "C1",
+      "seed": 71,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.20549187760452384
+    },
+    {
+      "series": "C1",
+      "seed": 71,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.11549334850013884
+    },
+    {
+      "series": "C1",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.42452702968366923
+    },
+    {
+      "series": "C1",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.4172117440130296
+    },
+    {
+      "series": "C1",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.43402188304407596
+    },
+    {
+      "series": "C1",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.4279457504415662
+    },
+    {
+      "series": "C1",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.42227745792411253
+    },
+    {
+      "series": "C1",
+      "seed": 97,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.20150153109587055
+    },
+    {
+      "series": "C1",
+      "seed": 97,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.20549187760452384
+    },
+    {
+      "series": "C1",
+      "seed": 97,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.11803957101269369
+    },
+    {
+      "series": "C1",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.42468144562378035
+    },
+    {
+      "series": "C1",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.41819116949495455
+    },
+    {
+      "series": "C1",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.4346264896643208
+    },
+    {
+      "series": "C1",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.4279457504415662
+    },
+    {
+      "series": "C1",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.4212065925237139
+    },
+    {
+      "series": "C1",
+      "seed": 113,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.19932915658041753
+    },
+    {
+      "series": "C1",
+      "seed": 113,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.20549187760452384
+    },
+    {
+      "series": "C1",
+      "seed": 113,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.11365251666033846
+    },
+    {
+      "series": "C1",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.424324293866849
+    },
+    {
+      "series": "C1",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.41724788239137817
+    },
+    {
+      "series": "C1",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.4336852448009631
+    },
+    {
+      "series": "C1",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.4279457504415662
+    },
+    {
+      "series": "C1",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.42656730753543604
+    },
+    {
+      "series": "C1",
+      "seed": 131,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.2020314415190637
+    },
+    {
+      "series": "C1",
+      "seed": 131,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.20549187760452384
+    },
+    {
+      "series": "C1",
+      "seed": 131,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.11801307336403251
+    },
+    {
+      "series": "C1",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.424807212634197
+    },
+    {
+      "series": "C1",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.4181543662983166
+    },
+    {
+      "series": "C1",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.43495841536622815
+    },
+    {
+      "series": "C1",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.4279457504415662
+    },
+    {
+      "series": "C1",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.4211149084792015
+    },
+    {
+      "series": "C2",
+      "seed": 7,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.2463023430968338
+    },
+    {
+      "series": "C2",
+      "seed": 7,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.27581989334843005
+    },
+    {
+      "series": "C2",
+      "seed": 7,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.1650788059228789
+    },
+    {
+      "series": "C2",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.3444727106385194
+    },
+    {
+      "series": "C2",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.34590299769619975
+    },
+    {
+      "series": "C2",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.35201929177102037
+    },
+    {
+      "series": "C2",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.36682238250522864
+    },
+    {
+      "series": "C2",
+      "seed": 7,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.371062312451245
+    },
+    {
+      "series": "C2",
+      "seed": 17,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.24516447515769577
+    },
+    {
+      "series": "C2",
+      "seed": 17,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.27581989334843005
+    },
+    {
+      "series": "C2",
+      "seed": 17,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.16671625588910197
+    },
+    {
+      "series": "C2",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.3440542629063097
+    },
+    {
+      "series": "C2",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.34527018273647947
+    },
+    {
+      "series": "C2",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.3517477045494549
+    },
+    {
+      "series": "C2",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.36682238250522864
+    },
+    {
+      "series": "C2",
+      "seed": 17,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.3731372161913959
+    },
+    {
+      "series": "C2",
+      "seed": 29,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.24512129350200518
+    },
+    {
+      "series": "C2",
+      "seed": 29,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.27581989334843005
+    },
+    {
+      "series": "C2",
+      "seed": 29,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.16785283890476008
+    },
+    {
+      "series": "C2",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.3440746395507138
+    },
+    {
+      "series": "C2",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.34579102204716244
+    },
+    {
+      "series": "C2",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.3515416907265627
+    },
+    {
+      "series": "C2",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.36682238250522864
+    },
+    {
+      "series": "C2",
+      "seed": 29,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.3744785609891738
+    },
+    {
+      "series": "C2",
+      "seed": 43,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.24481456606872332
+    },
+    {
+      "series": "C2",
+      "seed": 43,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.27581989334843005
+    },
+    {
+      "series": "C2",
+      "seed": 43,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.16655378413595953
+    },
+    {
+      "series": "C2",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.34355084579432305
+    },
+    {
+      "series": "C2",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.3454785369092279
+    },
+    {
+      "series": "C2",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.35083212098293237
+    },
+    {
+      "series": "C2",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.36682238250522864
+    },
+    {
+      "series": "C2",
+      "seed": 43,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.37821870037345484
+    },
+    {
+      "series": "C2",
+      "seed": 71,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.2431863711413649
+    },
+    {
+      "series": "C2",
+      "seed": 71,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.27581989334843005
+    },
+    {
+      "series": "C2",
+      "seed": 71,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.16827809070665525
+    },
+    {
+      "series": "C2",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.3435781106945053
+    },
+    {
+      "series": "C2",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.34568645276204074
+    },
+    {
+      "series": "C2",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.35071195125394344
+    },
+    {
+      "series": "C2",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.36682238250522864
+    },
+    {
+      "series": "C2",
+      "seed": 71,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.3786102715110825
+    },
+    {
+      "series": "C2",
+      "seed": 97,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.24444991549874676
+    },
+    {
+      "series": "C2",
+      "seed": 97,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.27581989334843005
+    },
+    {
+      "series": "C2",
+      "seed": 97,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.16530669513941376
+    },
+    {
+      "series": "C2",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.3438287091658039
+    },
+    {
+      "series": "C2",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.3453571438677725
+    },
+    {
+      "series": "C2",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.3508900658683977
+    },
+    {
+      "series": "C2",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.36682238250522864
+    },
+    {
+      "series": "C2",
+      "seed": 97,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.3732628682909967
+    },
+    {
+      "series": "C2",
+      "seed": 113,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.24462665753312
+    },
+    {
+      "series": "C2",
+      "seed": 113,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.27581989334843005
+    },
+    {
+      "series": "C2",
+      "seed": 113,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.1650318189271117
+    },
+    {
+      "series": "C2",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.34384931655323697
+    },
+    {
+      "series": "C2",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.3461865166165268
+    },
+    {
+      "series": "C2",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.35091890697673955
+    },
+    {
+      "series": "C2",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.36682238250522864
+    },
+    {
+      "series": "C2",
+      "seed": 113,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.3728179664763111
+    },
+    {
+      "series": "C2",
+      "seed": 131,
+      "target_day": 7.5,
+      "arm": "one_step",
+      "rmse": 0.24494719592489828
+    },
+    {
+      "series": "C2",
+      "seed": 131,
+      "target_day": 7.5,
+      "arm": "clock",
+      "rmse": 0.27581989334843005
+    },
+    {
+      "series": "C2",
+      "seed": 131,
+      "target_day": 7.5,
+      "arm": "persistence",
+      "rmse": 0.16586704706338282
+    },
+    {
+      "series": "C2",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "open_loop",
+      "rmse": 0.3441548901849264
+    },
+    {
+      "series": "C2",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "restart",
+      "rmse": 0.3454441729545669
+    },
+    {
+      "series": "C2",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "horizon_direct",
+      "rmse": 0.3515617120745875
+    },
+    {
+      "series": "C2",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "clock",
+      "rmse": 0.36682238250522864
+    },
+    {
+      "series": "C2",
+      "seed": 131,
+      "target_day": 8.0,
+      "arm": "persistence",
+      "rmse": 0.37083593211767585
+    }
+  ],
+  "diagnostics": {}
+}

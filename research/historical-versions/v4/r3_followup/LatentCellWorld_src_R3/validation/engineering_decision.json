@@ -1,0 +1,34 @@
+{
+  "schema": "lcwm.promotion.v1",
+  "claim": "engineering",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "candidate_sha256",
+      "status": "passed",
+      "reason": "Hash supplied; artifact itself is not independently verified"
+    },
+    {
+      "name": "protocol_sha256",
+      "status": "passed",
+      "reason": "Hash supplied; artifact itself is not independently verified"
+    },
+    {
+      "name": "numerical_invariants",
+      "status": "passed",
+      "reason": "Mask, fixed coordinates, graph, rank, metric and evidence contracts tested",
+      "artifact": "validation/tests.log"
+    },
+    {
+      "name": "unit_tests",
+      "status": "passed",
+      "reason": "48 local numerical/contract tests passed",
+      "artifact": "validation/tests.log"
+    }
+  ],
+  "paired_summaries": {},
+  "protocol_sha256": "779657cfbcf7ad84b8842754ebfcbd99dc498be71e258657d7e991aec9459717",
+  "evidence_sha256": "69527802473e27b8ad4560481632e724c56b867fe32525bb7f4e0c118331aaaa",
+  "independent_experiment_verification": false,
+  "meaning": "Supplied evidence versus preregistered criteria; does not prove biological causality or authorize src overwrite"
+}

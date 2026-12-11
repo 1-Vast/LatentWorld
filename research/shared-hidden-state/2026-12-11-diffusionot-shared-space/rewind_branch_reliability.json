@@ -1,0 +1,598 @@
+{
+  "source": {
+    "42432717": {
+      "id": 42432717,
+      "bytes": 19470,
+      "sha256": "1a3b5b007807449ca7e77eb71b4cdb3d0aa091f8126fa01117d1af13bc9d0b3f"
+    },
+    "39531199": {
+      "id": 39531199,
+      "bytes": 1069087,
+      "sha256": "713b6c8a2c69d0d177333c232f5b81d8911944f97d96fb937f87368279058e60"
+    },
+    "39531202": {
+      "id": 39531202,
+      "bytes": 916734,
+      "sha256": "98d4a14340be366a7117616c980f86b07d27deba8bfe80eff6818287aa1228b8"
+    },
+    "39531211": {
+      "id": 39531211,
+      "bytes": 1073807,
+      "sha256": "55755f2a855e1f64388f3b0fc6932f58d3107300a607d0c4207e86d2a5e95fb0"
+    },
+    "39531214": {
+      "id": 39531214,
+      "bytes": 1160147,
+      "sha256": "dc10b48ff7c8d8b201cdd596e839dd3abaec119d51ab5bde4b79511b8c74573d"
+    },
+    "39531103": {
+      "id": 39531103,
+      "bytes": 81100450,
+      "sha256": "3d34d3be2ada79131e11dc6c68e67cb53ce0298bdf53ef64746b26147ff5129f"
+    },
+    "author_code": {
+      "url": "https://raw.githubusercontent.com/arjunrajlaboratory/iPSC_Rewind/62d9616/plotScripts/boosterColonyAnalysis/20220824_comparingBarcodeOverlapAcrossSplits.R",
+      "sha256": "8e5e84b4698fc3cc0c40d10a1e9707ae7f19f470fd92361175ba9df70c673760",
+      "spike_umis_removed": {
+        "TM28_DMSO_2A": 78133,
+        "TM28_DMSO_2B": 42576,
+        "TM28_DMSO_3A": 121022,
+        "TM28_DMSO_3B": 115209,
+        "TM28_DOT1Li_2A": 111479,
+        "TM28_DOT1Li_2B": 180112,
+        "TM28_DOT1Li_3A": 123967,
+        "TM28_DOT1Li_3B": 151781,
+        "TM28_LSD1i_2A": 27636,
+        "TM28_LSD1i_2B": 21564,
+        "TM28_LSD1i_3A": 73835,
+        "TM28_LSD1i_3B": 74963
+      }
+    }
+  },
+  "terminal_sister_well_design": [
+    {
+      "library name": "hiFTTM14_DMSO_A",
+      "library description": "barcode boosters, biol rep 3, DMSO, split A, iPScells, cell barcodes",
+      "processed file": "TM14_DMSO_A1_clusteredBarcodeUMIs_d8.txt"
+    },
+    {
+      "library name": "hiFTTM14_DMSO_B",
+      "library description": "barcode boosters, biol rep 3, DMSO, split B, iPS cells, cell barcodes",
+      "processed file": "TM14_DMSO_B_clusteredBarcodeUMIs_d8.txt"
+    },
+    {
+      "library name": "hiFTTM14_LSD1i_A",
+      "library description": "barcode boosters, biol rep 3, LSD1 inhibition, split A, iPS cells, cell barcodes",
+      "processed file": "TM14_LSD1_A_clusteredBarcodeUMIs_d8.txt"
+    },
+    {
+      "library name": "hiFTTM14_LSD1i_B",
+      "library description": "barcode boosters, biol rep 3, LSD1 inhibition, split B, iPS cells, cell barcodes",
+      "processed file": "TM14_LSD1_B_clusteredBarcodeUMIs_d8.txt"
+    },
+    {
+      "library name": "hiFTTM28_DMSO_2A",
+      "library description": "barcode boosters, biol rep 5, DMSO, split A, iPS cells, cell barcodes",
+      "processed file": "hiFTTM28_stepThreeStarcodeShavedReads.txt"
+    },
+    {
+      "library name": "hiFTTM28_DMSO_2B",
+      "library description": "barcode boosters, biol rep 5, DMSO, split B, iPS cells, cell barcodes",
+      "processed file": "hiFTTM28_stepThreeStarcodeShavedReads.txt"
+    },
+    {
+      "library name": "hiFTTM28_DMSO_3A",
+      "library description": "barcode boosters, biol rep 6, DMSO, split A, iPS cells, cell barcodes",
+      "processed file": "hiFTTM28_stepThreeStarcodeShavedReads.txt"
+    },
+    {
+      "library name": "hiFTTM28_DMSO_3B",
+      "library description": "barcode boosters, biol rep 6, DMSO, split B, iPS cells, cell barcodes",
+      "processed file": "hiFTTM28_stepThreeStarcodeShavedReads.txt"
+    },
+    {
+      "library name": "hiFTTM28_LSD1i_2A",
+      "library description": "barcode boosters, biol rep 5, LSD1 inhibition, split A, iPS cells, cell barcodes",
+      "processed file": "hiFTTM28_stepThreeStarcodeShavedReads.txt"
+    },
+    {
+      "library name": "hiFTTM28_LSD1i_2B",
+      "library description": "barcode boosters, biol rep 5, LSD1 inhibition, split B, iPS cells, cell barcodes",
+      "processed file": "hiFTTM28_stepThreeStarcodeShavedReads.txt"
+    },
+    {
+      "library name": "hiFTTM28_LSD1i_3A",
+      "library description": "barcode boosters, biol rep 6, LSD1 inhibition, split A, iPS cells, cell barcodes",
+      "processed file": "hiFTTM28_stepThreeStarcodeShavedReads.txt"
+    },
+    {
+      "library name": "hiFTTM28_LSD1i_3B",
+      "library description": "barcode boosters, biol rep 6, LSD1 inhibition, split B, iPS cells, cell barcodes",
+      "processed file": "hiFTTM28_stepThreeStarcodeShavedReads.txt"
+    }
+  ],
+  "separate_continuous_culture_design": [
+    {
+      "library name": "cc1_rep1",
+      "library description": "continuous culture, biol rep 1, week 1, hiF-T cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_rep2",
+      "library description": "continuous culture, biol rep 1, week 2, hiF-T cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_rep3",
+      "library description": "continuous culture, biol rep 1, week 3, hiF-T cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_rep4",
+      "library description": "continuous culture, biol rep 1, week 4, hiF-T cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_col1A",
+      "library description": "continuous culture, biol rep 1, split A, week 1, iPS cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_col1B",
+      "library description": "continuous culture, biol rep 1, split B, week 1, iPS cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_col2A",
+      "library description": "continuous culture, biol rep 1, split A, week 2, iPS cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_col2B",
+      "library description": "continuous culture, biol rep 1, split B, week 2, iPS cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_col3A",
+      "library description": "continuous culture, biol rep 1, split A, week 3, iPS cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_col3B",
+      "library description": "continuous culture, biol rep 1, split B, week 3, iPS cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_col4A",
+      "library description": "continuous culture, biol rep 1, split A, week 4, iPS cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc1_col4B",
+      "library description": "continuous culture, biol rep 1, split B, week 4, iPS cells, cell barcodes, lane 1",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp1.txt"
+    },
+    {
+      "library name": "cc2_col1A",
+      "library description": "continuous culture, biol rep 2, split A, week 1, iPS cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_col1B",
+      "library description": "continuous culture, biol rep 2, split B, week 1, iPS cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_col2A",
+      "library description": "continuous culture, biol rep 2, split A, week 2, iPS cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_col2b",
+      "library description": "continuous culture, biol rep 2, split B, week 2, iPS cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_col3A",
+      "library description": "continuous culture, biol rep 2, split A, week 3, iPS cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_col3B",
+      "library description": "continuous culture, biol rep 2, split B, week 3, iPS cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_col4A",
+      "library description": "continuous culture, biol rep 2, split A, week 4, iPS cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_col4B",
+      "library description": "continuous culture, biol rep 2, split B, week 4, iPS cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_rep1",
+      "library description": "continuous culture, biol rep 2, week 1, hiF-T cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_rep2",
+      "library description": "continuous culture, biol rep 2, week 2, hiF-T cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_rep3",
+      "library description": "continuous culture, biol rep 2, week 3, hiF-T cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    },
+    {
+      "library name": "cc2_rep4",
+      "library description": "continuous culture, biol rep 2, week 4, hiF-T cells, cell barcodes",
+      "processed file": "stepThreeStarcodeShavedReads_continuousCulture_exp3.txt"
+    }
+  ],
+  "result_by_source_rpm": {
+    "30": {
+      "cultures": {
+        "TM14": {
+          "A": {
+            "eligible": 4107,
+            "raw_contrast_correlation": 0.02233926878436168,
+            "mse": {
+              "zero": 8.148190224222398,
+              "abundance_only": 7.893162000878876,
+              "transfer": 7.994577993402195,
+              "swapped_transfer": 8.02243836731167
+            },
+            "centered": {
+              "zero": 7.641488992569659,
+              "abundance_only": 7.746262493756243,
+              "transfer": 7.874901235502707,
+              "swapped_transfer": 7.902761609412182
+            }
+          },
+          "B": {
+            "eligible": 4170,
+            "raw_contrast_correlation": 0.05853164008751098,
+            "mse": {
+              "zero": 8.448697255820777,
+              "abundance_only": 8.263883701337358,
+              "transfer": 8.243128840105392,
+              "swapped_transfer": 8.367254551576433
+            },
+            "centered": {
+              "zero": 8.001720558005582,
+              "abundance_only": 8.080548106619418,
+              "transfer": 8.098175066957731,
+              "swapped_transfer": 8.222300778428773
+            }
+          }
+        },
+        "TM28_2": {
+          "A": {
+            "eligible": 452,
+            "raw_contrast_correlation": 0.2937920345568532,
+            "mse": {
+              "zero": 10.488294462369353,
+              "abundance_only": 8.867317657266408,
+              "transfer": 8.551991582793121,
+              "swapped_transfer": 8.894552203004002
+            },
+            "centered": {
+              "zero": 8.963170654009117,
+              "abundance_only": 8.796324335964675,
+              "transfer": 8.481477290363951,
+              "swapped_transfer": 8.82403791057483
+            }
+          },
+          "B": {
+            "eligible": 365,
+            "raw_contrast_correlation": 0.2387640346068169,
+            "mse": {
+              "zero": 12.40825857801391,
+              "abundance_only": 10.137526977839016,
+              "transfer": 9.826521281064943,
+              "swapped_transfer": 10.156739017738783
+            },
+            "centered": {
+              "zero": 9.898948342908342,
+              "abundance_only": 9.789314310982467,
+              "transfer": 9.525716159883675,
+              "swapped_transfer": 9.855933896557515
+            }
+          }
+        },
+        "TM28_3": {
+          "A": {
+            "eligible": 247,
+            "raw_contrast_correlation": 0.20481496736929725,
+            "mse": {
+              "zero": 10.619567262587355,
+              "abundance_only": 8.688993185400328,
+              "transfer": 8.662414539258515,
+              "swapped_transfer": 9.149381943680686
+            },
+            "centered": {
+              "zero": 8.351655086038727,
+              "abundance_only": 8.5599087545793,
+              "transfer": 8.426823940527438,
+              "swapped_transfer": 8.913791344949608
+            }
+          },
+          "B": {
+            "eligible": 220,
+            "raw_contrast_correlation": 0.053304789909347686,
+            "mse": {
+              "zero": 10.21153776269803,
+              "abundance_only": 9.271328487852452,
+              "transfer": 9.331904903064247,
+              "swapped_transfer": 9.580644834394885
+            },
+            "centered": {
+              "zero": 9.491477608033033,
+              "abundance_only": 9.157345130720618,
+              "transfer": 9.077991504117538,
+              "swapped_transfer": 9.326731435448174
+            }
+          }
+        }
+      },
+      "equal_culture_rmse": {
+        "mse": {
+          "zero": 3.170818652065315,
+          "abundance_only": 2.9755170982137553,
+          "transfer": 2.9611523415636807,
+          "swapped_transfer": 3.0047465483161377
+        },
+        "centered": {
+          "zero": 2.9537676855603836,
+          "abundance_only": 2.9475894991394442,
+          "transfer": 2.9293083710821866,
+          "swapped_transfer": 2.9733694964739663
+        }
+      }
+    },
+    "200": {
+      "cultures": {
+        "TM14": {
+          "A": {
+            "eligible": 2101,
+            "raw_contrast_correlation": -0.0172026995826355,
+            "mse": {
+              "zero": 7.9130130344047425,
+              "abundance_only": 9.12201350584245,
+              "transfer": 8.917401318009901,
+              "swapped_transfer": 8.906278501723243
+            },
+            "centered": {
+              "zero": 7.47068388828702,
+              "abundance_only": 7.450671580029049,
+              "transfer": 7.491237181929103,
+              "swapped_transfer": 7.4801143656424465
+            }
+          },
+          "B": {
+            "eligible": 2102,
+            "raw_contrast_correlation": 0.13318252982341244,
+            "mse": {
+              "zero": 8.830869747200817,
+              "abundance_only": 10.083438919314096,
+              "transfer": 9.748928377949426,
+              "swapped_transfer": 9.864482329374505
+            },
+            "centered": {
+              "zero": 8.40416106634392,
+              "abundance_only": 8.388518619218702,
+              "transfer": 8.31540200577988,
+              "swapped_transfer": 8.430955957204958
+            }
+          }
+        },
+        "TM28_2": {
+          "A": {
+            "eligible": 280,
+            "raw_contrast_correlation": 0.09967375678586461,
+            "mse": {
+              "zero": 14.062152762649635,
+              "abundance_only": 11.109988079709478,
+              "transfer": 10.916341964549732,
+              "swapped_transfer": 11.16920062152409
+            },
+            "centered": {
+              "zero": 10.733725078636976,
+              "abundance_only": 10.742092377901901,
+              "transfer": 10.619215417454727,
+              "swapped_transfer": 10.872074074429085
+            }
+          },
+          "B": {
+            "eligible": 256,
+            "raw_contrast_correlation": 0.0882523525846853,
+            "mse": {
+              "zero": 14.909624869337822,
+              "abundance_only": 11.159664237539529,
+              "transfer": 10.958452537313011,
+              "swapped_transfer": 11.08324924730932
+            },
+            "centered": {
+              "zero": 10.289792718442541,
+              "abundance_only": 10.290194620623762,
+              "transfer": 10.208737285088922,
+              "swapped_transfer": 10.333533995085235
+            }
+          }
+        },
+        "TM28_3": {
+          "A": {
+            "eligible": 127,
+            "raw_contrast_correlation": 0.12492769903757431,
+            "mse": {
+              "zero": 16.185068347358975,
+              "abundance_only": 13.000833280910378,
+              "transfer": 12.885075475724655,
+              "swapped_transfer": 12.81611010661922
+            },
+            "centered": {
+              "zero": 12.370808168468885,
+              "abundance_only": 12.720043074112898,
+              "transfer": 12.764422853941307,
+              "swapped_transfer": 12.695457484835877
+            }
+          },
+          "B": {
+            "eligible": 141,
+            "raw_contrast_correlation": -0.09644845414910765,
+            "mse": {
+              "zero": 13.464084120966898,
+              "abundance_only": 10.896422218706606,
+              "transfer": 11.193898340174133,
+              "swapped_transfer": 10.878697511742274
+            },
+            "centered": {
+              "zero": 10.874418395649444,
+              "abundance_only": 10.851351427868718,
+              "transfer": 11.191849867525304,
+              "swapped_transfer": 10.876649039093445
+            }
+          }
+        }
+      },
+      "equal_culture_rmse": {
+        "mse": {
+          "zero": 3.5441221969602688,
+          "abundance_only": 3.300817076675171,
+          "transfer": 3.281770305128033,
+          "swapped_transfer": 3.2842558344900765
+        },
+        "centered": {
+          "zero": 3.1660593097158065,
+          "abundance_only": 3.1739268973873944,
+          "transfer": 3.17781016350671,
+          "swapped_transfer": 3.180376940874856
+        }
+      }
+    },
+    "500": {
+      "cultures": {
+        "TM14": {
+          "A": {
+            "eligible": 957,
+            "raw_contrast_correlation": -0.004201463163614175,
+            "mse": {
+              "zero": 6.070785934119813,
+              "abundance_only": 8.1664998349943,
+              "transfer": 8.75521707382147,
+              "swapped_transfer": 8.775873913823116
+            },
+            "centered": {
+              "zero": 5.7311296001771295,
+              "abundance_only": 5.680136720438687,
+              "transfer": 5.685235719772291,
+              "swapped_transfer": 5.705892559773937
+            }
+          },
+          "B": {
+            "eligible": 966,
+            "raw_contrast_correlation": 0.19291878563067677,
+            "mse": {
+              "zero": 8.544645527694165,
+              "abundance_only": 11.290004728038204,
+              "transfer": 12.129772976079426,
+              "swapped_transfer": 11.994510790137479
+            },
+            "centered": {
+              "zero": 8.358462339992027,
+              "abundance_only": 8.272808359148875,
+              "transfer": 8.445990708940046,
+              "swapped_transfer": 8.310728522998097
+            }
+          }
+        },
+        "TM28_2": {
+          "A": {
+            "eligible": 202,
+            "raw_contrast_correlation": 0.05258770840139582,
+            "mse": {
+              "zero": 16.93128035675281,
+              "abundance_only": 13.122718410790279,
+              "transfer": 12.854809971682085,
+              "swapped_transfer": 13.09715598431432
+            },
+            "centered": {
+              "zero": 11.839418382224334,
+              "abundance_only": 11.851116883218005,
+              "transfer": 11.847363532882332,
+              "swapped_transfer": 12.089709545514562
+            }
+          },
+          "B": {
+            "eligible": 202,
+            "raw_contrast_correlation": 0.10731008604567371,
+            "mse": {
+              "zero": 16.375739227324612,
+              "abundance_only": 11.949602978214385,
+              "transfer": 11.535889608824844,
+              "swapped_transfer": 11.680677704041338
+            },
+            "centered": {
+              "zero": 10.198858500793323,
+              "abundance_only": 10.1501383969757,
+              "transfer": 10.09269484876689,
+              "swapped_transfer": 10.237482943983384
+            }
+          }
+        },
+        "TM28_3": {
+          "A": {
+            "eligible": 107,
+            "raw_contrast_correlation": 0.05815075336823098,
+            "mse": {
+              "zero": 16.67941439883917,
+              "abundance_only": 13.238982016383268,
+              "transfer": 13.429215689692898,
+              "swapped_transfer": 13.07202447784925
+            },
+            "centered": {
+              "zero": 13.124286092691793,
+              "abundance_only": 13.019653590118411,
+              "transfer": 13.418812603171185,
+              "swapped_transfer": 13.06162139132754
+            }
+          },
+          "B": {
+            "eligible": 125,
+            "raw_contrast_correlation": -0.1098800974411868,
+            "mse": {
+              "zero": 13.579886741894274,
+              "abundance_only": 10.794211030817191,
+              "transfer": 11.47322968079198,
+              "swapped_transfer": 10.532558271446439
+            },
+            "centered": {
+              "zero": 10.710267382979321,
+              "abundance_only": 10.724130458308368,
+              "transfer": 11.455920361545525,
+              "swapped_transfer": 10.515248952199979
+            }
+          }
+        }
+      },
+      "equal_culture_rmse": {
+        "mse": {
+          "zero": 3.609749580109975,
+          "abundance_only": 3.3803850618738105,
+          "transfer": 3.4199935429006465,
+          "swapped_transfer": 3.394917798258939
+        },
+        "centered": {
+          "zero": 3.161287245697495,
+          "abundance_only": 3.1543088098717718,
+          "transfer": 3.1871099179632494,
+          "swapped_transfer": 3.1601868066038303
+        }
+      }
+    }
+  }
+}

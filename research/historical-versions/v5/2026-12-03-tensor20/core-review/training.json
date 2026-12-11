@@ -1,0 +1,73 @@
+{
+  "core_sha256": "972c162a1bf1ed153c329208e17be0942258e0441b31fb4ca475ce966d8ca780",
+  "source_files": 30,
+  "torch": "2.12.0+cpu",
+  "cli": [
+    "--batch",
+    "8",
+    "--steps",
+    "4",
+    "--eval-every",
+    "2",
+    "--accumulation-steps",
+    "2",
+    "--seed",
+    "54",
+    "--device",
+    "cpu"
+  ],
+  "checkpoint_comparisons": {
+    "production": {
+      "history": [
+        {
+          "step": 2,
+          "train": 1.290605068206787,
+          "validation": 1.4205278158187866
+        },
+        {
+          "step": 4,
+          "train": 1.4034935235977173,
+          "validation": 1.4094265699386597
+        }
+      ],
+      "max_weight_diff": 0.0,
+      "max_validation_diff": 0.0,
+      "compared_tensors": 209
+    },
+    "group": {
+      "history": [
+        {
+          "step": 2,
+          "train": 1.2906049489974976,
+          "validation": 1.4205278158187866
+        },
+        {
+          "step": 4,
+          "train": 1.4034935235977173,
+          "validation": 1.4094265699386597
+        }
+      ],
+      "max_weight_diff": 1.4901161193847656e-08,
+      "max_validation_diff": 0.0,
+      "compared_tensors": 209
+    },
+    "cache": {
+      "history": [
+        {
+          "step": 2,
+          "train": 1.2906049489974976,
+          "validation": 1.4205278158187866
+        },
+        {
+          "step": 4,
+          "train": 1.4034935235977173,
+          "validation": 1.4094265699386597
+        }
+      ],
+      "max_weight_diff": 7.450580596923828e-09,
+      "max_validation_diff": 0.0,
+      "compared_tensors": 209
+    }
+  },
+  "patch_sha256": "a36bc9c9dc8cfe715e5d7179809623a99342865612172b246d2827b9166b77c4"
+}

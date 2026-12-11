@@ -1,0 +1,831 @@
+{
+  "heldout_scheme": "held1 only, equal donor weights, log1p FPKM",
+  "macro": {
+    "interaction_at4": {
+      "method_mse": {
+        "flow1_open": {
+          "total": 0.0807499729490949,
+          "outside_floor": 0.0628508246022349,
+          "inside_error": 0.017899148346859982
+        },
+        "flow1_obs15": {
+          "total": 0.08699471143435965,
+          "outside_floor": 0.0628508246022349,
+          "inside_error": 0.024143886832124723
+        },
+        "teacher_flow1": {
+          "total": 0.08108347018579856,
+          "outside_floor": 0.0628508246022349,
+          "inside_error": 0.018232645583563644
+        },
+        "flow4_open": {
+          "total": 0.07921796320714761,
+          "outside_floor": 0.0628508246022349,
+          "inside_error": 0.016367138604912686
+        },
+        "flow4_obs15": {
+          "total": 0.0841123473782061,
+          "outside_floor": 0.0628508246022349,
+          "inside_error": 0.021261522775971185
+        },
+        "teacher_flow4": {
+          "total": 0.07965295054278508,
+          "outside_floor": 0.0628508246022349,
+          "inside_error": 0.01680212594055017
+        }
+      },
+      "method_rmse": {
+        "flow1_open": 0.28416539717054734,
+        "flow1_obs15": 0.2949486589804396,
+        "teacher_flow1": 0.2847515938248609,
+        "flow4_open": 0.2814568585185794,
+        "flow4_obs15": 0.2900212878017855,
+        "teacher_flow4": 0.28222854310431655
+      },
+      "zero_prediction_mse": 0.0784451822697763,
+      "outside_floor_mse": 0.0628508246022349,
+      "signal_in_readout_mse": 0.015594357667541409,
+      "outside_fraction_of_measured_energy": 0.801206942015741,
+      "oracle_rmse": 0.25070066733504104,
+      "outside_template": {
+        "open_mse": 0.07921796320714761,
+        "corrected_mse": 0.0870887692580575,
+        "corrected_minus_open_mse": 0.007870806050909883,
+        "outside_vs_zero_mse": 0.0628508246022349,
+        "outside_vs_template_mse": 0.07072163065314481,
+        "outside_template_energy": 0.010783289089039472,
+        "mean_outside_product": 0.0014562415190647875,
+        "donors_improved": 0,
+        "corrected_rmse": 0.29510806369541565
+      }
+    },
+    "interaction_cut_to4": {
+      "method_mse": {
+        "flow1_open": {
+          "total": 0.19434425027383112,
+          "outside_floor": 0.15926272577158115,
+          "inside_error": 0.035081524502249974
+        },
+        "flow1_obs15": {
+          "total": 0.1942720434589578,
+          "outside_floor": 0.15926272577158115,
+          "inside_error": 0.03500931768737663
+        },
+        "teacher_flow1": {
+          "total": 0.17745128826295806,
+          "outside_floor": 0.15926272577158115,
+          "inside_error": 0.018188562491376938
+        },
+        "flow4_open": {
+          "total": 0.1940508159315729,
+          "outside_floor": 0.15926272577158115,
+          "inside_error": 0.03478809015999176
+        },
+        "flow4_obs15": {
+          "total": 0.19339023935243033,
+          "outside_floor": 0.15926272577158115,
+          "inside_error": 0.034127513580849186
+        },
+        "teacher_flow4": {
+          "total": 0.17602853980434047,
+          "outside_floor": 0.15926272577158115,
+          "inside_error": 0.016765814032759313
+        }
+      },
+      "method_rmse": {
+        "flow1_open": 0.4408449276943437,
+        "flow1_obs15": 0.44076302415125274,
+        "teacher_flow1": 0.4212496744959669,
+        "flow4_open": 0.4405119929486289,
+        "flow4_obs15": 0.4397615710273356,
+        "teacher_flow4": 0.41955755243391873
+      },
+      "zero_prediction_mse": 0.19201134912035878,
+      "outside_floor_mse": 0.15926272577158115,
+      "signal_in_readout_mse": 0.032748623348777615,
+      "outside_fraction_of_measured_energy": 0.8294443349374637,
+      "oracle_rmse": 0.3990773430947705,
+      "outside_template": {
+        "open_mse": 0.1940508159315729,
+        "corrected_mse": 0.20811245171559625,
+        "corrected_minus_open_mse": 0.014061635784023337,
+        "outside_vs_zero_mse": 0.15926272577158115,
+        "outside_vs_template_mse": 0.17332436155560452,
+        "outside_template_energy": 0.03496324257880951,
+        "mean_outside_product": 0.010450803397393073,
+        "donors_improved": 3,
+        "corrected_rmse": 0.45619343673007423
+      }
+    }
+  },
+  "donors": {
+    "1": {
+      "scored_genes": 10037,
+      "decoder_rank": 3,
+      "eligible_genes": 10052,
+      "metrics": {
+        "interaction_at4": {
+          "zero_prediction": 0.03864203974522196,
+          "outside_floor": 0.026582587545322466,
+          "signal_in_readout": 0.012059452199899437,
+          "methods": {
+            "flow1_open": {
+              "total": 0.04393480132066447,
+              "outside_floor": 0.026582587545322466,
+              "inside_error": 0.01735221377534194
+            },
+            "flow1_obs15": {
+              "total": 0.05298837026008903,
+              "outside_floor": 0.026582587545322466,
+              "inside_error": 0.02640578271476649
+            },
+            "teacher_flow1": {
+              "total": 0.036608257498875994,
+              "outside_floor": 0.026582587545322466,
+              "inside_error": 0.010025669953553487
+            },
+            "flow4_open": {
+              "total": 0.041526262146809746,
+              "outside_floor": 0.026582587545322466,
+              "inside_error": 0.014943674601487206
+            },
+            "flow4_obs15": {
+              "total": 0.04772883637771188,
+              "outside_floor": 0.026582587545322466,
+              "inside_error": 0.021146248832389348
+            },
+            "teacher_flow4": {
+              "total": 0.034141689127705044,
+              "outside_floor": 0.026582587545322466,
+              "inside_error": 0.0075591015823825375
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.041526262146809746,
+            "corrected_mse": 0.05237010496435954,
+            "corrected_minus_open_mse": 0.010843842817549791,
+            "outside_vs_zero_mse": 0.026582587545322466,
+            "outside_vs_template_mse": 0.03742643036287228,
+            "outside_template_energy": 0.01309781807638395,
+            "mean_outside_product": 0.0011269876294170717,
+            "outside_dot": 11.31157483645915
+          }
+        },
+        "interaction_cut_to4": {
+          "zero_prediction": 0.10722242322799337,
+          "outside_floor": 0.08687548356299675,
+          "signal_in_readout": 0.020346939664996705,
+          "methods": {
+            "flow1_open": {
+              "total": 0.09789521359939436,
+              "outside_floor": 0.08687548356299675,
+              "inside_error": 0.011019730036397675
+            },
+            "flow1_obs15": {
+              "total": 0.09210098873972032,
+              "outside_floor": 0.08687548356299675,
+              "inside_error": 0.005225505176723595
+            },
+            "teacher_flow1": {
+              "total": 0.09643510597118322,
+              "outside_floor": 0.08687548356299675,
+              "inside_error": 0.009559622408186523
+            },
+            "flow4_open": {
+              "total": 0.09653391650131024,
+              "outside_floor": 0.08687548356299675,
+              "inside_error": 0.009658432938313552
+            },
+            "flow4_obs15": {
+              "total": 0.09138409138011977,
+              "outside_floor": 0.08687548356299675,
+              "inside_error": 0.004508607817123037
+            },
+            "teacher_flow4": {
+              "total": 0.09402198354757871,
+              "outside_floor": 0.08687548356299675,
+              "inside_error": 0.007146499984581995
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.09653391650131024,
+            "corrected_mse": 0.09647242517365864,
+            "corrected_minus_open_mse": -6.149132765159715e-05,
+            "outside_vs_zero_mse": 0.08687548356299675,
+            "outside_vs_template_mse": 0.08681399223534515,
+            "outside_template_energy": 0.03642370376986531,
+            "mean_outside_product": 0.01824259754875844,
+            "outside_dot": 183.10095159688848
+          }
+        }
+      }
+    },
+    "2": {
+      "scored_genes": 10010,
+      "decoder_rank": 3,
+      "eligible_genes": 10025,
+      "metrics": {
+        "interaction_at4": {
+          "zero_prediction": 0.027468640645981913,
+          "outside_floor": 0.02503201184981354,
+          "signal_in_readout": 0.002436628796168383,
+          "methods": {
+            "flow1_open": {
+              "total": 0.026373629094122365,
+              "outside_floor": 0.02503201184981354,
+              "inside_error": 0.001341617244308833
+            },
+            "flow1_obs15": {
+              "total": 0.02649733821807359,
+              "outside_floor": 0.02503201184981354,
+              "inside_error": 0.0014653263682600582
+            },
+            "teacher_flow1": {
+              "total": 0.026924771637632974,
+              "outside_floor": 0.02503201184981354,
+              "inside_error": 0.0018927597878194492
+            },
+            "flow4_open": {
+              "total": 0.02564969323929081,
+              "outside_floor": 0.02503201184981354,
+              "inside_error": 0.0006176813894772738
+            },
+            "flow4_obs15": {
+              "total": 0.02681230439571093,
+              "outside_floor": 0.02503201184981354,
+              "inside_error": 0.0017802925458974051
+            },
+            "teacher_flow4": {
+              "total": 0.027130791059059092,
+              "outside_floor": 0.02503201184981354,
+              "inside_error": 0.0020987792092455665
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.02564969323929081,
+            "corrected_mse": 0.034272178007155554,
+            "corrected_minus_open_mse": 0.008622484767864744,
+            "outside_vs_zero_mse": 0.02503201184981354,
+            "outside_vs_template_mse": 0.03365449661767828,
+            "outside_template_energy": 0.01177825195404634,
+            "mean_outside_product": 0.0015778835930907972,
+            "outside_dot": 15.79461476683888
+          }
+        },
+        "interaction_cut_to4": {
+          "zero_prediction": 0.05419895629455398,
+          "outside_floor": 0.05129121986532091,
+          "signal_in_readout": 0.0029077364292330516,
+          "methods": {
+            "flow1_open": {
+              "total": 0.06055475185475562,
+              "outside_floor": 0.05129121986532091,
+              "inside_error": 0.009263531989434677
+            },
+            "flow1_obs15": {
+              "total": 0.05349180974030964,
+              "outside_floor": 0.05129121986532091,
+              "inside_error": 0.00220058987498872
+            },
+            "teacher_flow1": {
+              "total": 0.05310536996954827,
+              "outside_floor": 0.05129121986532091,
+              "inside_error": 0.0018141501042273486
+            },
+            "flow4_open": {
+              "total": 0.061774248758892904,
+              "outside_floor": 0.05129121986532091,
+              "inside_error": 0.01048302889357196
+            },
+            "flow4_obs15": {
+              "total": 0.05421003083479773,
+              "outside_floor": 0.05129121986532091,
+              "inside_error": 0.002918810969476816
+            },
+            "teacher_flow4": {
+              "total": 0.05330976043283544,
+              "outside_floor": 0.05129121986532091,
+              "inside_error": 0.0020185405675145203
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.061774248758892904,
+            "corrected_mse": 0.08852887675218245,
+            "corrected_minus_open_mse": 0.026754627993289544,
+            "outside_vs_zero_mse": 0.05129121986532091,
+            "outside_vs_template_mse": 0.07804584785861045,
+            "outside_template_energy": 0.03906609823481603,
+            "mean_outside_product": 0.0061557351207632465,
+            "outside_dot": 61.6189085588401
+          }
+        }
+      }
+    },
+    "3": {
+      "scored_genes": 10017,
+      "decoder_rank": 3,
+      "eligible_genes": 10032,
+      "metrics": {
+        "interaction_at4": {
+          "zero_prediction": 0.09963950260279188,
+          "outside_floor": 0.06193926026054717,
+          "signal_in_readout": 0.03770024234224473,
+          "methods": {
+            "flow1_open": {
+              "total": 0.09613943935229617,
+              "outside_floor": 0.06193926026054717,
+              "inside_error": 0.034200179091749036
+            },
+            "flow1_obs15": {
+              "total": 0.11359349845948304,
+              "outside_floor": 0.06193926026054717,
+              "inside_error": 0.05165423819893584
+            },
+            "teacher_flow1": {
+              "total": 0.09720360572136608,
+              "outside_floor": 0.06193926026054717,
+              "inside_error": 0.035264345460818934
+            },
+            "flow4_open": {
+              "total": 0.09206628261430103,
+              "outside_floor": 0.06193926026054717,
+              "inside_error": 0.030127022353753887
+            },
+            "flow4_obs15": {
+              "total": 0.10569210520057895,
+              "outside_floor": 0.06193926026054717,
+              "inside_error": 0.043752844940031774
+            },
+            "teacher_flow4": {
+              "total": 0.09471042996160534,
+              "outside_floor": 0.06193926026054717,
+              "inside_error": 0.0327711697010582
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.09206628261430103,
+            "corrected_mse": 0.09345391982762354,
+            "corrected_minus_open_mse": 0.0013876372133225096,
+            "outside_vs_zero_mse": 0.06193926026054717,
+            "outside_vs_template_mse": 0.06332689747386969,
+            "outside_template_energy": 0.009665673501627762,
+            "mean_outside_product": 0.004139018144152623,
+            "outside_dot": 41.460544749976826
+          }
+        },
+        "interaction_cut_to4": {
+          "zero_prediction": 0.19446922913626516,
+          "outside_floor": 0.16061195442656656,
+          "signal_in_readout": 0.03385727470969868,
+          "methods": {
+            "flow1_open": {
+              "total": 0.2022345735792773,
+              "outside_floor": 0.16061195442656656,
+              "inside_error": 0.04162261915271085
+            },
+            "flow1_obs15": {
+              "total": 0.2631580679099032,
+              "outside_floor": 0.16061195442656656,
+              "inside_error": 0.10254611348333674
+            },
+            "teacher_flow1": {
+              "total": 0.19665776468777885,
+              "outside_floor": 0.16061195442656656,
+              "inside_error": 0.036045810261212376
+            },
+            "flow4_open": {
+              "total": 0.19867762176158685,
+              "outside_floor": 0.16061195442656656,
+              "inside_error": 0.038065667335020405
+            },
+            "flow4_obs15": {
+              "total": 0.2580057658195115,
+              "outside_floor": 0.16061195442656656,
+              "inside_error": 0.09739381139294509
+            },
+            "teacher_flow4": {
+              "total": 0.19410743062055968,
+              "outside_floor": 0.16061195442656656,
+              "inside_error": 0.03349547619399323
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.19867762176158685,
+            "corrected_mse": 0.205411563984426,
+            "corrected_minus_open_mse": 0.0067339422228391566,
+            "outside_vs_zero_mse": 0.16061195442656656,
+            "outside_vs_template_mse": 0.1673458966494057,
+            "outside_template_energy": 0.03259089710009353,
+            "mean_outside_product": 0.012928477438627194,
+            "outside_dot": 129.5045585027286
+          }
+        }
+      }
+    },
+    "4": {
+      "scored_genes": 10021,
+      "decoder_rank": 3,
+      "eligible_genes": 10036,
+      "metrics": {
+        "interaction_at4": {
+          "zero_prediction": 0.14081514251320593,
+          "outside_floor": 0.10740217848767596,
+          "signal_in_readout": 0.03341296402552991,
+          "methods": {
+            "flow1_open": {
+              "total": 0.14818565487515523,
+              "outside_floor": 0.10740217848767596,
+              "inside_error": 0.04078347638747923
+            },
+            "flow1_obs15": {
+              "total": 0.15466570874473037,
+              "outside_floor": 0.10740217848767596,
+              "inside_error": 0.04726353025705437
+            },
+            "teacher_flow1": {
+              "total": 0.15211204786047333,
+              "outside_floor": 0.10740217848767596,
+              "inside_error": 0.04470986937279728
+            },
+            "flow4_open": {
+              "total": 0.14683802575485272,
+              "outside_floor": 0.10740217848767596,
+              "inside_error": 0.039435847267176694
+            },
+            "flow4_obs15": {
+              "total": 0.1529642961226757,
+              "outside_floor": 0.10740217848767596,
+              "inside_error": 0.04556211763499969
+            },
+            "teacher_flow4": {
+              "total": 0.15087458663765269,
+              "outside_floor": 0.10740217848767596,
+              "inside_error": 0.04347240814997666
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.14683802575485272,
+            "corrected_mse": 0.15248021315435673,
+            "corrected_minus_open_mse": 0.005642187399504006,
+            "outside_vs_zero_mse": 0.10740217848767596,
+            "outside_vs_template_mse": 0.11304436588718005,
+            "outside_template_energy": 0.008295833620384713,
+            "mean_outside_product": 0.001326823110440328,
+            "outside_dot": 13.296094389722528
+          }
+        },
+        "interaction_cut_to4": {
+          "zero_prediction": 0.19283838900228997,
+          "outside_floor": 0.13742360765534822,
+          "signal_in_readout": 0.05541478134694167,
+          "methods": {
+            "flow1_open": {
+              "total": 0.18747839235479502,
+              "outside_floor": 0.13742360765534822,
+              "inside_error": 0.05005478469944668
+            },
+            "flow1_obs15": {
+              "total": 0.1763196091448839,
+              "outside_floor": 0.13742360765534822,
+              "inside_error": 0.038896001489535585
+            },
+            "teacher_flow1": {
+              "total": 0.18176054806512007,
+              "outside_floor": 0.13742360765534822,
+              "inside_error": 0.04433694040977178
+            },
+            "flow4_open": {
+              "total": 0.18601647865019852,
+              "outside_floor": 0.13742360765534822,
+              "inside_error": 0.048592870994850185
+            },
+            "flow4_obs15": {
+              "total": 0.17564216532935248,
+              "outside_floor": 0.13742360765534822,
+              "inside_error": 0.03821855767400417
+            },
+            "teacher_flow4": {
+              "total": 0.18053866792753925,
+              "outside_floor": 0.13742360765534822,
+              "inside_error": 0.04311506027219094
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.18601647865019852,
+            "corrected_mse": 0.24285555221753766,
+            "corrected_minus_open_mse": 0.05683907356733914,
+            "outside_vs_zero_mse": 0.13742360765534822,
+            "outside_vs_template_mse": 0.19426268122268753,
+            "outside_template_energy": 0.042028551261375564,
+            "mean_outside_product": -0.007405261152981861,
+            "outside_dot": -74.20812201403123
+          }
+        }
+      }
+    },
+    "5": {
+      "scored_genes": 10025,
+      "decoder_rank": 3,
+      "eligible_genes": 10040,
+      "metrics": {
+        "interaction_at4": {
+          "zero_prediction": 0.049194952272132234,
+          "outside_floor": 0.04823646565476233,
+          "signal_in_readout": 0.0009584866173698966,
+          "methods": {
+            "flow1_open": {
+              "total": 0.0522013605590094,
+              "outside_floor": 0.04823646565476233,
+              "inside_error": 0.003964894904247071
+            },
+            "flow1_obs15": {
+              "total": 0.0550218562256387,
+              "outside_floor": 0.04823646565476233,
+              "inside_error": 0.006785390570876381
+            },
+            "teacher_flow1": {
+              "total": 0.0543192964070447,
+              "outside_floor": 0.04823646565476233,
+              "inside_error": 0.006082830752282378
+            },
+            "flow4_open": {
+              "total": 0.050791165286097686,
+              "outside_floor": 0.04823646565476233,
+              "inside_error": 0.0025546996313353565
+            },
+            "flow4_obs15": {
+              "total": 0.05356170062956549,
+              "outside_floor": 0.04823646565476233,
+              "inside_error": 0.0053252349748031565
+            },
+            "teacher_flow4": {
+              "total": 0.05401482981627786,
+              "outside_floor": 0.04823646565476233,
+              "inside_error": 0.005778364161515535
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.050791165286097686,
+            "corrected_mse": 0.05837695506603771,
+            "corrected_minus_open_mse": 0.007585789779940025,
+            "outside_vs_zero_mse": 0.04823646565476233,
+            "outside_vs_template_mse": 0.055822255434702366,
+            "outside_template_energy": 0.011228023746937835,
+            "mean_outside_product": 0.0018211169834989043,
+            "outside_dot": 18.256697759576515
+          }
+        },
+        "interaction_cut_to4": {
+          "zero_prediction": 0.11311770239337182,
+          "outside_floor": 0.09498358745775388,
+          "signal_in_readout": 0.018134114935617895,
+          "methods": {
+            "flow1_open": {
+              "total": 0.13189466891014154,
+              "outside_floor": 0.09498358745775388,
+              "inside_error": 0.03691108145238761
+            },
+            "flow1_obs15": {
+              "total": 0.12445356448620788,
+              "outside_floor": 0.09498358745775388,
+              "inside_error": 0.02946997702845393
+            },
+            "teacher_flow1": {
+              "total": 0.10090694713341974,
+              "outside_floor": 0.09498358745775388,
+              "inside_error": 0.005923359675665832
+            },
+            "flow4_open": {
+              "total": 0.1361797087571521,
+              "outside_floor": 0.09498358745775388,
+              "inside_error": 0.04119612129939817
+            },
+            "flow4_obs15": {
+              "total": 0.12664766769306826,
+              "outside_floor": 0.09498358745775388,
+              "inside_error": 0.03166408023531431
+            },
+            "teacher_flow4": {
+              "total": 0.10063893055531378,
+              "outside_floor": 0.09498358745775388,
+              "inside_error": 0.0056553430975598935
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.1361797087571521,
+            "corrected_mse": 0.20807044352288223,
+            "corrected_minus_open_mse": 0.07189073476573013,
+            "outside_vs_zero_mse": 0.09498358745775388,
+            "outside_vs_template_mse": 0.16687432222348397,
+            "outside_template_energy": 0.044682776962335365,
+            "mean_outside_product": -0.013603978901697358,
+            "outside_dot": -136.37988848951602
+          }
+        }
+      }
+    },
+    "6": {
+      "scored_genes": 10015,
+      "decoder_rank": 3,
+      "eligible_genes": 10030,
+      "metrics": {
+        "interaction_at4": {
+          "zero_prediction": 0.15012256154862974,
+          "outside_floor": 0.13628571235793177,
+          "signal_in_readout": 0.013836849190698068,
+          "methods": {
+            "flow1_open": {
+              "total": 0.14601346470672547,
+              "outside_floor": 0.13628571235793177,
+              "inside_error": 0.009727752348793736
+            },
+            "flow1_obs15": {
+              "total": 0.15169805789090224,
+              "outside_floor": 0.13628571235793177,
+              "inside_error": 0.015412345532970502
+            },
+            "teacher_flow1": {
+              "total": 0.16546212970492033,
+              "outside_floor": 0.13628571235793177,
+              "inside_error": 0.02917641734698849
+            },
+            "flow4_open": {
+              "total": 0.146171358576956,
+              "outside_floor": 0.13628571235793177,
+              "inside_error": 0.009885646219024264
+            },
+            "flow4_obs15": {
+              "total": 0.1499653545155211,
+              "outside_floor": 0.13628571235793177,
+              "inside_error": 0.01367964215758933
+            },
+            "teacher_flow4": {
+              "total": 0.16175880345857951,
+              "outside_floor": 0.13628571235793177,
+              "inside_error": 0.025473091100647677
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.146171358576956,
+            "corrected_mse": 0.1561599592494407,
+            "corrected_minus_open_mse": 0.009988600672484693,
+            "outside_vs_zero_mse": 0.13628571235793177,
+            "outside_vs_template_mse": 0.14627431303041646,
+            "outside_template_energy": 0.010020512657870295,
+            "mean_outside_product": 1.5955992692800153e-05,
+            "outside_dot": 0.15979926681839351
+          }
+        },
+        "interaction_cut_to4": {
+          "zero_prediction": 0.5953153726202323,
+          "outside_floor": 0.5019616485254292,
+          "signal_in_readout": 0.09335372409480282,
+          "methods": {
+            "flow1_open": {
+              "total": 0.5881086140526296,
+              "outside_floor": 0.5019616485254292,
+              "inside_error": 0.0861469655272001
+            },
+            "flow1_obs15": {
+              "total": 0.5551646025198687,
+              "outside_floor": 0.5019616485254292,
+              "inside_error": 0.05320295399443927
+            },
+            "teacher_flow1": {
+              "total": 0.531163852443282,
+              "outside_floor": 0.5019616485254292,
+              "inside_error": 0.029202203917852703
+            },
+            "flow4_open": {
+              "total": 0.5862683507207966,
+              "outside_floor": 0.5019616485254292,
+              "inside_error": 0.08430670219536718
+            },
+            "flow4_obs15": {
+              "total": 0.5524254227448469,
+              "outside_floor": 0.5019616485254292,
+              "inside_error": 0.05046377421941752
+            },
+            "teacher_flow4": {
+              "total": 0.527454079280356,
+              "outside_floor": 0.5019616485254292,
+              "inside_error": 0.025492430754926652
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.5862683507207966,
+            "corrected_mse": 0.536980491982427,
+            "corrected_minus_open_mse": -0.049287858738369605,
+            "outside_vs_zero_mse": 0.5019616485254292,
+            "outside_vs_template_mse": 0.4526737897870598,
+            "outside_template_energy": 0.016882845656338144,
+            "mean_outside_product": 0.03308535219735384,
+            "outside_dot": 331.3498022564987
+          }
+        }
+      }
+    },
+    "7": {
+      "scored_genes": 10020,
+      "decoder_rank": 3,
+      "eligible_genes": 10035,
+      "metrics": {
+        "interaction_at4": {
+          "zero_prediction": 0.04323343656047055,
+          "outside_floor": 0.03447755605959111,
+          "signal_in_readout": 0.008755880500879424,
+          "methods": {
+            "flow1_open": {
+              "total": 0.052401460735691165,
+              "outside_floor": 0.03447755605959111,
+              "inside_error": 0.017923904676100014
+            },
+            "flow1_obs15": {
+              "total": 0.05449815024160055,
+              "outside_floor": 0.03447755605959111,
+              "inside_error": 0.02002059418200941
+            },
+            "teacher_flow1": {
+              "total": 0.0349541824702766,
+              "outside_floor": 0.03447755605959111,
+              "inside_error": 0.0004766264106855009
+            },
+            "flow4_open": {
+              "total": 0.051482954831725276,
+              "outside_floor": 0.03447755605959111,
+              "inside_error": 0.017005398772134125
+            },
+            "flow4_obs15": {
+              "total": 0.052061834405678714,
+              "outside_floor": 0.03447755605959111,
+              "inside_error": 0.017584278346087577
+            },
+            "teacher_flow4": {
+              "total": 0.03493952373861613,
+              "outside_floor": 0.03447755605959111,
+              "inside_error": 0.0004619676790250216
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.051482954831725276,
+            "corrected_mse": 0.06250805453742869,
+            "corrected_minus_open_mse": 0.011025099705703416,
+            "outside_vs_zero_mse": 0.03447755605959111,
+            "outside_vs_template_mse": 0.045502655765294546,
+            "outside_template_energy": 0.011396910066025412,
+            "mean_outside_product": 0.00018590518016098586,
+            "outside_dot": 1.8627699052130784
+          }
+        },
+        "interaction_cut_to4": {
+          "zero_prediction": 0.08691737116780486,
+          "outside_floor": 0.08169157890765237,
+          "signal_in_readout": 0.005225792260152485,
+          "methods": {
+            "flow1_open": {
+              "total": 0.09224353756582458,
+              "outside_floor": 0.08169157890765237,
+              "inside_error": 0.010551958658172215
+            },
+            "flow1_obs15": {
+              "total": 0.09521566167181095,
+              "outside_floor": 0.08169157890765237,
+              "inside_error": 0.013524082764158585
+            },
+            "teacher_flow1": {
+              "total": 0.08212942957037438,
+              "outside_floor": 0.08169157890765237,
+              "inside_error": 0.00043785066272199825
+            },
+            "flow4_open": {
+              "total": 0.09290538637107319,
+              "outside_floor": 0.08169157890765237,
+              "inside_error": 0.011213807463420837
+            },
+            "flow4_obs15": {
+              "total": 0.0954165316653157,
+              "outside_floor": 0.08169157890765237,
+              "inside_error": 0.013724952757663335
+            },
+            "teacher_flow4": {
+              "total": 0.08212892626620036,
+              "outside_floor": 0.08169157890765237,
+              "inside_error": 0.0004373473585479751
+            }
+          },
+          "outside_template": {
+            "open_mse": 0.09290538637107319,
+            "corrected_mse": 0.0784678083760598,
+            "corrected_minus_open_mse": -0.014437577995013398,
+            "outside_vs_zero_mse": 0.08169157890765237,
+            "outside_vs_template_mse": 0.067254000912639,
+            "outside_template_energy": 0.03306782506684266,
+            "mean_outside_product": 0.02375270153092801,
+            "outside_dot": 238.00206933989867
+          }
+        }
+      }
+    }
+  },
+  "meaning": "The projection uses the held target to find its closest representable contrast: a diagnostic lower bound on MSE, not an independently deployable model. The perpendicular floor is specific to the frozen readout and scored genes. In-space error is representable in principle, not necessarily forecastable from permitted inputs. Teacher directly encodes all measured 1 h genes, then propagates the unchanged shared recovery field; its change compares decoded 4 h minus decoded 1 h against measured 4 h minus measured 1 h, exactly as for open/obs15. Subtracting raw 1 h from both teacher forecast and target would instead reproduce its endpoint error. The outside correction adds the other six donors' mean contrast projected into the orthogonal complement, with coefficient fixed at one. A negative corrected-minus-open MSE indicates a useful transferable component. Positive mean product alone does not guarantee lower error or identify the remaining variance as measurement noise."
+}

@@ -1,0 +1,312 @@
+{
+  "round": 4,
+  "inputs_sha256": {
+    "cuomo": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+    "jerber": "679fddfe15fbe2c1f4124f0188666259ae70af9c1a3e21dbe153730d061a03f5",
+    "donors": "6c6ce0b2d3f757b050eb02668e18a7a21871641d330b9421035e80be3cf85388"
+  },
+  "source_sha256": "ce4f93d829d2b1d921a3f8b4b070621f901b7c7b61ac9a705791438821c41543",
+  "numpy_version": "2.4.4",
+  "results": [
+    {
+      "study": "Cuomo",
+      "fold": "frozen",
+      "n_train": 62,
+      "n_test": 18,
+      "target_labels_poisoned": "test",
+      "poison_max_difference": 0.0,
+      "diagnostics": {
+        "history_level_direct": {
+          "Cuomo/expt_43": [
+            0.26882732992854325,
+            0.26988873643209077,
+            0.2705474759585848
+          ],
+          "Cuomo/expt_44": [
+            0.3042396902119068,
+            0.30503251017095956,
+            0.305943337072771
+          ],
+          "Cuomo/expt_45": [
+            0.3556768461284827,
+            0.35669186315272494,
+            0.3577992931336644
+          ]
+        },
+        "history_level_residual": {
+          "Cuomo/expt_43": [
+            0.2269074230380393,
+            0.22713735036968632,
+            0.22742677579976261
+          ],
+          "Cuomo/expt_44": [
+            0.24066173217165976,
+            0.24144421595619717,
+            0.24207746123933438
+          ],
+          "Cuomo/expt_45": [
+            0.26127904041922784,
+            0.26178722059936604,
+            0.2622309587740212
+          ]
+        },
+        "history_delta_direct": {
+          "Cuomo/expt_43": [
+            0.2779048278688863,
+            0.2806528308874566,
+            0.2831301358489056
+          ],
+          "Cuomo/expt_44": [
+            0.307306020426709,
+            0.3091398958373218,
+            0.3112364372854838
+          ],
+          "Cuomo/expt_45": [
+            0.3626054113348444,
+            0.364153771239063,
+            0.3655882428210302
+          ]
+        },
+        "history_delta_residual": {
+          "Cuomo/expt_43": [
+            0.22414542663255158,
+            0.22456514674894038,
+            0.22496304549990784
+          ],
+          "Cuomo/expt_44": [
+            0.24204198967621904,
+            0.24278338776566288,
+            0.2435058443843244
+          ],
+          "Cuomo/expt_45": [
+            0.2613430839374701,
+            0.2617090841968208,
+            0.262089057645169
+          ]
+        }
+      },
+      "scores": {
+        "history_level_direct": {
+          "macro": 0.30853360767709354,
+          "component": {
+            "Cuomo/expt_43": 0.2678620447892251,
+            "Cuomo/expt_44": 0.303065145038322,
+            "Cuomo/expt_45": 0.35467363320373363
+          }
+        },
+        "history_level_residual": {
+          "macro": 0.24327977657138247,
+          "component": {
+            "Cuomo/expt_43": 0.2273194662158331,
+            "Cuomo/expt_44": 0.24083367713388182,
+            "Cuomo/expt_45": 0.26168618636443247
+          }
+        },
+        "history_delta_direct": {
+          "macro": 0.3115709534405915,
+          "component": {
+            "Cuomo/expt_43": 0.2728496116978503,
+            "Cuomo/expt_44": 0.30240947635129145,
+            "Cuomo/expt_45": 0.3594537722726327
+          }
+        },
+        "history_delta_residual": {
+          "macro": 0.24186962356085542,
+          "component": {
+            "Cuomo/expt_43": 0.2247464127938286,
+            "Cuomo/expt_44": 0.24114953569332095,
+            "Cuomo/expt_45": 0.2597129221954167
+          }
+        },
+        "mean_shift": {
+          "macro": 0.2514467410546784,
+          "component": {
+            "Cuomo/expt_43": 0.23970497367303636,
+            "Cuomo/expt_44": 0.24405182536399028,
+            "Cuomo/expt_45": 0.27058342412700864
+          }
+        },
+        "current_direct": {
+          "macro": 0.31554214140368314,
+          "component": {
+            "Cuomo/expt_43": 0.271122724983268,
+            "Cuomo/expt_44": 0.3163859912356309,
+            "Cuomo/expt_45": 0.3591177079921504
+          }
+        },
+        "current_residual": {
+          "macro": 0.2449341358584635,
+          "component": {
+            "Cuomo/expt_43": 0.22372567963320636,
+            "Cuomo/expt_44": 0.2429256268336882,
+            "Cuomo/expt_45": 0.268151101108496
+          }
+        }
+      }
+    },
+    {
+      "study": "Jerber",
+      "fold": "pool1",
+      "n_train": 94,
+      "n_test": 3,
+      "target_labels_poisoned": "test",
+      "poison_max_difference": 0.0,
+      "diagnostics": {
+        "history_level_direct": {
+          "pool1": [
+            0.08635579371838407,
+            0.08640231599086334,
+            0.08640231599086334
+          ]
+        },
+        "history_level_residual": {
+          "pool1": [
+            0.102576164961609,
+            0.10298868800118179,
+            0.10298868800118179
+          ]
+        },
+        "history_delta_direct": {
+          "pool1": [
+            0.08351039516488094,
+            0.08418384934544988,
+            0.08418384934544988
+          ]
+        },
+        "history_delta_residual": {
+          "pool1": [
+            0.09845133419343423,
+            0.09845133419343423,
+            0.09890680179965354
+          ]
+        }
+      },
+      "scores": {
+        "history_level_direct": {
+          "macro": 0.08581069594789877,
+          "component": {
+            "pool1": 0.08581069594789877
+          }
+        },
+        "history_level_residual": {
+          "macro": 0.1025793501752938,
+          "component": {
+            "pool1": 0.1025793501752938
+          }
+        },
+        "history_delta_direct": {
+          "macro": 0.08373746308423863,
+          "component": {
+            "pool1": 0.08373746308423863
+          }
+        },
+        "history_delta_residual": {
+          "macro": 0.09884257808856566,
+          "component": {
+            "pool1": 0.09884257808856566
+          }
+        },
+        "mean_shift": {
+          "macro": 0.11027621403213865,
+          "component": {
+            "pool1": 0.11027621403213865
+          }
+        },
+        "current_direct": {
+          "macro": 0.08630457090304315,
+          "component": {
+            "pool1": 0.08630457090304315
+          }
+        },
+        "current_residual": {
+          "macro": 0.10403533458528648,
+          "component": {
+            "pool1": 0.10403533458528648
+          }
+        }
+      }
+    },
+    {
+      "study": "Jerber",
+      "fold": "pool10",
+      "n_train": 3,
+      "n_test": 94,
+      "target_labels_poisoned": "test",
+      "poison_max_difference": 0.0,
+      "diagnostics": {
+        "history_level_direct": {
+          "pool10": [
+            0.17448583199189266,
+            0.17448815322805922,
+            0.17449075239552325
+          ]
+        },
+        "history_level_residual": {
+          "pool10": [
+            0.1842379919000836,
+            0.1842389972062076,
+            0.18423992992069665
+          ]
+        },
+        "history_delta_direct": {
+          "pool10": [
+            0.17352960409925328,
+            0.1735772930730824,
+            0.17362593285933042
+          ]
+        },
+        "history_delta_residual": {
+          "pool10": [
+            0.18382175006113743,
+            0.1838425669404241,
+            0.18386310851881388
+          ]
+        }
+      },
+      "scores": {
+        "history_level_direct": {
+          "macro": 0.1744881710970538,
+          "component": {
+            "pool10": 0.1744881710970538
+          }
+        },
+        "history_level_residual": {
+          "macro": 0.18423968158765314,
+          "component": {
+            "pool10": 0.18423968158765314
+          }
+        },
+        "history_delta_direct": {
+          "macro": 0.17344979385716258,
+          "component": {
+            "pool10": 0.17344979385716258
+          }
+        },
+        "history_delta_residual": {
+          "macro": 0.18380457721306084,
+          "component": {
+            "pool10": 0.18380457721306084
+          }
+        },
+        "mean_shift": {
+          "macro": 0.18455425072200402,
+          "component": {
+            "pool10": 0.18455425072200402
+          }
+        },
+        "current_direct": {
+          "macro": 0.17422660372303023,
+          "component": {
+            "pool10": 0.17422660372303023
+          }
+        },
+        "current_residual": {
+          "macro": 0.18414817308970408,
+          "component": {
+            "pool10": 0.18414817308970408
+          }
+        }
+      }
+    }
+  ]
+}

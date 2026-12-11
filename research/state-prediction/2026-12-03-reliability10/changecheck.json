@@ -1,0 +1,1088 @@
+{
+  "input": "source/cuomo.npz",
+  "input_sha256": "a55d053431b5a216060081327b0f499bd0c1150a8ffd12fdeab394711fda3181",
+  "feature_file": "runs/cuomo/fresh/freeze.json",
+  "features": [
+    "ENSG00000075624",
+    "ENSG00000087086",
+    "ENSG00000166710",
+    "ENSG00000167996",
+    "ENSG00000205542",
+    "ENSG00000198712",
+    "ENSG00000198938",
+    "ENSG00000104904",
+    "ENSG00000206503",
+    "ENSG00000133112",
+    "ENSG00000048740",
+    "ENSG00000092841",
+    "ENSG00000198888",
+    "ENSG00000141298",
+    "ENSG00000204525",
+    "ENSG00000198886",
+    "ENSG00000204592",
+    "ENSG00000135655",
+    "ENSG00000101596",
+    "ENSG00000136156",
+    "ENSG00000081320",
+    "ENSG00000198899",
+    "ENSG00000156639",
+    "ENSG00000173812",
+    "ENSG00000198840",
+    "ENSG00000123066",
+    "ENSG00000096060",
+    "ENSG00000163466",
+    "ENSG00000197956",
+    "ENSG00000051523",
+    "ENSG00000136167",
+    "ENSG00000140575",
+    "ENSG00000198804",
+    "ENSG00000073921",
+    "ENSG00000170776",
+    "ENSG00000185201",
+    "ENSG00000198763",
+    "ENSG00000114331",
+    "ENSG00000138071",
+    "ENSG00000112576",
+    "ENSG00000109332",
+    "ENSG00000198727",
+    "ENSG00000142669",
+    "ENSG00000124831",
+    "ENSG00000101109",
+    "ENSG00000003402",
+    "ENSG00000229117",
+    "ENSG00000196154",
+    "ENSG00000130066",
+    "ENSG00000163162",
+    "ENSG00000171862",
+    "ENSG00000026025",
+    "ENSG00000150991",
+    "ENSG00000157514",
+    "ENSG00000172757",
+    "ENSG00000100354",
+    "ENSG00000196352",
+    "ENSG00000062716",
+    "ENSG00000091039",
+    "ENSG00000254087",
+    "ENSG00000100345",
+    "ENSG00000058272",
+    "ENSG00000164924",
+    "ENSG00000137642"
+  ],
+  "feature_sha256": "487d939a4aff869fcd2bb3e32e809b791805410d369f918db87ea7ff2708e5fd",
+  "cultures": [
+    "expt_21",
+    "expt_34",
+    "expt_37"
+  ],
+  "normalization": "Each plate separately across 64 fixed genes: own mean/population std. No shared per-time x reference.",
+  "statistic": "Average of two disjoint baseline assignments; per-gene dot product same donor minus within-culture/same-stage other-donor mismatches. Positive excess controls common stage direction, not all possible donor-correlated artifacts.",
+  "future_requirement": "This is start-to-middle repeat agreement, not forecasting; future presence is reported but not required.",
+  "bootstrap": {
+    "seed": 20261203,
+    "draws": 5000,
+    "unit": "culture, merged if included donors overlap"
+  },
+  "summaries": {
+    "independent_change": {
+      "n_cultures": 1,
+      "n_windows": 2,
+      "n_donor_windows": 10,
+      "n_independent_components": 1,
+      "components": [
+        [
+          "expt_34"
+        ]
+      ],
+      "estimate": 0.0019467340238861397,
+      "culture_excess": {
+        "expt_34": 0.0019467340238861397
+      },
+      "ci95": null,
+      "interval_note": "Culture-cluster percentile bootstrap, merging cultures sharing actually included donors; no interval when <2 components. Few clusters imply weak interval reliability.",
+      "by_start_stage": {
+        "0": {
+          "n_cultures": 1,
+          "n_windows": 1,
+          "n_donor_windows": 5,
+          "n_independent_components": 1,
+          "components": [
+            [
+              "expt_34"
+            ]
+          ],
+          "estimate": 0.0012701983112155184,
+          "culture_excess": {
+            "expt_34": 0.0012701983112155184
+          },
+          "ci95": null,
+          "interval_note": "Culture-cluster percentile bootstrap, merging cultures sharing actually included donors; no interval when <2 components. Few clusters imply weak interval reliability."
+        },
+        "24": {
+          "n_cultures": 1,
+          "n_windows": 1,
+          "n_donor_windows": 5,
+          "n_independent_components": 1,
+          "components": [
+            [
+              "expt_34"
+            ]
+          ],
+          "estimate": 0.002623269736556761,
+          "culture_excess": {
+            "expt_34": 0.002623269736556761
+          },
+          "ci95": null,
+          "interval_note": "Culture-cluster percentile bootstrap, merging cultures sharing actually included donors; no interval when <2 components. Few clusters imply weak interval reliability."
+        }
+      }
+    },
+    "middle_only_all": {
+      "n_cultures": 2,
+      "n_windows": 3,
+      "n_donor_windows": 16,
+      "n_independent_components": 2,
+      "components": [
+        [
+          "expt_34"
+        ],
+        [
+          "expt_37"
+        ]
+      ],
+      "estimate": 0.014029398665251127,
+      "culture_excess": {
+        "expt_34": 0.014923268981975225,
+        "expt_37": 0.013135528348527029
+      },
+      "ci95": [
+        0.013135528348527029,
+        0.014923268981975225
+      ],
+      "interval_note": "Culture-cluster percentile bootstrap, merging cultures sharing actually included donors; no interval when <2 components. Few clusters imply weak interval reliability.",
+      "by_start_stage": {
+        "0": {
+          "n_cultures": 2,
+          "n_windows": 2,
+          "n_donor_windows": 11,
+          "n_independent_components": 2,
+          "components": [
+            [
+              "expt_34"
+            ],
+            [
+              "expt_37"
+            ]
+          ],
+          "estimate": 0.014562387417258106,
+          "culture_excess": {
+            "expt_34": 0.015989246485989185,
+            "expt_37": 0.013135528348527029
+          },
+          "ci95": [
+            0.013135528348527029,
+            0.015989246485989185
+          ],
+          "interval_note": "Culture-cluster percentile bootstrap, merging cultures sharing actually included donors; no interval when <2 components. Few clusters imply weak interval reliability."
+        },
+        "24": {
+          "n_cultures": 1,
+          "n_windows": 1,
+          "n_donor_windows": 5,
+          "n_independent_components": 1,
+          "components": [
+            [
+              "expt_34"
+            ]
+          ],
+          "estimate": 0.013857291477961265,
+          "culture_excess": {
+            "expt_34": 0.013857291477961265
+          },
+          "ci95": null,
+          "interval_note": "Culture-cluster percentile bootstrap, merging cultures sharing actually included donors; no interval when <2 components. Few clusters imply weak interval reliability."
+        }
+      }
+    },
+    "middle_only_no_double_baseline": {
+      "n_cultures": 1,
+      "n_windows": 1,
+      "n_donor_windows": 6,
+      "n_independent_components": 1,
+      "components": [
+        [
+          "expt_37"
+        ]
+      ],
+      "estimate": 0.013135528348527029,
+      "culture_excess": {
+        "expt_37": 0.013135528348527029
+      },
+      "ci95": null,
+      "interval_note": "Culture-cluster percentile bootstrap, merging cultures sharing actually included donors; no interval when <2 components. Few clusters imply weak interval reliability.",
+      "by_start_stage": {
+        "0": {
+          "n_cultures": 1,
+          "n_windows": 1,
+          "n_donor_windows": 6,
+          "n_independent_components": 1,
+          "components": [
+            [
+              "expt_37"
+            ]
+          ],
+          "estimate": 0.013135528348527029,
+          "culture_excess": {
+            "expt_37": 0.013135528348527029
+          },
+          "ci95": null,
+          "interval_note": "Culture-cluster percentile bootstrap, merging cultures sharing actually included donors; no interval when <2 components. Few clusters imply weak interval reliability."
+        },
+        "24": {
+          "n_cultures": 0,
+          "n_windows": 0,
+          "n_independent_components": 0,
+          "estimate": null,
+          "ci95": null
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "culture": "expt_21",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 6,
+      "kind": "independent_change",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_21",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 6,
+      "kind": "middle_only_all",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_21",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 6,
+      "kind": "middle_only_no_double_baseline",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_21",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 6,
+      "kind": "independent_change",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_21",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 6,
+      "kind": "middle_only_all",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_21",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 6,
+      "kind": "middle_only_no_double_baseline",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_34",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 5,
+      "kind": "independent_change",
+      "n_eligible": 5,
+      "ids": [
+        "expt_34/bokz_5",
+        "expt_34/datg_2",
+        "expt_34/guss_1",
+        "expt_34/nudd_1",
+        "expt_34/sehl_6"
+      ],
+      "donors": [
+        "bokz",
+        "datg",
+        "guss",
+        "nudd",
+        "sehl"
+      ],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [
+        {
+          "id": "expt_34/bokz_5",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        },
+        {
+          "id": "expt_34/datg_2",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        },
+        {
+          "id": "expt_34/guss_1",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        },
+        {
+          "id": "expt_34/nudd_1",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        },
+        {
+          "id": "expt_34/sehl_6",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        }
+      ],
+      "score": {
+        "same": 0.00915155340002111,
+        "mismatch": 0.007881355088805591,
+        "excess": 0.0012701983112155184,
+        "per_donor_excess": [
+          -7.037267073608557e-07,
+          -0.000883042741131324,
+          0.00571661676903538,
+          -5.917519777875503e-06,
+          0.0015240387746587717
+        ]
+      },
+      "pairing_scores": [
+        {
+          "same": 0.008864420059362244,
+          "mismatch": 0.00776617072317336,
+          "excess": 0.0010982493361888844,
+          "per_donor_excess": [
+            -0.00022122785908322562,
+            -0.0011016383929261693,
+            0.00542765104008946,
+            -0.00015325815876695605,
+            0.0015397200516313134
+          ]
+        },
+        {
+          "same": 0.009438686740679974,
+          "mismatch": 0.007996539454437821,
+          "excess": 0.0014421472862421523,
+          "per_donor_excess": [
+            0.0002198204056685039,
+            -0.0006644470893364786,
+            0.006005582497981301,
+            0.00014142311921120504,
+            0.00150835749768623
+          ]
+        }
+      ]
+    },
+    {
+      "culture": "expt_34",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 5,
+      "kind": "middle_only_all",
+      "n_eligible": 5,
+      "ids": [
+        "expt_34/bokz_5",
+        "expt_34/datg_2",
+        "expt_34/guss_1",
+        "expt_34/nudd_1",
+        "expt_34/sehl_6"
+      ],
+      "donors": [
+        "bokz",
+        "datg",
+        "guss",
+        "nudd",
+        "sehl"
+      ],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [
+        {
+          "id": "expt_34/bokz_5",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        },
+        {
+          "id": "expt_34/datg_2",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        },
+        {
+          "id": "expt_34/guss_1",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        },
+        {
+          "id": "expt_34/nudd_1",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        },
+        {
+          "id": "expt_34/sehl_6",
+          "start": [
+            "2777",
+            "2779"
+          ],
+          "middle": [
+            "2778",
+            "2780"
+          ]
+        }
+      ],
+      "score": {
+        "same": 0.9967074621596732,
+        "mismatch": 0.980718215673684,
+        "excess": 0.015989246485989185,
+        "per_donor_excess": [
+          0.013409318393566516,
+          0.011755601337937072,
+          0.028036763682237065,
+          0.014588018759924326,
+          0.01215653025628094
+        ]
+      }
+    },
+    {
+      "culture": "expt_34",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 5,
+      "kind": "middle_only_no_double_baseline",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_34",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 5,
+      "kind": "independent_change",
+      "n_eligible": 5,
+      "ids": [
+        "expt_34/bokz_5",
+        "expt_34/datg_2",
+        "expt_34/guss_1",
+        "expt_34/nudd_1",
+        "expt_34/sehl_6"
+      ],
+      "donors": [
+        "bokz",
+        "datg",
+        "guss",
+        "nudd",
+        "sehl"
+      ],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [
+        {
+          "id": "expt_34/bokz_5",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        },
+        {
+          "id": "expt_34/datg_2",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        },
+        {
+          "id": "expt_34/guss_1",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        },
+        {
+          "id": "expt_34/nudd_1",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        },
+        {
+          "id": "expt_34/sehl_6",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        }
+      ],
+      "score": {
+        "same": 0.01837454020609402,
+        "mismatch": 0.01575127046953726,
+        "excess": 0.002623269736556761,
+        "per_donor_excess": [
+          0.0007798776995805064,
+          0.0006723832009501692,
+          0.005044900651539317,
+          0.00595338899666847,
+          0.0006657981340453412
+        ]
+      },
+      "pairing_scores": [
+        {
+          "same": 0.01851376255191378,
+          "mismatch": 0.016193772818764888,
+          "excess": 0.0023199897331488946,
+          "per_donor_excess": [
+            0.0005881926100261298,
+            0.0025567098581452726,
+            0.0028746961758004466,
+            0.00533583792408876,
+            0.0002445120976838633
+          ]
+        },
+        {
+          "same": 0.01823531786027426,
+          "mismatch": 0.015308768120309632,
+          "excess": 0.0029265497399646274,
+          "per_donor_excess": [
+            0.0009715627891348829,
+            -0.0012119434562449342,
+            0.007215105127278187,
+            0.006570940069248181,
+            0.0010870841704068192
+          ]
+        }
+      ]
+    },
+    {
+      "culture": "expt_34",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 5,
+      "kind": "middle_only_all",
+      "n_eligible": 5,
+      "ids": [
+        "expt_34/bokz_5",
+        "expt_34/datg_2",
+        "expt_34/guss_1",
+        "expt_34/nudd_1",
+        "expt_34/sehl_6"
+      ],
+      "donors": [
+        "bokz",
+        "datg",
+        "guss",
+        "nudd",
+        "sehl"
+      ],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [
+        {
+          "id": "expt_34/bokz_5",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        },
+        {
+          "id": "expt_34/datg_2",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        },
+        {
+          "id": "expt_34/guss_1",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        },
+        {
+          "id": "expt_34/nudd_1",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        },
+        {
+          "id": "expt_34/sehl_6",
+          "start": [
+            "2778",
+            "2780"
+          ],
+          "middle": [
+            "2776",
+            "2781"
+          ]
+        }
+      ],
+      "score": {
+        "same": 0.9968499812829922,
+        "mismatch": 0.9829926898050309,
+        "excess": 0.013857291477961265,
+        "per_donor_excess": [
+          0.011220134174678265,
+          0.010431491226648215,
+          0.022636297282320972,
+          0.012450710729762116,
+          0.012547823976396755
+        ]
+      }
+    },
+    {
+      "culture": "expt_34",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 5,
+      "kind": "middle_only_no_double_baseline",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_37",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 6,
+      "kind": "independent_change",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 6,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_37",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 6,
+      "kind": "middle_only_all",
+      "n_eligible": 6,
+      "ids": [
+        "expt_37/iezw_2",
+        "expt_37/kolf_2",
+        "expt_37/seru_1",
+        "expt_37/uenn_3",
+        "expt_37/wegi_1",
+        "expt_37/zerv_8"
+      ],
+      "donors": [
+        "iezw",
+        "kolf",
+        "seru",
+        "uenn",
+        "wegi",
+        "zerv"
+      ],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 6,
+      "plate_ids": [
+        {
+          "id": "expt_37/iezw_2",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/kolf_2",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/seru_1",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/uenn_3",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/wegi_1",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/zerv_8",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        }
+      ],
+      "score": {
+        "same": 0.9947832485515558,
+        "mismatch": 0.9816477202030286,
+        "excess": 0.013135528348527029,
+        "per_donor_excess": [
+          0.021270893930879997,
+          0.012051769381705602,
+          0.012359757180427366,
+          0.005794695700439334,
+          0.009859553855778969,
+          0.01747650004193091
+        ]
+      }
+    },
+    {
+      "culture": "expt_37",
+      "start_h": 0,
+      "middle_h": 24,
+      "future_h": 48,
+      "n_recorded_donors": 6,
+      "kind": "middle_only_no_double_baseline",
+      "n_eligible": 6,
+      "ids": [
+        "expt_37/iezw_2",
+        "expt_37/kolf_2",
+        "expt_37/seru_1",
+        "expt_37/uenn_3",
+        "expt_37/wegi_1",
+        "expt_37/zerv_8"
+      ],
+      "donors": [
+        "iezw",
+        "kolf",
+        "seru",
+        "uenn",
+        "wegi",
+        "zerv"
+      ],
+      "n_missing_middle_double": 0,
+      "n_middle_double_without_start_double": 6,
+      "plate_ids": [
+        {
+          "id": "expt_37/iezw_2",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/kolf_2",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/seru_1",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/uenn_3",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/wegi_1",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        },
+        {
+          "id": "expt_37/zerv_8",
+          "start": [
+            "3160",
+            ""
+          ],
+          "middle": [
+            "3159",
+            "3161"
+          ]
+        }
+      ],
+      "score": {
+        "same": 0.9947832485515558,
+        "mismatch": 0.9816477202030286,
+        "excess": 0.013135528348527029,
+        "per_donor_excess": [
+          0.021270893930879997,
+          0.012051769381705602,
+          0.012359757180427366,
+          0.005794695700439334,
+          0.009859553855778969,
+          0.01747650004193091
+        ]
+      }
+    },
+    {
+      "culture": "expt_37",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 6,
+      "kind": "independent_change",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_37",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 6,
+      "kind": "middle_only_all",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    },
+    {
+      "culture": "expt_37",
+      "start_h": 24,
+      "middle_h": 48,
+      "future_h": 72,
+      "n_recorded_donors": 6,
+      "kind": "middle_only_no_double_baseline",
+      "n_eligible": 0,
+      "ids": [],
+      "donors": [],
+      "n_missing_middle_double": 6,
+      "n_middle_double_without_start_double": 0,
+      "plate_ids": [],
+      "score": null,
+      "gap": "Need >=2 eligible distinct donors within identical culture/start stage for a mismatch comparator"
+    }
+  ]
+}

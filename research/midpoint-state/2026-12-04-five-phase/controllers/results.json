@@ -1,0 +1,142 @@
+{
+  "scores": {
+    "24": {
+      "mlp": {
+        "mean_clone_rmse_by_seed": [
+          0.7377085425246812,
+          0.7393212896018814
+        ],
+        "mean_clone_rmse": 0.7385149160632813,
+        "mean_within_fold_pair_interaction_rmse": 0.9969721237241493,
+        "fold_mean_by_seed": [
+          [
+            0.6758451600572247,
+            0.8526180708197497,
+            0.6583993942724918,
+            0.8112375342402365,
+            0.684534304572332
+          ],
+          [
+            0.6793941415874242,
+            0.8533364297628571,
+            0.6588038403186293,
+            0.8136239945385842,
+            0.6854638858269166
+          ]
+        ]
+      },
+      "attention": {
+        "mean_clone_rmse_by_seed": [
+          0.7377130708955484,
+          0.7392650028265328
+        ],
+        "mean_clone_rmse": 0.7384890368610406,
+        "mean_within_fold_pair_interaction_rmse": 0.996944759952235,
+        "fold_mean_by_seed": [
+          [
+            0.6758550865100886,
+            0.8526034232535475,
+            0.6584187317318547,
+            0.8112413721946199,
+            0.6845384495241411
+          ],
+          [
+            0.6792605602991948,
+            0.8533387404527863,
+            0.6587263384227721,
+            0.8135778900221876,
+            0.6854410451993718
+          ]
+        ]
+      },
+      "attention_minus_mlp_mean": -2.5879202240904695e-05,
+      "clone_resample_interval": [
+        -5.201517906247755e-05,
+        -7.41502552466264e-06
+      ],
+      "attention_improves_clones": 26,
+      "attention_improves_folds": 5,
+      "heldout_clones": 44,
+      "distinct_within_fold_pairs": 172
+    },
+    "100": {
+      "mlp": {
+        "mean_clone_rmse_by_seed": [
+          0.7116537991416128,
+          0.7146275737997275
+        ],
+        "mean_clone_rmse": 0.7131406864706701,
+        "mean_within_fold_pair_interaction_rmse": 1.0088346884473138,
+        "fold_mean_by_seed": [
+          [
+            0.6691027265265017,
+            0.8017462487184381,
+            0.6496591833816725,
+            0.7675507934003023,
+            0.6650295742485907
+          ],
+          [
+            0.666236334842346,
+            0.8086126418851604,
+            0.6563348882146561,
+            0.7758173357501312,
+            0.6600753051196709
+          ]
+        ]
+      },
+      "attention": {
+        "mean_clone_rmse_by_seed": [
+          0.7146013494883016,
+          0.7140053102222859
+        ],
+        "mean_clone_rmse": 0.7143033298552935,
+        "mean_within_fold_pair_interaction_rmse": 1.0087332883707403,
+        "fold_mean_by_seed": [
+          [
+            0.6706064905578475,
+            0.8029927355732833,
+            0.6515252870500933,
+            0.7819716621625499,
+            0.6598242249239128
+          ],
+          [
+            0.6510764377208871,
+            0.8194294396985456,
+            0.6635973051999923,
+            0.775304764690286,
+            0.6539452654991469
+          ]
+        ]
+      },
+      "attention_minus_mlp_mean": 0.0011626433846235638,
+      "clone_resample_interval": [
+        -0.004560126057868257,
+        0.006717824266577332
+      ],
+      "attention_improves_clones": 21,
+      "attention_improves_folds": 2,
+      "heldout_clones": 44,
+      "distinct_within_fold_pairs": 172
+    }
+  },
+  "checks": {
+    "identical_shared_initialization_seeds": 2,
+    "parameters_world_residual_controller": [
+      121332,
+      900,
+      120
+    ],
+    "checkpoint_replays": 40,
+    "reference_contrast_max_abs": 0.0,
+    "replay_max_abs": 0.0,
+    "cell_permutation_max_abs": 4.76837158203125e-07,
+    "operator_permutation_max_abs": 0.0,
+    "min_nonreference_response_random_probe": {
+      "mlp_24": 0.00012025050818920135,
+      "mlp_100": 0.014856651425361633,
+      "attention_24": 0.0003459539730101824,
+      "attention_100": 0.009183693677186966
+    }
+  },
+  "cuda_device": "NVIDIA GeForce RTX 4090"
+}

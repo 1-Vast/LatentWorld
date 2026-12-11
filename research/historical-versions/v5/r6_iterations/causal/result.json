@@ -1,0 +1,498 @@
+{
+  "numpy": "2.4.6",
+  "python": "3.11.15",
+  "rounds": {
+    "1": {
+      "as_treated": 0.441010101010101,
+      "assignment": 0.15999999999999998,
+      "complier_effect": 0.32,
+      "direct_assignment_increment": 0.06,
+      "first_stage": 0.4999999999999999,
+      "max_observed_probability_difference": 0.0,
+      "other_population_effect": 0.32300000000000006,
+      "population_effect": 0.198,
+      "violated_exclusion": {
+        "as_treated": 0.4713131313131314,
+        "assignment": 0.21999999999999992,
+        "first_stage": 0.4999999999999999,
+        "wald": 0.43999999999999995
+      },
+      "wald": 0.32
+    },
+    "2": {
+      "hidden_selection": {
+        "adjusted_placebo_contrasts": {
+          "linked_to_hidden": 0.20535714285714277,
+          "unrelated": 0.0
+        },
+        "adjusted_x": 0.23978571428571427,
+        "conditional_probability_range": [
+          0.1,
+          0.78
+        ],
+        "crude": 0.2724350649350651,
+        "oracle_x_u": 0.14,
+        "true_ate": 0.14
+      },
+      "measured_only": {
+        "adjusted_placebo_contrasts": {
+          "linked_to_hidden": -8.326672684688674e-17,
+          "unrelated": 0.0
+        },
+        "adjusted_x": 0.14,
+        "conditional_probability_range": [
+          0.1,
+          0.42000000000000004
+        ],
+        "crude": 0.19022869022869032,
+        "oracle_x_u": 0.14,
+        "true_ate": 0.14
+      }
+    },
+    "3": {
+      "actual_max_hidden_mean_gap": 0.11607142857142855,
+      "bound_at_actual_gap": [
+        0.12371428571428572,
+        0.35585714285714276
+      ],
+      "bounds": {
+        "0.00": [
+          0.2397857142857143,
+          0.2397857142857143
+        ],
+        "0.05": [
+          0.18978571428571428,
+          0.28978571428571426
+        ],
+        "0.10": [
+          0.13978571428571426,
+          0.33978571428571425
+        ],
+        "0.15": [
+          0.08978571428571427,
+          0.3897857142857143
+        ],
+        "0.25": [
+          -0.010214285714285717,
+          0.48033571428571425
+        ],
+        "1.00": [
+          -0.3488,
+          0.6512
+        ]
+      },
+      "largest_disagreement_with_response_type_lp": 5.551115123125783e-17,
+      "truth": 0.14,
+      "zero_enters_at": 0.2397857142857143
+    },
+    "4": {
+      "regimes": {
+        "0.02": {
+          "empty_treated_frequency": 0.4447,
+          "empty_treated_probability": 0.44570040395095073,
+          "ipw_empirical_mean": -0.1209051224489796,
+          "ipw_empirical_sd": 0.37996170100585064,
+          "ipw_exact_sd": 0.3757306996686183,
+          "oracle_centered_exact_sd": 0.32304083743864526
+        },
+        "0.10": {
+          "empty_treated_frequency": 0.0159,
+          "empty_treated_probability": 0.014780882941434608,
+          "ipw_empirical_mean": -0.12651727777777777,
+          "ipw_empirical_sd": 0.18849010345289927,
+          "ipw_exact_sd": 0.18993547881086123,
+          "oracle_centered_exact_sd": 0.1592913996422908
+        },
+        "0.50": {
+          "empty_treated_frequency": 0.0,
+          "empty_treated_probability": 9.094947017729282e-13,
+          "ipw_empirical_mean": -0.12482700000000002,
+          "ipw_empirical_sd": 0.14236022694004616,
+          "ipw_exact_sd": 0.14182515644271293,
+          "oracle_centered_exact_sd": 0.10887492824337475
+        }
+      },
+      "replicates": 10000,
+      "seed": 826104,
+      "structurally_absent_target_interval": [
+        -0.28750000000000003,
+        0.3625
+      ],
+      "target_ate": -0.12500000000000006,
+      "target_mass_trimmed": 0.65,
+      "trimmed_ate": 0.2,
+      "units_per_stratum": 40
+    },
+    "5": {
+      "block_sd": 0.4,
+      "blocks": 12,
+      "by_cells_per_well": {
+        "128": {
+          "cell_iid_coverage": 0.3145,
+          "empirical_sampling_sd": 0.14689489572084052,
+          "exact_sampling_sd": 0.14510233457804875,
+          "mean_block_interval_width": 0.625022898814893,
+          "mean_cell_interval_width": 0.12233913363717572,
+          "mean_estimate": 0.18171787434831768,
+          "paired_block_coverage": 0.9473333333333334
+        },
+        "32": {
+          "cell_iid_coverage": 0.5778333333333333,
+          "empirical_sampling_sd": 0.15282506139838928,
+          "exact_sampling_sd": 0.15155444566227674,
+          "mean_block_interval_width": 0.6526061903821367,
+          "mean_cell_interval_width": 0.24504512031563797,
+          "mean_estimate": 0.18119498582368446,
+          "paired_block_coverage": 0.9476666666666667
+        },
+        "4": {
+          "cell_iid_coverage": 0.9135,
+          "empirical_sampling_sd": 0.20316513612669665,
+          "exact_sampling_sd": 0.202072594216369,
+          "mean_block_interval_width": 0.8694742333034008,
+          "mean_cell_interval_width": 0.7018789250610965,
+          "mean_estimate": 0.1789431743119415,
+          "paired_block_coverage": 0.9505
+        }
+      },
+      "cell_sd": 0.7,
+      "published_cuomo_panel_inventory": {
+        "array_fields": [
+          "cells",
+          "experiment",
+          "gene",
+          "input_names",
+          "input_sha256",
+          "mean",
+          "split",
+          "unit"
+        ],
+        "cells_by_day": [
+          7605,
+          7168,
+          7794,
+          7626
+        ],
+        "derived_panel": "research/v5/causal_queries/cuomo_means.npz",
+        "groups": 94,
+        "sha256": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+        "split_counts": {
+          "test": {
+            "dependency_components": 3,
+            "distinct_experiments": 3,
+            "group_pairs": 18
+          },
+          "train": {
+            "dependency_components": 1,
+            "distinct_experiments": 14,
+            "group_pairs": 70
+          },
+          "validation": {
+            "dependency_components": 1,
+            "distinct_experiments": 1,
+            "group_pairs": 6
+          }
+        }
+      },
+      "repeats": 6000,
+      "seed": 826105,
+      "true_effect": 0.18,
+      "well_sd": 0.35,
+      "wells_per_block": 2
+    },
+    "6": {
+      "anchor_risk_difference_between_worlds": [
+        0.0,
+        -0.24
+      ],
+      "naive_source_effect": 0.25999999999999995,
+      "no_transport_restriction": [
+        -0.47500000000000003,
+        0.5249999999999999
+      ],
+      "shift_limit_point_one_each": [
+        -0.08750000000000002,
+        0.11249999999999996
+      ],
+      "shift_limit_zero_point_two_four": [
+        -0.1675,
+        0.19249999999999995
+      ],
+      "standardized_source_effect": 0.01249999999999997,
+      "worlds": {
+        "invariant": {
+          "interval_one_anchored_stratum": {
+            "0": [
+              -0.32500000000000007,
+              0.42499999999999993
+            ],
+            "1": [
+              -0.1375,
+              0.11249999999999998
+            ]
+          },
+          "observed_law": [
+            0.8,
+            0.2,
+            0.15,
+            0.45,
+            0.5,
+            0.35,
+            0.25,
+            0.75,
+            0.25,
+            0.55
+          ],
+          "target_effect": 0.01249999999999997,
+          "target_treated_risks": [
+            0.6,
+            0.45
+          ]
+        },
+        "shifted": {
+          "interval_one_anchored_stratum": {
+            "0": [
+              -0.32500000000000007,
+              0.42499999999999993
+            ],
+            "1": [
+              -0.3175,
+              -0.0675
+            ]
+          },
+          "observed_law": [
+            0.8,
+            0.2,
+            0.15,
+            0.45,
+            0.5,
+            0.35,
+            0.25,
+            0.75,
+            0.25,
+            0.55
+          ],
+          "target_effect": -0.1675,
+          "target_treated_risks": [
+            0.6,
+            0.21000000000000002
+          ]
+        }
+      }
+    },
+    "7": {
+      "all_or_none": {
+        "agreement_with_other_graph_true": {
+          "direct_no_treated_neighbors": null,
+          "joint": 0.5799999999999998,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.5,
+            "0,1": 0.0,
+            "0,2": 0.0,
+            "1,0": 0.0,
+            "1,1": 0.0,
+            "1,2": 0.5
+          },
+          "spill_both_neighbors_treated_focal_untreated": null,
+          "spill_randomization_sd_one_cluster": null
+        },
+        "alternative_graph": {
+          "direct_no_treated_neighbors": null,
+          "joint": 0.5799999999999998,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.5,
+            "0,1": 0.0,
+            "0,2": 0.0,
+            "1,0": 0.0,
+            "1,1": 0.0,
+            "1,2": 0.5
+          },
+          "spill_both_neighbors_treated_focal_untreated": null,
+          "spill_randomization_sd_one_cluster": null
+        },
+        "patterns": 2,
+        "simultaneous_graph_agreement": {
+          "direct_no_treated_neighbors": null,
+          "joint": 0.5799999999999998,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.5,
+            "0,1": 0.0,
+            "0,2": 0.0,
+            "1,0": 0.0,
+            "1,1": 0.0,
+            "1,2": 0.5
+          },
+          "spill_both_neighbors_treated_focal_untreated": null,
+          "spill_randomization_sd_one_cluster": null
+        },
+        "true_graph": {
+          "direct_no_treated_neighbors": null,
+          "joint": 0.5799999999999998,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.5,
+            "0,1": 0.0,
+            "0,2": 0.0,
+            "1,0": 0.0,
+            "1,1": 0.0,
+            "1,2": 0.5
+          },
+          "spill_both_neighbors_treated_focal_untreated": null,
+          "spill_randomization_sd_one_cluster": null
+        }
+      },
+      "fixed_three": {
+        "agreement_with_other_graph_true": {
+          "direct_no_treated_neighbors": null,
+          "joint": null,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.0,
+            "0,1": 0.22857142857142856,
+            "0,2": 0.0,
+            "1,0": 0.02857142857142857,
+            "1,1": 0.11428571428571428,
+            "1,2": 0.0
+          },
+          "spill_both_neighbors_treated_focal_untreated": null,
+          "spill_randomization_sd_one_cluster": null
+        },
+        "alternative_graph": {
+          "direct_no_treated_neighbors": 0.16500000000000004,
+          "joint": -0.024999999999999963,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.11428571428571428,
+            "0,1": 0.3428571428571429,
+            "0,2": 0.11428571428571428,
+            "1,0": 0.17142857142857143,
+            "1,1": 0.2285714285714286,
+            "1,2": 0.02857142857142857
+          },
+          "spill_both_neighbors_treated_focal_untreated": -0.15,
+          "spill_randomization_sd_one_cluster": 0.6489474651310382
+        },
+        "patterns": 35,
+        "simultaneous_graph_agreement": {
+          "direct_no_treated_neighbors": null,
+          "joint": null,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.0,
+            "0,1": 0.22857142857142856,
+            "0,2": 0.0,
+            "1,0": 0.02857142857142857,
+            "1,1": 0.11428571428571428,
+            "1,2": 0.0
+          },
+          "spill_both_neighbors_treated_focal_untreated": null,
+          "spill_randomization_sd_one_cluster": null
+        },
+        "true_graph": {
+          "direct_no_treated_neighbors": 0.2,
+          "joint": 0.58,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.11428571428571428,
+            "0,1": 0.34285714285714286,
+            "0,2": 0.11428571428571428,
+            "1,0": 0.17142857142857143,
+            "1,1": 0.2285714285714286,
+            "1,2": 0.02857142857142857
+          },
+          "spill_both_neighbors_treated_focal_untreated": 0.3,
+          "spill_randomization_sd_one_cluster": 0.5514611273698264
+        }
+      },
+      "independent": {
+        "agreement_with_other_graph_true": {
+          "direct_no_treated_neighbors": 0.2,
+          "joint": 0.58,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.03125,
+            "0,1": 0.125,
+            "0,2": 0.03125,
+            "1,0": 0.03125,
+            "1,1": 0.125,
+            "1,2": 0.03125
+          },
+          "spill_both_neighbors_treated_focal_untreated": 0.29999999999999993,
+          "spill_randomization_sd_one_cluster": 1.3990813312415298
+        },
+        "alternative_graph": {
+          "direct_no_treated_neighbors": 0.24,
+          "joint": 0.24000000000000007,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.125,
+            "0,1": 0.25,
+            "0,2": 0.125,
+            "1,0": 0.125,
+            "1,1": 0.25,
+            "1,2": 0.125
+          },
+          "spill_both_neighbors_treated_focal_untreated": 0.0,
+          "spill_randomization_sd_one_cluster": 0.739847957353401
+        },
+        "patterns": 128,
+        "simultaneous_graph_agreement": {
+          "direct_no_treated_neighbors": 0.2,
+          "joint": 0.58,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.03125,
+            "0,1": 0.125,
+            "0,2": 0.03125,
+            "1,0": 0.03125,
+            "1,1": 0.125,
+            "1,2": 0.03125
+          },
+          "spill_both_neighbors_treated_focal_untreated": 0.29999999999999993,
+          "spill_randomization_sd_one_cluster": 1.3990813312415298
+        },
+        "true_graph": {
+          "direct_no_treated_neighbors": 0.2,
+          "joint": 0.58,
+          "min_inclusion_by_own_and_treated_neighbor_count": {
+            "0,0": 0.125,
+            "0,1": 0.25,
+            "0,2": 0.125,
+            "1,0": 0.125,
+            "1,1": 0.25,
+            "1,2": 0.125
+          },
+          "spill_both_neighbors_treated_focal_untreated": 0.30000000000000004,
+          "spill_randomization_sd_one_cluster": 0.6558092057036973
+        }
+      }
+    },
+    "8": {
+      "focal_nodes": 7,
+      "independent_clusters": 48,
+      "measurement_noise_sd": 0.15,
+      "peer_assignments_per_focal": 64,
+      "peer_probabilities": [
+        0.2,
+        0.8
+      ],
+      "reference_probability": 0.5,
+      "worlds": {
+        "step_one_true": {
+          "direct_design_sd": 0.052343417287499805,
+          "high_policy_mean": 0.42,
+          "low_policy_mean": 0.24000000000000007,
+          "node_1_to_0_single_toggle": 0.1275,
+          "policy_difference": 0.1799999999999999,
+          "relative_effective_sample_size_high": 0.15803982851897794,
+          "replay_asymptotic_sd": 0.08848537863261254,
+          "replay_to_direct_variance": 2.857714787428726
+        },
+        "step_two_true": {
+          "direct_design_sd": 0.052343417287499805,
+          "high_policy_mean": 0.42,
+          "low_policy_mean": 0.24000000000000007,
+          "node_1_to_0_single_toggle": 0.0,
+          "policy_difference": 0.1799999999999999,
+          "relative_effective_sample_size_high": 0.15803982851897794,
+          "replay_asymptotic_sd": 0.08848537863261254,
+          "replay_to_direct_variance": 2.857714787428726
+        }
+      }
+    }
+  },
+  "scipy": "1.17.1",
+  "script_sha256": "e82f0736b9cae1bab4ebde6a65b10e216b957dd99e3497df854bf288548e1fb9"
+}

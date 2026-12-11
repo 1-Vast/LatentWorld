@@ -1,0 +1,1377 @@
+{
+  "rounds": {
+    "21": "persistence",
+    "22": "duration-specific mean increment",
+    "23": "shared linear propagation",
+    "24": "direct linear",
+    "25": "direct radial kernel",
+    "26": "uniform eligible origins",
+    "27": "training-frequency eligible origins",
+    "28": "hard RNA origin",
+    "29": "soft RNA origin",
+    "30": "soft RNA origin, sharper",
+    "31": "soft RNA origin, broader",
+    "32": "retain separate phase trajectories",
+    "33": "swap initial RNA phase posterior within duration schedule",
+    "34": "measured initial phase",
+    "35": "re-infer phase from predicted midpoint"
+  },
+  "training": {
+    "Cuomo": {
+      "hours": [
+        0.0,
+        24.0,
+        48.0
+      ],
+      "observed_genes": 1649,
+      "support": {
+        "(0.0, 24.0)": 48,
+        "(24.0, 24.0)": 48,
+        "(48.0, 24.0)": 38
+      },
+      "temperature": 0.1250663419500692
+    },
+    "Jerber": {
+      "hours": [
+        264.0,
+        720.0
+      ],
+      "observed_genes": 1946,
+      "support": {
+        "(264.0, 456.0)": 59,
+        "(264.0, 528.0)": 0,
+        "(720.0, 456.0)": 0,
+        "(720.0, 528.0)": 59
+      },
+      "temperature": 0.08100056378012255
+    }
+  },
+  "results": {
+    "Cuomo_val_1": {
+      "21": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.20059333548991315,
+          "Cuomo/expt_38": 0.16461084083248526,
+          "Cuomo/expt_45": 0.15955033061327079
+        },
+        "pooled_rmse": 0.16708982251081061,
+        "donor_macro_rmse": 0.1682219525412519,
+        "paths": 34
+      },
+      "22": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.1818144431852129,
+          "Cuomo/expt_38": 0.14410955167708353,
+          "Cuomo/expt_45": 0.14061780607285715
+        },
+        "pooled_rmse": 0.1475625411819661,
+        "donor_macro_rmse": 0.14867309557447966,
+        "paths": 34
+      },
+      "23": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.16512933920724732,
+          "Cuomo/expt_38": 0.10725963097575782,
+          "Cuomo/expt_45": 0.1007717238506101
+        },
+        "pooled_rmse": 0.11297635438981951,
+        "donor_macro_rmse": 0.11399084579416581,
+        "paths": 34
+      },
+      "24": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.16512933920724732,
+          "Cuomo/expt_38": 0.10725963097575782,
+          "Cuomo/expt_45": 0.1007717238506101
+        },
+        "pooled_rmse": 0.11297635438981951,
+        "donor_macro_rmse": 0.11399084579416581,
+        "paths": 34
+      },
+      "25": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.15849274722119006,
+          "Cuomo/expt_38": 0.1058267550677245,
+          "Cuomo/expt_45": 0.1009245204113731
+        },
+        "pooled_rmse": 0.11130981106186137,
+        "donor_macro_rmse": 0.1122385349314362,
+        "paths": 34
+      },
+      "26": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.1790473964499587,
+          "Cuomo/expt_38": 0.13718631661536237,
+          "Cuomo/expt_45": 0.12905516421605479
+        },
+        "pooled_rmse": 0.1393642807919004,
+        "donor_macro_rmse": 0.14056583165550676,
+        "paths": 34,
+        "initial_stage_accuracy": 0.29411764705882354,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "27": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.18119447748112277,
+          "Cuomo/expt_38": 0.13805464414525156,
+          "Cuomo/expt_45": 0.12922278335124002
+        },
+        "pooled_rmse": 0.1401354326320804,
+        "donor_macro_rmse": 0.1413488869994786,
+        "paths": 34,
+        "initial_stage_accuracy": 0.29411764705882354,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "28": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.16658259873824896,
+          "Cuomo/expt_38": 0.11070072856023618,
+          "Cuomo/expt_45": 0.1065347758869702
+        },
+        "pooled_rmse": 0.11695445260559956,
+        "donor_macro_rmse": 0.11792402065759337,
+        "paths": 34,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "29": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.1698075986415295,
+          "Cuomo/expt_38": 0.10965574684192898,
+          "Cuomo/expt_45": 0.10109513939515406
+        },
+        "pooled_rmse": 0.11491782647222495,
+        "donor_macro_rmse": 0.11584489844341506,
+        "paths": 34,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "30": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.16753886997498246,
+          "Cuomo/expt_38": 0.11031584247317093,
+          "Cuomo/expt_45": 0.10298039643289555
+        },
+        "pooled_rmse": 0.11554160175917834,
+        "donor_macro_rmse": 0.11648891395731127,
+        "paths": 34,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "31": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.17078481561200734,
+          "Cuomo/expt_38": 0.11894813825021756,
+          "Cuomo/expt_45": 0.11178038249379715
+        },
+        "pooled_rmse": 0.12323131233212178,
+        "donor_macro_rmse": 0.12435938634416537,
+        "paths": 34,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "32": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.1698075986415295,
+          "Cuomo/expt_38": 0.10965574684192898,
+          "Cuomo/expt_45": 0.10109513939515406
+        },
+        "pooled_rmse": 0.11491782647222495,
+        "donor_macro_rmse": 0.11584489844341506,
+        "paths": 34,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "33": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.20631376803929707,
+          "Cuomo/expt_38": 0.18054776054607077,
+          "Cuomo/expt_45": 0.17660287889024912
+        },
+        "pooled_rmse": 0.18206758147232444,
+        "donor_macro_rmse": 0.1831119399889495,
+        "paths": 34,
+        "initial_stage_accuracy": 0.0,
+        "schedule_ambiguous_fraction": 1.0,
+        "swapped_argmax_changed": 1.0
+      },
+      "34": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.16658259873824896,
+          "Cuomo/expt_38": 0.11070072856023618,
+          "Cuomo/expt_45": 0.1065347758869702
+        },
+        "pooled_rmse": 0.11695445260559956,
+        "donor_macro_rmse": 0.11792402065759337,
+        "paths": 34,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "35": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.1698075986415295,
+          "Cuomo/expt_38": 0.10965574684192898,
+          "Cuomo/expt_45": 0.10109513939515406
+        },
+        "pooled_rmse": 0.11491782647222495,
+        "donor_macro_rmse": 0.11584489844341506,
+        "paths": 34,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      }
+    },
+    "Cuomo_test_1": {
+      "21": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.16735488419636432,
+          "Cuomo/expt_41": 0.16773413595054767,
+          "Cuomo/expt_44": 0.15201862057413834
+        },
+        "pooled_rmse": 0.16253415910583138,
+        "donor_macro_rmse": 0.1622017308673295,
+        "paths": 54
+      },
+      "22": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.14971587585975304,
+          "Cuomo/expt_41": 0.1502161124538552,
+          "Cuomo/expt_44": 0.1331683565957617
+        },
+        "pooled_rmse": 0.14458392617394486,
+        "donor_macro_rmse": 0.14413221319866024,
+        "paths": 54
+      },
+      "23": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.1192762821746632,
+          "Cuomo/expt_41": 0.12607337473425095,
+          "Cuomo/expt_44": 0.10773929525929726
+        },
+        "pooled_rmse": 0.117939367260276,
+        "donor_macro_rmse": 0.11738339472222756,
+        "paths": 54
+      },
+      "24": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.1192762821746632,
+          "Cuomo/expt_41": 0.12607337473425095,
+          "Cuomo/expt_44": 0.10773929525929726
+        },
+        "pooled_rmse": 0.117939367260276,
+        "donor_macro_rmse": 0.11738339472222756,
+        "paths": 54
+      },
+      "25": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.11284734871445386,
+          "Cuomo/expt_41": 0.11843406361139631,
+          "Cuomo/expt_44": 0.10169822710183059
+        },
+        "pooled_rmse": 0.11121103202327447,
+        "donor_macro_rmse": 0.11065541754090678,
+        "paths": 54
+      },
+      "26": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.14574064795324126,
+          "Cuomo/expt_41": 0.14581722620023216,
+          "Cuomo/expt_44": 0.12732266066608222
+        },
+        "pooled_rmse": 0.13989765287720232,
+        "donor_macro_rmse": 0.13942889256755964,
+        "paths": 54,
+        "initial_stage_accuracy": 0.3333333333333333,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "27": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.14668021541164308,
+          "Cuomo/expt_41": 0.14706042943133923,
+          "Cuomo/expt_44": 0.12821995966418337
+        },
+        "pooled_rmse": 0.14092813009239938,
+        "donor_macro_rmse": 0.14045209428234268,
+        "paths": 54,
+        "initial_stage_accuracy": 0.3333333333333333,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "28": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.10940086810930869,
+          "Cuomo/expt_41": 0.1197308896618428,
+          "Cuomo/expt_44": 0.10409072178813433
+        },
+        "pooled_rmse": 0.11126382197980544,
+        "donor_macro_rmse": 0.11066174239725202,
+        "paths": 54,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "29": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.11377509761951014,
+          "Cuomo/expt_41": 0.1189358012334864,
+          "Cuomo/expt_44": 0.10310675423662027
+        },
+        "pooled_rmse": 0.11213310605792157,
+        "donor_macro_rmse": 0.11158126006602119,
+        "paths": 54,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "30": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.10958085476263496,
+          "Cuomo/expt_41": 0.11761835605555354,
+          "Cuomo/expt_44": 0.10267502177395427
+        },
+        "pooled_rmse": 0.11012750414557763,
+        "donor_macro_rmse": 0.10959890428506075,
+        "paths": 54,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "31": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.12659129613191664,
+          "Cuomo/expt_41": 0.1280881082995305,
+          "Cuomo/expt_44": 0.11182752547677409
+        },
+        "pooled_rmse": 0.12238915420135538,
+        "donor_macro_rmse": 0.12190517001825873,
+        "paths": 54,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "32": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.11377509761951014,
+          "Cuomo/expt_41": 0.1189358012334864,
+          "Cuomo/expt_44": 0.10310675423662027
+        },
+        "pooled_rmse": 0.11213310605792157,
+        "donor_macro_rmse": 0.11158126006602119,
+        "paths": 54,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "33": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.18146874684757447,
+          "Cuomo/expt_41": 0.18950259413919257,
+          "Cuomo/expt_44": 0.16768453096772287
+        },
+        "pooled_rmse": 0.17977786403761153,
+        "donor_macro_rmse": 0.17927849797274104,
+        "paths": 54,
+        "initial_stage_accuracy": 0.0,
+        "schedule_ambiguous_fraction": 1.0,
+        "swapped_argmax_changed": 1.0
+      },
+      "34": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.10940086810930869,
+          "Cuomo/expt_41": 0.1197308896618428,
+          "Cuomo/expt_44": 0.10409072178813433
+        },
+        "pooled_rmse": 0.11126382197980544,
+        "donor_macro_rmse": 0.11066174239725202,
+        "paths": 54,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "35": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.11377509761951014,
+          "Cuomo/expt_41": 0.1189358012334864,
+          "Cuomo/expt_44": 0.10310675423662027
+        },
+        "pooled_rmse": 0.11213310605792157,
+        "donor_macro_rmse": 0.11158126006602119,
+        "paths": 54,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      }
+    },
+    "Cuomo_val_2": {
+      "21": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.2377809310372516,
+          "Cuomo/expt_38": 0.24917602985127232,
+          "Cuomo/expt_45": 0.2309711019928629
+        },
+        "pooled_rmse": 0.24002300840584964,
+        "donor_macro_rmse": 0.23930652588823442,
+        "paths": 22
+      },
+      "22": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.16677827555189192,
+          "Cuomo/expt_38": 0.1683121685077989,
+          "Cuomo/expt_45": 0.1594572469265105
+        },
+        "pooled_rmse": 0.1642041388920184,
+        "donor_macro_rmse": 0.16399851668641255,
+        "paths": 22
+      },
+      "23": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.12949538520220177,
+          "Cuomo/expt_38": 0.11649940258615339,
+          "Cuomo/expt_45": 0.11254930235289719
+        },
+        "pooled_rmse": 0.1159805375929863,
+        "donor_macro_rmse": 0.11669170120624905,
+        "paths": 22
+      },
+      "24": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.129992579798721,
+          "Cuomo/expt_38": 0.11336299821880105,
+          "Cuomo/expt_45": 0.11677327065678883
+        },
+        "pooled_rmse": 0.11651527458504961,
+        "donor_macro_rmse": 0.11713061842071294,
+        "paths": 22
+      },
+      "25": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.13477271987890074,
+          "Cuomo/expt_38": 0.11305772404467078,
+          "Cuomo/expt_45": 0.11639911354124206
+        },
+        "pooled_rmse": 0.11670385949070802,
+        "donor_macro_rmse": 0.11760207026456926,
+        "paths": 22
+      },
+      "26": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.15549145334623685,
+          "Cuomo/expt_38": 0.14030346463537488,
+          "Cuomo/expt_45": 0.14007333778758793
+        },
+        "pooled_rmse": 0.14164796401384824,
+        "donor_macro_rmse": 0.14240895214712931,
+        "paths": 22,
+        "initial_stage_accuracy": 0.45454545454545453,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "27": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.16016935649982605,
+          "Cuomo/expt_38": 0.1422897549208252,
+          "Cuomo/expt_45": 0.1398500201072429
+        },
+        "pooled_rmse": 0.14291645212204868,
+        "donor_macro_rmse": 0.14392050402733467,
+        "paths": 22,
+        "initial_stage_accuracy": 0.45454545454545453,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "28": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.1456206912514724,
+          "Cuomo/expt_38": 0.11447812649920837,
+          "Cuomo/expt_45": 0.1210837180161217
+        },
+        "pooled_rmse": 0.1206188311837368,
+        "donor_macro_rmse": 0.12196165430328892,
+        "paths": 22,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "29": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.14958802308567606,
+          "Cuomo/expt_38": 0.12007554283105036,
+          "Cuomo/expt_45": 0.12221893532226215
+        },
+        "pooled_rmse": 0.12400681701865289,
+        "donor_macro_rmse": 0.12548032447622157,
+        "paths": 22,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "30": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.14503752146062385,
+          "Cuomo/expt_38": 0.11464800919843376,
+          "Cuomo/expt_45": 0.11947975109888431
+        },
+        "pooled_rmse": 0.11989911187422927,
+        "donor_macro_rmse": 0.12128198853992157,
+        "paths": 22,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "31": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.15705307040284652,
+          "Cuomo/expt_38": 0.13387022808061838,
+          "Cuomo/expt_45": 0.13174231177381787
+        },
+        "pooled_rmse": 0.13519415005912275,
+        "donor_macro_rmse": 0.13649398949198663,
+        "paths": 22,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "32": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.14368023243895067,
+          "Cuomo/expt_38": 0.11530467764366516,
+          "Cuomo/expt_45": 0.12089208369971063
+        },
+        "pooled_rmse": 0.12067775728343184,
+        "donor_macro_rmse": 0.12192803764930187,
+        "paths": 22,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "33": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.18212827369664059,
+          "Cuomo/expt_38": 0.12624695371163028,
+          "Cuomo/expt_45": 0.17538904737791414
+        },
+        "pooled_rmse": 0.15570040123370738,
+        "donor_macro_rmse": 0.15554993850820184,
+        "paths": 22,
+        "initial_stage_accuracy": 0.45454545454545453,
+        "schedule_ambiguous_fraction": 1.0,
+        "swapped_argmax_changed": 0.5454545454545454
+      },
+      "34": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.1456206912514724,
+          "Cuomo/expt_38": 0.11447812649920837,
+          "Cuomo/expt_45": 0.1210837180161217
+        },
+        "pooled_rmse": 0.1206188311837368,
+        "donor_macro_rmse": 0.12196165430328892,
+        "paths": 22,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "35": {
+        "culture_rmse": {
+          "Cuomo/expt_21": 0.15095927392264397,
+          "Cuomo/expt_38": 0.12007835119826296,
+          "Cuomo/expt_45": 0.12220514023026138
+        },
+        "pooled_rmse": 0.12415285154313467,
+        "donor_macro_rmse": 0.12571687710094945,
+        "paths": 22,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      }
+    },
+    "Cuomo_test_2": {
+      "21": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.23817163201917352,
+          "Cuomo/expt_41": 0.25872710040568425,
+          "Cuomo/expt_44": 0.23403460680740784
+        },
+        "pooled_rmse": 0.24388360336200518,
+        "donor_macro_rmse": 0.2432811409215424,
+        "paths": 36
+      },
+      "22": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.16799201022060534,
+          "Cuomo/expt_41": 0.18458622482036996,
+          "Cuomo/expt_44": 0.16617603678302398
+        },
+        "pooled_rmse": 0.17311640119902857,
+        "donor_macro_rmse": 0.17265541114636848,
+        "paths": 36
+      },
+      "23": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.12969474647632662,
+          "Cuomo/expt_41": 0.16885890543586768,
+          "Cuomo/expt_44": 0.10740192176288993
+        },
+        "pooled_rmse": 0.13768227918765225,
+        "donor_macro_rmse": 0.1348370112001047,
+        "paths": 36
+      },
+      "24": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.13213416368500408,
+          "Cuomo/expt_41": 0.16613338968658767,
+          "Cuomo/expt_44": 0.11298856981287038
+        },
+        "pooled_rmse": 0.13883582305472525,
+        "donor_macro_rmse": 0.13661561393110372,
+        "paths": 36
+      },
+      "25": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.12549357890974014,
+          "Cuomo/expt_41": 0.15668850484639574,
+          "Cuomo/expt_44": 0.11719448931720598
+        },
+        "pooled_rmse": 0.13420689776720976,
+        "donor_macro_rmse": 0.13264073149956254,
+        "paths": 36
+      },
+      "26": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.15165542004308977,
+          "Cuomo/expt_41": 0.18400504293100167,
+          "Cuomo/expt_44": 0.1296219217836132
+        },
+        "pooled_rmse": 0.15669403823945452,
+        "donor_macro_rmse": 0.1548087517117949,
+        "paths": 36,
+        "initial_stage_accuracy": 0.5,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "27": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.15340888636648578,
+          "Cuomo/expt_41": 0.18654223610931928,
+          "Cuomo/expt_44": 0.13052908655165
+        },
+        "pooled_rmse": 0.1585035590608599,
+        "donor_macro_rmse": 0.15655083716563256,
+        "paths": 36,
+        "initial_stage_accuracy": 0.5,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "28": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.12974034063192563,
+          "Cuomo/expt_41": 0.16631712657624523,
+          "Cuomo/expt_44": 0.10969243608137813
+        },
+        "pooled_rmse": 0.13726661783227329,
+        "donor_macro_rmse": 0.13480778075059976,
+        "paths": 36,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "29": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.1319643205966843,
+          "Cuomo/expt_41": 0.16623160029821588,
+          "Cuomo/expt_44": 0.11641802089345987
+        },
+        "pooled_rmse": 0.13976251576275184,
+        "donor_macro_rmse": 0.1378256728558628,
+        "paths": 36,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "30": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.12938550464805698,
+          "Cuomo/expt_41": 0.1632702815174684,
+          "Cuomo/expt_44": 0.11008978413807782
+        },
+        "pooled_rmse": 0.13603621357490847,
+        "donor_macro_rmse": 0.13383110655853228,
+        "paths": 36,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "31": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.14144228701537712,
+          "Cuomo/expt_41": 0.17532421295491663,
+          "Cuomo/expt_44": 0.12410874494458711
+        },
+        "pooled_rmse": 0.14848959646624166,
+        "donor_macro_rmse": 0.14663503094006602,
+        "paths": 36,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "32": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.13162016412639704,
+          "Cuomo/expt_41": 0.16731177643810044,
+          "Cuomo/expt_44": 0.11301116521356683
+        },
+        "pooled_rmse": 0.13915054389935708,
+        "donor_macro_rmse": 0.13692603033372508,
+        "paths": 36,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "33": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.1797219326343046,
+          "Cuomo/expt_41": 0.19382571559206388,
+          "Cuomo/expt_44": 0.16769232920806332
+        },
+        "pooled_rmse": 0.18072916972624223,
+        "donor_macro_rmse": 0.18006878497504755,
+        "paths": 36,
+        "initial_stage_accuracy": 0.16666666666666666,
+        "schedule_ambiguous_fraction": 1.0,
+        "swapped_argmax_changed": 0.8333333333333334
+      },
+      "34": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.12974034063192563,
+          "Cuomo/expt_41": 0.16631712657624523,
+          "Cuomo/expt_44": 0.10969243608137813
+        },
+        "pooled_rmse": 0.13726661783227329,
+        "donor_macro_rmse": 0.13480778075059976,
+        "paths": 36,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      },
+      "35": {
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.13558784978205238,
+          "Cuomo/expt_41": 0.16592190353586478,
+          "Cuomo/expt_44": 0.113010902112054
+        },
+        "pooled_rmse": 0.13986375165098527,
+        "donor_macro_rmse": 0.13776615004148812,
+        "paths": 36,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 1.0
+      }
+    },
+    "Jerber_val_1": {
+      "21": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.29253014607825045,
+          "Jerber/pool9": 0.269479602757797
+        },
+        "pooled_rmse": 0.28222645121384804,
+        "donor_macro_rmse": 0.2814317201479704,
+        "paths": 70
+      },
+      "22": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.1750968225703276,
+          "Jerber/pool9": 0.14999670604282742
+        },
+        "pooled_rmse": 0.16409955492143394,
+        "donor_macro_rmse": 0.163203012489786,
+        "paths": 70
+      },
+      "23": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70
+      },
+      "24": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70
+      },
+      "25": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.19411137007283802,
+          "Jerber/pool9": 0.13762561105124796
+        },
+        "pooled_rmse": 0.17062558817608314,
+        "donor_macro_rmse": 0.16785546929742254,
+        "paths": 70
+      },
+      "26": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "27": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "28": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "29": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "30": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "31": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "32": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "33": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0,
+        "swapped_argmax_changed": 0.0
+      },
+      "34": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "35": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.21275999731721082,
+          "Jerber/pool9": 0.1394658603806311
+        },
+        "pooled_rmse": 0.18293489334400023,
+        "donor_macro_rmse": 0.17880074085779088,
+        "paths": 70,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      }
+    },
+    "Jerber_test_1": {
+      "21": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.28772874078336613,
+          "Jerber/pool4": 0.2708590675281952
+        },
+        "pooled_rmse": 0.2756866495302122,
+        "donor_macro_rmse": 0.27544005577568476,
+        "paths": 50
+      },
+      "22": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.15276318749307954,
+          "Jerber/pool4": 0.14567514743278587
+        },
+        "pooled_rmse": 0.14769409122960478,
+        "donor_macro_rmse": 0.14744054895999686,
+        "paths": 50
+      },
+      "23": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50
+      },
+      "24": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50
+      },
+      "25": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14551553548649146,
+          "Jerber/pool4": 0.1466214753147429
+        },
+        "pooled_rmse": 0.14631265480442,
+        "donor_macro_rmse": 0.14604462308513838,
+        "paths": 50
+      },
+      "26": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "27": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "28": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "29": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "30": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "31": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "32": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "33": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0,
+        "swapped_argmax_changed": 0.0
+      },
+      "34": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "35": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.14730551502120628,
+          "Jerber/pool4": 0.14846660603818207
+        },
+        "pooled_rmse": 0.14814241786100044,
+        "donor_macro_rmse": 0.14781498112839123,
+        "paths": 50,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      }
+    },
+    "Jerber_val_2": {
+      "21": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.39564371046199204,
+          "Jerber/pool9": 0.3676754424047963
+        },
+        "pooled_rmse": 0.3831116458719693,
+        "donor_macro_rmse": 0.38186364888687424,
+        "paths": 35
+      },
+      "22": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.2165863868865286,
+          "Jerber/pool9": 0.1755864742635271
+        },
+        "pooled_rmse": 0.19889504452746642,
+        "donor_macro_rmse": 0.19694496728385233,
+        "paths": 35
+      },
+      "23": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35
+      },
+      "24": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.18065189015796163,
+          "Jerber/pool9": 0.13135719682325983
+        },
+        "pooled_rmse": 0.16001271498151767,
+        "donor_macro_rmse": 0.1569528475333486,
+        "paths": 35
+      },
+      "25": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.18030033070542725,
+          "Jerber/pool9": 0.1322968122641823
+        },
+        "pooled_rmse": 0.16015127851605726,
+        "donor_macro_rmse": 0.157235906422234,
+        "paths": 35
+      },
+      "26": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "27": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "28": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "29": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "30": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "31": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "32": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "33": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0,
+        "swapped_argmax_changed": 0.0
+      },
+      "34": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "35": {
+        "culture_rmse": {
+          "Jerber/pool7": 0.17331602602190424,
+          "Jerber/pool9": 0.12906809839788513
+        },
+        "pooled_rmse": 0.15466716680197243,
+        "donor_macro_rmse": 0.15189070891914075,
+        "paths": 35,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      }
+    },
+    "Jerber_test_2": {
+      "21": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.384405678353455,
+          "Jerber/pool4": 0.3726074070642608
+        },
+        "pooled_rmse": 0.3759482472488675,
+        "donor_macro_rmse": 0.37525986484800883,
+        "paths": 25
+      },
+      "22": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.17269183459872503,
+          "Jerber/pool4": 0.1741151868222004
+        },
+        "pooled_rmse": 0.17371782375310246,
+        "donor_macro_rmse": 0.172946067055549,
+        "paths": 25
+      },
+      "23": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25
+      },
+      "24": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.13071105941508598,
+          "Jerber/pool4": 0.13945277571617126
+        },
+        "pooled_rmse": 0.13706130703636307,
+        "donor_macro_rmse": 0.13635567980591562,
+        "paths": 25
+      },
+      "25": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.13169381011967268,
+          "Jerber/pool4": 0.14078271620836633
+        },
+        "pooled_rmse": 0.1382980454903036,
+        "donor_macro_rmse": 0.1375713340160129,
+        "paths": 25
+      },
+      "26": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "27": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "28": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "29": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "30": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "31": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "32": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "33": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0,
+        "swapped_argmax_changed": 0.0
+      },
+      "34": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      },
+      "35": {
+        "culture_rmse": {
+          "Jerber/pool1": 0.1259560835401693,
+          "Jerber/pool4": 0.13738548467307937
+        },
+        "pooled_rmse": 0.13428334670313685,
+        "donor_macro_rmse": 0.13350345454773116,
+        "paths": 25,
+        "initial_stage_accuracy": 1.0,
+        "schedule_ambiguous_fraction": 0.0
+      }
+    }
+  },
+  "source_sha256": "047cf2912515bc49f8e76ea194be01e33e16970ac4f50b82b4384fb231531443",
+  "seconds": 2.417911410331726
+}

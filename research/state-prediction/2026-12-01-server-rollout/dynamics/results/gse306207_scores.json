@@ -1,0 +1,172 @@
+{
+  "source": {
+    "workbook_name": "GSE306207_A375_Seq_All_Samples_TPM.xlsx",
+    "workbook_sha256": "5ec2d9ded179e501a194376b39110e3ccf01dd6457d26c42b0c8c60f14239e01",
+    "sample_soft_sha256": "ee69537bb926995cd14750d3210294ac1199b047e54ff17812ffc71977e14189",
+    "column": [
+      [
+        "S1_A375_NC",
+        "S1_A375_IBET726",
+        "S1_A375_IBET726W",
+        "S1_A375_726_Oxa"
+      ],
+      [
+        "S2_A375_NC",
+        "S2_A375_IBET726",
+        "S2_A375_IBET726W",
+        "S2_A375_726_Oxa"
+      ]
+    ],
+    "title": [
+      [
+        "A375_DMSO_1",
+        "A375_IBET726_1",
+        "A375_IBET726_w3d_1",
+        "A375_IBET726_Oxa_1"
+      ],
+      [
+        "A375_DMSO_2",
+        "A375_IBET726_2",
+        "A375_IBET726_w3d_2",
+        "A375_IBET726_Oxa_2"
+      ]
+    ],
+    "gsm": [
+      [
+        "GSM9194773",
+        "GSM9194775",
+        "GSM9194777",
+        "GSM9194779"
+      ],
+      [
+        "GSM9194774",
+        "GSM9194776",
+        "GSM9194778",
+        "GSM9194780"
+      ]
+    ]
+  },
+  "panel_sha256": "748b4e358fd7232ec3135dab0cbef7a4603e31f34da0c736fee5e15e751f0386",
+  "code_sha256": {
+    "gse306207.py": "050ec6a1730dae897947456dd160a03dcf4c2fd9b5d69a2a2c88038cf098fffc",
+    "successor.py": "67993d7f5e6fc8672b1c313716b924214ee32b0528a653185dfd79cf7e4d1bb5"
+  },
+  "prediction_file": "gse306207_predictions.npz",
+  "prediction_sha256": "66ffd3c3b8a814a210b352b12cdda65a1ecb758cb7c21d21c0374591836685c9",
+  "folds": {
+    "1_to_2": {
+      "genes": 16577,
+      "training_centered_source_rank": 1,
+      "condition_design_rank": 3,
+      "conditioned_state_residual_rank": 0,
+      "train_branch_contrast_energy_retained": 0.10670319041166074,
+      "test_branch_contrast_rms": 0.4869126630450613,
+      "held_targets_replacement_invariant": true,
+      "scores": {
+        "pca_successor": {
+          "first_72h": 0.3419575368425208,
+          "withdrawal_144h": 0.3048775464459947,
+          "sequence_144h": 0.5316731349427584,
+          "branch_delta": 0.4633177454553087
+        },
+        "same_path_training_endpoint": {
+          "first_72h": 0.25075990494673644,
+          "withdrawal_144h": 0.2377935233441572,
+          "sequence_144h": 0.2583402076890203,
+          "branch_delta": 0.36080654846475024
+        },
+        "training_delta": {
+          "first_72h": 0.341957536842521,
+          "withdrawal_144h": 0.3346656880934582,
+          "sequence_144h": 0.35698667831392145,
+          "branch_delta": 0.36080654846475024
+        },
+        "persistence": {
+          "first_72h": 0.6062802112229322,
+          "withdrawal_144h": 0.3593563992580078,
+          "sequence_144h": 0.6315725617829006,
+          "branch_delta": 0.4869126630450613
+        },
+        "measured_restart": {
+          "first_72h": 0.3419575368425208,
+          "withdrawal_144h": 0.33269236468255925,
+          "sequence_144h": 0.5177413516419297,
+          "branch_delta": 0.4633177454553087
+        }
+      }
+    },
+    "2_to_1": {
+      "genes": 16543,
+      "training_centered_source_rank": 1,
+      "condition_design_rank": 3,
+      "conditioned_state_residual_rank": 0,
+      "train_branch_contrast_energy_retained": 0.09001064405699846,
+      "test_branch_contrast_rms": 0.4859736314753874,
+      "held_targets_replacement_invariant": true,
+      "scores": {
+        "pca_successor": {
+          "first_72h": 0.34936465828126567,
+          "withdrawal_144h": 0.3077798200896005,
+          "sequence_144h": 0.5199491586732872,
+          "branch_delta": 0.4584340241670586
+        },
+        "same_path_training_endpoint": {
+          "first_72h": 0.25513064295140864,
+          "withdrawal_144h": 0.23875379999955917,
+          "sequence_144h": 0.25720700635048194,
+          "branch_delta": 0.3598805496309933
+        },
+        "training_delta": {
+          "first_72h": 0.34936465828126567,
+          "withdrawal_144h": 0.3351970619764107,
+          "sequence_144h": 0.3563283586851957,
+          "branch_delta": 0.3598805496309933
+        },
+        "persistence": {
+          "first_72h": 0.6164644943704871,
+          "withdrawal_144h": 0.3615220726232811,
+          "sequence_144h": 0.6299013510025546,
+          "branch_delta": 0.4859736314753874
+        },
+        "measured_restart": {
+          "first_72h": 0.34936465828126567,
+          "withdrawal_144h": 0.3457748909511508,
+          "sequence_144h": 0.5106070790325935,
+          "branch_delta": 0.4584340241670586
+        }
+      }
+    }
+  },
+  "macro_rmse": {
+    "pca_successor": {
+      "first_72h": 0.3456610975618932,
+      "withdrawal_144h": 0.3063286832677976,
+      "sequence_144h": 0.5258111468080228,
+      "branch_delta": 0.46087588481118363
+    },
+    "same_path_training_endpoint": {
+      "first_72h": 0.2529452739490725,
+      "withdrawal_144h": 0.2382736616718582,
+      "sequence_144h": 0.2577736070197511,
+      "branch_delta": 0.3603435490478718
+    },
+    "training_delta": {
+      "first_72h": 0.34566109756189334,
+      "withdrawal_144h": 0.3349313750349344,
+      "sequence_144h": 0.35665751849955857,
+      "branch_delta": 0.3603435490478718
+    },
+    "persistence": {
+      "first_72h": 0.6113723527967097,
+      "withdrawal_144h": 0.3604392359406444,
+      "sequence_144h": 0.6307369563927276,
+      "branch_delta": 0.48644314726022436
+    },
+    "measured_restart": {
+      "first_72h": 0.3456610975618932,
+      "withdrawal_144h": 0.33923362781685507,
+      "sequence_144h": 0.5141742153372616,
+      "branch_delta": 0.46087588481118363
+    }
+  }
+}

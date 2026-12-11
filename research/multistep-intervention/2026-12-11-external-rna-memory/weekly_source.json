@@ -1,0 +1,55 @@
+{
+  "study": "GSE117123",
+  "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8944661/",
+  "sources": {
+    "counts": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE117nnn/GSE117123/suppl/GSE117123_complete_unnormalized_counts.txt.gz",
+      "sha256": "d9de3f9f8615bf0a2acad79b52c8293c01cf17f6591d1afbe42f806860eea805",
+      "bytes": 2344888
+    },
+    "metadata": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE117nnn/GSE117123/matrix/GSE117123_series_matrix.txt.gz",
+      "sha256": "8ce93f9f9f5a966c550b9b8ab8accb89bda8247a611c4a18f7e638e6686d8e17",
+      "bytes": 3868
+    }
+  },
+  "samples": 29,
+  "features": 60675,
+  "repeated_nonempty_gene_symbols": 264,
+  "corrections": [
+    {
+      "gsm": "GSM3271581",
+      "count_column": "Week_3_Intermittent_DrugOff_rep_1",
+      "title": "Week_3_Intermittent_DrugOn_rep_1",
+      "drug_treatment": "500nM LGX818 for 7d, DMSO for 7d, then 500nM LGX818 for 7d"
+    },
+    {
+      "gsm": "GSM3271582",
+      "count_column": "Week_3_Intermittent_DrugOff_rep_2",
+      "title": "Week_3_Intermittent_DrugOn_rep_2",
+      "drug_treatment": "500nM LGX818 for 7d, DMSO for 7d, then 500nM LGX818 for 7d"
+    },
+    {
+      "gsm": "GSM3271583",
+      "count_column": "Week_3_Intermittent_DrugOff_rep_3",
+      "title": "Week_3_Intermittent_DrugOn_rep_3",
+      "drug_treatment": "500nM LGX818 for 7d, DMSO for 7d, then 500nM LGX818 for 7d"
+    }
+  ],
+  "unit": "Bulk RNA library. Replicate numbers are within-condition author labels. Cross-time culture pairing is undocumented.",
+  "controls": "Empty vector and induced BRAF V600E show drug treatment None in GEO. RNA-seq follows 72 h induction. Acute is a separate 20 h exposure. Intermittent OFF weeks explicitly receive DMSO.",
+  "schedule": "One element per full week after induced baseline: -1 not reached, 0 DMSO, 1 500 nM encorafenib. Acute and vector are separate conditions. Day zero is a model reference, not a paired longitudinal observation.",
+  "normalization": "Natural log1p per million mapped gene counts; all 60,675 gene rows contribute to each library denominator.",
+  "phase_counts": {
+    "vector": 3,
+    "baseline": 3,
+    "acute": 3,
+    "W1": 3,
+    "C2": 3,
+    "I2": 3,
+    "C3": 3,
+    "I3": 3,
+    "I4": 3,
+    "C4": 2
+  }
+}

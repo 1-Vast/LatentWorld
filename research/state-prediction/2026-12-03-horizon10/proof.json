@@ -1,0 +1,707 @@
+{
+  "sources": {
+    "cuomo": {
+      "sha256": "cef69bed971dc6175a44575d33137cea9e8324fd2c70415899a06bee9ddc7b3e",
+      "matches_pinned_hash": true,
+      "shape": [
+        80,
+        4,
+        64
+      ],
+      "unique_groups": 15,
+      "source_role_counts": {
+        "dev": 18,
+        "omit": 11,
+        "test": 18,
+        "train": 33
+      }
+    },
+    "strober": {
+      "sha256": "e2911d8975ba0014d4479c3d62319ff80fccc6cb22d6a6060734a01caa6c6296",
+      "matches_pinned_hash": false,
+      "shape": [
+        13,
+        8,
+        16319
+      ],
+      "unique_groups": 13
+    },
+    "tcell": {
+      "sha256": "038695d51c5366cd6058dbd750dc0c5217fd2e18a17183449a066a53b39952ad",
+      "matches_pinned_hash": true,
+      "shape": [
+        22,
+        4,
+        57820
+      ],
+      "unique_groups": 22
+    },
+    "sleep": {
+      "sha256": "67d0eb7e836735523858fd4aa649202e2f0119366bb40623b0eb84ad3a1168a2",
+      "matches_pinned_hash": true,
+      "shape": [
+        14,
+        4,
+        20754
+      ],
+      "unique_groups": 14
+    },
+    "rat": {
+      "sha256": "bf3031b49bccce762546a3c5686705e982b3785b84737b31acb6531e3097b518",
+      "matches_pinned_hash": true,
+      "shape": [
+        6,
+        21,
+        22460
+      ],
+      "unique_groups": 6
+    }
+  },
+  "folds": {
+    "cuomo/temporal/fold0": {
+      "dev": {
+        "queries": 36,
+        "histories": 18,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 36,
+        "histories": 18,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 8,
+        "dev": 3,
+        "test": 3
+      }
+    },
+    "strober/temporal/fold0": {
+      "dev": {
+        "queries": 12,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 30,
+        "histories": 5,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 6,
+        "dev": 2,
+        "test": 5
+      }
+    },
+    "strober/temporal/fold1": {
+      "dev": {
+        "queries": 12,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 24,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 7,
+        "dev": 2,
+        "test": 4
+      }
+    },
+    "strober/temporal/fold2": {
+      "dev": {
+        "queries": 12,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 24,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 7,
+        "dev": 2,
+        "test": 4
+      }
+    },
+    "strober/hash/fold0": {
+      "dev": {
+        "queries": 12,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 30,
+        "histories": 5,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 6,
+        "dev": 2,
+        "test": 5
+      }
+    },
+    "strober/hash/fold1": {
+      "dev": {
+        "queries": 12,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 24,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 7,
+        "dev": 2,
+        "test": 4
+      }
+    },
+    "strober/hash/fold2": {
+      "dev": {
+        "queries": 12,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 24,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 7,
+        "dev": 2,
+        "test": 4
+      }
+    },
+    "tcell/temporal/fold0": {
+      "dev": {
+        "queries": 8,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 16,
+        "histories": 8,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 10,
+        "dev": 4,
+        "test": 8
+      }
+    },
+    "tcell/temporal/fold1": {
+      "dev": {
+        "queries": 8,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 14,
+        "histories": 7,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 11,
+        "dev": 4,
+        "test": 7
+      }
+    },
+    "tcell/temporal/fold2": {
+      "dev": {
+        "queries": 8,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 14,
+        "histories": 7,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 11,
+        "dev": 4,
+        "test": 7
+      }
+    },
+    "tcell/hash/fold0": {
+      "dev": {
+        "queries": 8,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 16,
+        "histories": 8,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 10,
+        "dev": 4,
+        "test": 8
+      }
+    },
+    "tcell/hash/fold1": {
+      "dev": {
+        "queries": 8,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 14,
+        "histories": 7,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 11,
+        "dev": 4,
+        "test": 7
+      }
+    },
+    "tcell/hash/fold2": {
+      "dev": {
+        "queries": 8,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 14,
+        "histories": 7,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 11,
+        "dev": 4,
+        "test": 7
+      }
+    },
+    "sleep/temporal/fold0": {
+      "dev": {
+        "queries": 4,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 10,
+        "histories": 5,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 7,
+        "dev": 2,
+        "test": 5
+      }
+    },
+    "sleep/temporal/fold1": {
+      "dev": {
+        "queries": 4,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 10,
+        "histories": 5,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 7,
+        "dev": 2,
+        "test": 5
+      }
+    },
+    "sleep/temporal/fold2": {
+      "dev": {
+        "queries": 4,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 8,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 8,
+        "dev": 2,
+        "test": 4
+      }
+    },
+    "sleep/hash/fold0": {
+      "dev": {
+        "queries": 4,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 10,
+        "histories": 5,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 7,
+        "dev": 2,
+        "test": 5
+      }
+    },
+    "sleep/hash/fold1": {
+      "dev": {
+        "queries": 4,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 10,
+        "histories": 5,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 7,
+        "dev": 2,
+        "test": 5
+      }
+    },
+    "sleep/hash/fold2": {
+      "dev": {
+        "queries": 4,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 8,
+        "histories": 4,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 8,
+        "dev": 2,
+        "test": 4
+      }
+    },
+    "rat/temporal/fold0": {
+      "dev": {
+        "queries": 19,
+        "histories": 1,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 38,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 3,
+        "dev": 1,
+        "test": 2
+      }
+    },
+    "rat/temporal/fold1": {
+      "dev": {
+        "queries": 19,
+        "histories": 1,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 38,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 3,
+        "dev": 1,
+        "test": 2
+      }
+    },
+    "rat/temporal/fold2": {
+      "dev": {
+        "queries": 19,
+        "histories": 1,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 38,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 3,
+        "dev": 1,
+        "test": 2
+      }
+    },
+    "rat/hash/fold0": {
+      "dev": {
+        "queries": 19,
+        "histories": 1,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 38,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 3,
+        "dev": 1,
+        "test": 2
+      }
+    },
+    "rat/hash/fold1": {
+      "dev": {
+        "queries": 19,
+        "histories": 1,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 38,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 3,
+        "dev": 1,
+        "test": 2
+      }
+    },
+    "rat/hash/fold2": {
+      "dev": {
+        "queries": 19,
+        "histories": 1,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "test": {
+        "queries": 38,
+        "histories": 2,
+        "max_abs_difference": {
+          "origin": 0.0,
+          "middle": 0.0,
+          "truth": 0.0
+        }
+      },
+      "groups": {
+        "train": 3,
+        "dev": 1,
+        "test": 2
+      }
+    }
+  },
+  "historical_cuomo": {
+    "root_open": {
+      "old_metric": "open",
+      "max_prediction_difference": 6.661338147750939e-16,
+      "max_score_difference": 2.7755575615628914e-17,
+      "query_rmse_macro": 0.10633318381909414
+    },
+    "root_direct": {
+      "old_metric": "direct_same",
+      "max_prediction_difference": 4.440892098500626e-16,
+      "max_score_difference": 2.7755575615628914e-17,
+      "query_rmse_macro": 0.10571670974982604
+    },
+    "previous_tuned_direct": {
+      "old_metric": "direct",
+      "max_prediction_difference": 0.0,
+      "max_score_difference": 1.3877787807814457e-17,
+      "query_rmse_macro": 0.1062501618693333
+    }
+  }
+}

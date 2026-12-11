@@ -1,0 +1,66 @@
+{
+  "workbook_sha256": "8bf95a568d437cf1319551346e3a9ca11422e93f608cf377506156ffe6d8e116",
+  "patients": 21,
+  "feature_count": 19,
+  "order_counts": {
+    "LET-EXE": 11,
+    "EXE-LET": 10
+  },
+  "high_residual_tumor": 14,
+  "ridge_alpha": 10,
+  "same_visit_batch_supported_folds": {
+    "Baseline": 19,
+    "CO": 18,
+    "EOT": 18
+  },
+  "scores": {
+    "composition_mse": {
+      "order_mean": 0.0024564874328208957,
+      "baseline": 0.0022943137442918036,
+      "observed": 0.00310395200971638,
+      "baseline_and_observed": 0.0024594877628846806,
+      "batch_baseline": 0.0025762372493154575,
+      "batch_observed": 0.002776454360997109,
+      "batch_combined": 0.0023712818404668405,
+      "predicted": 0.00222522067345771
+    },
+    "residual_tumor_brier": {
+      "order_mean": 0.2512051734273957,
+      "baseline": 0.35780220814370794,
+      "observed": 0.3390727227381689,
+      "baseline_and_observed": 0.39353228386007516,
+      "batch_baseline": 0.4528507854886624,
+      "batch_observed": 0.4204718304545972,
+      "batch_combined": 0.516976616395803,
+      "predicted": 0.2867300344503602
+    }
+  },
+  "sensitivity": {
+    "composition_mse": {
+      "comparator": "baseline",
+      "mean_delta": -6.909307083409449e-05,
+      "lower_loss_patients": 11,
+      "omit_one_score_range": [
+        -0.00018819944379161777,
+        -9.514644179150967e-06
+      ],
+      "mean_delta_by_order": {
+        "LET-EXE": 0.00019032372301379404,
+        "EXE-LET": -0.0003544515440667719
+      }
+    },
+    "residual_tumor_brier": {
+      "comparator": "order_mean",
+      "mean_delta": 0.03552486102296459,
+      "lower_loss_patients": 6,
+      "omit_one_score_range": [
+        0.026807276913618994,
+        0.04549521813449264
+      ],
+      "mean_delta_by_order": {
+        "LET-EXE": 0.035219326919240956,
+        "EXE-LET": 0.03586094853706059
+      }
+    }
+  }
+}

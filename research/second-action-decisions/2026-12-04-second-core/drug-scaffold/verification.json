@@ -1,0 +1,133 @@
+{
+  "PRISM_64": {
+    "menus_scored": 220,
+    "maximum_metric_difference": 8.881784197001252e-16,
+    "mutated_test_drug_efficacy_and_post_RNA": {
+      "strong direct": 0.0,
+      "predicted RNA": 0.0,
+      "predicted RNA and structure": 0.0,
+      "observed RNA": 1.6880988680276365
+    },
+    "open_model_max_test_label_effect": 0.0
+  },
+  "PRISM_formal": {
+    "menus_scored": 220,
+    "maximum_metric_difference": 8.881784197001252e-16,
+    "mutated_test_drug_efficacy_and_post_RNA": {
+      "strong direct": 0.0,
+      "predicted RNA": 0.0,
+      "predicted RNA and structure": 0.0,
+      "observed RNA": 0.5324426837506868
+    },
+    "open_model_max_test_label_effect": 0.0
+  },
+  "GDSC": {
+    "recalculated_recommendations": 8953,
+    "max_primary_metric_difference": 2.6645352591003757e-15,
+    "fold_and_background": {
+      "all structural candidates": {
+        "lower": 31,
+        "higher": 50,
+        "tied": 43,
+        "mean_difference": 0.10833928145161294,
+        "bootstrap_over_backgrounds_conditional_on_library": [
+          0.01206771022177421,
+          0.2037904933870968
+        ],
+        "by_menu_fold": {
+          "strong direct": {
+            "0": 2.1303917177419356,
+            "1": 1.3329797338709677,
+            "2": 0.2839160161290323,
+            "3": 0.9948419717741934,
+            "4": 2.3995549512195122
+          },
+          "reporter and structure": {
+            "0": 1.8909113387096774,
+            "1": 1.4700726935483872,
+            "2": 0.8019292177419355,
+            "3": 0.9265518669354839,
+            "4": 2.595495849593496
+          },
+          "common action": {
+            "0": 1.7762410322580646,
+            "1": 1.3329797338709677,
+            "2": 0.2839160161290323,
+            "3": 0.9948419717741934,
+            "4": 1.6703777723577236
+          }
+        }
+      },
+      "strict reporter overlap, predicted": {
+        "lower": 3,
+        "higher": 11,
+        "tied": 105,
+        "mean_difference": 0.05535001960784313,
+        "bootstrap_over_backgrounds_conditional_on_library": [
+          -0.008837789915966388,
+          0.1262734768907563
+        ],
+        "by_menu_fold": {
+          "strong direct": {
+            "0": 0.12226964285714285,
+            "1": 0.3014286974789916,
+            "2": 0.018318991150442478
+          },
+          "reporter and structure": {
+            "0": 0.12386451020408165,
+            "1": 0.35491543697478994,
+            "2": 0.13547596460176992
+          },
+          "common action": {
+            "0": 0.12386451020408165,
+            "1": 0.4981129075630253,
+            "2": 0.018318991150442478
+          }
+        }
+      },
+      "strict reporter overlap, observed": {
+        "lower": 16,
+        "higher": 18,
+        "tied": 85,
+        "mean_difference": -0.009438128851540621,
+        "bootstrap_over_backgrounds_conditional_on_library": [
+          -0.09196611442577032,
+          0.07282182100840343
+        ],
+        "by_menu_fold": {
+          "strong direct": {
+            "0": 0.12226964285714285,
+            "1": 0.3014286974789916,
+            "2": 0.018318991150442478
+          },
+          "reporter and structure": {
+            "0": 0.12218611224489795,
+            "1": 0.029445075630252098,
+            "2": 0.27499885840707966
+          },
+          "common action": {
+            "0": 0.12386451020408165,
+            "1": 0.4981129075630253,
+            "2": 0.018318991150442478
+          }
+        }
+      }
+    }
+  },
+  "independent_rerun": {
+    "arrays": 593,
+    "changed_after_constant_tie_policy": {
+      "screen-predictions.npz": [
+        "held scaffold/0/A549/strong direct",
+        "held scaffold/0/A549/predicted RNA and structure",
+        "held scaffold/0/A549/predicted RNA and structure skip",
+        "held scaffold/0/A549/predicted RNA and structure swap",
+        "held scaffold/0/MCF7/strong direct",
+        "held scaffold/0/MCF7/predicted RNA and structure",
+        "held scaffold/0/MCF7/predicted RNA and structure skip",
+        "held scaffold/0/MCF7/predicted RNA and structure swap"
+      ]
+    },
+    "deterministic_replay_same_policy": "scored in checked directory"
+  }
+}

@@ -1,0 +1,697 @@
+{
+  "source_windows": 44,
+  "target_windows": 4,
+  "target_batches": [
+    1,
+    2
+  ],
+  "source_schedule_hours": [
+    [
+      0,
+      24,
+      48
+    ],
+    [
+      24,
+      48,
+      72
+    ]
+  ],
+  "measured_genes": 1587,
+  "target_labels_used_for_fit": 0,
+  "device": "NVIDIA GeForce RTX 4090",
+  "results": [
+    {
+      "seed": 7,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3176262286515137,
+        "persistence": 0.03919786587357521,
+        "observed": 0.3649540369884873,
+        "predicted": 0.4230332603875034,
+        "rollout": 0.343747458268557
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3145164416060716,
+        "persistence": 0.02595778927206993,
+        "observed": 0.3433865127907959,
+        "predicted": 0.40428099462631867,
+        "rollout": 0.3063434087776928
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.33336210771206,
+        "persistence": 0.06430596113204956,
+        "observed": 0.3791686422844339,
+        "predicted": 0.4453652499204175,
+        "rollout": 0.350969330750505
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.35589964449674516,
+        "persistence": 0.06306658685207367,
+        "observed": 0.40292953518709707,
+        "predicted": 0.45120128727220704,
+        "rollout": 0.3753525684913537
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05471713974416904,
+        "persistence": 0.03919786587357521,
+        "observed": 0.09786113349225331,
+        "predicted": 0.10213634270650476,
+        "rollout": 0.10231373234464143
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.0391732890549128,
+        "persistence": 0.02595778927206993,
+        "observed": 0.07570571426635779,
+        "predicted": 0.06948899201621687,
+        "rollout": 0.06569670896187457
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05332422667001091,
+        "persistence": 0.06430596113204956,
+        "observed": 0.08126492358288218,
+        "predicted": 0.07665815344862525,
+        "rollout": 0.07558261639455761
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.06298877594108102,
+        "persistence": 0.06306658685207367,
+        "observed": 0.10405718871335812,
+        "predicted": 0.09637833750753964,
+        "rollout": 0.07270419869237939
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3176262286515137,
+        "persistence": 0.03919786587357521,
+        "observed": 0.3649540369884873,
+        "predicted": 0.5391120024231411,
+        "rollout": 0.5916295837973135
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3145164416060716,
+        "persistence": 0.02595778927206993,
+        "observed": 0.3433865127907959,
+        "predicted": 0.4849107991726105,
+        "rollout": 0.6766734004929631
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.33336210771206,
+        "persistence": 0.06430596113204956,
+        "observed": 0.3791686422844339,
+        "predicted": 0.48437577293728545,
+        "rollout": 0.6555457243009445
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.35589964449674516,
+        "persistence": 0.06306658685207367,
+        "observed": 0.40292953518709707,
+        "predicted": 0.4964158307615962,
+        "rollout": 0.6669654019218245
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05471713974416904,
+        "persistence": 0.03919786587357521,
+        "observed": 0.09786113349225331,
+        "predicted": 0.271285819693995,
+        "rollout": 0.29129921380695667
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.0391732890549128,
+        "persistence": 0.02595778927206993,
+        "observed": 0.07570571426635779,
+        "predicted": 0.2359141427314312,
+        "rollout": 0.3090499549993018
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05332422667001091,
+        "persistence": 0.06430596113204956,
+        "observed": 0.08126492358288218,
+        "predicted": 0.212674627091909,
+        "rollout": 0.22607756933587841
+      }
+    },
+    {
+      "seed": 7,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.06298877594108102,
+        "persistence": 0.06306658685207367,
+        "observed": 0.10405718871335812,
+        "predicted": 0.2636001836826083,
+        "rollout": 0.30008409677334164
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3176262286515137,
+        "persistence": 0.03919786587357521,
+        "observed": 0.3649540369884873,
+        "predicted": 0.5519245696062882,
+        "rollout": 0.46884345843252095
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3145164416060716,
+        "persistence": 0.02595778927206993,
+        "observed": 0.3433865127907959,
+        "predicted": 0.5022309427697327,
+        "rollout": 0.4317144911890328
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.33336210771206,
+        "persistence": 0.06430596113204956,
+        "observed": 0.3791686422844339,
+        "predicted": 0.5704550832329788,
+        "rollout": 0.3919302698470577
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.35589964449674516,
+        "persistence": 0.06306658685207367,
+        "observed": 0.40292953518709707,
+        "predicted": 0.5413776982514933,
+        "rollout": 0.4715482875228016
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05471713974416904,
+        "persistence": 0.03919786587357521,
+        "observed": 0.09786113349225331,
+        "predicted": 0.11215073413942539,
+        "rollout": 0.1227290019281493
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.0391732890549128,
+        "persistence": 0.02595778927206993,
+        "observed": 0.07570571426635779,
+        "predicted": 0.07955600141628694,
+        "rollout": 0.11331678067768503
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05332422667001091,
+        "persistence": 0.06430596113204956,
+        "observed": 0.08126492358288218,
+        "predicted": 0.09177019559499222,
+        "rollout": 0.09255130034310821
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.06298877594108102,
+        "persistence": 0.06306658685207367,
+        "observed": 0.10405718871335812,
+        "predicted": 0.10107432339993937,
+        "rollout": 0.12004968284238572
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3176262286515137,
+        "persistence": 0.03919786587357521,
+        "observed": 0.3649540369884873,
+        "predicted": 0.7748022193396319,
+        "rollout": 0.767367852531306
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3145164416060716,
+        "persistence": 0.02595778927206993,
+        "observed": 0.3433865127907959,
+        "predicted": 0.6059476787909809,
+        "rollout": 0.61072002260583
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.33336210771206,
+        "persistence": 0.06430596113204956,
+        "observed": 0.3791686422844339,
+        "predicted": 0.7861827759918834,
+        "rollout": 0.6099059159698063
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.35589964449674516,
+        "persistence": 0.06306658685207367,
+        "observed": 0.40292953518709707,
+        "predicted": 0.6202234220064478,
+        "rollout": 0.6043055808243644
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05471713974416904,
+        "persistence": 0.03919786587357521,
+        "observed": 0.09786113349225331,
+        "predicted": 0.6105094263962424,
+        "rollout": 0.3407956326896076
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.0391732890549128,
+        "persistence": 0.02595778927206993,
+        "observed": 0.07570571426635779,
+        "predicted": 0.2943424254754375,
+        "rollout": 0.2636458485536939
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05332422667001091,
+        "persistence": 0.06430596113204956,
+        "observed": 0.08126492358288218,
+        "predicted": 0.5096629660373092,
+        "rollout": 0.25878772559871754
+      }
+    },
+    {
+      "seed": 17,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.06298877594108102,
+        "persistence": 0.06306658685207367,
+        "observed": 0.10405718871335812,
+        "predicted": 0.2571391056566677,
+        "rollout": 0.23405036744923582
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3176262286515137,
+        "persistence": 0.03919786587357521,
+        "observed": 0.3649540369884873,
+        "predicted": 0.5879652020007817,
+        "rollout": 0.5762866063847574
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3145164416060716,
+        "persistence": 0.02595778927206993,
+        "observed": 0.3433865127907959,
+        "predicted": 0.5490791628256088,
+        "rollout": 0.5379155142481196
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.33336210771206,
+        "persistence": 0.06430596113204956,
+        "observed": 0.3791686422844339,
+        "predicted": 0.6182729103168341,
+        "rollout": 0.5507806086179464
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "absolute",
+      "mse": {
+        "common": 0.35589964449674516,
+        "persistence": 0.06306658685207367,
+        "observed": 0.40292953518709707,
+        "predicted": 0.5873558521603126,
+        "rollout": 0.620724561660566
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05471713974416904,
+        "persistence": 0.03919786587357521,
+        "observed": 0.09786113349225331,
+        "predicted": 0.1506272972575496,
+        "rollout": 0.18056591174327036
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.0391732890549128,
+        "persistence": 0.02595778927206993,
+        "observed": 0.07570571426635779,
+        "predicted": 0.09794362621526878,
+        "rollout": 0.12139661339257353
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05332422667001091,
+        "persistence": 0.06430596113204956,
+        "observed": 0.08126492358288218,
+        "predicted": 0.11604837716257287,
+        "rollout": 0.11700139924597718
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "bptt",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.06298877594108102,
+        "persistence": 0.06306658685207367,
+        "observed": 0.10405718871335812,
+        "predicted": 0.11209434193242887,
+        "rollout": 0.13393131406761308
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3176262286515137,
+        "persistence": 0.03919786587357521,
+        "observed": 0.3649540369884873,
+        "predicted": 0.7188139599816662,
+        "rollout": 1.7641322379840727
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.3145164416060716,
+        "persistence": 0.02595778927206993,
+        "observed": 0.3433865127907959,
+        "predicted": 0.8361195169253236,
+        "rollout": 1.8618500571914234
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.33336210771206,
+        "persistence": 0.06430596113204956,
+        "observed": 0.3791686422844339,
+        "predicted": 0.7258073901582445,
+        "rollout": 1.8005629163350811
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "absolute",
+      "mse": {
+        "common": 0.35589964449674516,
+        "persistence": 0.06306658685207367,
+        "observed": 0.40292953518709707,
+        "predicted": 0.8510684661349587,
+        "rollout": 2.0316399172969586
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 1,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05471713974416904,
+        "persistence": 0.03919786587357521,
+        "observed": 0.09786113349225331,
+        "predicted": 0.524259348592105,
+        "rollout": 1.1531506438003236
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 1,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.0391732890549128,
+        "persistence": 0.02595778927206993,
+        "observed": 0.07570571426635779,
+        "predicted": 0.5983404569781188,
+        "rollout": 1.1203337858606108
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 2,
+      "stage_start_day": 0,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.05332422667001091,
+        "persistence": 0.06430596113204956,
+        "observed": 0.08126492358288218,
+        "predicted": 0.5052547748115359,
+        "rollout": 1.0017429610830293
+      }
+    },
+    {
+      "seed": 29,
+      "batch": 2,
+      "stage_start_day": 1,
+      "arm": "direct",
+      "task": "disjoint_delta",
+      "mse": {
+        "common": 0.06298877594108102,
+        "persistence": 0.06306658685207367,
+        "observed": 0.10405718871335812,
+        "predicted": 0.8802135275568843,
+        "rollout": 1.2031095518006976
+      }
+    }
+  ]
+}

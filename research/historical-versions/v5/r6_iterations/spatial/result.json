@@ -1,0 +1,432 @@
+{
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "script_sha256": "28a8cd0e4eaac8789df7975b516c634475d8273b463ca9a3e4c05e75d90e6484",
+  "training_shapes": [
+    [
+      12,
+      12
+    ],
+    [
+      16,
+      12
+    ]
+  ],
+  "test_shapes": [
+    [
+      8,
+      10
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      20,
+      10
+    ]
+  ],
+  "source_scenes_per_seed": 32,
+  "heldout_scenes_per_seed": 24,
+  "kappa": 0.5,
+  "runs": [
+    {
+      "seed": 2406,
+      "paired": {
+        "local": {
+          "kappa": 0.5023763123913694,
+          "mean_holdout_rmse": 0.10058746695154265
+        },
+        "placebo": {
+          "kappa": 0.29469175432489536,
+          "mean_holdout_rmse": 0.28732666418987307
+        },
+        "persistence": {
+          "kappa": 0,
+          "mean_holdout_rmse": 0.39897450778723337
+        }
+      },
+      "no_diffusion": {
+        "local": {
+          "kappa": 0.0,
+          "mean_holdout_rmse": 0.09787999169300421
+        },
+        "placebo": {
+          "kappa": 0.0,
+          "mean_holdout_rmse": 0.09787999169300421
+        },
+        "persistence": {
+          "kappa": 0,
+          "mean_holdout_rmse": 0.09787999169300421
+        }
+      },
+      "unpaired": {
+        "local": {
+          "kappa": 0.6191894794356467,
+          "regional_rmse_to_generator": 0.007599961695104531,
+          "regional_rmse_to_unordered_samples": 0.047231574684388676,
+          "pooled_energy_to_unordered_samples": 0.002724638469229698
+        },
+        "placebo": {
+          "kappa": 0.20215973797725792,
+          "regional_rmse_to_generator": 0.019873962032455634,
+          "regional_rmse_to_unordered_samples": 0.04985420853535566,
+          "pooled_energy_to_unordered_samples": 0.005991378718188449
+        },
+        "persistence": {
+          "kappa": 0,
+          "regional_rmse_to_generator": 0.03188184784047124,
+          "regional_rmse_to_unordered_samples": 0.057915913221776104,
+          "pooled_energy_to_unordered_samples": 0.020843386323355487
+        }
+      },
+      "ambiguity": {
+        "all_node_means_preserved_by_graph_operator": true,
+        "two_point_same_marginal_energy": 0.0,
+        "two_point_ot_quadratic_cost": 0.0,
+        "two_point_flip_truth_quadratic_cost": 4.0,
+        "two_point_possible_conditional_mean_at_source_minus_one": [
+          -1.0,
+          1.0
+        ]
+      },
+      "registration": {
+        "shifted_rmse_to_aligned_sample": 0.34051646958483356,
+        "anchored_rmse_to_aligned_sample": 0.04160358143934015,
+        "graph_rmse_to_aligned_sample": 0.055597354673479316,
+        "aligned_sample_rmse_to_generator": 0.053889209749683885,
+        "all_shifts_coordinate_width": 0.714254494733798,
+        "all_shifts_coordinate_coverage": 1.0,
+        "anchor_radius_0.75": {
+          "coordinate_width": 0.05042023161589738,
+          "coordinate_coverage": 0.875,
+          "true_shift_retained": 0.875
+        },
+        "anchor_radius_1.5": {
+          "coordinate_width": 0.2696868282516096,
+          "coordinate_coverage": 1.0,
+          "true_shift_retained": 1.0
+        }
+      }
+    },
+    {
+      "seed": 3812,
+      "paired": {
+        "local": {
+          "kappa": 0.49741551796938593,
+          "mean_holdout_rmse": 0.09916942169173366
+        },
+        "placebo": {
+          "kappa": 0.30629105017196545,
+          "mean_holdout_rmse": 0.29249894348845434
+        },
+        "persistence": {
+          "kappa": 0,
+          "mean_holdout_rmse": 0.40476721664212656
+        }
+      },
+      "no_diffusion": {
+        "local": {
+          "kappa": 0.0011697489538713686,
+          "mean_holdout_rmse": 0.1002103925620094
+        },
+        "placebo": {
+          "kappa": 0.0003238274797005901,
+          "mean_holdout_rmse": 0.10019930958402007
+        },
+        "persistence": {
+          "kappa": 0,
+          "mean_holdout_rmse": 0.10019425015323853
+        }
+      },
+      "unpaired": {
+        "local": {
+          "kappa": 0.633106345418678,
+          "regional_rmse_to_generator": 0.008631465776347914,
+          "regional_rmse_to_unordered_samples": 0.05165978310607983,
+          "pooled_energy_to_unordered_samples": 0.0023530899500913832
+        },
+        "placebo": {
+          "kappa": 0.19735293910585405,
+          "regional_rmse_to_generator": 0.019888224468353612,
+          "regional_rmse_to_unordered_samples": 0.05322680821981168,
+          "pooled_energy_to_unordered_samples": 0.006521249587373092
+        },
+        "persistence": {
+          "kappa": 0,
+          "regional_rmse_to_generator": 0.03242319421060722,
+          "regional_rmse_to_unordered_samples": 0.06210159741112031,
+          "pooled_energy_to_unordered_samples": 0.02274750866473309
+        }
+      },
+      "ambiguity": {
+        "all_node_means_preserved_by_graph_operator": true,
+        "two_point_same_marginal_energy": 0.0,
+        "two_point_ot_quadratic_cost": 0.0,
+        "two_point_flip_truth_quadratic_cost": 4.0,
+        "two_point_possible_conditional_mean_at_source_minus_one": [
+          -1.0,
+          1.0
+        ]
+      },
+      "registration": {
+        "shifted_rmse_to_aligned_sample": 0.3073446795428391,
+        "anchored_rmse_to_aligned_sample": 0.029907200036972215,
+        "graph_rmse_to_aligned_sample": 0.05158403449607555,
+        "aligned_sample_rmse_to_generator": 0.04958077268319222,
+        "all_shifts_coordinate_width": 0.6899714867522097,
+        "all_shifts_coordinate_coverage": 1.0,
+        "anchor_radius_0.75": {
+          "coordinate_width": 0.07128482910328672,
+          "coordinate_coverage": 0.9583333333333334,
+          "true_shift_retained": 0.9583333333333334
+        },
+        "anchor_radius_1.5": {
+          "coordinate_width": 0.2866166708706681,
+          "coordinate_coverage": 1.0,
+          "true_shift_retained": 1.0
+        }
+      }
+    },
+    {
+      "seed": 5703,
+      "paired": {
+        "local": {
+          "kappa": 0.5016522506936334,
+          "mean_holdout_rmse": 0.09864712048849433
+        },
+        "placebo": {
+          "kappa": 0.3039867386185945,
+          "mean_holdout_rmse": 0.29045836925120927
+        },
+        "persistence": {
+          "kappa": 0,
+          "mean_holdout_rmse": 0.40296107871170933
+        }
+      },
+      "no_diffusion": {
+        "local": {
+          "kappa": 0.0005400557042048776,
+          "mean_holdout_rmse": 0.09995645543387248
+        },
+        "placebo": {
+          "kappa": 0.0,
+          "mean_holdout_rmse": 0.09995525958283309
+        },
+        "persistence": {
+          "kappa": 0,
+          "mean_holdout_rmse": 0.09995525958283309
+        }
+      },
+      "unpaired": {
+        "local": {
+          "kappa": 0.5864244051719585,
+          "regional_rmse_to_generator": 0.005756316043619907,
+          "regional_rmse_to_unordered_samples": 0.05575582168827822,
+          "pooled_energy_to_unordered_samples": 0.002486965963655288
+        },
+        "placebo": {
+          "kappa": 0.15765155854031387,
+          "regional_rmse_to_generator": 0.022317963543090652,
+          "regional_rmse_to_unordered_samples": 0.06194196542133678,
+          "pooled_energy_to_unordered_samples": 0.007183342147863365
+        },
+        "persistence": {
+          "kappa": 0,
+          "regional_rmse_to_generator": 0.033302607244831896,
+          "regional_rmse_to_unordered_samples": 0.06744475202818045,
+          "pooled_energy_to_unordered_samples": 0.0194559335840008
+        }
+      },
+      "ambiguity": {
+        "all_node_means_preserved_by_graph_operator": true,
+        "two_point_same_marginal_energy": 0.0,
+        "two_point_ot_quadratic_cost": 0.0,
+        "two_point_flip_truth_quadratic_cost": 4.0,
+        "two_point_possible_conditional_mean_at_source_minus_one": [
+          -1.0,
+          1.0
+        ]
+      },
+      "registration": {
+        "shifted_rmse_to_aligned_sample": 0.32982787088113624,
+        "anchored_rmse_to_aligned_sample": 0.06245459546741894,
+        "graph_rmse_to_aligned_sample": 0.048919934680663656,
+        "aligned_sample_rmse_to_generator": 0.049385842663380676,
+        "all_shifts_coordinate_width": 0.6851337049495129,
+        "all_shifts_coordinate_coverage": 1.0,
+        "anchor_radius_0.75": {
+          "coordinate_width": 0.06825063408649616,
+          "coordinate_coverage": 0.9583333333333334,
+          "true_shift_retained": 0.9583333333333334
+        },
+        "anchor_radius_1.5": {
+          "coordinate_width": 0.27324824548602344,
+          "coordinate_coverage": 1.0,
+          "true_shift_retained": 1.0
+        }
+      }
+    },
+    {
+      "seed": 8140,
+      "paired": {
+        "local": {
+          "kappa": 0.49811070048341705,
+          "mean_holdout_rmse": 0.09844032982733703
+        },
+        "placebo": {
+          "kappa": 0.30784959974437376,
+          "mean_holdout_rmse": 0.2925199612380221
+        },
+        "persistence": {
+          "kappa": 0,
+          "mean_holdout_rmse": 0.3995721130405003
+        }
+      },
+      "no_diffusion": {
+        "local": {
+          "kappa": 0.0,
+          "mean_holdout_rmse": 0.10153440007951715
+        },
+        "placebo": {
+          "kappa": 0.0,
+          "mean_holdout_rmse": 0.10153440007951715
+        },
+        "persistence": {
+          "kappa": 0,
+          "mean_holdout_rmse": 0.10153440007951715
+        }
+      },
+      "unpaired": {
+        "local": {
+          "kappa": 0.5852549602401235,
+          "regional_rmse_to_generator": 0.005817884697027685,
+          "regional_rmse_to_unordered_samples": 0.05558425359712358,
+          "pooled_energy_to_unordered_samples": 0.0029706204142471806
+        },
+        "placebo": {
+          "kappa": 0.20163982162754662,
+          "regional_rmse_to_generator": 0.020172573234451232,
+          "regional_rmse_to_unordered_samples": 0.058748826692648755,
+          "pooled_energy_to_unordered_samples": 0.0049391207397758985
+        },
+        "persistence": {
+          "kappa": 0,
+          "regional_rmse_to_generator": 0.03412050560249768,
+          "regional_rmse_to_unordered_samples": 0.06358916728368647,
+          "pooled_energy_to_unordered_samples": 0.017976050058613805
+        }
+      },
+      "ambiguity": {
+        "all_node_means_preserved_by_graph_operator": true,
+        "two_point_same_marginal_energy": 0.0,
+        "two_point_ot_quadratic_cost": 0.0,
+        "two_point_flip_truth_quadratic_cost": 4.0,
+        "two_point_possible_conditional_mean_at_source_minus_one": [
+          -1.0,
+          1.0
+        ]
+      },
+      "registration": {
+        "shifted_rmse_to_aligned_sample": 0.3041942662399028,
+        "anchored_rmse_to_aligned_sample": 0.05045175254930103,
+        "graph_rmse_to_aligned_sample": 0.049793754519826317,
+        "aligned_sample_rmse_to_generator": 0.05004906605527667,
+        "all_shifts_coordinate_width": 0.7052339417863981,
+        "all_shifts_coordinate_coverage": 1.0,
+        "anchor_radius_0.75": {
+          "coordinate_width": 0.05331209281107357,
+          "coordinate_coverage": 0.9166666666666666,
+          "true_shift_retained": 0.9166666666666666
+        },
+        "anchor_radius_1.5": {
+          "coordinate_width": 0.2642385307794902,
+          "coordinate_coverage": 1.0,
+          "true_shift_retained": 1.0
+        }
+      }
+    }
+  ],
+  "mean": {
+    "paired": {
+      "local": {
+        "kappa": 0.49988869538445146,
+        "mean_holdout_rmse": 0.09921108473977693
+      },
+      "placebo": {
+        "kappa": 0.30320478571495724,
+        "mean_holdout_rmse": 0.2907009845418897
+      },
+      "persistence": {
+        "kappa": 0.0,
+        "mean_holdout_rmse": 0.40156872904539237
+      }
+    },
+    "no_diffusion": {
+      "local": {
+        "kappa": 0.00042745116451906154,
+        "mean_holdout_rmse": 0.09989530994210082
+      },
+      "placebo": {
+        "kappa": 8.095686992514753e-05,
+        "mean_holdout_rmse": 0.09989224023484362
+      },
+      "persistence": {
+        "kappa": 0.0,
+        "mean_holdout_rmse": 0.09989097537714824
+      }
+    },
+    "unpaired": {
+      "local": {
+        "kappa": 0.6059937975666017,
+        "regional_rmse_to_generator": 0.0069514070530250095,
+        "regional_rmse_to_unordered_samples": 0.052557858268967576,
+        "pooled_energy_to_unordered_samples": 0.0026338286993058875
+      },
+      "placebo": {
+        "kappa": 0.1897010143127431,
+        "regional_rmse_to_generator": 0.020563180819587783,
+        "regional_rmse_to_unordered_samples": 0.05594295221728822,
+        "pooled_energy_to_unordered_samples": 0.006158772798300201
+      },
+      "persistence": {
+        "kappa": 0.0,
+        "regional_rmse_to_generator": 0.03293203872460201,
+        "regional_rmse_to_unordered_samples": 0.06276285748619084,
+        "pooled_energy_to_unordered_samples": 0.020255719657675794
+      }
+    },
+    "ambiguity": {
+      "all_node_means_preserved_by_graph_operator": true,
+      "two_point_same_marginal_energy": 0.0,
+      "two_point_ot_quadratic_cost": 0.0,
+      "two_point_flip_truth_quadratic_cost": 4.0,
+      "two_point_possible_conditional_mean_at_source_minus_one": [
+        -1.0,
+        1.0
+      ]
+    },
+    "registration": {
+      "shifted_rmse_to_aligned_sample": 0.32047082156217793,
+      "anchored_rmse_to_aligned_sample": 0.04610428237325808,
+      "graph_rmse_to_aligned_sample": 0.05147376959251121,
+      "aligned_sample_rmse_to_generator": 0.050726222787883364,
+      "all_shifts_coordinate_width": 0.6986484070554796,
+      "all_shifts_coordinate_coverage": 1.0,
+      "anchor_radius_0.75": {
+        "coordinate_width": 0.06081694690418846,
+        "coordinate_coverage": 0.9270833333333334,
+        "true_shift_retained": 0.9270833333333334
+      },
+      "anchor_radius_1.5": {
+        "coordinate_width": 0.2734475688469479,
+        "coordinate_coverage": 1.0,
+        "true_shift_retained": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "verified": true,
+  "sha256": {
+    "edges": "69faa4cca8cd4f9409ebe1462669e4124fccc9e818fa023069069f98523dedc4",
+    "capacity_weights": "ff830e385c02f875d40fed1176d43988e05d98df0db3cfa756fdbd65a3c6ae4e",
+    "capacity_predictions": "5a984c7287e6fe0c8372fc98b750d6b10b73a140e159473008bfe85ac4365ee1",
+    "panel_summary": "2310406fc84c7a2b2f4ebc98abf1ae9d29e2b21d0fe91358bfad2a6738b5f15b"
+  },
+  "queries": 329,
+  "physical_cuts_reused_for_two_horizons": 66,
+  "coverage": {
+    "Cuomo/train/h1": {
+      "rows": 86,
+      "pools": [
+        "Cuomo/expt_22",
+        "Cuomo/expt_29",
+        "Cuomo/expt_31",
+        "Cuomo/expt_32",
+        "Cuomo/expt_33",
+        "Cuomo/expt_34",
+        "Cuomo/expt_35",
+        "Cuomo/expt_36",
+        "Cuomo/expt_37",
+        "Cuomo/expt_39",
+        "Cuomo/expt_43"
+      ],
+      "physical_hours": [
+        24.0
+      ]
+    },
+    "Cuomo/train/h2": {
+      "rows": 38,
+      "pools": [
+        "Cuomo/expt_22",
+        "Cuomo/expt_29",
+        "Cuomo/expt_31",
+        "Cuomo/expt_32",
+        "Cuomo/expt_33",
+        "Cuomo/expt_34",
+        "Cuomo/expt_35",
+        "Cuomo/expt_36",
+        "Cuomo/expt_39",
+        "Cuomo/expt_43"
+      ],
+      "physical_hours": [
+        48.0
+      ]
+    },
+    "Cuomo/val/h1": {
+      "rows": 22,
+      "pools": [
+        "Cuomo/expt_21",
+        "Cuomo/expt_38",
+        "Cuomo/expt_45"
+      ],
+      "physical_hours": [
+        24.0
+      ]
+    },
+    "Cuomo/val/h2": {
+      "rows": 10,
+      "pools": [
+        "Cuomo/expt_38",
+        "Cuomo/expt_45"
+      ],
+      "physical_hours": [
+        48.0
+      ]
+    },
+    "Cuomo/test/h1": {
+      "rows": 36,
+      "pools": [
+        "Cuomo/expt_28",
+        "Cuomo/expt_41",
+        "Cuomo/expt_44"
+      ],
+      "physical_hours": [
+        24.0
+      ]
+    },
+    "Cuomo/test/h2": {
+      "rows": 18,
+      "pools": [
+        "Cuomo/expt_28",
+        "Cuomo/expt_41",
+        "Cuomo/expt_44"
+      ],
+      "physical_hours": [
+        48.0
+      ]
+    },
+    "Jerber/train/h1": {
+      "rows": 59,
+      "pools": [
+        "Jerber/pool11",
+        "Jerber/pool2",
+        "Jerber/pool3",
+        "Jerber/pool5",
+        "Jerber/pool6",
+        "Jerber/pool8"
+      ],
+      "physical_hours": [
+        528.0
+      ]
+    },
+    "Jerber/train/h2": {
+      "rows": 0,
+      "pools": [],
+      "physical_hours": []
+    },
+    "Jerber/val/h1": {
+      "rows": 35,
+      "pools": [
+        "Jerber/pool7",
+        "Jerber/pool9"
+      ],
+      "physical_hours": [
+        528.0
+      ]
+    },
+    "Jerber/val/h2": {
+      "rows": 0,
+      "pools": [],
+      "physical_hours": []
+    },
+    "Jerber/test/h1": {
+      "rows": 25,
+      "pools": [
+        "Jerber/pool1",
+        "Jerber/pool4"
+      ],
+      "physical_hours": [
+        528.0
+      ]
+    },
+    "Jerber/test/h2": {
+      "rows": 0,
+      "pools": [],
+      "physical_hours": []
+    }
+  },
+  "checks": {
+    "original/joint/A_to_B": {
+      "unique_gain_stationarity_norm": {
+        "future": 4.118042821552567e-18,
+        "end": 1.499557404286347e-17,
+        "fixed": 5.732113717961147e-18,
+        "native": 1.6168234114444716e-18,
+        "time_direct": 2.0247890967068574e-17,
+        "state": 2.254800360520045e-16
+      },
+      "score_records": 94,
+      "training_queries": 183,
+      "fit_genes_global": 1016,
+      "scored_genes_global": 1016
+    },
+    "original/joint/B_to_A": {
+      "unique_gain_stationarity_norm": {
+        "future": 8.608556511940401e-18,
+        "end": 1.588115163533769e-17,
+        "fixed": 7.313397459315126e-18,
+        "native": 2.6641378224724984e-18,
+        "time_direct": 1.7811831817592247e-17,
+        "state": 2.254800360520045e-16
+      },
+      "score_records": 94,
+      "training_queries": 183,
+      "fit_genes_global": 1016,
+      "scored_genes_global": 1016
+    },
+    "original/short_only/A_to_B": {
+      "unique_gain_stationarity_norm": {
+        "future": 4.909056924855972e-18,
+        "end": 1.2375257593605196e-17,
+        "fixed": 5.45120469346508e-18,
+        "native": 2.2432873509318985e-18,
+        "time_direct": 1.4512920979375213e-17,
+        "state": 2.6337674227139836e-16
+      },
+      "score_records": 94,
+      "training_queries": 107,
+      "fit_genes_global": 1016,
+      "scored_genes_global": 1016
+    },
+    "original/short_only/B_to_A": {
+      "unique_gain_stationarity_norm": {
+        "future": 5.137241927307503e-18,
+        "end": 1.0152250472849173e-17,
+        "fixed": 4.128311772227601e-18,
+        "native": 1.8372078919835678e-18,
+        "time_direct": 1.2293400524858728e-17,
+        "state": 2.6337674227139836e-16
+      },
+      "score_records": 94,
+      "training_queries": 107,
+      "fit_genes_global": 1016,
+      "scored_genes_global": 1016
+    },
+    "nonmt/joint/A_to_B": {
+      "unique_gain_stationarity_norm": {
+        "future": 2.8620815530067826e-18,
+        "end": 4.163047787728639e-18,
+        "fixed": 4.858828616480158e-18,
+        "native": 1.4696045331121595e-18,
+        "time_direct": 2.595351443515814e-18,
+        "state": 5.393897361721813e-17
+      },
+      "score_records": 94,
+      "training_queries": 183,
+      "fit_genes_global": 1016,
+      "scored_genes_global": 1016
+    },
+    "nonmt/joint/B_to_A": {
+      "unique_gain_stationarity_norm": {
+        "future": 2.039349342400003e-18,
+        "end": 3.766236138437986e-18,
+        "fixed": 3.3109573613758207e-18,
+        "native": 1.817770272797438e-18,
+        "time_direct": 4.142911983212632e-18,
+        "state": 5.393897361721813e-17
+      },
+      "score_records": 94,
+      "training_queries": 183,
+      "fit_genes_global": 1016,
+      "scored_genes_global": 1016
+    },
+    "nonmt/short_only/A_to_B": {
+      "unique_gain_stationarity_norm": {
+        "future": 2.264488698187511e-18,
+        "end": 3.748594486975646e-18,
+        "fixed": 4.965573561981635e-18,
+        "native": 1.3581404535259617e-18,
+        "time_direct": 3.253628030633422e-18,
+        "state": 3.7721739101609265e-17
+      },
+      "score_records": 94,
+      "training_queries": 107,
+      "fit_genes_global": 1016,
+      "scored_genes_global": 1016
+    },
+    "nonmt/short_only/B_to_A": {
+      "unique_gain_stationarity_norm": {
+        "future": 1.87660575393584e-18,
+        "end": 2.562947172101723e-18,
+        "fixed": 3.2958583188730716e-18,
+        "native": 1.9641411138240022e-18,
+        "time_direct": 3.031221797424577e-18,
+        "state": 3.7721739101609265e-17
+      },
+      "score_records": 94,
+      "training_queries": 107,
+      "fit_genes_global": 1016,
+      "scored_genes_global": 1016
+    }
+  },
+  "scope": "Gain stationarity uses only allowed training labels. Independent deployment replay uses the origin, frozen model, physical times, and the eight cut measurements. Upstream parameters used training stages and genes.",
+  "input_profile": "Pre-registered GPU rebuild: reconstructed edges, capacity weights, and prior predictions."
+}

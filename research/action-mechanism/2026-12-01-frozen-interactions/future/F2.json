@@ -1,0 +1,871 @@
+{
+  "round": "F2",
+  "results": [
+    {
+      "scores": {
+        "persistence": {
+          "macro": 0.3447944806896716,
+          "component": {
+            "Cuomo/expt_43": 0.320736289259911,
+            "Cuomo/expt_44": 0.33686632316823345,
+            "Cuomo/expt_45": 0.3767808296408703
+          }
+        },
+        "diagonal": {
+          "macro": 0.341589730397049,
+          "component": {
+            "Cuomo/expt_43": 0.3352666737607812,
+            "Cuomo/expt_44": 0.3255930726679512,
+            "Cuomo/expt_45": 0.36390944476241455
+          }
+        },
+        "static_shared": {
+          "macro": 0.33989334604759874,
+          "component": {
+            "Cuomo/expt_43": 0.33111984815083256,
+            "Cuomo/expt_44": 0.3247985150564419,
+            "Cuomo/expt_45": 0.36376167493552164
+          }
+        },
+        "matched_diagonal": {
+          "macro": 0.34345013530306884,
+          "component": {
+            "Cuomo/expt_43": 0.3384824205345333,
+            "Cuomo/expt_44": 0.32606942109080356,
+            "Cuomo/expt_45": 0.36579856428386964
+          }
+        },
+        "matched_scalar": {
+          "macro": 0.34653264037808107,
+          "component": {
+            "Cuomo/expt_43": 0.342610873698197,
+            "Cuomo/expt_44": 0.328088262559675,
+            "Cuomo/expt_45": 0.36889878487637123
+          }
+        },
+        "r8_expression_scalar": {
+          "macro": 0.33652201066157095,
+          "component": {
+            "Cuomo/expt_43": 0.3191441662864172,
+            "Cuomo/expt_44": 0.32759249074104885,
+            "Cuomo/expt_45": 0.36282937495724693
+          }
+        }
+      },
+      "reference_arm": "diagonal",
+      "rmse_delta_vs_reference": {
+        "persistence": {
+          "Cuomo/expt_43": -0.014530384500870186,
+          "Cuomo/expt_44": 0.011273250500282272,
+          "Cuomo/expt_45": 0.012871384878455738
+        },
+        "diagonal": {
+          "Cuomo/expt_43": 0.0,
+          "Cuomo/expt_44": 0.0,
+          "Cuomo/expt_45": 0.0
+        },
+        "static_shared": {
+          "Cuomo/expt_43": -0.004146825609948612,
+          "Cuomo/expt_44": -0.0007945576115092612,
+          "Cuomo/expt_45": -0.0001477698268929073
+        },
+        "matched_diagonal": {
+          "Cuomo/expt_43": 0.0032157467737521372,
+          "Cuomo/expt_44": 0.00047634842285237955,
+          "Cuomo/expt_45": 0.001889119521455096
+        },
+        "matched_scalar": {
+          "Cuomo/expt_43": 0.007344199937415807,
+          "Cuomo/expt_44": 0.0024951898917238147,
+          "Cuomo/expt_45": 0.004989340113956686
+        },
+        "r8_expression_scalar": {
+          "Cuomo/expt_43": -0.016122507474364,
+          "Cuomo/expt_44": 0.0019994180730976696,
+          "Cuomo/expt_45": -0.001080069805167616
+        }
+      },
+      "permuted_delta_rmse_component_quantiles": {
+        "Cuomo/expt_43": [
+          -0.0011756203732380497,
+          0.0014032789525119937,
+          0.0036083529940488745
+        ],
+        "Cuomo/expt_44": [
+          -0.001068934602063816,
+          0.0013452374707914605,
+          0.0038792081300995885
+        ],
+        "Cuomo/expt_45": [
+          -0.0013885083534939445,
+          0.002452492446114729,
+          0.007478346338477929
+        ]
+      },
+      "diagnostics": {
+        "static_gain": 0.08700018832134314,
+        "historical_correction_expression_rms": 0.03404036797360679
+      },
+      "mse_decomposition_vs_reference": {
+        "persistence": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.01628099780953964,
+            "twice_alignment": 0.025689978456993213,
+            "total_delta_mse": -0.009408980647453572
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.012703047772722652,
+            "twice_alignment": 0.005205244259754653,
+            "total_delta_mse": 0.007497803512967998
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.02596381192092535,
+            "twice_alignment": 0.015861016939489343,
+            "total_delta_mse": 0.010102794981436005
+          }
+        },
+        "diagonal": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          }
+        },
+        "static_shared": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.0004243392855832195,
+            "twice_alignment": 0.003181425898832947,
+            "total_delta_mse": -0.0027570866132497276
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.00030413582050431545,
+            "twice_alignment": 0.000819779047046679,
+            "total_delta_mse": -0.0005156432265423636
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0006231823235563779,
+            "twice_alignment": 0.0006730683524316623,
+            "total_delta_mse": -4.988602887528465e-05
+          }
+        },
+        "matched_diagonal": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.0006147199789553616,
+            "twice_alignment": -0.00154925628941563,
+            "total_delta_mse": 0.002163976268370992
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.00046635758729282,
+            "twice_alignment": 0.0001671814633061262,
+            "total_delta_mse": 0.0002991761239866939
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0004977853403236436,
+            "twice_alignment": -0.0008681980472338589,
+            "total_delta_mse": 0.0013659833875575027
+          }
+        },
+        "matched_scalar": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.0007183178633550748,
+            "twice_alignment": -0.004241911900598905,
+            "total_delta_mse": 0.004960229763953979
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.0005609059085072732,
+            "twice_alignment": -0.0010745259667601847,
+            "total_delta_mse": 0.001635431875267458
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0009039057832297384,
+            "twice_alignment": -0.002684987823415027,
+            "total_delta_mse": 0.0035888936066447654
+          }
+        },
+        "r8_expression_scalar": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.005166299724714948,
+            "twice_alignment": 0.015646436288074734,
+            "total_delta_mse": -0.010480136563359785
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.003988469877192213,
+            "twice_alignment": 0.0026610973958770545,
+            "total_delta_mse": 0.001327372481315158
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.009016060769524463,
+            "twice_alignment": 0.009503791928829858,
+            "total_delta_mse": -0.00048773115930539546
+          }
+        }
+      },
+      "poison_max_difference": 0.0,
+      "study": "Cuomo",
+      "fold": "frozen",
+      "target_phase_known": false,
+      "n_train": 62,
+      "n_test": 18
+    },
+    {
+      "scores": {
+        "persistence": {
+          "macro": 0.3447944806896716,
+          "component": {
+            "Cuomo/expt_43": 0.320736289259911,
+            "Cuomo/expt_44": 0.33686632316823345,
+            "Cuomo/expt_45": 0.3767808296408703
+          }
+        },
+        "diagonal": {
+          "macro": 0.23158968433928154,
+          "component": {
+            "Cuomo/expt_43": 0.21783547676559864,
+            "Cuomo/expt_44": 0.22705949213912802,
+            "Cuomo/expt_45": 0.24987408411311796
+          }
+        },
+        "static_shared": {
+          "macro": 0.22808520289588616,
+          "component": {
+            "Cuomo/expt_43": 0.21155565050304967,
+            "Cuomo/expt_44": 0.2253144505796525,
+            "Cuomo/expt_45": 0.24738550760495623
+          }
+        },
+        "matched_diagonal": {
+          "macro": 0.23066776563750643,
+          "component": {
+            "Cuomo/expt_43": 0.21595567154533377,
+            "Cuomo/expt_44": 0.22421419986155722,
+            "Cuomo/expt_45": 0.25183342550562826
+          }
+        },
+        "matched_scalar": {
+          "macro": 0.238965722968847,
+          "component": {
+            "Cuomo/expt_43": 0.22467004122071144,
+            "Cuomo/expt_44": 0.23281617211665653,
+            "Cuomo/expt_45": 0.25941095556917304
+          }
+        }
+      },
+      "reference_arm": "diagonal",
+      "rmse_delta_vs_reference": {
+        "persistence": {
+          "Cuomo/expt_43": 0.10290081249431235,
+          "Cuomo/expt_44": 0.10980683102910543,
+          "Cuomo/expt_45": 0.12690674552775233
+        },
+        "diagonal": {
+          "Cuomo/expt_43": 0.0,
+          "Cuomo/expt_44": 0.0,
+          "Cuomo/expt_45": 0.0
+        },
+        "static_shared": {
+          "Cuomo/expt_43": -0.006279826262548971,
+          "Cuomo/expt_44": -0.0017450415594755242,
+          "Cuomo/expt_45": -0.0024885765081617273
+        },
+        "matched_diagonal": {
+          "Cuomo/expt_43": -0.001879805220264874,
+          "Cuomo/expt_44": -0.002845292277570799,
+          "Cuomo/expt_45": 0.0019593413925103054
+        },
+        "matched_scalar": {
+          "Cuomo/expt_43": 0.006834564455112796,
+          "Cuomo/expt_44": 0.005756679977528517,
+          "Cuomo/expt_45": 0.009536871456055085
+        }
+      },
+      "permuted_delta_rmse_component_quantiles": {
+        "Cuomo/expt_43": [
+          -0.0008720180422369772,
+          0.0022610199263463082,
+          0.005358388100212025
+        ],
+        "Cuomo/expt_44": [
+          -0.0022608536290214835,
+          0.0009838869388933136,
+          0.005137178796384066
+        ],
+        "Cuomo/expt_45": [
+          -0.0006865172113671407,
+          0.007302821570396106,
+          0.01355089963094976
+        ]
+      },
+      "diagnostics": {
+        "static_gain": 0.1132807766688512,
+        "historical_correction_expression_rms": 0.04374816217955175
+      },
+      "mse_decomposition_vs_reference": {
+        "persistence": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.06020004094751,
+            "twice_alignment": 0.004662425672299999,
+            "total_delta_mse": 0.055537615275209985
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.07514738659984303,
+            "twice_alignment": 0.014501471444313511,
+            "total_delta_mse": 0.06064591515552952
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0872828496555517,
+            "twice_alignment": 0.007491451345580328,
+            "total_delta_mse": 0.07979139830997138
+          }
+        },
+        "diagonal": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          }
+        },
+        "static_shared": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.0006675769776879863,
+            "twice_alignment": 0.003354555783858591,
+            "total_delta_mse": -0.0026869788061706043
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.0004885790217519088,
+            "twice_alignment": 0.0013224408923920253,
+            "total_delta_mse": -0.0008338618706401169
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0009386455453483184,
+            "twice_alignment": 0.0020457826989193407,
+            "total_delta_mse": -0.0011071371535710224
+          }
+        },
+        "matched_diagonal": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.000765689549421431,
+            "twice_alignment": 0.0015704060997603672,
+            "total_delta_mse": -0.000804716550338936
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.0005862146650835743,
+            "twice_alignment": 0.001935793213778593,
+            "total_delta_mse": -0.001349578548695019
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0006623393044038374,
+            "twice_alignment": -0.0002173529889816463,
+            "total_delta_mse": 0.0008796922933854836
+          }
+        },
+        "matched_scalar": {
+          "Cuomo/expt_43": {
+            "correction_mse": 0.0011548604381338308,
+            "twice_alignment": -0.0018384021512771846,
+            "total_delta_mse": 0.0029932625894110152
+          },
+          "Cuomo/expt_44": {
+            "correction_mse": 0.000901784678199438,
+            "twice_alignment": -0.001901332300646581,
+            "total_delta_mse": 0.002803116978846018
+          },
+          "Cuomo/expt_45": {
+            "correction_mse": 0.0014532355132819412,
+            "twice_alignment": -0.0033255905283300566,
+            "total_delta_mse": 0.0047788260416119985
+          }
+        }
+      },
+      "poison_max_difference": 0.0,
+      "study": "Cuomo",
+      "fold": "frozen",
+      "target_phase_known": true,
+      "n_train": 62,
+      "n_test": 18
+    },
+    {
+      "scores": {
+        "persistence": {
+          "macro": 0.18680062329700822,
+          "component": {
+            "pool1": 0.18680062329700822
+          }
+        },
+        "diagonal": {
+          "macro": 0.19600998924886212,
+          "component": {
+            "pool1": 0.19600998924886212
+          }
+        },
+        "static_shared": {
+          "macro": 0.19665843177168896,
+          "component": {
+            "pool1": 0.19665843177168896
+          }
+        },
+        "matched_diagonal": {
+          "macro": 0.19851544023675627,
+          "component": {
+            "pool1": 0.19851544023675627
+          }
+        },
+        "matched_scalar": {
+          "macro": 0.19909027209048843,
+          "component": {
+            "pool1": 0.19909027209048843
+          }
+        },
+        "r8_expression_scalar": {
+          "macro": 0.19630148728689623,
+          "component": {
+            "pool1": 0.19630148728689623
+          }
+        }
+      },
+      "reference_arm": "diagonal",
+      "rmse_delta_vs_reference": {
+        "persistence": {
+          "pool1": -0.009209365951853898
+        },
+        "diagonal": {
+          "pool1": 0.0
+        },
+        "static_shared": {
+          "pool1": 0.0006484425228268365
+        },
+        "matched_diagonal": {
+          "pool1": 0.0025054509878941478
+        },
+        "matched_scalar": {
+          "pool1": 0.003080282841626314
+        },
+        "r8_expression_scalar": {
+          "pool1": 0.0002914980380341048
+        }
+      },
+      "permuted_delta_rmse_component_quantiles": {
+        "pool1": [
+          -0.0019229134139063797,
+          0.0005420343439539316,
+          0.0026076302499038594
+        ]
+      },
+      "diagnostics": {
+        "static_gain": -0.002325708434320031,
+        "historical_correction_expression_rms": 0.00046121772453874577
+      },
+      "mse_decomposition_vs_reference": {
+        "persistence": {
+          "pool1": {
+            "correction_mse": 0.02259476401978267,
+            "twice_alignment": 0.02670842272994832,
+            "total_delta_mse": -0.004113658710165654
+          }
+        },
+        "diagonal": {
+          "pool1": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          }
+        },
+        "static_shared": {
+          "pool1": {
+            "correction_mse": 8.732854203585468e-06,
+            "twice_alignment": -0.0002579868854392588,
+            "total_delta_mse": 0.0002667197396428443
+          }
+        },
+        "matched_diagonal": {
+          "pool1": {
+            "correction_mse": 0.00015903320709052734,
+            "twice_alignment": -0.0008339988279821838,
+            "total_delta_mse": 0.0009930320350727113
+          }
+        },
+        "matched_scalar": {
+          "pool1": {
+            "correction_mse": 4.705827226245201e-05,
+            "twice_alignment": -0.0011875117090980394,
+            "total_delta_mse": 0.0012345699813604905
+          }
+        },
+        "r8_expression_scalar": {
+          "pool1": {
+            "correction_mse": 0.00040425915976826857,
+            "twice_alignment": 0.00034304469231431523,
+            "total_delta_mse": 6.121446745395276e-05
+          }
+        }
+      },
+      "poison_max_difference": 0.0,
+      "study": "Jerber",
+      "fold": "pool1",
+      "target_phase_known": false,
+      "n_train": 94,
+      "n_test": 3
+    },
+    {
+      "scores": {
+        "persistence": {
+          "macro": 0.18680062329700822,
+          "component": {
+            "pool1": 0.18680062329700822
+          }
+        },
+        "diagonal": {
+          "macro": 0.10238497210390675,
+          "component": {
+            "pool1": 0.10238497210390675
+          }
+        },
+        "static_shared": {
+          "macro": 0.10305244975224724,
+          "component": {
+            "pool1": 0.10305244975224724
+          }
+        },
+        "matched_diagonal": {
+          "macro": 0.10217599884553596,
+          "component": {
+            "pool1": 0.10217599884553596
+          }
+        },
+        "matched_scalar": {
+          "macro": 0.10311058269208333,
+          "component": {
+            "pool1": 0.10311058269208333
+          }
+        }
+      },
+      "reference_arm": "diagonal",
+      "rmse_delta_vs_reference": {
+        "persistence": {
+          "pool1": 0.08441565119310147
+        },
+        "diagonal": {
+          "pool1": 0.0
+        },
+        "static_shared": {
+          "pool1": 0.0006674776483404921
+        },
+        "matched_diagonal": {
+          "pool1": -0.0002089732583707843
+        },
+        "matched_scalar": {
+          "pool1": 0.0007256105881765784
+        }
+      },
+      "permuted_delta_rmse_component_quantiles": {
+        "pool1": [
+          -0.0001715970781995542,
+          -7.064870737029383e-05,
+          4.8168350999504964e-05
+        ]
+      },
+      "diagnostics": {
+        "static_gain": -0.00047859856941786545,
+        "historical_correction_expression_rms": 8.398926929960441e-05
+      },
+      "mse_decomposition_vs_reference": {
+        "persistence": {
+          "pool1": {
+            "correction_mse": 0.037414920331583064,
+            "twice_alignment": 0.013754325238175902,
+            "total_delta_mse": 0.023660595093407163
+          }
+        },
+        "diagonal": {
+          "pool1": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          }
+        },
+        "static_shared": {
+          "pool1": {
+            "correction_mse": 1.319075080360996e-06,
+            "twice_alignment": -0.0001477671712547752,
+            "total_delta_mse": 0.00014908624633513614
+          }
+        },
+        "matched_diagonal": {
+          "pool1": {
+            "correction_mse": 2.367448295397158e-06,
+            "twice_alignment": 5.556620103950481e-05,
+            "total_delta_mse": -5.31987527441078e-05
+          }
+        },
+        "matched_scalar": {
+          "pool1": {
+            "correction_mse": 1.7589941300877235e-06,
+            "twice_alignment": -0.00015581965721208658,
+            "total_delta_mse": 0.00015757865134217428
+          }
+        }
+      },
+      "poison_max_difference": 0.0,
+      "study": "Jerber",
+      "fold": "pool1",
+      "target_phase_known": true,
+      "n_train": 94,
+      "n_test": 3
+    },
+    {
+      "scores": {
+        "persistence": {
+          "macro": 0.22533677701064345,
+          "component": {
+            "pool10": 0.22533677701064345
+          }
+        },
+        "diagonal": {
+          "macro": 0.242075192908221,
+          "component": {
+            "pool10": 0.242075192908221
+          }
+        },
+        "static_shared": {
+          "macro": 0.2415954601937257,
+          "component": {
+            "pool10": 0.2415954601937257
+          }
+        },
+        "matched_diagonal": {
+          "macro": 0.286236215787268,
+          "component": {
+            "pool10": 0.286236215787268
+          }
+        },
+        "matched_scalar": {
+          "macro": 0.2546636044260897,
+          "component": {
+            "pool10": 0.2546636044260897
+          }
+        },
+        "r8_expression_scalar": {
+          "macro": 0.2422061922305821,
+          "component": {
+            "pool10": 0.2422061922305821
+          }
+        }
+      },
+      "reference_arm": "diagonal",
+      "rmse_delta_vs_reference": {
+        "persistence": {
+          "pool10": -0.016738415897577547
+        },
+        "diagonal": {
+          "pool10": 0.0
+        },
+        "static_shared": {
+          "pool10": -0.00047973271449530674
+        },
+        "matched_diagonal": {
+          "pool10": 0.044161022879046996
+        },
+        "matched_scalar": {
+          "pool10": 0.012588411517868714
+        },
+        "r8_expression_scalar": {
+          "pool10": 0.0001309993223611028
+        }
+      },
+      "permuted_delta_rmse_component_quantiles": {
+        "pool10": [
+          0.0008505497265283699,
+          0.007831637526489216,
+          0.04870136434024573
+        ]
+      },
+      "diagnostics": {
+        "static_gain": -0.009246697742662905,
+        "historical_correction_expression_rms": 0.000372152339859959
+      },
+      "mse_decomposition_vs_reference": {
+        "persistence": {
+          "pool10": {
+            "correction_mse": 0.03829469678557578,
+            "twice_alignment": 0.03981731682092931,
+            "total_delta_mse": -0.0015226200353535273
+          }
+        },
+        "diagonal": {
+          "pool10": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          }
+        },
+        "static_shared": {
+          "pool10": {
+            "correction_mse": 9.396489051718222e-05,
+            "twice_alignment": 0.00035663469566800946,
+            "total_delta_mse": -0.0002626698051508272
+          }
+        },
+        "matched_diagonal": {
+          "pool10": {
+            "correction_mse": 0.008536976704794195,
+            "twice_alignment": -0.01756060132133858,
+            "total_delta_mse": 0.02609757802613278
+          }
+        },
+        "matched_scalar": {
+          "pool10": {
+            "correction_mse": 0.0019677583451323455,
+            "twice_alignment": -0.004484374215478284,
+            "total_delta_mse": 0.006452132560610629
+          }
+        },
+        "r8_expression_scalar": {
+          "pool10": {
+            "correction_mse": 0.017622490112277157,
+            "twice_alignment": 0.017134033708665102,
+            "total_delta_mse": 0.0004884564036120553
+          }
+        }
+      },
+      "poison_max_difference": 0.0,
+      "study": "Jerber",
+      "fold": "pool10",
+      "target_phase_known": false,
+      "n_train": 3,
+      "n_test": 94
+    },
+    {
+      "scores": {
+        "persistence": {
+          "macro": 0.22533677701064345,
+          "component": {
+            "pool10": 0.22533677701064345
+          }
+        },
+        "diagonal": {
+          "macro": 0.15646039015710891,
+          "component": {
+            "pool10": 0.15646039015710891
+          }
+        },
+        "static_shared": {
+          "macro": 0.1574984600280365,
+          "component": {
+            "pool10": 0.1574984600280365
+          }
+        },
+        "matched_diagonal": {
+          "macro": 0.15958941250782607,
+          "component": {
+            "pool10": 0.15958941250782607
+          }
+        },
+        "matched_scalar": {
+          "macro": 0.15926264170645513,
+          "component": {
+            "pool10": 0.15926264170645513
+          }
+        }
+      },
+      "reference_arm": "diagonal",
+      "rmse_delta_vs_reference": {
+        "persistence": {
+          "pool10": 0.06887638685353453
+        },
+        "diagonal": {
+          "pool10": 0.0
+        },
+        "static_shared": {
+          "pool10": 0.0010380698709275826
+        },
+        "matched_diagonal": {
+          "pool10": 0.003129022350717159
+        },
+        "matched_scalar": {
+          "pool10": 0.002802251549346213
+        }
+      },
+      "permuted_delta_rmse_component_quantiles": {
+        "pool10": [
+          2.1355518447400287e-05,
+          0.000919928717201618,
+          0.0029942645777589353
+        ]
+      },
+      "diagnostics": {
+        "static_gain": -0.0035785202295657292,
+        "historical_correction_expression_rms": 0.0001746243772451468
+      },
+      "mse_decomposition_vs_reference": {
+        "persistence": {
+          "pool10": {
+            "correction_mse": 0.047450493727393794,
+            "twice_alignment": 0.014425313412761546,
+            "total_delta_mse": 0.033025180314632245
+          }
+        },
+        "diagonal": {
+          "pool10": {
+            "correction_mse": 0.0,
+            "twice_alignment": 0.0,
+            "total_delta_mse": 0.0
+          }
+        },
+        "static_shared": {
+          "pool10": {
+            "correction_mse": 3.170807482701228e-05,
+            "twice_alignment": -0.00029241794928944415,
+            "total_delta_mse": 0.0003241260241164565
+          }
+        },
+        "matched_diagonal": {
+          "pool10": {
+            "correction_mse": 0.0003962178738972124,
+            "twice_alignment": -0.0009718013656866827,
+            "total_delta_mse": 0.0013680192395838949
+          }
+        },
+        "matched_scalar": {
+          "pool10": {
+            "correction_mse": 0.00025821768741553496,
+            "twice_alignment": -0.00045545569112262566,
+            "total_delta_mse": 0.0007136733785381607
+          }
+        }
+      },
+      "poison_max_difference": 0.0,
+      "study": "Jerber",
+      "fold": "pool10",
+      "target_phase_known": true,
+      "n_train": 3,
+      "n_test": 94
+    }
+  ],
+  "n_permutations": 64,
+  "source_sha256": "3de09618e5b27a86605120e852415003e9da3a119a719c4d8c486d77c5544530",
+  "prior_loader_sha256": "ce4f93d829d2b1d921a3f8b4b070621f901b7c7b61ac9a705791438821c41543",
+  "input_sha256": {
+    "cuomo": "e5df7ae9ac6aa0e3db34bc1b33939d39c1163581711f4cf84c27654550c9a5c1",
+    "jerber": "679fddfe15fbe2c1f4124f0188666259ae70af9c1a3e21dbe153730d061a03f5",
+    "donors": "6c6ce0b2d3f757b050eb02668e18a7a21871641d330b9421035e80be3cf85388"
+  }
+}

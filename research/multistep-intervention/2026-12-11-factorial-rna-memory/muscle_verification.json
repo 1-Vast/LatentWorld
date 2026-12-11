@@ -1,0 +1,969 @@
+{
+  "verified": true,
+  "heldout_units": 9,
+  "genes_per_fold": {
+    "12": 12698,
+    "13": 12618,
+    "16": 12558,
+    "20": 12673,
+    "26": 12575,
+    "27": 12578,
+    "4": 12576,
+    "5": 12649,
+    "9": 12657
+  },
+  "matched_csv_values": 648,
+  "producer_test_poison_keys": [
+    "A",
+    "D1",
+    "D4",
+    "Dshrunk1",
+    "Dshrunk4",
+    "H",
+    "J",
+    "add",
+    "cut1",
+    "cut4",
+    "cutshrunk1",
+    "cutshrunk4",
+    "full",
+    "g",
+    "held",
+    "merge1",
+    "merge4",
+    "pred1",
+    "pred4",
+    "score",
+    "shrink",
+    "shrinkdirect",
+    "shrunk1",
+    "shrunk4",
+    "test_rows",
+    "train_effects",
+    "train_rows",
+    "units"
+  ],
+  "unit_macro_rmse": {
+    "full": {
+      "endpoint": 0.3240069712268374,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.13858777992718618,
+      "marginal_suffix": 0.13639480291268427,
+      "interaction": 0.1534360436531245,
+      "double_difference": 0.613744174612498,
+      "suffix_after_vehicle": 0.41084179842457735,
+      "suffix_after_stim": 0.41033926292199613
+    },
+    "add": {
+      "endpoint": 0.31927719799547866,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.13858777992718618,
+      "marginal_suffix": 0.13639480291268427,
+      "interaction": 0.1431783197560963,
+      "double_difference": 0.5727132790243852,
+      "suffix_after_vehicle": 0.3955772591109321,
+      "suffix_after_stim": 0.3954076632444469
+    },
+    "shrinkdirect": {
+      "endpoint": 0.3134835820594964,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.1288460157889959,
+      "marginal_suffix": 0.1321366803581249,
+      "interaction": 0.14346698308377645,
+      "double_difference": 0.5738679323351058,
+      "suffix_after_vehicle": 0.3890267674084205,
+      "suffix_after_stim": 0.3911536711953009
+    },
+    "pred1": {
+      "endpoint": 0.3202417082209286,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.13288360692905998,
+      "marginal_suffix": 0.13641853967142575,
+      "interaction": 0.1505287275664288,
+      "double_difference": 0.6021149102657152,
+      "suffix_after_vehicle": 0.4063032300251887,
+      "suffix_after_stim": 0.40628685873643344
+    },
+    "merge1": {
+      "endpoint": 0.3151811033420158,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.1288460157889959,
+      "marginal_suffix": 0.13641853967142575,
+      "interaction": 0.1431783197560963,
+      "double_difference": 0.5727132790243851,
+      "suffix_after_vehicle": 0.395497698724042,
+      "suffix_after_stim": 0.39555273228495513
+    },
+    "shrunk1": {
+      "endpoint": 0.3134835820594964,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.1288460157889959,
+      "marginal_suffix": 0.1321366803581249,
+      "interaction": 0.14346698308377645,
+      "double_difference": 0.5738679323351058,
+      "suffix_after_vehicle": 0.3890267674084205,
+      "suffix_after_stim": 0.3911536711953009
+    },
+    "pred4": {
+      "endpoint": 0.31999926219623925,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.12912750937557793,
+      "marginal_suffix": 0.13646382505603097,
+      "interaction": 0.15321702149156127,
+      "double_difference": 0.6128680859662451,
+      "suffix_after_vehicle": 0.4103579499579335,
+      "suffix_after_stim": 0.4103522909594519
+    },
+    "merge4": {
+      "endpoint": 0.31520070667231875,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.1288460157889959,
+      "marginal_suffix": 0.13646382505603097,
+      "interaction": 0.1431783197560963,
+      "double_difference": 0.5727132790243852,
+      "suffix_after_vehicle": 0.39534109032155473,
+      "suffix_after_stim": 0.39583415299867714
+    },
+    "shrunk4": {
+      "endpoint": 0.3134835820594964,
+      "grand_mean": 0.2088726475748535,
+      "marginal_history": 0.1288460157889959,
+      "marginal_suffix": 0.1321366803581249,
+      "interaction": 0.14346698308377645,
+      "double_difference": 0.5738679323351058,
+      "suffix_after_vehicle": 0.3890267674084205,
+      "suffix_after_stim": 0.3911536711953009
+    }
+  },
+  "heldout_mse": {
+    "12": {
+      "full": {
+        "endpoint": 0.16816904472384023,
+        "grand_mean": 0.07090720057454175,
+        "marginal_history": 0.016947124243069697,
+        "marginal_suffix": 0.01707264119101466,
+        "interaction": 0.06324207871521413,
+        "double_difference": 1.011873259443426,
+        "suffix_after_vehicle": 0.3017682712523792,
+        "suffix_after_stim": 0.34074948799745114
+      },
+      "add": {
+        "endpoint": 0.16407114925440722,
+        "grand_mean": 0.07090720057454175,
+        "marginal_history": 0.016947124243069697,
+        "marginal_suffix": 0.01707264119101466,
+        "interaction": 0.05914418324578113,
+        "double_difference": 0.946306931932498,
+        "suffix_after_vehicle": 0.2810724332601924,
+        "suffix_after_stim": 0.3286621622341739
+      },
+      "shrinkdirect": {
+        "endpoint": 0.15995081721590687,
+        "grand_mean": 0.07090720057454175,
+        "marginal_history": 0.013250244091508722,
+        "marginal_suffix": 0.016649189304075263,
+        "interaction": 0.05914418324578113,
+        "double_difference": 0.946306931932498,
+        "suffix_after_vehicle": 0.27187400922200267,
+        "suffix_after_stim": 0.33447297117684854
+      },
+      "pred1": {
+        "endpoint": 0.1638979865249169,
+        "grand_mean": 0.07090720057454175,
+        "marginal_history": 0.016103702942894194,
+        "marginal_suffix": 0.017070453167524157,
+        "interaction": 0.05981662983995682,
+        "double_difference": 0.9570660774393092,
+        "suffix_after_vehicle": 0.2899681548889528,
+        "suffix_after_stim": 0.32512850917089503
+      },
+      "merge1": {
+        "endpoint": 0.16037208107935577,
+        "grand_mean": 0.07090720057454175,
+        "marginal_history": 0.013250244091508722,
+        "marginal_suffix": 0.017070453167524157,
+        "interaction": 0.05914418324578113,
+        "double_difference": 0.946306931932498,
+        "suffix_after_vehicle": 0.2811133468511845,
+        "suffix_after_stim": 0.32860374445525775
+      },
+      "shrunk1": {
+        "endpoint": 0.15995081721590687,
+        "grand_mean": 0.07090720057454175,
+        "marginal_history": 0.013250244091508722,
+        "marginal_suffix": 0.016649189304075263,
+        "interaction": 0.05914418324578113,
+        "double_difference": 0.946306931932498,
+        "suffix_after_vehicle": 0.27187400922200267,
+        "suffix_after_stim": 0.33447297117684854
+      },
+      "pred4": {
+        "endpoint": 0.1649326413978941,
+        "grand_mean": 0.07090720057454175,
+        "marginal_history": 0.01388262842580763,
+        "marginal_suffix": 0.01719915429967037,
+        "interaction": 0.06294365809787433,
+        "double_difference": 1.0070985295659893,
+        "suffix_after_vehicle": 0.3006254852825208,
+        "suffix_after_stim": 0.3405170138978368
+      },
+      "merge4": {
+        "endpoint": 0.16050078221150196,
+        "grand_mean": 0.07090720057454176,
+        "marginal_history": 0.013250244091508722,
+        "marginal_suffix": 0.01719915429967037,
+        "interaction": 0.05914418324578113,
+        "double_difference": 0.946306931932498,
+        "suffix_after_vehicle": 0.28058236955031823,
+        "suffix_after_stim": 0.33016433081329366
+      },
+      "shrunk4": {
+        "endpoint": 0.15995081721590687,
+        "grand_mean": 0.07090720057454175,
+        "marginal_history": 0.013250244091508722,
+        "marginal_suffix": 0.016649189304075263,
+        "interaction": 0.05914418324578113,
+        "double_difference": 0.946306931932498,
+        "suffix_after_vehicle": 0.27187400922200267,
+        "suffix_after_stim": 0.33447297117684854
+      }
+    },
+    "13": {
+      "full": {
+        "endpoint": 0.0891083760723922,
+        "grand_mean": 0.03615467490697085,
+        "marginal_history": 0.015182842710783661,
+        "marginal_suffix": 0.01830494769147944,
+        "interaction": 0.019465910763158237,
+        "double_difference": 0.3114545722105318,
+        "suffix_after_vehicle": 0.16390807948300054,
+        "suffix_after_stim": 0.13825878815410092
+      },
+      "add": {
+        "endpoint": 0.08456960075612692,
+        "grand_mean": 0.03615467490697085,
+        "marginal_history": 0.015182842710783661,
+        "marginal_suffix": 0.01830494769147944,
+        "interaction": 0.014927135446892963,
+        "double_difference": 0.2388341671502874,
+        "suffix_after_vehicle": 0.1371847358701277,
+        "suffix_after_stim": 0.12867192923685156
+      },
+      "shrinkdirect": {
+        "endpoint": 0.08146908094738593,
+        "grand_mean": 0.03615467490697085,
+        "marginal_history": 0.013238485143093778,
+        "marginal_suffix": 0.017148785450428347,
+        "interaction": 0.014927135446892963,
+        "double_difference": 0.2388341671502874,
+        "suffix_after_vehicle": 0.13337099786206144,
+        "suffix_after_stim": 0.12323636931650904
+      },
+      "pred1": {
+        "endpoint": 0.08717313817223166,
+        "grand_mean": 0.03615467490697085,
+        "marginal_history": 0.013426632299028797,
+        "marginal_suffix": 0.018307435055288555,
+        "interaction": 0.019284395910943435,
+        "double_difference": 0.30855033457509495,
+        "suffix_after_vehicle": 0.16320138611283896,
+        "suffix_after_stim": 0.1375332616170169
+      },
+      "merge1": {
+        "endpoint": 0.08262773055224615,
+        "grand_mean": 0.03615467490697085,
+        "marginal_history": 0.013238485143093778,
+        "marginal_suffix": 0.018307435055288552,
+        "interaction": 0.014927135446892963,
+        "double_difference": 0.2388341671502874,
+        "suffix_after_vehicle": 0.13725328604566267,
+        "suffix_after_stim": 0.12862327797178943
+      },
+      "shrunk1": {
+        "endpoint": 0.08146908094738593,
+        "grand_mean": 0.03615467490697085,
+        "marginal_history": 0.013238485143093778,
+        "marginal_suffix": 0.017148785450428347,
+        "interaction": 0.014927135446892963,
+        "double_difference": 0.2388341671502874,
+        "suffix_after_vehicle": 0.13337099786206144,
+        "suffix_after_stim": 0.12323636931650904
+      },
+      "pred4": {
+        "endpoint": 0.08710008640941895,
+        "grand_mean": 0.03615467490697086,
+        "marginal_history": 0.013090403164746417,
+        "marginal_suffix": 0.01833941039609009,
+        "interaction": 0.019515597941611576,
+        "double_difference": 0.3122495670657852,
+        "suffix_after_vehicle": 0.16457573925156593,
+        "suffix_after_stim": 0.13826432745004744
+      },
+      "merge4": {
+        "endpoint": 0.08265970589304768,
+        "grand_mean": 0.03615467490697085,
+        "marginal_history": 0.013238485143093778,
+        "marginal_suffix": 0.01833941039609009,
+        "interaction": 0.014927135446892963,
+        "double_difference": 0.2388341671502874,
+        "suffix_after_vehicle": 0.13750906980516955,
+        "suffix_after_stim": 0.1286232969386949
+      },
+      "shrunk4": {
+        "endpoint": 0.08146908094738593,
+        "grand_mean": 0.03615467490697085,
+        "marginal_history": 0.013238485143093778,
+        "marginal_suffix": 0.017148785450428347,
+        "interaction": 0.014927135446892963,
+        "double_difference": 0.2388341671502874,
+        "suffix_after_vehicle": 0.13337099786206144,
+        "suffix_after_stim": 0.12323636931650904
+      }
+    },
+    "16": {
+      "full": {
+        "endpoint": 0.09733615614979273,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.018745154958698173,
+        "marginal_suffix": 0.01808232624854798,
+        "interaction": 0.018779381443113367,
+        "double_difference": 0.30047010308981387,
+        "suffix_after_vehicle": 0.15058647681293866,
+        "suffix_after_stim": 0.14430718472035214
+      },
+      "add": {
+        "endpoint": 0.09222929529387162,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.018745154958698173,
+        "marginal_suffix": 0.01808232624854798,
+        "interaction": 0.013672520587192252,
+        "double_difference": 0.21876032939507603,
+        "suffix_after_vehicle": 0.13360467967218928,
+        "suffix_after_stim": 0.12043409501373259
+      },
+      "shrinkdirect": {
+        "endpoint": 0.09029055523880977,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.018130527569759858,
+        "marginal_suffix": 0.01675821358242446,
+        "interaction": 0.013672520587192252,
+        "double_difference": 0.21876032939507603,
+        "suffix_after_vehicle": 0.12659719583881615,
+        "suffix_after_stim": 0.11684867751811755
+      },
+      "pred1": {
+        "endpoint": 0.09581841055668124,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.017527918805965333,
+        "marginal_suffix": 0.018136571250366752,
+        "interaction": 0.01842462700091596,
+        "double_difference": 0.29479403201465537,
+        "suffix_after_vehicle": 0.1498560141697413,
+        "suffix_after_stim": 0.1426335718405204
+      },
+      "merge1": {
+        "endpoint": 0.09166891290675205,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.018130527569759858,
+        "marginal_suffix": 0.018136571250366752,
+        "interaction": 0.013672520587192252,
+        "double_difference": 0.218760329395076,
+        "suffix_after_vehicle": 0.1335786484888324,
+        "suffix_after_stim": 0.12089408621163962
+      },
+      "shrunk1": {
+        "endpoint": 0.09029055523880977,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.018130527569759858,
+        "marginal_suffix": 0.016758213582424464,
+        "interaction": 0.013672520587192252,
+        "double_difference": 0.21876032939507603,
+        "suffix_after_vehicle": 0.12659719583881615,
+        "suffix_after_stim": 0.11684867751811756
+      },
+      "pred4": {
+        "endpoint": 0.09642082236684021,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.017805224771025384,
+        "marginal_suffix": 0.018128204939180853,
+        "interaction": 0.018758099157200784,
+        "double_difference": 0.30012958651521254,
+        "suffix_after_vehicle": 0.1506443447234708,
+        "suffix_after_stim": 0.14444608804758224
+      },
+      "merge4": {
+        "endpoint": 0.09166054659556616,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.018130527569759858,
+        "marginal_suffix": 0.018128204939180853,
+        "interaction": 0.013672520587192252,
+        "double_difference": 0.21876032939507603,
+        "suffix_after_vehicle": 0.13365783872631287,
+        "suffix_after_stim": 0.12074796548467195
+      },
+      "shrunk4": {
+        "endpoint": 0.09029055523880977,
+        "grand_mean": 0.041729293499433204,
+        "marginal_history": 0.018130527569759858,
+        "marginal_suffix": 0.016758213582424464,
+        "interaction": 0.013672520587192252,
+        "double_difference": 0.21876032939507603,
+        "suffix_after_vehicle": 0.12659719583881615,
+        "suffix_after_stim": 0.11684867751811756
+      }
+    },
+    "20": {
+      "full": {
+        "endpoint": 0.10181072298015392,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.02362034247516019,
+        "marginal_suffix": 0.022822450041867233,
+        "interaction": 0.01756708650431117,
+        "double_difference": 0.2810733840689787,
+        "suffix_after_vehicle": 0.18418940408758924,
+        "suffix_after_stim": 0.13892688828183797
+      },
+      "add": {
+        "endpoint": 0.10216896097356443,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.02362034247516019,
+        "marginal_suffix": 0.022822450041867233,
+        "interaction": 0.017925324497721676,
+        "double_difference": 0.2868051919635468,
+        "suffix_after_vehicle": 0.18360443198693863,
+        "suffix_after_stim": 0.14237776432977256
+      },
+      "shrinkdirect": {
+        "endpoint": 0.09292566095952777,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.018194619111181833,
+        "marginal_suffix": 0.01900487339180892,
+        "interaction": 0.017925324497721676,
+        "double_difference": 0.2868051919635468,
+        "suffix_after_vehicle": 0.16445788101367156,
+        "suffix_after_stim": 0.13098370210257318
+      },
+      "pred1": {
+        "endpoint": 0.09788303226827036,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.020724392623178572,
+        "marginal_suffix": 0.02280144407159995,
+        "interaction": 0.016556351614676505,
+        "double_difference": 0.2649016258348241,
+        "suffix_after_vehicle": 0.1785397989231625,
+        "suffix_after_stim": 0.1363225665670492
+      },
+      "merge1": {
+        "endpoint": 0.0967222316393188,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.018194619111181833,
+        "marginal_suffix": 0.022801444071599952,
+        "interaction": 0.017925324497721676,
+        "double_difference": 0.2868051919635468,
+        "suffix_after_vehicle": 0.18353806830118136,
+        "suffix_after_stim": 0.14227608025339164
+      },
+      "shrunk1": {
+        "endpoint": 0.09292566095952777,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.018194619111181833,
+        "marginal_suffix": 0.01900487339180892,
+        "interaction": 0.017925324497721676,
+        "double_difference": 0.2868051919635468,
+        "suffix_after_vehicle": 0.16445788101367156,
+        "suffix_after_stim": 0.13098370210257318
+      },
+      "pred4": {
+        "endpoint": 0.09611660836553472,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.018034522648764244,
+        "marginal_suffix": 0.022826086664120865,
+        "interaction": 0.01745515509383429,
+        "double_difference": 0.2792824815013486,
+        "suffix_after_vehicle": 0.18300508946495517,
+        "suffix_after_stim": 0.1392448445986861
+      },
+      "merge4": {
+        "endpoint": 0.09674687423183972,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.018194619111181833,
+        "marginal_suffix": 0.02282608666412087,
+        "interaction": 0.017925324497721676,
+        "double_difference": 0.2868051919635468,
+        "suffix_after_vehicle": 0.18288671823189243,
+        "suffix_after_stim": 0.14312457106284796
+      },
+      "shrunk4": {
+        "endpoint": 0.09292566095952777,
+        "grand_mean": 0.03780084395881533,
+        "marginal_history": 0.018194619111181833,
+        "marginal_suffix": 0.01900487339180892,
+        "interaction": 0.017925324497721676,
+        "double_difference": 0.2868051919635468,
+        "suffix_after_vehicle": 0.16445788101367156,
+        "suffix_after_stim": 0.13098370210257318
+      }
+    },
+    "26": {
+      "full": {
+        "endpoint": 0.08375013522450322,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.015249546137821096,
+        "marginal_suffix": 0.018104052765062526,
+        "interaction": 0.012520405181686138,
+        "double_difference": 0.20032648290697821,
+        "suffix_after_vehicle": 0.11812048631215902,
+        "suffix_after_stim": 0.12687517726183026
+      },
+      "add": {
+        "endpoint": 0.08326180376956771,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.015249546137821096,
+        "marginal_suffix": 0.018104052765062526,
+        "interaction": 0.01203207372675062,
+        "double_difference": 0.19251317962800993,
+        "suffix_after_vehicle": 0.11367484652656805,
+        "suffix_after_stim": 0.1274141654079371
+      },
+      "shrinkdirect": {
+        "endpoint": 0.0825711697159919,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.014338698293350043,
+        "marginal_suffix": 0.01832426655595777,
+        "interaction": 0.01203207372675062,
+        "double_difference": 0.19251317962800993,
+        "suffix_after_vehicle": 0.11213428613698109,
+        "suffix_after_stim": 0.13071643612468606
+      },
+      "pred1": {
+        "endpoint": 0.08259088156214514,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.01450295803955999,
+        "marginal_suffix": 0.018025348350606426,
+        "interaction": 0.012186444032045232,
+        "double_difference": 0.19498310451272372,
+        "suffix_after_vehicle": 0.11345142567532321,
+        "suffix_after_stim": 0.12824291338589008
+      },
+      "merge1": {
+        "endpoint": 0.08227225151064058,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.014338698293350043,
+        "marginal_suffix": 0.018025348350606426,
+        "interaction": 0.01203207372675062,
+        "double_difference": 0.19251317962800993,
+        "suffix_after_vehicle": 0.11336210080465123,
+        "suffix_after_stim": 0.12709727581420513
+      },
+      "shrunk1": {
+        "endpoint": 0.08257116971599192,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.014338698293350043,
+        "marginal_suffix": 0.01832426655595777,
+        "interaction": 0.01203207372675062,
+        "double_difference": 0.19251317962800993,
+        "suffix_after_vehicle": 0.11213428613698109,
+        "suffix_after_stim": 0.13071643612468606
+      },
+      "pred4": {
+        "endpoint": 0.08273735642329871,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.014355745985325706,
+        "marginal_suffix": 0.018023029830122033,
+        "interaction": 0.012482449467917505,
+        "double_difference": 0.19971919148668008,
+        "suffix_after_vehicle": 0.11714641571239845,
+        "suffix_after_stim": 0.12689741867191787
+      },
+      "merge4": {
+        "endpoint": 0.08226993299015617,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.014338698293350043,
+        "marginal_suffix": 0.01802302983012203,
+        "interaction": 0.01203207372675062,
+        "double_difference": 0.19251317962800993,
+        "suffix_after_vehicle": 0.11323639015898423,
+        "suffix_after_stim": 0.12720443829599698
+      },
+      "shrunk4": {
+        "endpoint": 0.08257116971599192,
+        "grand_mean": 0.037876131139933475,
+        "marginal_history": 0.014338698293350043,
+        "marginal_suffix": 0.01832426655595777,
+        "interaction": 0.01203207372675062,
+        "double_difference": 0.19251317962800993,
+        "suffix_after_vehicle": 0.11213428613698109,
+        "suffix_after_stim": 0.13071643612468606
+      }
+    },
+    "27": {
+      "full": {
+        "endpoint": 0.096705433572344,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.01804550307740015,
+        "marginal_suffix": 0.019736227640215546,
+        "interaction": 0.013009223845801037,
+        "double_difference": 0.2081475815328166,
+        "suffix_after_vehicle": 0.15304023530469443,
+        "suffix_after_stim": 0.10892337658343823
+      },
+      "add": {
+        "endpoint": 0.09525153247913663,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.01804550307740015,
+        "marginal_suffix": 0.019736227640215546,
+        "interaction": 0.011555322752593692,
+        "double_difference": 0.18488516404149907,
+        "suffix_after_vehicle": 0.14254721716518792,
+        "suffix_after_stim": 0.10778518597728595
+      },
+      "shrinkdirect": {
+        "endpoint": 0.09230227874772876,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.015376066234138105,
+        "marginal_suffix": 0.019456410752069712,
+        "interaction": 0.011555322752593692,
+        "double_difference": 0.18488516404149907,
+        "suffix_after_vehicle": 0.1424818981254992,
+        "suffix_after_stim": 0.10561196991180805
+      },
+      "pred1": {
+        "endpoint": 0.09486353571538372,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.016491991925380343,
+        "marginal_suffix": 0.019743896842196035,
+        "interaction": 0.012713167938880105,
+        "double_difference": 0.20341068702208168,
+        "suffix_after_vehicle": 0.15213704689598823,
+        "suffix_after_stim": 0.10751947135262088
+      },
+      "merge1": {
+        "endpoint": 0.09258976483785508,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.015376066234138105,
+        "marginal_suffix": 0.019743896842196032,
+        "interaction": 0.011555322752593692,
+        "double_difference": 0.18488516404149907,
+        "suffix_after_vehicle": 0.14263907065514883,
+        "suffix_after_stim": 0.10775468610316893
+      },
+      "shrunk1": {
+        "endpoint": 0.09230227874772876,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.015376066234138105,
+        "marginal_suffix": 0.01945641075206971,
+        "interaction": 0.011555322752593692,
+        "double_difference": 0.18488516404149907,
+        "suffix_after_vehicle": 0.1424818981254992,
+        "suffix_after_stim": 0.10561196991180805
+      },
+      "pred4": {
+        "endpoint": 0.09423829320235123,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.015554736511585492,
+        "marginal_suffix": 0.019762832008551535,
+        "interaction": 0.013006245673286962,
+        "double_difference": 0.2080999307725914,
+        "suffix_after_vehicle": 0.1533424522607555,
+        "suffix_after_stim": 0.1088101691939525
+      },
+      "merge4": {
+        "endpoint": 0.09260870000421056,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.015376066234138105,
+        "marginal_suffix": 0.019762832008551532,
+        "interaction": 0.011555322752593692,
+        "double_difference": 0.18488516404149907,
+        "suffix_after_vehicle": 0.14266641745674039,
+        "suffix_after_stim": 0.10787882063242141
+      },
+      "shrunk4": {
+        "endpoint": 0.09230227874772876,
+        "grand_mean": 0.04591447900892725,
+        "marginal_history": 0.015376066234138105,
+        "marginal_suffix": 0.01945641075206971,
+        "interaction": 0.011555322752593692,
+        "double_difference": 0.18488516404149907,
+        "suffix_after_vehicle": 0.1424818981254992,
+        "suffix_after_stim": 0.10561196991180805
+      }
+    },
+    "4": {
+      "full": {
+        "endpoint": 0.11802764088308094,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.030086628800959053,
+        "marginal_suffix": 0.015115373144392302,
+        "interaction": 0.030364691828945783,
+        "double_difference": 0.4858350692631325,
+        "suffix_after_vehicle": 0.16378328420369997,
+        "suffix_after_stim": 0.20005723558300473
+      },
+      "add": {
+        "endpoint": 0.1091583139090383,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.030086628800959053,
+        "marginal_suffix": 0.015115373144392302,
+        "interaction": 0.021495364854903158,
+        "double_difference": 0.34392583767845053,
+        "suffix_after_vehicle": 0.13556282226193497,
+        "suffix_after_stim": 0.15732308173242873
+      },
+      "shrinkdirect": {
+        "endpoint": 0.10796830490861847,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.029044079631994655,
+        "marginal_suffix": 0.014223217430102112,
+        "interaction": 0.022240060737737943,
+        "double_difference": 0.3558409718038071,
+        "suffix_after_vehicle": 0.13967175235693916,
+        "suffix_after_stim": 0.15203447298578127
+      },
+      "pred1": {
+        "endpoint": 0.11654726807229827,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.029024580005703803,
+        "marginal_suffix": 0.01510578844379482,
+        "interaction": 0.02995595251401585,
+        "double_difference": 0.4792952402242536,
+        "suffix_after_vehicle": 0.16156013167215122,
+        "suffix_after_stim": 0.19893379599033417
+      },
+      "merge1": {
+        "endpoint": 0.10810618003947642,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.029044079631994655,
+        "marginal_suffix": 0.015105788443794819,
+        "interaction": 0.021495364854903158,
+        "double_difference": 0.3439258376784506,
+        "suffix_after_vehicle": 0.13523063169213786,
+        "suffix_after_stim": 0.15757859469744598
+      },
+      "shrunk1": {
+        "endpoint": 0.10796830490861847,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.029044079631994655,
+        "marginal_suffix": 0.014223217430102112,
+        "interaction": 0.022240060737737943,
+        "double_difference": 0.355840971803807,
+        "suffix_after_vehicle": 0.13967175235693916,
+        "suffix_after_stim": 0.15203447298578124
+      },
+      "pred4": {
+        "endpoint": 0.11689081931365088,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.028992279333505754,
+        "marginal_suffix": 0.015099455467220349,
+        "interaction": 0.030338137404141013,
+        "double_difference": 0.4854101984662562,
+        "suffix_after_vehicle": 0.1634355500974553,
+        "suffix_after_stim": 0.20006519287343563
+      },
+      "merge4": {
+        "endpoint": 0.10809984706290195,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.029044079631994655,
+        "marginal_suffix": 0.015099455467220349,
+        "interaction": 0.021495364854903158,
+        "double_difference": 0.34392583767845053,
+        "suffix_after_vehicle": 0.13538882833689467,
+        "suffix_after_stim": 0.15736973424009337
+      },
+      "shrunk4": {
+        "endpoint": 0.10796830490861847,
+        "grand_mean": 0.04246094710878378,
+        "marginal_history": 0.029044079631994655,
+        "marginal_suffix": 0.014223217430102112,
+        "interaction": 0.02224006073773794,
+        "double_difference": 0.355840971803807,
+        "suffix_after_vehicle": 0.13967175235693916,
+        "suffix_after_stim": 0.15203447298578127
+      }
+    },
+    "5": {
+      "full": {
+        "endpoint": 0.09570530334350506,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.01921574774077024,
+        "marginal_suffix": 0.020825164017648574,
+        "interaction": 0.017692168770229794,
+        "double_difference": 0.2830747003236767,
+        "suffix_after_vehicle": 0.14678870884051715,
+        "suffix_after_stim": 0.16134995346250983
+      },
+      "add": {
+        "endpoint": 0.09272254585104797,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.01921574774077024,
+        "marginal_suffix": 0.020825164017648574,
+        "interaction": 0.014709411277772718,
+        "double_difference": 0.2353505804443635,
+        "suffix_after_vehicle": 0.14545522181480508,
+        "suffix_after_stim": 0.13882138054856527
+      },
+      "shrinkdirect": {
+        "endpoint": 0.08675124601169938,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.014642847226149405,
+        "marginal_suffix": 0.019426764692920817,
+        "interaction": 0.014709411277772718,
+        "double_difference": 0.2353505804443635,
+        "suffix_after_vehicle": 0.1395202180927842,
+        "suffix_after_stim": 0.13356918967276415
+      },
+      "pred1": {
+        "endpoint": 0.0927738195308185,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.017199762577617177,
+        "marginal_suffix": 0.020978139532015525,
+        "interaction": 0.016623694606329335,
+        "double_difference": 0.26597911370126937,
+        "suffix_after_vehicle": 0.1459234661239252,
+        "suffix_after_stim": 0.1548912069828337
+      },
+      "merge1": {
+        "endpoint": 0.08830262085079409,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.014642847226149405,
+        "marginal_suffix": 0.02097813953201553,
+        "interaction": 0.014709411277772718,
+        "double_difference": 0.2353505804443635,
+        "suffix_after_vehicle": 0.14573285051982712,
+        "suffix_after_stim": 0.13976755595847884
+      },
+      "shrunk1": {
+        "endpoint": 0.08675124601169938,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.014642847226149405,
+        "marginal_suffix": 0.01942676469292082,
+        "interaction": 0.014709411277772718,
+        "double_difference": 0.2353505804443635,
+        "suffix_after_vehicle": 0.1395202180927842,
+        "suffix_after_stim": 0.13356918967276413
+      },
+      "pred4": {
+        "endpoint": 0.09173347950008665,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.015246820613656972,
+        "marginal_suffix": 0.020884002721004165,
+        "interaction": 0.01763043335056905,
+        "double_difference": 0.2820869336091048,
+        "suffix_after_vehicle": 0.14676497815570186,
+        "suffix_after_stim": 0.16135051041688395
+      },
+      "merge4": {
+        "endpoint": 0.08820848403978272,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.014642847226149405,
+        "marginal_suffix": 0.020884002721004165,
+        "interaction": 0.014709411277772718,
+        "double_difference": 0.2353505804443635,
+        "suffix_after_vehicle": 0.1454856506615953,
+        "suffix_after_stim": 0.1392616613286198
+      },
+      "shrunk4": {
+        "endpoint": 0.08675124601169938,
+        "grand_mean": 0.03797222281485644,
+        "marginal_history": 0.014642847226149405,
+        "marginal_suffix": 0.01942676469292082,
+        "interaction": 0.014709411277772718,
+        "double_difference": 0.2353505804443635,
+        "suffix_after_vehicle": 0.1395202180927842,
+        "suffix_after_stim": 0.13356918967276413
+      }
+    },
+    "9": {
+      "full": {
+        "endpoint": 0.09421184368268555,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.015766264561653396,
+        "marginal_suffix": 0.017368697614081566,
+        "interaction": 0.019242628374852064,
+        "double_difference": 0.307882053997633,
+        "suffix_after_vehicle": 0.136933903697691,
+        "suffix_after_stim": 0.15595670421377805
+      },
+      "add": {
+        "endpoint": 0.09400816015183583,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.015766264561653396,
+        "marginal_suffix": 0.017368697614081566,
+        "interaction": 0.01903894484400235,
+        "double_difference": 0.3046231175040376,
+        "suffix_after_vehicle": 0.1356259227735137,
+        "suffix_after_stim": 0.15563521689115759
+      },
+      "shrinkdirect": {
+        "endpoint": 0.09021849224200806,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.01319609476110722,
+        "marginal_suffix": 0.01614919950479998,
+        "interaction": 0.01903894484400235,
+        "double_difference": 0.3046231175040376,
+        "suffix_after_vehicle": 0.13196819319345213,
+        "suffix_after_stim": 0.14953696159696647
+      },
+      "pred1": {
+        "endpoint": 0.09144469275557966,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.013920537694964078,
+        "marginal_suffix": 0.017321084981367026,
+        "interaction": 0.018368816947150025,
+        "double_difference": 0.29390107115440045,
+        "suffix_after_vehicle": 0.13110340809802906,
+        "suffix_after_stim": 0.15441580733010735
+      },
+      "merge1": {
+        "endpoint": 0.0913903777185751,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.01319609476110722,
+        "marginal_suffix": 0.017321084981367026,
+        "interaction": 0.01903894484400235,
+        "double_difference": 0.3046231175040376,
+        "suffix_after_vehicle": 0.13531786390549178,
+        "suffix_after_stim": 0.1555623746974632
+      },
+      "shrunk1": {
+        "endpoint": 0.09021849224200806,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.01319609476110722,
+        "marginal_suffix": 0.016149199504799976,
+        "interaction": 0.01903894484400235,
+        "double_difference": 0.3046231175040376,
+        "suffix_after_vehicle": 0.13196819319345213,
+        "suffix_after_stim": 0.14953696159696647
+      },
+      "pred4": {
+        "endpoint": 0.09142564327616201,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.013102861643442092,
+        "marginal_suffix": 0.01733920361434702,
+        "interaction": 0.0191493248862744,
+        "double_difference": 0.3063891981803904,
+        "suffix_after_vehicle": 0.1360027688942774,
+        "suffix_after_stim": 0.1559054591106939
+      },
+      "merge4": {
+        "endpoint": 0.09140849635155511,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.01319609476110722,
+        "marginal_suffix": 0.01733920361434702,
+        "interaction": 0.01903894484400235,
+        "double_difference": 0.3046231175040376,
+        "suffix_after_vehicle": 0.13523791634181365,
+        "suffix_after_stim": 0.15578727132498127
+      },
+      "shrunk4": {
+        "endpoint": 0.09021849224200806,
+        "grand_mean": 0.041834253132098514,
+        "marginal_history": 0.01319609476110722,
+        "marginal_suffix": 0.016149199504799976,
+        "interaction": 0.01903894484400235,
+        "double_difference": 0.3046231175040376,
+        "suffix_after_vehicle": 0.13196819319345213,
+        "suffix_after_stim": 0.14953696159696647
+      }
+    }
+  },
+  "scope": "Train-only replay plus actual fold fit with all held expression replaced; input normalization preceding this panel is outside this audit. An endpoint factorial alone cannot validate an unmeasured midpoint or within-unit cell trajectories."
+}

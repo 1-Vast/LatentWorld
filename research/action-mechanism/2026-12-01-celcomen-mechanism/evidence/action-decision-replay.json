@@ -1,0 +1,875 @@
+{
+  "input_sha256": {
+    "wells.npz": "301d03223986afb913afc6c11e1c0ceaae1347a9ba09a9c2a13660665cb3c795",
+    "evidence/predictions.npz": "114644cd2a553879771921caff27d1970b041741a33654f72592b4f9ef238978",
+    "evidence/unit_scores.csv": "8d8486be0c1e407ac1fd288d9bc9957698f9581816be988aee481ff5e5b7141f",
+    "run.py": "6dbf4002c719d0b6f8cec6fc65b4bdb0d5526cecf640ee456c53481600fa1384"
+  },
+  "protocol_sha256": "dffc2a1040cc93c731d11779aed926546ace917b79901d3ad9e2612b98aba3ca",
+  "script_sha256": "acbda2f07af35afa6ae03d752aca5466004887bdbef0910117f604c0a63ef9c0",
+  "python_version": "3.14.4",
+  "numpy_version": "2.4.4",
+  "archived_rows_verified": 2376,
+  "max_archived_rmse_mapping_error": 0.0,
+  "coverage_by_line_and_repeat": [
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "plates": 12,
+      "plates_with_same_dose_pairs": 12,
+      "wells": 88,
+      "candidate_pairs": 316,
+      "same_dose_pairs": 136
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "plates": 6,
+      "plates_with_same_dose_pairs": 6,
+      "wells": 44,
+      "candidate_pairs": 158,
+      "same_dose_pairs": 68
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "plates": 6,
+      "plates_with_same_dose_pairs": 6,
+      "wells": 44,
+      "candidate_pairs": 158,
+      "same_dose_pairs": 68
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "plates": 12,
+      "plates_with_same_dose_pairs": 12,
+      "wells": 88,
+      "candidate_pairs": 316,
+      "same_dose_pairs": 136
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "plates": 6,
+      "plates_with_same_dose_pairs": 6,
+      "wells": 44,
+      "candidate_pairs": 158,
+      "same_dose_pairs": 68
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "plates": 6,
+      "plates_with_same_dose_pairs": 6,
+      "wells": 44,
+      "candidate_pairs": 158,
+      "same_dose_pairs": 68
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "plates": 12,
+      "plates_with_same_dose_pairs": 12,
+      "wells": 88,
+      "candidate_pairs": 316,
+      "same_dose_pairs": 136
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "plates": 6,
+      "plates_with_same_dose_pairs": 6,
+      "wells": 44,
+      "candidate_pairs": 158,
+      "same_dose_pairs": 68
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "plates": 6,
+      "plates_with_same_dose_pairs": 6,
+      "wells": 44,
+      "candidate_pairs": 158,
+      "same_dose_pairs": 68
+    }
+  ],
+  "by_line_and_repeat": [
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.009161918552074154,
+      "pairwise_concordance": 0.6415343915343915,
+      "same_dose_concordance": 0.6060185185185185
+    },
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.009936004372264155,
+      "pairwise_concordance": 0.6602513227513228,
+      "same_dose_concordance": 0.6625
+    },
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.006399577910882571,
+      "pairwise_concordance": 0.7092592592592593,
+      "same_dose_concordance": 0.6819444444444444
+    },
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.004775665930319321,
+      "pairwise_concordance": 0.7074735449735449,
+      "same_dose_concordance": 0.6930555555555555
+    },
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.02737227984618131,
+      "pairwise_concordance": 0.6058201058201058,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.006079267199366359,
+      "pairwise_concordance": 0.7210978835978836,
+      "same_dose_concordance": 0.6972222222222223
+    },
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.03782935511152367,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_1",
+      "repeat": "all",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.018829703816915993,
+      "pairwise_concordance": 0.642636684303351,
+      "same_dose_concordance": 0.6449074074074074
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.008179176959961098,
+      "pairwise_concordance": 0.6677689594356261,
+      "same_dose_concordance": 0.6333333333333333
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.009529434991350545,
+      "pairwise_concordance": 0.5891534391534391,
+      "same_dose_concordance": 0.5888888888888889
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.003354642394667535,
+      "pairwise_concordance": 0.7277777777777779,
+      "same_dose_concordance": 0.7611111111111111
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.0032088039316969658,
+      "pairwise_concordance": 0.7129629629629629,
+      "same_dose_concordance": 0.7722222222222223
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.026206964507196784,
+      "pairwise_concordance": 0.5989417989417989,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.0061092016643995274,
+      "pairwise_concordance": 0.7097883597883597,
+      "same_dose_concordance": 0.6972222222222223
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.0331465405857561,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep1",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.017841140312826066,
+      "pairwise_concordance": 0.6545414462081128,
+      "same_dose_concordance": 0.6472222222222223
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.010144660144187212,
+      "pairwise_concordance": 0.6152998236331569,
+      "same_dose_concordance": 0.5787037037037036
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.010342573753177766,
+      "pairwise_concordance": 0.7313492063492064,
+      "same_dose_concordance": 0.736111111111111
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.009444513427097607,
+      "pairwise_concordance": 0.6907407407407408,
+      "same_dose_concordance": 0.6027777777777777
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.006342527928941677,
+      "pairwise_concordance": 0.701984126984127,
+      "same_dose_concordance": 0.6138888888888889
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.028537595185165836,
+      "pairwise_concordance": 0.6126984126984126,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.006049332734333189,
+      "pairwise_concordance": 0.7324074074074073,
+      "same_dose_concordance": 0.6972222222222223
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.04251216963729123,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_1",
+      "repeat": "rep2",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.01981826732100592,
+      "pairwise_concordance": 0.6307319223985891,
+      "same_dose_concordance": 0.6425925925925925
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.014723011611427006,
+      "pairwise_concordance": 0.6397927689594356,
+      "same_dose_concordance": 0.5958333333333333
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.02964635926295948,
+      "pairwise_concordance": 0.6128306878306878,
+      "same_dose_concordance": 0.5930555555555556
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.004932150808543038,
+      "pairwise_concordance": 0.6999999999999998,
+      "same_dose_concordance": 0.7291666666666666
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.01574363109673646,
+      "pairwise_concordance": 0.6801587301587301,
+      "same_dose_concordance": 0.7291666666666669
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.03862386046423499,
+      "pairwise_concordance": 0.5685846560846561,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.016781689605380255,
+      "pairwise_concordance": 0.7314153439153439,
+      "same_dose_concordance": 0.8138888888888888
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.05050307073339788,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_2",
+      "repeat": "all",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.042632855754556644,
+      "pairwise_concordance": 0.5710097001763669,
+      "same_dose_concordance": 0.5777777777777778
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.015047255618078468,
+      "pairwise_concordance": 0.6123456790123457,
+      "same_dose_concordance": 0.5444444444444444
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.033904484899746734,
+      "pairwise_concordance": 0.635978835978836,
+      "same_dose_concordance": 0.6694444444444444
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.0,
+      "pairwise_concordance": 0.7734126984126983,
+      "same_dose_concordance": 0.7888888888888889
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.005844147750408655,
+      "pairwise_concordance": 0.7096560846560847,
+      "same_dose_concordance": 0.7055555555555556
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.04157175772581146,
+      "pairwise_concordance": 0.5230158730158729,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.01891397614160662,
+      "pairwise_concordance": 0.708994708994709,
+      "same_dose_concordance": 0.8138888888888888
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.04839328026523998,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep1",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.02657375950047342,
+      "pairwise_concordance": 0.6067460317460317,
+      "same_dose_concordance": 0.6287037037037037
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.014398767604775547,
+      "pairwise_concordance": 0.6672398589065255,
+      "same_dose_concordance": 0.6472222222222221
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.025388233626172225,
+      "pairwise_concordance": 0.5896825396825397,
+      "same_dose_concordance": 0.5166666666666667
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.009864301617086076,
+      "pairwise_concordance": 0.6265873015873016,
+      "same_dose_concordance": 0.6694444444444444
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.025643114443064264,
+      "pairwise_concordance": 0.6506613756613757,
+      "same_dose_concordance": 0.7527777777777778
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.035675963202658506,
+      "pairwise_concordance": 0.6141534391534392,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.014649403069153888,
+      "pairwise_concordance": 0.7538359788359789,
+      "same_dose_concordance": 0.8138888888888888
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.05261286120155576,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_2",
+      "repeat": "rep2",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.05869195200863986,
+      "pairwise_concordance": 0.5352733686067018,
+      "same_dose_concordance": 0.5268518518518518
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.021366510529560952,
+      "pairwise_concordance": 0.5520943562610229,
+      "same_dose_concordance": 0.5231481481481483
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.015913180340258567,
+      "pairwise_concordance": 0.5912698412698413,
+      "same_dose_concordance": 0.5319444444444444
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.014684790313577384,
+      "pairwise_concordance": 0.6493386243386244,
+      "same_dose_concordance": 0.6708333333333334
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.009033883055900636,
+      "pairwise_concordance": 0.7067460317460318,
+      "same_dose_concordance": 0.7208333333333333
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.0173368650770171,
+      "pairwise_concordance": 0.5903439153439153,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.008990717157753228,
+      "pairwise_concordance": 0.7558201058201058,
+      "same_dose_concordance": 0.7805555555555556
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.03842506929978292,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_3",
+      "repeat": "all",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.029195096635089693,
+      "pairwise_concordance": 0.513558201058201,
+      "same_dose_concordance": 0.5212962962962963
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.01534341533862004,
+      "pairwise_concordance": 0.5385802469135803,
+      "same_dose_concordance": 0.48425925925925917
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.010216618015138627,
+      "pairwise_concordance": 0.5436507936507936,
+      "same_dose_concordance": 0.5138888888888888
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.0044213193152308275,
+      "pairwise_concordance": 0.6855820105820106,
+      "same_dose_concordance": 0.6222222222222222
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.001409731688942286,
+      "pairwise_concordance": 0.667063492063492,
+      "same_dose_concordance": 0.6722222222222222
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.019455186152905972,
+      "pairwise_concordance": 0.5363756613756614,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.005462252423637016,
+      "pairwise_concordance": 0.7497354497354497,
+      "same_dose_concordance": 0.7805555555555556
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.04005972948097239,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep1",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.021043579714360373,
+      "pairwise_concordance": 0.5421957671957672,
+      "same_dose_concordance": 0.487962962962963
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "arm": "additive_latent",
+      "seed": "mean",
+      "top1_regret": 0.02738960572050186,
+      "pairwise_concordance": 0.5656084656084656,
+      "same_dose_concordance": 0.562037037037037
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "arm": "additive_ridge",
+      "seed": "mean",
+      "top1_regret": 0.021609742665378504,
+      "pairwise_concordance": 0.6388888888888888,
+      "same_dose_concordance": 0.5499999999999999
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "arm": "condition_shift",
+      "seed": "mean",
+      "top1_regret": 0.02494826131192394,
+      "pairwise_concordance": 0.613095238095238,
+      "same_dose_concordance": 0.7194444444444444
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "arm": "direct_condition_cost",
+      "seed": "mean",
+      "top1_regret": 0.016658034422858983,
+      "pairwise_concordance": 0.7464285714285714,
+      "same_dose_concordance": 0.7694444444444445
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "arm": "dose_only_cost",
+      "seed": "mean",
+      "top1_regret": 0.015218544001128237,
+      "pairwise_concordance": 0.6443121693121694,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "arm": "other_repeat_same_line",
+      "seed": "mean",
+      "top1_regret": 0.012519181891869438,
+      "pairwise_concordance": 0.761904761904762,
+      "same_dose_concordance": 0.7805555555555556
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "arm": "persistence",
+      "seed": "mean",
+      "top1_regret": 0.03679040911859347,
+      "pairwise_concordance": 0.5,
+      "same_dose_concordance": 0.5
+    },
+    {
+      "line": "line_3",
+      "repeat": "rep2",
+      "arm": "shared_scratch",
+      "seed": "mean",
+      "top1_regret": 0.03734661355581902,
+      "pairwise_concordance": 0.484920634920635,
+      "same_dose_concordance": 0.5546296296296296
+    }
+  ],
+  "equal_line_macro_by_repeat": {
+    "all": {
+      "additive_latent": {
+        "top1_regret": 0.015083813564354037,
+        "pairwise_concordance": 0.61114050558495,
+        "same_dose_concordance": 0.5750000000000001
+      },
+      "additive_ridge": {
+        "top1_regret": 0.01849851465849407,
+        "pairwise_concordance": 0.6214506172839506,
+        "same_dose_concordance": 0.5958333333333333
+      },
+      "condition_shift": {
+        "top1_regret": 0.008672173011000997,
+        "pairwise_concordance": 0.6861992945326278,
+        "same_dose_concordance": 0.6939814814814814
+      },
+      "direct_condition_cost": {
+        "top1_regret": 0.00985106002765214,
+        "pairwise_concordance": 0.6981261022927688,
+        "same_dose_concordance": 0.7143518518518519
+      },
+      "dose_only_cost": {
+        "top1_regret": 0.0277776684624778,
+        "pairwise_concordance": 0.5882495590828923,
+        "same_dose_concordance": 0.5
+      },
+      "other_repeat_same_line": {
+        "top1_regret": 0.010617224654166613,
+        "pairwise_concordance": 0.7361111111111112,
+        "same_dose_concordance": 0.7638888888888888
+      },
+      "persistence": {
+        "top1_regret": 0.04225249838156816,
+        "pairwise_concordance": 0.5,
+        "same_dose_concordance": 0.5
+      },
+      "shared_scratch": {
+        "top1_regret": 0.030219218735520775,
+        "pairwise_concordance": 0.575734861845973,
+        "same_dose_concordance": 0.5813271604938272
+      }
+    },
+    "rep1": {
+      "additive_latent": {
+        "top1_regret": 0.012856615972219869,
+        "pairwise_concordance": 0.6062316284538507,
+        "same_dose_concordance": 0.5540123456790123
+      },
+      "additive_ridge": {
+        "top1_regret": 0.017883512635411967,
+        "pairwise_concordance": 0.5895943562610229,
+        "same_dose_concordance": 0.5907407407407407
+      },
+      "condition_shift": {
+        "top1_regret": 0.002591987236632787,
+        "pairwise_concordance": 0.7289241622574956,
+        "same_dose_concordance": 0.724074074074074
+      },
+      "direct_condition_cost": {
+        "top1_regret": 0.003487561123682636,
+        "pairwise_concordance": 0.6965608465608465,
+        "same_dose_concordance": 0.7166666666666667
+      },
+      "dose_only_cost": {
+        "top1_regret": 0.029077969461971404,
+        "pairwise_concordance": 0.5527777777777777,
+        "same_dose_concordance": 0.5
+      },
+      "other_repeat_same_line": {
+        "top1_regret": 0.010161810076547722,
+        "pairwise_concordance": 0.7228395061728395,
+        "same_dose_concordance": 0.7638888888888888
+      },
+      "persistence": {
+        "top1_regret": 0.04053318344398949,
+        "pairwise_concordance": 0.5,
+        "same_dose_concordance": 0.5
+      },
+      "shared_scratch": {
+        "top1_regret": 0.02181949317588662,
+        "pairwise_concordance": 0.6011610817166373,
+        "same_dose_concordance": 0.5879629629629629
+      }
+    },
+    "rep2": {
+      "additive_latent": {
+        "top1_regret": 0.01731101115648821,
+        "pairwise_concordance": 0.6160493827160494,
+        "same_dose_concordance": 0.5959876543209877
+      },
+      "additive_ridge": {
+        "top1_regret": 0.019113516681576164,
+        "pairwise_concordance": 0.6533068783068784,
+        "same_dose_concordance": 0.6009259259259259
+      },
+      "condition_shift": {
+        "top1_regret": 0.014752358785369207,
+        "pairwise_concordance": 0.6434744268077601,
+        "same_dose_concordance": 0.6638888888888889
+      },
+      "direct_condition_cost": {
+        "top1_regret": 0.01621455893162164,
+        "pairwise_concordance": 0.6996913580246914,
+        "same_dose_concordance": 0.712037037037037
+      },
+      "dose_only_cost": {
+        "top1_regret": 0.026477367462984194,
+        "pairwise_concordance": 0.6237213403880071,
+        "same_dose_concordance": 0.5
+      },
+      "other_repeat_same_line": {
+        "top1_regret": 0.011072639231785504,
+        "pairwise_concordance": 0.7493827160493827,
+        "same_dose_concordance": 0.7638888888888888
+      },
+      "persistence": {
+        "top1_regret": 0.04397181331914682,
+        "pairwise_concordance": 0.5,
+        "same_dose_concordance": 0.5
+      },
+      "shared_scratch": {
+        "top1_regret": 0.03861894429515493,
+        "pairwise_concordance": 0.5503086419753086,
+        "same_dose_concordance": 0.5746913580246913
+      }
+    }
+  }
+}

@@ -1,0 +1,722 @@
+{
+  "parent_hash": "3eb4008e2ff2f897d67a4a51d506bcc4fd1208d7cc1c714d04f961537465db0e",
+  "static_archive_hash": "5d789afa9e24c9f1abd7022a0c5bac6d995e309fedf8a6c41d5a5559e8e5bc16",
+  "edge_features_hash": "ec7623bcddbf76d64dbb66ae2b7bd142fc62f4f192188b72c68ba5f611cb9345",
+  "seed": 406,
+  "rank": 8,
+  "full_batch": true,
+  "warm_steps": 60,
+  "branch_steps": 120,
+  "ramp_steps": 30,
+  "lr": 0.002,
+  "objectives": [
+    "static_reconstruction",
+    "paired_one_edge_flow_matching",
+    "one_step_rna",
+    "open_two_step_rna"
+  ],
+  "initial_hash": "fad645495d4c7dcc0e994f0c3d403d810f3e32c181205e5092c11e197f33896c",
+  "common_fork_hash": "4d45c18c8f370167af3ce5fb03e699f2d589b09d317178b82bc0824e81d3734b",
+  "shared_training_indices_hash": "35cf42c45419d35515f026ca79b7d347984f94464e7ec0d48a1f5d98fa319ab4",
+  "static_rows": {
+    "train": 2080,
+    "val": 32,
+    "test": 16
+  },
+  "shared_fork_gradient_probe": {
+    "frozen": {
+      "h2": 0.021640736609697342,
+      "d_h2_d_projection": 0.0,
+      "d_h2_d_mid": 0.000875357014592737
+    },
+    "detach": {
+      "h2": 0.021640736609697342,
+      "d_h2_d_projection": 0.0,
+      "d_h2_d_mid": 0.0
+    },
+    "joint": {
+      "h2": 0.021640736609697342,
+      "d_h2_d_projection": 0.0188682172447443,
+      "d_h2_d_mid": 0.000875357014592737
+    }
+  },
+  "arm_diagnostics": {
+    "frozen": {
+      "static_reconstruction_mse": {
+        "train": 0.00821040206638829,
+        "val": 0.012476144528388692,
+        "test": 0.004830406300810273
+      },
+      "principal_angle_degrees": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.010463348525485522,
+        0.01134365896691608,
+        0.021100618638824533,
+        0.03365679232188621
+      ]
+    },
+    "detach": {
+      "static_reconstruction_mse": {
+        "train": 0.008227012367446685,
+        "val": 0.012587269922814268,
+        "test": 0.004831095161838692
+      },
+      "principal_angle_degrees": [
+        0.02045459703133737,
+        0.02878370313664515,
+        0.08565012779843852,
+        0.15146418279723808,
+        0.4927971790296967,
+        0.8010667277874799,
+        1.0999399761306752,
+        4.031289093297716
+      ]
+    },
+    "joint": {
+      "static_reconstruction_mse": {
+        "train": 0.008216277989026582,
+        "val": 0.012548383862956917,
+        "test": 0.00485249184835862
+      },
+      "principal_angle_degrees": [
+        0.003975553507238973,
+        0.01677523003966071,
+        0.026561182619375685,
+        0.0279813358819198,
+        0.13316445341839686,
+        0.4085846581962068,
+        0.9716581810329384,
+        2.350044435850694
+      ]
+    }
+  },
+  "by_study": {
+    "Cuomo": {
+      "val": {
+        "direct_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.24269177200869751,
+            "Cuomo/expt_38": 0.11770927031753935,
+            "Cuomo/expt_45": 0.13040636644292686
+          },
+          "macro": 0.16360246958972124,
+          "n": 22
+        },
+        "common_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.33946715473202915,
+            "Cuomo/expt_38": 0.15561786387652154,
+            "Cuomo/expt_45": 0.14051173083401575
+          },
+          "macro": 0.21186558314752216,
+          "n": 22
+        },
+        "source_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.2371310029336513,
+            "Cuomo/expt_38": 0.24858772132730858,
+            "Cuomo/expt_45": 0.22862721422692373
+          },
+          "macro": 0.23811531282929455,
+          "n": 22
+        },
+        "frozen_mid_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.21694012783156094,
+            "Cuomo/expt_38": 0.1428117699637435,
+            "Cuomo/expt_45": 0.1515195479513272
+          },
+          "macro": 0.1704238152488772,
+          "n": 22
+        },
+        "frozen_open_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.1987228949425907,
+            "Cuomo/expt_38": 0.1464283007713064,
+            "Cuomo/expt_45": 0.13842984310037248
+          },
+          "macro": 0.16119367960475653,
+          "n": 22
+        },
+        "frozen_skip_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.19912249828812756,
+            "Cuomo/expt_38": 0.14833869994714624,
+            "Cuomo/expt_45": 0.14309789470532136
+          },
+          "macro": 0.16351969764686505,
+          "n": 22
+        },
+        "frozen_swap_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.18543725925199422,
+            "Cuomo/expt_38": 0.14987622643219717,
+            "Cuomo/expt_45": 0.13896546576755647
+          },
+          "macro": 0.1580929838172493,
+          "n": 22
+        },
+        "frozen_restart_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.18863243020085246,
+            "Cuomo/expt_38": 0.15449989585056909,
+            "Cuomo/expt_45": 0.1411674588470034
+          },
+          "macro": 0.16143326163280833,
+          "n": 22
+        },
+        "detach_mid_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.2198760653840608,
+            "Cuomo/expt_38": 0.14413291530299127,
+            "Cuomo/expt_45": 0.15228876428731025
+          },
+          "macro": 0.17209924832478743,
+          "n": 22
+        },
+        "detach_open_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.21900634533919824,
+            "Cuomo/expt_38": 0.15470297757450255,
+            "Cuomo/expt_45": 0.14605214045078424
+          },
+          "macro": 0.173253821121495,
+          "n": 22
+        },
+        "detach_skip_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.21078909959268421,
+            "Cuomo/expt_38": 0.1510559731006768,
+            "Cuomo/expt_45": 0.14586356153079355
+          },
+          "macro": 0.16923621140805153,
+          "n": 22
+        },
+        "detach_swap_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.2059479806487708,
+            "Cuomo/expt_38": 0.1567033360559093,
+            "Cuomo/expt_45": 0.14856836249585598
+          },
+          "macro": 0.17040655973351204,
+          "n": 22
+        },
+        "detach_restart_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.1978603322425046,
+            "Cuomo/expt_38": 0.15463561853392926,
+            "Cuomo/expt_45": 0.1452252750676078
+          },
+          "macro": 0.1659070752813472,
+          "n": 22
+        },
+        "joint_mid_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.21531098958905862,
+            "Cuomo/expt_38": 0.14437554811702552,
+            "Cuomo/expt_45": 0.15295912054807234
+          },
+          "macro": 0.17088188608471885,
+          "n": 22
+        },
+        "joint_open_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.2050079575841745,
+            "Cuomo/expt_38": 0.14741858253235027,
+            "Cuomo/expt_45": 0.1411783093968459
+          },
+          "macro": 0.1645349498377902,
+          "n": 22
+        },
+        "joint_skip_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.20249630883322867,
+            "Cuomo/expt_38": 0.14887775864050218,
+            "Cuomo/expt_45": 0.14465379888074206
+          },
+          "macro": 0.16534262211815764,
+          "n": 22
+        },
+        "joint_swap_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.19120082055043094,
+            "Cuomo/expt_38": 0.15159688549760358,
+            "Cuomo/expt_45": 0.14454665553901108
+          },
+          "macro": 0.1624481205290152,
+          "n": 22
+        },
+        "joint_restart_rna": {
+          "by_pool": {
+            "Cuomo/expt_21": 0.19707193927276984,
+            "Cuomo/expt_38": 0.15523482934357818,
+            "Cuomo/expt_45": 0.14400720791537366
+          },
+          "macro": 0.16543799217724056,
+          "n": 22
+        }
+      },
+      "test": {
+        "direct_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.15697795040684542,
+            "Cuomo/expt_41": 0.1708268570745799,
+            "Cuomo/expt_44": 0.12054608519071418
+          },
+          "macro": 0.14945029755737985,
+          "n": 36
+        },
+        "common_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.12133539134832771,
+            "Cuomo/expt_41": 0.16923827882704892,
+            "Cuomo/expt_44": 0.12033135451765346
+          },
+          "macro": 0.13696834156434337,
+          "n": 36
+        },
+        "source_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.23729613970465438,
+            "Cuomo/expt_41": 0.25800781492755737,
+            "Cuomo/expt_44": 0.23204287952310299
+          },
+          "macro": 0.24244894471843825,
+          "n": 36
+        },
+        "frozen_mid_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14177692247214807,
+            "Cuomo/expt_41": 0.16002269584740844,
+            "Cuomo/expt_44": 0.14538348826196737
+          },
+          "macro": 0.14906103552717462,
+          "n": 36
+        },
+        "frozen_open_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14986158331105762,
+            "Cuomo/expt_41": 0.16256390226106254,
+            "Cuomo/expt_44": 0.12667918686155102
+          },
+          "macro": 0.14636822414455705,
+          "n": 36
+        },
+        "frozen_skip_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14625133067461824,
+            "Cuomo/expt_41": 0.16550840859785867,
+            "Cuomo/expt_44": 0.12896365246563365
+          },
+          "macro": 0.14690779724603686,
+          "n": 36
+        },
+        "frozen_swap_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14318962680223232,
+            "Cuomo/expt_41": 0.1672984277712182,
+            "Cuomo/expt_44": 0.13089635882775685
+          },
+          "macro": 0.14712813780040246,
+          "n": 36
+        },
+        "frozen_restart_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.13671657845081056,
+            "Cuomo/expt_41": 0.16984632319821605,
+            "Cuomo/expt_44": 0.12596695970708735
+          },
+          "macro": 0.14417662045203797,
+          "n": 36
+        },
+        "detach_mid_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14772803546675412,
+            "Cuomo/expt_41": 0.16150768841251262,
+            "Cuomo/expt_44": 0.1451498060806625
+          },
+          "macro": 0.1514618433199764,
+          "n": 36
+        },
+        "detach_open_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14707703245544898,
+            "Cuomo/expt_41": 0.1672650075455087,
+            "Cuomo/expt_44": 0.12958247456754743
+          },
+          "macro": 0.14797483818950172,
+          "n": 36
+        },
+        "detach_skip_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14859662294819928,
+            "Cuomo/expt_41": 0.17026308015173816,
+            "Cuomo/expt_44": 0.13195026371650714
+          },
+          "macro": 0.15026998893881485,
+          "n": 36
+        },
+        "detach_swap_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14862929890070575,
+            "Cuomo/expt_41": 0.17037909059552928,
+            "Cuomo/expt_44": 0.12841590622189683
+          },
+          "macro": 0.14914143190604393,
+          "n": 36
+        },
+        "detach_restart_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14121415850064586,
+            "Cuomo/expt_41": 0.17011147923713058,
+            "Cuomo/expt_44": 0.12745945035231396
+          },
+          "macro": 0.14626169603003014,
+          "n": 36
+        },
+        "joint_mid_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14231158535542798,
+            "Cuomo/expt_41": 0.16160135588776264,
+            "Cuomo/expt_44": 0.14655937091226387
+          },
+          "macro": 0.1501574373851515,
+          "n": 36
+        },
+        "joint_open_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.15150546201809992,
+            "Cuomo/expt_41": 0.1612695701842297,
+            "Cuomo/expt_44": 0.12709943855892306
+          },
+          "macro": 0.1466248235870842,
+          "n": 36
+        },
+        "joint_skip_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14717704453063218,
+            "Cuomo/expt_41": 0.1673858151934966,
+            "Cuomo/expt_44": 0.13070368946549624
+          },
+          "macro": 0.14842218306320834,
+          "n": 36
+        },
+        "joint_swap_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14402390219779193,
+            "Cuomo/expt_41": 0.16679723708468175,
+            "Cuomo/expt_44": 0.1322735047373445
+          },
+          "macro": 0.14769821467327274,
+          "n": 36
+        },
+        "joint_restart_rna": {
+          "by_pool": {
+            "Cuomo/expt_28": 0.14037263105704473,
+            "Cuomo/expt_41": 0.17162505306927553,
+            "Cuomo/expt_44": 0.12817309990277287
+          },
+          "macro": 0.14672359467636437,
+          "n": 36
+        }
+      }
+    },
+    "Jerber": {
+      "val": {
+        "direct_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.14056325692624538,
+            "Jerber/pool9": 0.11744094347199013
+          },
+          "macro": 0.12900210019911776,
+          "n": 35
+        },
+        "common_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.1395461999895331,
+            "Jerber/pool9": 0.1337392935271401
+          },
+          "macro": 0.1366427467583366,
+          "n": 35
+        },
+        "source_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.39425078518944984,
+            "Jerber/pool9": 0.36715392452756557
+          },
+          "macro": 0.3807023548585077,
+          "n": 35
+        },
+        "frozen_mid_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.15658355851465544,
+            "Jerber/pool9": 0.13155411159336017
+          },
+          "macro": 0.1440688350540078,
+          "n": 35
+        },
+        "frozen_open_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.15250561997062514,
+            "Jerber/pool9": 0.13580590142290966
+          },
+          "macro": 0.1441557606967674,
+          "n": 35
+        },
+        "frozen_skip_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.16239687029600192,
+            "Jerber/pool9": 0.14682767811449315
+          },
+          "macro": 0.15461227420524754,
+          "n": 35
+        },
+        "frozen_swap_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.15137391230184657,
+            "Jerber/pool9": 0.1364062777890523
+          },
+          "macro": 0.14389009504544942,
+          "n": 35
+        },
+        "frozen_restart_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.1445303117496124,
+            "Jerber/pool9": 0.13564979727028456
+          },
+          "macro": 0.1400900545099485,
+          "n": 35
+        },
+        "detach_mid_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.15676704127223115,
+            "Jerber/pool9": 0.13413794462818843
+          },
+          "macro": 0.1454524929502098,
+          "n": 35
+        },
+        "detach_open_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.14728519795729147,
+            "Jerber/pool9": 0.13574293020715916
+          },
+          "macro": 0.14151406408222533,
+          "n": 35
+        },
+        "detach_skip_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.1522407207587473,
+            "Jerber/pool9": 0.13858093148745831
+          },
+          "macro": 0.1454108261231028,
+          "n": 35
+        },
+        "detach_swap_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.14719190323421114,
+            "Jerber/pool9": 0.13567688664738767
+          },
+          "macro": 0.1414343949407994,
+          "n": 35
+        },
+        "detach_restart_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.1436492241104034,
+            "Jerber/pool9": 0.13576555717987362
+          },
+          "macro": 0.1397073906451385,
+          "n": 35
+        },
+        "joint_mid_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.1568823073774473,
+            "Jerber/pool9": 0.1329027823739229
+          },
+          "macro": 0.1448925448756851,
+          "n": 35
+        },
+        "joint_open_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.15104697890217259,
+            "Jerber/pool9": 0.13586649968682507
+          },
+          "macro": 0.14345673929449881,
+          "n": 35
+        },
+        "joint_skip_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.1589330980443224,
+            "Jerber/pool9": 0.14353677185532893
+          },
+          "macro": 0.15123493494982565,
+          "n": 35
+        },
+        "joint_swap_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.14989235554328514,
+            "Jerber/pool9": 0.13602272681694844
+          },
+          "macro": 0.14295754118011678,
+          "n": 35
+        },
+        "joint_restart_rna": {
+          "by_pool": {
+            "Jerber/pool7": 0.1434402290945638,
+            "Jerber/pool9": 0.13519132896713001
+          },
+          "macro": 0.1393157790308469,
+          "n": 35
+        }
+      },
+      "test": {
+        "direct_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.10713619934848516,
+            "Jerber/pool4": 0.11734456338552558
+          },
+          "macro": 0.11224038136700537,
+          "n": 25
+        },
+        "common_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11630480572528487,
+            "Jerber/pool4": 0.1303951278896207
+          },
+          "macro": 0.12334996680745279,
+          "n": 25
+        },
+        "source_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.38366755334618524,
+            "Jerber/pool4": 0.37199020820982914
+          },
+          "macro": 0.3778288807780072,
+          "n": 25
+        },
+        "frozen_mid_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.1468664937774493,
+            "Jerber/pool4": 0.12690718418362912
+          },
+          "macro": 0.13688683898053922,
+          "n": 25
+        },
+        "frozen_open_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11766833167772885,
+            "Jerber/pool4": 0.1331945144699656
+          },
+          "macro": 0.12543142307384722,
+          "n": 25
+        },
+        "frozen_skip_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.14424357209193603,
+            "Jerber/pool4": 0.14247350686969507
+          },
+          "macro": 0.14335853948081556,
+          "n": 25
+        },
+        "frozen_swap_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11920444102950424,
+            "Jerber/pool4": 0.13224096788080417
+          },
+          "macro": 0.1257227044551542,
+          "n": 25
+        },
+        "frozen_restart_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.12127345574306984,
+            "Jerber/pool4": 0.13419229882040926
+          },
+          "macro": 0.12773287728173954,
+          "n": 25
+        },
+        "detach_mid_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.14868710619298048,
+            "Jerber/pool4": 0.12844109756056016
+          },
+          "macro": 0.13856410187677032,
+          "n": 25
+        },
+        "detach_open_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11975524638025556,
+            "Jerber/pool4": 0.13272055720455725
+          },
+          "macro": 0.1262379017924064,
+          "n": 25
+        },
+        "detach_skip_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.12949028052445052,
+            "Jerber/pool4": 0.13515717851613926
+          },
+          "macro": 0.1323237295202949,
+          "n": 25
+        },
+        "detach_swap_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11954942825457215,
+            "Jerber/pool4": 0.13270880862992918
+          },
+          "macro": 0.12612911844225067,
+          "n": 25
+        },
+        "detach_restart_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11684281118141977,
+            "Jerber/pool4": 0.1349516110900688
+          },
+          "macro": 0.12589721113574429,
+          "n": 25
+        },
+        "joint_mid_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.14665624883685807,
+            "Jerber/pool4": 0.12729750827565223
+          },
+          "macro": 0.13697687855625515,
+          "n": 25
+        },
+        "joint_open_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11817669939161866,
+            "Jerber/pool4": 0.1335842340641073
+          },
+          "macro": 0.125880466727863,
+          "n": 25
+        },
+        "joint_skip_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.14199953747419208,
+            "Jerber/pool4": 0.14109040759372876
+          },
+          "macro": 0.14154497253396042,
+          "n": 25
+        },
+        "joint_swap_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11851989008588595,
+            "Jerber/pool4": 0.13299410357224797
+          },
+          "macro": 0.12575699682906696,
+          "n": 25
+        },
+        "joint_restart_rna": {
+          "by_pool": {
+            "Jerber/pool1": 0.11867904696700385,
+            "Jerber/pool4": 0.134622733431489
+          },
+          "macro": 0.1266508901992464,
+          "n": 25
+        }
+      }
+    }
+  }
+}

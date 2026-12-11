@@ -1,0 +1,109 @@
+--- a/src/world/path_batch.py
++++ b/src/world/path_batch.py
+@@ -34,6 +34,18 @@
+             raise ValueError('fit cache supports training and validation rows only')
+         self.position = dict(zip(map(int, rows), range(len(rows))))
+         self.arrays = {}
++        try:
++            self._fill(folder, model, archive, stats, config, device, rows)
++        except BaseException:
++            self.close()
++            raise
++
++    def close(self):
++        for array in self.arrays.values():
++            array._mmap.close()
++        self.arrays.clear()
++
++    def _fill(self, folder, model, archive, stats, config, device, rows):
+         for start in range(0, len(rows), config.batch):
+             chunk = rows[start:start+config.batch]
+             batch = archive.batch(chunk, stats, device, config.cap)
+@@ -93,7 +105,8 @@
+             for step,(b,(z,y,observed)) in enumerate(zip(schedules,targets)):
+                 state = advance(model,state,b,kind if step==0 else 'pretreatment')
+                 pred = masked_mean(model.world.decode(state['z']),state['valid'])
+-                rna = ((pred-y).square()*observed).sum(-1)/observed.sum(-1)
++                error = (pred-y).masked_fill(~observed, 0.)
++                rna = error.square().sum(-1)/observed.sum(-1)
+                 total = total + rna + (model.world.state_mean(state)-z).square().mean(-1)
+             losses.append(total/horizon)
+     return torch.cat(losses).mean()
+--- a/src/world/trajectory.py
++++ b/src/world/trajectory.py
+@@ -155,35 +155,38 @@
+     opt=torch.optim.AdamW([v for v in model.parameters() if v.requires_grad],lr=config.lr)
+     scaler=torch.amp.GradScaler('cuda',enabled=config.precision=='fp16')
+     rng=np.random.default_rng(config.seed)
++    from contextlib import ExitStack
+     from tempfile import TemporaryDirectory
+     from .path_batch import FrozenRows, path_objective, supports
+-    folder=cache=None
+-    if path_batching=='cache' and supports(model,a,config):
+-        folder=TemporaryDirectory()
+-        cache=FrozenRows(folder.name,model,a,stats,config,device,np.flatnonzero(a.splits!='test'))
+-    def objective(chains, generator):
+-        return path_objective(model,a,chains,stats,config,device,generator,path_batching,cache)
+-    history=[];best=float('inf');chosen=None
+-    for i in range(1,config.steps+1):
+-        opt.zero_grad(set_to_none=True)
+-        for _ in range(config.accumulation_steps):
+-            samples=[]
+-            for j in rng.choice(len(train),size=min(len(train),config.batch),replace=False):
+-                chain=train[j]
+-                start=rng.integers(len(chain))
+-                samples.append(chain[start:start+horizon])
+-            with _autocast(config,device):
+-                loss=objective(samples,rng)
+-            if not torch.isfinite(loss): raise ValueError('nonfinite trajectory objective')
+-            scaler.scale(loss/config.accumulation_steps).backward()
+-        _optimizer_step(model,opt,scaler)
+-        if i==config.steps or i%config.eval_every==0:
+-            vrng=np.random.default_rng(config.seed+1)
+-            with torch.no_grad():
+-                value=float(objective(valid,vrng))
+-            history.append(dict(step=i,train=float(loss.detach()),validation=value))
+-            if value<best:
+-                best=value;chosen=_cpu_state(model)
++    with ExitStack() as resources:
++        cache=None
++        if path_batching=='cache' and supports(model,a,config):
++            folder=resources.enter_context(TemporaryDirectory())
++            cache=FrozenRows(folder,model,a,stats,config,device,np.flatnonzero(a.splits!='test'))
++            resources.callback(cache.close)
++        def objective(chains, generator):
++            return path_objective(model,a,chains,stats,config,device,generator,path_batching,cache)
++        history=[];best=float('inf');chosen=None
++        for i in range(1,config.steps+1):
++            opt.zero_grad(set_to_none=True)
++            for _ in range(config.accumulation_steps):
++                samples=[]
++                for j in rng.choice(len(train),size=min(len(train),config.batch),replace=False):
++                    chain=train[j]
++                    start=rng.integers(len(chain))
++                    samples.append(chain[start:start+horizon])
++                with _autocast(config,device):
++                    loss=objective(samples,rng)
++                if not torch.isfinite(loss): raise ValueError('nonfinite trajectory objective')
++                scaler.scale(loss/config.accumulation_steps).backward()
++            _optimizer_step(model,opt,scaler)
++            if i==config.steps or i%config.eval_every==0:
++                vrng=np.random.default_rng(config.seed+1)
++                with torch.no_grad():
++                    value=float(objective(valid,vrng))
++                history.append(dict(step=i,train=float(loss.detach()),validation=value))
++                if value<best:
++                    best=value;chosen=_cpu_state(model)
+     if chosen is None: raise ValueError('no finite validation trajectory')
+     model.load_state_dict(chosen)
+     info=dict(parent_info)
+@@ -212,9 +215,6 @@
+         for r in ("train","val"):
+             info[r+"_populations"]=split_registry[r]["population"]
+     save(out,info)
+-    if folder is not None:
+-        cache.arrays.clear()
+-        folder.cleanup()
+     return history
+ 
+ 

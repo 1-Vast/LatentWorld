@@ -1,0 +1,228 @@
+{
+  "panel": {
+    "commit": "a1e30191aec6373194c8609f1a342915e8c8c773",
+    "cut_hours": 20.0,
+    "prefix_frames": 15252,
+    "dates": {
+      "220609": {
+        "conditions": 8,
+        "signal_field_frames": 4112,
+        "if_fields": 24,
+        "if_cells": 16084,
+        "frame_hours_range": [
+          -0.5,
+          42.166666666666664
+        ],
+        "frame_intervals_hours": [
+          0.166667
+        ]
+      },
+      "220629": {
+        "conditions": 16,
+        "signal_field_frames": 12336,
+        "if_fields": 48,
+        "if_cells": 10343,
+        "frame_hours_range": [
+          -0.5,
+          42.166666666666664
+        ],
+        "frame_intervals_hours": [
+          0.166667
+        ]
+      },
+      "220812": {
+        "conditions": 18,
+        "signal_field_frames": 17408,
+        "if_fields": 136,
+        "if_cells": 49731,
+        "frame_hours_range": [
+          -0.5,
+          42.0
+        ],
+        "frame_intervals_hours": [
+          0.166667
+        ]
+      }
+    }
+  },
+  "model": {
+    "dates": {
+      "220629": {
+        "conditions": 16,
+        "pairs": 8,
+        "span_hours": [
+          10.0
+        ]
+      },
+      "220812": {
+        "conditions": 15,
+        "pairs": 49,
+        "span_hours": [
+          2.5,
+          5.0,
+          7.0,
+          7.5,
+          9.5,
+          10.0,
+          12.0,
+          12.5,
+          14.5,
+          15.0,
+          17.0,
+          19.5,
+          22.0
+        ]
+      }
+    },
+    "future_blinding": {
+      "220629": {
+        "changed_rows": {
+          "signal.tsv.gz": 6432,
+          "endpoint.tsv.gz": 48,
+          "endpoint_cells.tsv.gz": 10343
+        },
+        "max_abs_forecast_change": 0.0,
+        "max_abs_truth_change": [
+          49.17255127869305,
+          1.6233548590753761,
+          0.6286241588566455
+        ]
+      },
+      "220812": {
+        "changed_rows": {
+          "signal.tsv.gz": 9044,
+          "endpoint.tsv.gz": 136,
+          "endpoint_cells.tsv.gz": 49731
+        },
+        "max_abs_forecast_change": 0.0,
+        "max_abs_truth_change": [
+          52.65398392109899,
+          1.7425981213561634,
+          0.9529693042052392
+        ]
+      }
+    },
+    "date_then_dose_equal_rmse": {
+      "current": [
+        0.2056243910568694,
+        0.35796342098652145,
+        0.7291407368685959
+      ],
+      "integral": [
+        0.2056243910568694,
+        0.20945920477685728,
+        0.2677366209785783
+      ],
+      "leaky": [
+        0.2056243910568694,
+        0.2616845107019435,
+        0.3566015197604126
+      ],
+      "observed_current": [
+        0.2058226905222584,
+        0.35811349886141136,
+        0.7292097714427636
+      ],
+      "observed_integral": [
+        0.2058226905222584,
+        0.22353814445852146,
+        0.2558697486526009
+      ],
+      "observed_leaky": [
+        0.2058226905222584,
+        0.26089832379724553,
+        0.33368873257641496
+      ],
+      "swap_integral": [
+        0.2056243910568694,
+        0.20789363517614234,
+        0.29628714201082673
+      ],
+      "swap_leaky": [
+        0.2056243910568694,
+        0.2621436529869756,
+        0.362903915056973
+      ],
+      "prior_integral": [
+        0.20562547407835666,
+        0.20625840023616474,
+        0.26956488811990437
+      ],
+      "direct": [
+        0.3690596713377213,
+        0.2193824440820787,
+        0.6054515078482313
+      ],
+      "observed_direct": [
+        0.3789256230011422,
+        0.2051254554836749,
+        0.5986849970724255
+      ],
+      "zero": [
+        0.3962985633907347,
+        0.5159600855927639,
+        0.5978386037561944
+      ],
+      "common": [
+        0.4963896741239992,
+        0.31797804510291655,
+        0.42122828290820763
+      ],
+      "common_scaled": [
+        0.45737471743721075,
+        0.41398439197718656,
+        0.538897534245961
+      ]
+    },
+    "observed_direct_and_cut_jacobians": {
+      "220629": {
+        "rows": 16,
+        "endpoint_jacobians": {
+          "current": {
+            "endpoint_max_abs": 2.168404344971009e-19,
+            "endpoints_equal_to_knot": 0,
+            "pairs": 8,
+            "pair_max_abs": 2.168404344971009e-19
+          },
+          "integral": {
+            "endpoint_max_abs": 8.326672684688674e-17,
+            "endpoints_equal_to_knot": 0,
+            "pairs": 8,
+            "pair_max_abs": 1.3877787807814457e-16
+          },
+          "leaky": {
+            "endpoint_max_abs": 1.3877787807814457e-16,
+            "endpoints_equal_to_knot": 0,
+            "pairs": 8,
+            "pair_max_abs": 1.6653345369377348e-16
+          }
+        },
+        "observed_direct_max_abs": 0.0
+      },
+      "220812": {
+        "rows": 15,
+        "endpoint_jacobians": {
+          "current": {
+            "endpoint_max_abs": 1.734723475976807e-18,
+            "endpoints_equal_to_knot": 0,
+            "pairs": 49,
+            "pair_max_abs": 1.734723475976807e-18
+          },
+          "integral": {
+            "endpoint_max_abs": 2.220446049250313e-16,
+            "endpoints_equal_to_knot": 0,
+            "pairs": 49,
+            "pair_max_abs": 2.7755575615628914e-16
+          },
+          "leaky": {
+            "endpoint_max_abs": 1.942890293094024e-16,
+            "endpoints_equal_to_knot": 0,
+            "pairs": 49,
+            "pair_max_abs": 1.942890293094024e-16
+          }
+        },
+        "observed_direct_max_abs": 0.0
+      }
+    }
+  }
+}

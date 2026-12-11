@@ -1,0 +1,72 @@
+{
+  "system": "Windows-11-10.0.26300-SP0",
+  "torch": "2.12.0+cpu",
+  "device": "cpu",
+  "patch_sha256": "a36bc9c9dc8cfe715e5d7179809623a99342865612172b246d2827b9166b77c4",
+  "git_apply_check_and_apply": true,
+  "mixed_panels": {
+    "0.0": {
+      "serial": {
+        "loss": 0.6787274479866028,
+        "gradient_relative_l2": 0.0
+      },
+      "group": {
+        "loss": 0.6787274479866028,
+        "gradient_relative_l2": 7.652422818882056e-07
+      },
+      "fuse": {
+        "loss": 0.6787274479866028,
+        "gradient_relative_l2": 6.213286780424697e-07
+      },
+      "cache": {
+        "loss": 0.6787274479866028,
+        "gradient_relative_l2": 5.681408230872295e-07
+      }
+    },
+    "1e+22": {
+      "serial": {
+        "loss": 0.6787274479866028,
+        "gradient_relative_l2": 0.0
+      },
+      "group": {
+        "loss": 0.6787274479866028,
+        "gradient_relative_l2": 7.652422818882056e-07
+      },
+      "fuse": {
+        "loss": 0.6787274479866028,
+        "gradient_relative_l2": 6.213286780424697e-07
+      },
+      "cache": {
+        "loss": 0.6787274479866028,
+        "gradient_relative_l2": 5.681408230872295e-07
+      }
+    }
+  },
+  "cache_closed_on_success": true,
+  "injected_failures": {
+    "construct": {
+      "same_exception": true,
+      "directory_removed": true,
+      "calls": 2
+    },
+    "train": {
+      "same_exception": true,
+      "directory_removed": true,
+      "calls": 1
+    }
+  },
+  "jerber_two_updates_accumulation_two": {
+    "serial": {
+      "validation": 1.4206740856170654,
+      "max_weight_difference": 0.0
+    },
+    "group": {
+      "validation": 1.4206740856170654,
+      "max_weight_difference": 9.313225746154785e-10
+    },
+    "cache": {
+      "validation": 1.4206740856170654,
+      "max_weight_difference": 9.313225746154785e-10
+    }
+  }
+}

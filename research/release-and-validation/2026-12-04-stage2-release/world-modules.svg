@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="886" viewBox="0 0 1250 886" role="img" aria-labelledby="title desc"><title id="title">LatentWorld 的群体状态与共享转移</title><desc id="desc">逐细胞编码起点 RNA，起始阶段未知时可使用 StageClock。从同一个预测中态分别施加 B 与 C，再与实测群体 RNA 响应差比较。</desc><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#506778"/></marker>
+<marker id="clock" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#98712B"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#21736A"/></marker>
+</defs><style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif;fill:#182F41}.code{font-family:Consolas,'DejaVu Sans Mono',monospace}.section{font-size:25px;font-weight:700}.label{font-size:22px;font-weight:700}.body{font-size:18px}.small{font-size:16px}.muted{fill:#496172}.green{fill:#166960}.gold{fill:#825C1E}.white{fill:#fff}</style>
+<rect x="0" y="0" width="1250" height="886" rx="0" fill="#F7FAFA" stroke="none" stroke-width="1.6" />
+<text x="52" y="63" class="" font-size="39" font-weight="700">LatentWorld 的群体状态与共享转移</text>
+<text x="1198" y="59" class="code muted" text-anchor="end" font-size="20">v4.1.0</text>
+<path d="M52 88 H1198" fill="none" stroke="#CFDDDD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  />
+<text x="52" y="131" class="section" >群体状态如何初始化</text>
+<rect x="52" y="157" width="204" height="113" rx="13" fill="#FFFFFF" stroke="#B6C6D1" stroke-width="1.6" />
+<rect x="324" y="157" width="415" height="113" rx="13" fill="#E9F4F1" stroke="#87B6AC" stroke-width="1.6" />
+<rect x="811" y="157" width="387" height="113" rx="13" fill="#E9F4F1" stroke="#87B6AC" stroke-width="1.6" />
+<path d="M256 213 H321" fill="none" stroke="#506778" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M739 213 H808" fill="none" stroke="#506778" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="73" y="201" class="label" >起点 RNA</text>
+<text x="73" y="237" class="body muted" >细胞 × 基因</text>
+<text x="346" y="190" class="code green" font-size="18" font-weight="bold">GeneEncoder</text>
+<text x="346" y="222" class="label" >逐细胞编码</text>
+<text x="346" y="251" class="body" >拼接固定基因程序得分与学习到的特征</text>
+<text x="833" y="190" class="code green" font-size="18" font-weight="bold">LatentWorld.initial_state</text>
+<text x="833" y="222" class="label" >群体起点 S₀</text>
+<text x="833" y="251" class="body" >每个有效细胞保留一个隐向量</text>
+<rect x="324" y="296" width="415" height="88" rx="13" fill="#FFF8E9" stroke="#BEA36D" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M154 270 V340 H321" fill="none" stroke="#98712B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#clock)" stroke-dasharray="6 5"/>
+<path d="M739 340 H778 V251 H808" fill="none" stroke="#98712B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#clock)" stroke-dasharray="6 5"/>
+<text x="346" y="328" class="code gold" font-weight="bold" font-size="18">StageClock</text>
+<text x="468" y="328" class="body gold" >起始阶段未知时可选</text>
+<text x="346" y="359" class="body" >用 RNA 为日程允许的候选起点赋权</text>
+<text x="811" y="321" class="body muted" >起始日已知，直接按该日起步。</text>
+<text x="811" y="350" class="body muted" >起始日未知，各候选独立推进，</text>
+<text x="811" y="375" class="body muted" >最后加权汇总 RNA。</text>
+<path d="M52 409 H1198" fill="none" stroke="#CFDDDD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  />
+<text x="52" y="456" class="section" >同一个预测中态如何承接不同动作</text>
+<text x="1198" y="453" class="code green" text-anchor="end" font-size="20" font-weight="bold">ProgramAnchoredTransition</text>
+<rect x="52" y="539" width="152" height="85" rx="13" fill="#FFFFFF" stroke="#B6C6D1" stroke-width="1.6" />
+<text x="72" y="575" class="body muted" >群体起点</text>
+<text x="72" y="607" class="label" >S₀</text>
+<rect x="247" y="513" width="298" height="137" rx="13" fill="#E9F4F1" stroke="#87B6AC" stroke-width="1.6" />
+<text x="268" y="548" class="label" >动作 A · 第一段</text>
+<text x="268" y="583" class="body" >按当前程序得分调节动作效应</text>
+<text x="268" y="618" class="body muted" >按实际时长 Δt₁ 推进</text>
+<rect x="603" y="529" width="198" height="103" rx="13" fill="#206F65" stroke="#206F65" stroke-width="1.6" />
+<text x="702" y="569" class="label white" text-anchor="middle">预测中态</text>
+<text x="702" y="606" class="white" font-size="27" font-weight="bold" text-anchor="middle">Ŝ₁</text>
+<rect x="891" y="485" width="307" height="83" rx="13" fill="#E9F4F1" stroke="#87B6AC" stroke-width="1.6" />
+<rect x="891" y="595" width="307" height="83" rx="13" fill="#E9F4F1" stroke="#87B6AC" stroke-width="1.6" />
+<text x="913" y="518" class="label" >动作 B · 第二段</text>
+<text x="913" y="549" class="body" >同一转移 → 分支 B 的 RNA</text>
+<text x="913" y="628" class="label" >动作 C · 第二段</text>
+<text x="913" y="659" class="body" >同一转移 → 分支 C 的 RNA</text>
+<path d="M204 581 H244" fill="none" stroke="#506778" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M545 581 H600" fill="none" stroke="#506778" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M801 581 H842 V526 H888" fill="none" stroke="#21736A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)" />
+<path d="M842 581 V636 H888" fill="none" stroke="#21736A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)" />
+<text x="52" y="698" class="body muted" >每步均扣除同协议下的参照动作效应。B 和 C 从同一预测中态出发，复用同一组转移参数。</text>
+<path d="M52 726 H1198" fill="none" stroke="#CFDDDD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  />
+<rect x="52" y="753" width="1146" height="100" rx="13" fill="#FFFFFF" stroke="#B6C6D1" stroke-width="1.6" />
+<rect x="52" y="753" width="7" height="100" rx="3" fill="#4070A0" stroke="none" stroke-width="1.6" />
+<text x="77" y="790" class="label" >首段变化的检验</text>
+<text x="270" y="789" class="body" >各分支先逐细胞解码，再取群体均值。比较预测和实测的 B、C 两臂 RNA 差。</text>
+<text x="270" y="824" class="small muted" >保留各培养自己的起点，只交换首段预测位移。检验原本的配对能否更准确地预测两药之差。</text>
+</svg>

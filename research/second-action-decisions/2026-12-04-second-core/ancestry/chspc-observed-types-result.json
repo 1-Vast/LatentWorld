@@ -1,0 +1,114 @@
+{
+  "name": "chspc-observed-types",
+  "cases": 53,
+  "blocks": 2,
+  "time": [
+    0,
+    72,
+    168
+  ],
+  "labels": [
+    "BEMP",
+    "BEP",
+    "Basophils",
+    "Eosinophil",
+    "Ery",
+    "GMP",
+    "MEBEMP",
+    "MEP",
+    "Mast"
+  ],
+  "NLL": {
+    "independent": 1.9733146003412325,
+    "end reference": 1.980360849841635,
+    "Dirichlet": 1.7955332854823518,
+    "joint direct": 1.9817909463847485,
+    "same-law direct": 1.7594375835415852,
+    "flow": 1.7742618893217244,
+    "static conditional": 1.8501136410460268,
+    "shared midpoint ref": 1.7753222497742882,
+    "reset independent": 1.7793548781354118,
+    "clear initial interaction": 1.7744998800273246,
+    "swap NLL": 1.7747077988157287
+  },
+  "flow_difference": {
+    "independent": [
+      -0.2972528409803554,
+      -0.10085258105866135
+    ],
+    "end reference": [
+      -0.3739203969243299,
+      -0.03827752411549179
+    ],
+    "Dirichlet": [
+      -0.049159721227033604,
+      0.006616928905778252
+    ],
+    "joint direct": [
+      -0.37392039692432943,
+      -0.041137717201719104
+    ],
+    "same-law direct": [
+      -0.006523126815137337,
+      0.03617173837541543
+    ],
+    "flow": [
+      0.0,
+      0.0
+    ],
+    "static conditional": [
+      -0.08564182698323997,
+      -0.06606167646536498
+    ],
+    "shared midpoint ref": [
+      -0.010646776966060756,
+      0.008526056060932818
+    ],
+    "reset independent": [
+      -0.01815345267440871,
+      0.007967475047033545
+    ],
+    "clear initial interaction": [
+      -0.0005686903407136068,
+      9.270892951285248e-05
+    ],
+    "swap NLL": [
+      -0.0020644596779448854,
+      0.0011726406899359443
+    ]
+  },
+  "configs": [
+    [
+      [
+        "1/0.12/1.0",
+        "2/0.12/1.0"
+      ],
+      {
+        "independent": "fixed",
+        "end reference": "fixed",
+        "Dirichlet": "0.4",
+        "joint direct": "10000/0.2",
+        "flow": "0.6",
+        "same-law direct": "0.2",
+        "static conditional": "0.6",
+        "shared midpoint ref": "0.6"
+      }
+    ],
+    [
+      [
+        "1/0.12/0.0",
+        "2/0.12/0.0"
+      ],
+      {
+        "independent": "fixed",
+        "end reference": "fixed",
+        "Dirichlet": "0.4",
+        "joint direct": "2.0/0.95",
+        "flow": "0.6",
+        "same-law direct": "0.6",
+        "static conditional": "0.6",
+        "shared midpoint ref": "0.6"
+      }
+    ]
+  ]
+}

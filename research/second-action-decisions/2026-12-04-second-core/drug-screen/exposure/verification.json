@@ -1,0 +1,94 @@
+{
+  "start_unique": 4,
+  "endpoint_controls_unique": 4,
+  "start_plate_to_endpoint_plate": {
+    "A549/rep1/plate10/24.0": [
+      "A549/rep1/plate50/72.0"
+    ],
+    "A549/rep1/plate9/24.0": [
+      "A549/rep1/plate49/72.0"
+    ],
+    "A549/rep2/plate33/24.0": [
+      "A549/rep2/plate51/72.0"
+    ],
+    "A549/rep2/plate34/24.0": [
+      "A549/rep2/plate52/72.0"
+    ]
+  },
+  "one_start_state_per_plate": true,
+  "paths": 216,
+  "independent_archive_recalc_max_delta": 1.8767879930714493e-08,
+  "heldout_future_and_middle_change": 0.0,
+  "effective_dose_equals_fixed_next_dose_mixture_max_error": 2.384185791015625e-07,
+  "fixed_next_mix": 0.23856062735983122,
+  "separate_train_plate_centering": {
+    "plate alone": {
+      "rmse": 0.10436839610338211,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 29
+    },
+    "direct nominal": {
+      "rmse": 0.08754184355908265,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 17
+    },
+    "direct full": {
+      "rmse": 0.08631103916388226,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 7
+    },
+    "exposure": {
+      "rmse": 0.08705716736277402,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 0
+    },
+    "measured": {
+      "rmse": 0.12193882910314134,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 29
+    },
+    "skip source update": {
+      "rmse": 0.08811174841071893,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 27
+    },
+    "without first displacement": {
+      "rmse": 0.1063705918570557,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 29
+    },
+    "swapped displacement": {
+      "rmse": 0.08764708711827401,
+      "matched_own": 0.08474679279854168,
+      "independent_drugs": 29,
+      "exposure_wins": 29
+    },
+    "no accumulation": {
+      "rmse": 0.08721180314899706,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 21
+    },
+    "separate": {
+      "rmse": 0.08627309297954665,
+      "matched_own": 0.08705716736277402,
+      "independent_drugs": 29,
+      "exposure_wins": 6
+    }
+  },
+  "full_curve_minus_current_direct": {
+    "mean": -0.001154411118477583,
+    "wins": 21,
+    "interval": [
+      -0.001967254129704088,
+      -0.0003768013826629619
+    ]
+  }
+}

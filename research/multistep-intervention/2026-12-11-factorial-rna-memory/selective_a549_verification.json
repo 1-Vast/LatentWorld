@@ -1,0 +1,113 @@
+{
+  "verified": true,
+  "panel_sha256": "fafc65778891ed59158ce7995c0e8c1a5aa67abb379c0520a101d3358b1a9b2b",
+  "paired": false,
+  "splits": 81,
+  "gene_range": [
+    18289,
+    18428
+  ],
+  "checked_counts_scale": true,
+  "a549_identity_verified": true,
+  "marker_truth": {
+    "ZBTB16": {
+      "arm_means_00_01_10_11": [
+        0.05403147767184876,
+        2.2180098857448614,
+        0.06684462662055587,
+        3.0541020916322927
+      ],
+      "mean_double": 0.823279056938724,
+      "positive": 81,
+      "negative": 0,
+      "range_double": [
+        0.3187229861349228,
+        1.2547033834942933
+      ],
+      "observed_splits": 81,
+      "scored_splits": 81,
+      "same_number_truth": {
+        "1": 1.2140619382953926,
+        "2": 0.5843002896137275,
+        "3": 0.6714749429070523
+      },
+      "same_number_rmse": {
+        "direct_zero": 0.8691436048226401,
+        "flow_zero": 0.8691436048226401,
+        "direct_global": 0.8111947939247282,
+        "flow_global": 0.8111610513032308,
+        "direct_local": 0.8214003740310905,
+        "flow_local": 0.8212285166501865
+      },
+      "all_scored_rmse": {
+        "direct_zero": 0.8643395297178781,
+        "flow_zero": 0.8643395297178781,
+        "direct_global": 0.8309590076884396,
+        "flow_global": 0.832823584362804,
+        "direct_local": 0.7708653449660499,
+        "flow_local": 0.7857501894589083
+      }
+    },
+    "FKBP5": {
+      "arm_means_00_01_10_11": [
+        3.4261063484994003,
+        5.649088127476756,
+        3.5706924414039265,
+        5.737233863755807
+      ],
+      "mean_double": -0.05644035662547624,
+      "positive": 20,
+      "negative": 61,
+      "range_double": [
+        -0.2106799433556903,
+        0.09179031547857885
+      ],
+      "observed_splits": 81,
+      "scored_splits": 81,
+      "same_number_truth": {
+        "1": -0.045420138057469917,
+        "2": -0.06301825362317004,
+        "3": -0.06088267819578874
+      },
+      "same_number_rmse": {
+        "direct_zero": 0.05698242341624822,
+        "flow_zero": 0.05698242341624822,
+        "direct_global": 0.05027865923723973,
+        "flow_global": 0.050310646879024416,
+        "direct_local": 0.05695428889937671,
+        "flow_local": 0.05686155412074874
+      },
+      "all_scored_rmse": {
+        "direct_zero": 0.09457709514220046,
+        "flow_zero": 0.09457709514220053,
+        "direct_global": 0.0940057570152824,
+        "flow_global": 0.09664443740086975,
+        "direct_local": 0.09484030110286355,
+        "flow_local": 0.09720807629859463
+      }
+    }
+  },
+  "prior_recomputed_and_fit_entry_probed_splits": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80
+  ],
+  "methods": [
+    "direct_global",
+    "direct_local",
+    "direct_zero",
+    "flow_global",
+    "flow_local",
+    "flow_zero"
+  ],
+  "metrics_per_method": 8,
+  "scope": "All saved training slices, scored genes, RNA outcomes, local/global posterior predictions, weighted rank-two optima, common cuts and reported scores checked. The designated training expression read was probed at entry on the listed splits. Repeated Cartesian choices reuse libraries."
+}

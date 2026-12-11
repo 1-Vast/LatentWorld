@@ -1,0 +1,415 @@
+{
+  "epochs": 48,
+  "panel_sha256": "e27ea45427e15f908e31c214a103a9827931f4e0d267143b1f0ac4528a619c57",
+  "modality": "ADT_protein",
+  "model_rank": 24,
+  "seeds": [
+    7,
+    29,
+    97
+  ],
+  "n_anchors10": 160,
+  "n_anchors_all": 1600,
+  "snapshots": {
+    "ridge10": {
+      "alpha": 1000,
+      "dev": 1.1108462577399192,
+      "test": {
+        "site4:13272": 0.7758327540252031,
+        "site4:15078": 0.7978227814906851,
+        "site4:19593": 0.7650397992984205
+      }
+    },
+    "ridge10shuffle": {
+      "alpha": 1000,
+      "dev": 1.182175069750543,
+      "test": {
+        "site4:13272": 0.8734907414660013,
+        "site4:15078": 0.8883082520938842,
+        "site4:19593": 0.9007229411357226
+      }
+    },
+    "ridge100": {
+      "alpha": 1000,
+      "dev": 1.0983237430600126,
+      "test": {
+        "site4:13272": 0.7167228131345215,
+        "site4:15078": 0.7659738308610705,
+        "site4:19593": 0.6998872441577255
+      }
+    },
+    "aux_train_mean": {
+      "dev": 1.2040991886694397,
+      "test": {
+        "site4:13272": 0.8629439080968313,
+        "site4:15078": 0.8777898109853881,
+        "site4:19593": 0.8967040509987326
+      }
+    }
+  },
+  "arms": {
+    "P01": {
+      "mode": "none",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "325d4c75bd95f6317a860d970a104b4b9a005908bd09468edf76fa977025b9ab",
+          "dev_rna_mask_rmse": 1.017868995666504,
+          "test_rna_mask_rmse": 0.8942604660987854
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "90a769b6ac8705f73e578fa9aab3d35154a68cc8d0bae7025e67d432c65cd51e",
+          "dev_rna_mask_rmse": 1.0190685987472534,
+          "test_rna_mask_rmse": 0.8950761556625366
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "2588bbba762fed746c65cf1b8d48551ad388af13d4925f3d0450ef3935f2de95",
+          "dev_rna_mask_rmse": 1.0202832221984863,
+          "test_rna_mask_rmse": 0.8958513736724854
+        }
+      ],
+      "dev_rna_mask_rmse": 1.0190736055374146,
+      "test_rna_mask_rmse": 0.8950626651446024
+    },
+    "P02": {
+      "mode": "none",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "fdebfca68d562453e342634becfb9a038510cc4637d3d3fe05fb6c436cb31afb",
+          "dev_rna_mask_rmse": 0.9863453507423401,
+          "test_rna_mask_rmse": 0.8573583960533142
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "7790ae39962cfce430a4c6c7a9d625ce1318340c289938f9429876fa7c3bc9b5",
+          "dev_rna_mask_rmse": 0.9861238598823547,
+          "test_rna_mask_rmse": 0.8573400378227234
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "b669a16d1bb96acbe50588d0376d61739e10597ab13f2d792995676e978121a2",
+          "dev_rna_mask_rmse": 0.9873433709144592,
+          "test_rna_mask_rmse": 0.8578568696975708
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9866041938463846,
+      "test_rna_mask_rmse": 0.8575184345245361
+    },
+    "P03": {
+      "mode": "none",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "ffb0d7f700292cd5acd770e33a59bc94b889b077faecb7b1d9143523b9ea1472",
+          "dev_rna_mask_rmse": 0.9967509508132935,
+          "test_rna_mask_rmse": 0.8672351241111755
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "e170cb91557e2f61f9274836fc6d4b363a3f6ed3523ee585a5c556ee00c82600",
+          "dev_rna_mask_rmse": 0.9968444108963013,
+          "test_rna_mask_rmse": 0.8682793974876404
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "b7a34aec9ac48bfcaa0e0630571983d45cc4dfb1688e658d2289334c7ca1ad4c",
+          "dev_rna_mask_rmse": 0.9986048936843872,
+          "test_rna_mask_rmse": 0.8689218759536743
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9974000851313273,
+      "test_rna_mask_rmse": 0.8681454658508301
+    },
+    "P04": {
+      "mode": "independent",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "fdebfca68d562453e342634becfb9a038510cc4637d3d3fe05fb6c436cb31afb",
+          "dev_rna_mask_rmse": 0.9863453507423401,
+          "test_rna_mask_rmse": 0.8573583960533142,
+          "dev_aux_mask_rmse": 0.8981016278266907,
+          "test_aux_mask_rmse": 0.5876413583755493,
+          "dev_cross_rmse": 1.2951243417047775
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "7790ae39962cfce430a4c6c7a9d625ce1318340c289938f9429876fa7c3bc9b5",
+          "dev_rna_mask_rmse": 0.9861238598823547,
+          "test_rna_mask_rmse": 0.8573400378227234,
+          "dev_aux_mask_rmse": 0.8960717916488647,
+          "test_aux_mask_rmse": 0.5874083042144775,
+          "dev_cross_rmse": 1.4985156803846669
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "b669a16d1bb96acbe50588d0376d61739e10597ab13f2d792995676e978121a2",
+          "dev_rna_mask_rmse": 0.9873433709144592,
+          "test_rna_mask_rmse": 0.8578568696975708,
+          "dev_aux_mask_rmse": 0.8917574286460876,
+          "test_aux_mask_rmse": 0.5898946523666382,
+          "dev_cross_rmse": 1.4111532171293781
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9866041938463846,
+      "test_rna_mask_rmse": 0.8575184345245361,
+      "test_cross_rmse": {
+        "site4:13272": 0.9266234909644099,
+        "site4:15078": 0.953364297736969,
+        "site4:19593": 0.9419607203975308
+      },
+      "dev_cross_rmse": 1.4015977464062743
+    },
+    "P05": {
+      "mode": "means",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "d0060678951442fa5c34fbd3c77e6a2600b084e12c53eeaffbb8f93740930f2e",
+          "dev_rna_mask_rmse": 0.9854013323783875,
+          "test_rna_mask_rmse": 0.8562902808189392,
+          "dev_aux_mask_rmse": 0.8972100019454956,
+          "test_aux_mask_rmse": 0.5915104150772095,
+          "dev_cross_rmse": 1.2218007003457556
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "f7db4f0ddb8f88eafc6f36a7a155d1d6031ea9cab02e0faefcea2f25e0c80054",
+          "dev_rna_mask_rmse": 0.9866366386413574,
+          "test_rna_mask_rmse": 0.8584318161010742,
+          "dev_aux_mask_rmse": 0.8918733596801758,
+          "test_aux_mask_rmse": 0.5875958204269409,
+          "dev_cross_rmse": 1.2392622836460025
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "5ea254ef114fefeedae1e2a0a76c1596ccdf9127c463a7aa842e57842cb59ed4",
+          "dev_rna_mask_rmse": 0.9858440160751343,
+          "test_rna_mask_rmse": 0.8563351035118103,
+          "dev_aux_mask_rmse": 0.8956837058067322,
+          "test_aux_mask_rmse": 0.5911893844604492,
+          "dev_cross_rmse": 1.1942347722580051
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9859606623649597,
+      "test_rna_mask_rmse": 0.8570190668106079,
+      "test_cross_rmse": {
+        "site4:13272": 1.0464742790302475,
+        "site4:15078": 1.0663980225659306,
+        "site4:19593": 1.0905290829928749
+      },
+      "dev_cross_rmse": 1.2184325854165878
+    },
+    "P06": {
+      "mode": "variance",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "8f4437977da16be0ddbab2e7641f92c49efc21ba86fccf936dccadc2b36a66a4",
+          "dev_rna_mask_rmse": 0.985390305519104,
+          "test_rna_mask_rmse": 0.8563387989997864,
+          "dev_aux_mask_rmse": 0.8971979022026062,
+          "test_aux_mask_rmse": 0.5921066403388977,
+          "dev_cross_rmse": 1.1978902302794554
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "56bcd54e9e4ef0c3186c17ca6cdf8a70d293a572cbc66b925a4b21a27c4faf87",
+          "dev_rna_mask_rmse": 0.9871421456336975,
+          "test_rna_mask_rmse": 0.8586565256118774,
+          "dev_aux_mask_rmse": 0.8900214433670044,
+          "test_aux_mask_rmse": 0.5870915055274963,
+          "dev_cross_rmse": 1.2516055794659655
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "a0a8bbe801e476d9e5d66dc327b8c0649ab704e50cd73b93a02c0d714470a27e",
+          "dev_rna_mask_rmse": 0.9857182502746582,
+          "test_rna_mask_rmse": 0.8568441271781921,
+          "dev_aux_mask_rmse": 0.8966590166091919,
+          "test_aux_mask_rmse": 0.5916433334350586,
+          "dev_cross_rmse": 1.1904699119363316
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9860835671424866,
+      "test_rna_mask_rmse": 0.8572798172632853,
+      "test_cross_rmse": {
+        "site4:13272": 1.0747953768450598,
+        "site4:15078": 1.0915552322590625,
+        "site4:19593": 1.1291677084085658
+      },
+      "dev_cross_rmse": 1.2133219072272508
+    },
+    "P07": {
+      "mode": "anchors",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "3f3a57c278dff6649c3e458dc33ec11dc4603855da832b74b560a1889f4a6155",
+          "dev_rna_mask_rmse": 0.9868645668029785,
+          "test_rna_mask_rmse": 0.858273983001709,
+          "dev_aux_mask_rmse": 0.894201397895813,
+          "test_aux_mask_rmse": 0.5932184457778931,
+          "dev_cross_rmse": 1.127981513505074
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "bdc2a5ddafd1d6b13cb755918e83f09cb99a2bfba26f71976daa8206a5fc117f",
+          "dev_rna_mask_rmse": 0.9872816801071167,
+          "test_rna_mask_rmse": 0.8580077290534973,
+          "dev_aux_mask_rmse": 0.8958900570869446,
+          "test_aux_mask_rmse": 0.5982977151870728,
+          "dev_cross_rmse": 1.0773994753277052
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "1d36e790f21eac60b8817af4a89ca457802655bc2aa038871871634a5d840239",
+          "dev_rna_mask_rmse": 0.9860074520111084,
+          "test_rna_mask_rmse": 0.8568379282951355,
+          "dev_aux_mask_rmse": 0.896516740322113,
+          "test_aux_mask_rmse": 0.5933895111083984,
+          "dev_cross_rmse": 1.081287901369318
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9867178996404012,
+      "test_rna_mask_rmse": 0.8577065467834473,
+      "test_cross_rmse": {
+        "site4:13272": 0.7566926474162752,
+        "site4:15078": 0.8255554448685158,
+        "site4:19593": 0.7563693539324007
+      },
+      "dev_cross_rmse": 1.0955562967340324
+    },
+    "P08": {
+      "mode": "shuffled",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "26ce47931479828683936ab7029e7ac17bee921ae578e16db47870fbfc9ea616",
+          "dev_rna_mask_rmse": 0.9896350502967834,
+          "test_rna_mask_rmse": 0.8619740605354309,
+          "dev_aux_mask_rmse": 0.8968308568000793,
+          "test_aux_mask_rmse": 0.599403977394104,
+          "dev_cross_rmse": 1.2499867803405438
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "5951081d7cfd2346d8590178dc8cb38f487a12f18d07d98784b3a34105a546cd",
+          "dev_rna_mask_rmse": 0.9900471568107605,
+          "test_rna_mask_rmse": 0.863174557685852,
+          "dev_aux_mask_rmse": 0.8985362648963928,
+          "test_aux_mask_rmse": 0.5946224331855774,
+          "dev_cross_rmse": 1.2261077350877756
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "8333ec041b89bdccb29fcad6b9c25d7451afec60180f985eba76a0cf1db1e504",
+          "dev_rna_mask_rmse": 0.9877029657363892,
+          "test_rna_mask_rmse": 0.8608567118644714,
+          "dev_aux_mask_rmse": 0.8958250284194946,
+          "test_aux_mask_rmse": 0.5979037284851074,
+          "dev_cross_rmse": 1.2361413251083564
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9891283909479777,
+      "test_rna_mask_rmse": 0.8620017766952515,
+      "test_cross_rmse": {
+        "site4:13272": 0.9480339577590476,
+        "site4:15078": 0.9607599399897783,
+        "site4:19593": 0.9714582642234617
+      },
+      "dev_cross_rmse": 1.2374119468455584
+    },
+    "P09": {
+      "mode": "all",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "68f79256c7d736c47677f9f1721b6e955e6d0953f6cbb98e746a6d1cf6b81edd",
+          "dev_rna_mask_rmse": 0.9857509136199951,
+          "test_rna_mask_rmse": 0.8561332821846008,
+          "dev_aux_mask_rmse": 0.8962728381156921,
+          "test_aux_mask_rmse": 0.601517915725708,
+          "dev_cross_rmse": 1.132944891540722
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "6a97420f874b8e24c700664566108c50afb0c52db33c32ea69b1747aaa0acd49",
+          "dev_rna_mask_rmse": 0.9860129356384277,
+          "test_rna_mask_rmse": 0.8563910722732544,
+          "dev_aux_mask_rmse": 0.8980996012687683,
+          "test_aux_mask_rmse": 0.601464569568634,
+          "dev_cross_rmse": 1.107345904118567
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "fe1ebf283d34f52b5183e4a1020b6e49fac67dbad4ad24f6fd0b2eb6d91dd708",
+          "dev_rna_mask_rmse": 0.9842976331710815,
+          "test_rna_mask_rmse": 0.856162428855896,
+          "dev_aux_mask_rmse": 0.8970444798469543,
+          "test_aux_mask_rmse": 0.5971503257751465,
+          "dev_cross_rmse": 1.1038754863152649
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9853538274765015,
+      "test_rna_mask_rmse": 0.8562289277712504,
+      "test_cross_rmse": {
+        "site4:13272": 0.7588779123627346,
+        "site4:15078": 0.8285726225448096,
+        "site4:19593": 0.7474187210037411
+      },
+      "dev_cross_rmse": 1.114722093991518
+    },
+    "P10": {
+      "mode": "both",
+      "per_seed": [
+        {
+          "seed": 7,
+          "rna_weight_sha256": "10cf76da5081ef8447b92f0cbec7dbfe3c9a770ba7afcb34c4c0678beaf2ed5d",
+          "dev_rna_mask_rmse": 0.9882969260215759,
+          "test_rna_mask_rmse": 0.8592932820320129,
+          "dev_aux_mask_rmse": 0.8987316489219666,
+          "test_aux_mask_rmse": 0.5996156930923462,
+          "dev_cross_rmse": 1.138077249568192
+        },
+        {
+          "seed": 29,
+          "rna_weight_sha256": "cf449ff23c6505a1bdf7b3d980cf32e63d13c891862803529c2d86689623be54",
+          "dev_rna_mask_rmse": 0.9883961081504822,
+          "test_rna_mask_rmse": 0.8578342199325562,
+          "dev_aux_mask_rmse": 0.8964603543281555,
+          "test_aux_mask_rmse": 0.5998592972755432,
+          "dev_cross_rmse": 1.130744523620017
+        },
+        {
+          "seed": 97,
+          "rna_weight_sha256": "6792c2e0a33b51738bef367be38b508a05b7a85b247d97fd139fa31ba68dd1bc",
+          "dev_rna_mask_rmse": 0.9886671304702759,
+          "test_rna_mask_rmse": 0.8584454655647278,
+          "dev_aux_mask_rmse": 0.8968777656555176,
+          "test_aux_mask_rmse": 0.5989911556243896,
+          "dev_cross_rmse": 1.108296626980365
+        }
+      ],
+      "dev_rna_mask_rmse": 0.9884533882141113,
+      "test_rna_mask_rmse": 0.8585243225097656,
+      "test_cross_rmse": {
+        "site4:13272": 0.8266885133489305,
+        "site4:15078": 0.9063876374514174,
+        "site4:19593": 0.838106970266815
+      },
+      "dev_cross_rmse": 1.1257061333895246
+    }
+  },
+  "day6": {},
+  "independent_rna_identical": true,
+  "dev_selected_rna_mask": "P09",
+  "source_modalities_future": {},
+  "external_panels": {},
+  "outputs": {
+    "bmmc-snapshot-errors.npz": "7e6b0f97dd49db41c13aded641b4d559f1bd40469c9d0b36a8fd985e26c2c274"
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "max_rescore_error": 1.7600917945337358e-09,
+  "max_scaled_error": 1.3682616711405427e-09,
+  "max_scaled_risk_error": 1.3783778099675777e-09,
+  "swap_groups": 12,
+  "summary": [
+    {
+      "seed": 7,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "absolute",
+      "role": "development",
+      "n_train": 82,
+      "n_eval": 33,
+      "components": {
+        "63855ed7d389e998": 4,
+        "b08b9b1f0a4cc814": 4,
+        "f7cc3f439dcd910e": 13,
+        "7398316102eb39bd": 12
+      },
+      "mse": {
+        "common": 0.018710860002904582,
+        "observed": 0.016578754249398534,
+        "predicted": 0.02090944336651646,
+        "no_first_update": 0.02956576444408421,
+        "direct_ridge": 0.01968464562758625,
+        "rollout": 0.022976596075853766,
+        "hard_update": 0.02041430716668733,
+        "half_update": 0.017041827610929507,
+        "swapped": 0.022812237992538797
+      },
+      "energy": {
+        "observed": 0.0018287615649434572,
+        "predicted": 0.005145785524980883,
+        "rollout": 0.009662221987759944
+      },
+      "alignment": {
+        "observed": 0.0019804336592247527,
+        "predicted": 0.0014736010806845022,
+        "rollout": 0.002698242957405379
+      }
+    },
+    {
+      "seed": 7,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "absolute",
+      "role": "historical_dev",
+      "n_train": 82,
+      "n_eval": 43,
+      "components": {
+        "a37cf86cfe3c8827": 6,
+        "6196396a06f50366": 13,
+        "4132306c668e7e0f": 10,
+        "6cca4d09bea0a979": 14
+      },
+      "mse": {
+        "common": 0.017115872847084983,
+        "observed": 0.01603166718773301,
+        "predicted": 0.0194099166391998,
+        "no_first_update": 0.029331554360339546,
+        "direct_ridge": 0.01941029869707054,
+        "rollout": 0.020891673468700307,
+        "hard_update": 0.01775948728491599,
+        "half_update": 0.0173083385587857,
+        "swapped": 0.018906408596270644
+      },
+      "energy": {
+        "observed": 0.001890168205476874,
+        "predicted": 0.003450119691364644,
+        "rollout": 0.007640256539331936
+      },
+      "alignment": {
+        "observed": 0.0014871869324144242,
+        "predicted": 0.0005780379496249137,
+        "rollout": 0.0019322279588583065
+      }
+    },
+    {
+      "seed": 7,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "disjoint_delta",
+      "role": "development",
+      "n_train": 82,
+      "n_eval": 33,
+      "components": {
+        "63855ed7d389e998": 4,
+        "b08b9b1f0a4cc814": 4,
+        "f7cc3f439dcd910e": 13,
+        "7398316102eb39bd": 12
+      },
+      "mse": {
+        "common": 0.019581199164636322,
+        "observed": 0.017447937747115144,
+        "predicted": 0.10921375721708908,
+        "no_first_update": 0.026191617386763705,
+        "direct_ridge": 0.023608082245186516,
+        "rollout": 0.0461997151579897,
+        "hard_update": 0.024806021936302835,
+        "half_update": 0.02341426433165409,
+        "swapped": 0.020591380022081766
+      },
+      "energy": {
+        "observed": 0.002941654930506477,
+        "predicted": 0.07605266229452101,
+        "rollout": 0.021744493767564738
+      },
+      "alignment": {
+        "observed": 0.0025374581740138275,
+        "predicted": -0.006789947878965882,
+        "rollout": -0.0024370111128943234
+      }
+    },
+    {
+      "seed": 7,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "disjoint_delta",
+      "role": "historical_dev",
+      "n_train": 82,
+      "n_eval": 43,
+      "components": {
+        "a37cf86cfe3c8827": 6,
+        "6196396a06f50366": 13,
+        "4132306c668e7e0f": 10,
+        "6cca4d09bea0a979": 14
+      },
+      "mse": {
+        "common": 0.01759711902019961,
+        "observed": 0.016927048645964275,
+        "predicted": 0.05426002117532223,
+        "no_first_update": 0.02451167012463989,
+        "direct_ridge": 0.022053564939891388,
+        "rollout": 0.027362885810134102,
+        "hard_update": 0.023312242037582215,
+        "half_update": 0.020653386161656562,
+        "swapped": 0.018356761859606302
+      },
+      "energy": {
+        "observed": 0.0025721435923579147,
+        "predicted": 0.031451280276418164,
+        "rollout": 0.00899213947585161
+      },
+      "alignment": {
+        "observed": 0.0016211069832966253,
+        "predicted": -0.002605810939352219,
+        "rollout": -0.00038681365704143814
+      }
+    },
+    {
+      "seed": 17,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "absolute",
+      "role": "development",
+      "n_train": 82,
+      "n_eval": 33,
+      "components": {
+        "63855ed7d389e998": 4,
+        "b08b9b1f0a4cc814": 4,
+        "f7cc3f439dcd910e": 13,
+        "7398316102eb39bd": 12
+      },
+      "mse": {
+        "common": 0.018710860002904582,
+        "observed": 0.016578754249398534,
+        "predicted": 0.02093706747614032,
+        "no_first_update": 0.02956576444408421,
+        "direct_ridge": 0.01968464562758625,
+        "rollout": 0.021661851200387744,
+        "hard_update": 0.019001291303515487,
+        "half_update": 0.01726158455556054,
+        "swapped": 0.022812237992538797
+      },
+      "energy": {
+        "observed": 0.0018287615649434572,
+        "predicted": 0.005040751206737867,
+        "rollout": 0.00879628117162186
+      },
+      "alignment": {
+        "observed": 0.0019804336592247527,
+        "predicted": 0.0014072718667510638,
+        "rollout": 0.0029226449870693484
+      }
+    },
+    {
+      "seed": 17,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "absolute",
+      "role": "historical_dev",
+      "n_train": 82,
+      "n_eval": 43,
+      "components": {
+        "a37cf86cfe3c8827": 6,
+        "6196396a06f50366": 13,
+        "4132306c668e7e0f": 10,
+        "6cca4d09bea0a979": 14
+      },
+      "mse": {
+        "common": 0.017115872847084983,
+        "observed": 0.01603166718773301,
+        "predicted": 0.019687512158456152,
+        "no_first_update": 0.029331554360339546,
+        "direct_ridge": 0.01941029869707054,
+        "rollout": 0.020538559896536347,
+        "hard_update": 0.017013020744961898,
+        "half_update": 0.017176239087999562,
+        "swapped": 0.018906408596270644
+      },
+      "energy": {
+        "observed": 0.001890168205476874,
+        "predicted": 0.0037931353091386344,
+        "rollout": 0.007952905597819863
+      },
+      "alignment": {
+        "observed": 0.0014871869324144242,
+        "predicted": 0.000610747998883732,
+        "rollout": 0.002265109274184248
+      }
+    },
+    {
+      "seed": 17,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "disjoint_delta",
+      "role": "development",
+      "n_train": 82,
+      "n_eval": 33,
+      "components": {
+        "63855ed7d389e998": 4,
+        "b08b9b1f0a4cc814": 4,
+        "f7cc3f439dcd910e": 13,
+        "7398316102eb39bd": 12
+      },
+      "mse": {
+        "common": 0.019581199164636322,
+        "observed": 0.017447937747115144,
+        "predicted": 0.10722421026850068,
+        "no_first_update": 0.026191617386763705,
+        "direct_ridge": 0.023608082245186516,
+        "rollout": 0.042183926587204525,
+        "hard_update": 0.023393926482420457,
+        "half_update": 0.02267398797253194,
+        "swapped": 0.020591380022081766
+      },
+      "energy": {
+        "observed": 0.002941654930506477,
+        "predicted": 0.07360847987227695,
+        "rollout": 0.018015290257718454
+      },
+      "alignment": {
+        "observed": 0.0025374581740138275,
+        "predicted": -0.007017265615793692,
+        "rollout": -0.0022937185824248763
+      }
+    },
+    {
+      "seed": 17,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "disjoint_delta",
+      "role": "historical_dev",
+      "n_train": 82,
+      "n_eval": 43,
+      "components": {
+        "a37cf86cfe3c8827": 6,
+        "6196396a06f50366": 13,
+        "4132306c668e7e0f": 10,
+        "6cca4d09bea0a979": 14
+      },
+      "mse": {
+        "common": 0.01759711902019961,
+        "observed": 0.016927048645964275,
+        "predicted": 0.04976659277494262,
+        "no_first_update": 0.02451167012463989,
+        "direct_ridge": 0.022053564939891388,
+        "rollout": 0.02700282694396215,
+        "hard_update": 0.021533559140365394,
+        "half_update": 0.019438109748307696,
+        "swapped": 0.018356761859606302
+      },
+      "energy": {
+        "observed": 0.0025721435923579147,
+        "predicted": 0.026957279672125998,
+        "rollout": 0.008932678476070917
+      },
+      "alignment": {
+        "observed": 0.0016211069832966253,
+        "predicted": -0.002606097041308502,
+        "rollout": -0.00023651472384580942
+      }
+    },
+    {
+      "seed": 29,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "absolute",
+      "role": "development",
+      "n_train": 82,
+      "n_eval": 33,
+      "components": {
+        "63855ed7d389e998": 4,
+        "b08b9b1f0a4cc814": 4,
+        "f7cc3f439dcd910e": 13,
+        "7398316102eb39bd": 12
+      },
+      "mse": {
+        "common": 0.018710860002904582,
+        "observed": 0.016578754249398534,
+        "predicted": 0.020628876242017993,
+        "no_first_update": 0.02956576444408421,
+        "direct_ridge": 0.01968464562758625,
+        "rollout": 0.022603543277453626,
+        "hard_update": 0.020008540302777215,
+        "half_update": 0.017391984168012638,
+        "swapped": 0.022812237992538797
+      },
+      "energy": {
+        "observed": 0.0018287615649434572,
+        "predicted": 0.005001845256481625,
+        "rollout": 0.009677795535192261
+      },
+      "alignment": {
+        "observed": 0.0019804336592247527,
+        "predicted": 0.0015419145086841067,
+        "rollout": 0.0028925561303216087
+      }
+    },
+    {
+      "seed": 29,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "absolute",
+      "role": "historical_dev",
+      "n_train": 82,
+      "n_eval": 43,
+      "components": {
+        "a37cf86cfe3c8827": 6,
+        "6196396a06f50366": 13,
+        "4132306c668e7e0f": 10,
+        "6cca4d09bea0a979": 14
+      },
+      "mse": {
+        "common": 0.017115872847084983,
+        "observed": 0.01603166718773301,
+        "predicted": 0.019945414516526705,
+        "no_first_update": 0.029331554360339546,
+        "direct_ridge": 0.01941029869707054,
+        "rollout": 0.022128417924018734,
+        "hard_update": 0.018772137860572184,
+        "half_update": 0.018163831870959636,
+        "swapped": 0.018906408596270644
+      },
+      "energy": {
+        "observed": 0.001890168205476874,
+        "predicted": 0.004235608819926761,
+        "rollout": 0.009741729793419886
+      },
+      "alignment": {
+        "observed": 0.0014871869324144242,
+        "predicted": 0.0007030335752425177,
+        "rollout": 0.002364592358243067
+      }
+    },
+    {
+      "seed": 29,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "disjoint_delta",
+      "role": "development",
+      "n_train": 82,
+      "n_eval": 33,
+      "components": {
+        "63855ed7d389e998": 4,
+        "b08b9b1f0a4cc814": 4,
+        "f7cc3f439dcd910e": 13,
+        "7398316102eb39bd": 12
+      },
+      "mse": {
+        "common": 0.019581199164636322,
+        "observed": 0.017447937747115144,
+        "predicted": 0.09834221847258831,
+        "no_first_update": 0.026191617386763705,
+        "direct_ridge": 0.023608082245186516,
+        "rollout": 0.04200927437180716,
+        "hard_update": 0.02611815189563096,
+        "half_update": 0.02234519366308587,
+        "swapped": 0.020591380022081766
+      },
+      "energy": {
+        "observed": 0.002941654930506477,
+        "predicted": 0.06567385016448686,
+        "rollout": 0.018169750992845884
+      },
+      "alignment": {
+        "observed": 0.0025374581740138275,
+        "predicted": -0.006543584571732561,
+        "rollout": -0.0021291621071624803
+      }
+    },
+    {
+      "seed": 29,
+      "fraction": 1.0,
+      "transition": "bptt",
+      "task": "disjoint_delta",
+      "role": "historical_dev",
+      "n_train": 82,
+      "n_eval": 43,
+      "components": {
+        "a37cf86cfe3c8827": 6,
+        "6196396a06f50366": 13,
+        "4132306c668e7e0f": 10,
+        "6cca4d09bea0a979": 14
+      },
+      "mse": {
+        "common": 0.01759711902019961,
+        "observed": 0.016927048645964275,
+        "predicted": 0.05571092412097476,
+        "no_first_update": 0.02451167012463989,
+        "direct_ridge": 0.022053564939891388,
+        "rollout": 0.028575560292135985,
+        "hard_update": 0.027188442818464175,
+        "half_update": 0.0213251530418615,
+        "swapped": 0.018356761859606302
+      },
+      "energy": {
+        "observed": 0.0025721435923579147,
+        "predicted": 0.03214153123239323,
+        "rollout": 0.009559891764238996
+      },
+      "alignment": {
+        "observed": 0.0016211069832966253,
+        "predicted": -0.0029861369341909506,
+        "rollout": -0.0007092747538486885
+      }
+    }
+  ]
+}

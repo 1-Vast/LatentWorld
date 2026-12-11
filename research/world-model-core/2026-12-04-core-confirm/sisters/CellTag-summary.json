@@ -1,0 +1,77 @@
+{
+  "train": 304,
+  "test": 221,
+  "means": {
+    "RNA only": 1.5926140754863969,
+    "sister only": 1.6761382658778534,
+    "fixed empirical odds": 1.5095942730324337,
+    "conditional shrinkage": 1.5443149984071753,
+    "marginal-balanced coupling": 1.5151410146704292,
+    "single association": 1.5508664220741633,
+    "direct joint": 1.619649755451453,
+    "balanced direct joint": 1.5965586015519764,
+    "RNA plus sister local direct": 1.6309704814165569
+  },
+  "candidate_difference_interval": {
+    "RNA only": [
+      -0.12094121843016328,
+      -0.037177514798129536
+    ],
+    "sister only": [
+      -0.22092380945079748,
+      -0.11088359829470804
+    ],
+    "fixed empirical odds": [
+      -0.011747386107663457,
+      0.022911857736426927
+    ],
+    "conditional shrinkage": [
+      -0.05302097690276002,
+      -0.0060882925740323775
+    ],
+    "marginal-balanced coupling": [
+      0.0,
+      0.0
+    ],
+    "single association": [
+      -0.06300195570072986,
+      -0.008836125019095416
+    ],
+    "direct joint": [
+      -0.15933819475915756,
+      -0.05788662960379493
+    ],
+    "balanced direct joint": [
+      -0.13432285881579226,
+      -0.03871780718961206
+    ],
+    "RNA plus sister local direct": [
+      -0.17844213212913868,
+      -0.06413408987072129
+    ]
+  },
+  "chosen": [
+    {
+      "RNA only": "frozen",
+      "sister only": "raw",
+      "conditional shrinkage": "0.6",
+      "fixed empirical odds": "0.3",
+      "marginal-balanced coupling": "0.6",
+      "single association": "2.0",
+      "direct joint": "rbf4-1-0.55",
+      "balanced direct joint": "rbf4-10-0.25",
+      "RNA plus sister local direct": "0.125.0.6"
+    },
+    {
+      "RNA only": "frozen",
+      "sister only": "raw",
+      "conditional shrinkage": "0.3",
+      "fixed empirical odds": "0.3",
+      "marginal-balanced coupling": "0.6",
+      "single association": "2.0",
+      "direct joint": "rbf4-1-0.55",
+      "balanced direct joint": "rbf4-10-0.25",
+      "RNA plus sister local direct": "0.125.0.6"
+    }
+  ]
+}

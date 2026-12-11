@@ -1,0 +1,257 @@
+{
+  "scope": "Abstract synthetic controls on CPU",
+  "seed": 20261207,
+  "numpy_version": "2.4.4",
+  "shared_transition_and_time": {
+    "questions": [
+      "Q4",
+      "Q7"
+    ],
+    "prediction": "The reusable step improves unseen durations under its exact structural assumption. A hidden clock can preserve composition in the fitted model while breaking prediction.",
+    "training": "Both fits see the same exact state triples at hours 0, 1, and 2. The direct comparator fits endpoint gains with a duration polynomial constrained to identity at zero.",
+    "n_train": 2048,
+    "n_test": 2048,
+    "test_hours": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "held_out_hours": [
+      3,
+      4
+    ],
+    "cases": {
+      "closed_autonomous": {
+        "true_cumulative_gain": [
+          0.8,
+          0.6400000000000001,
+          0.5120000000000001,
+          0.40960000000000013
+        ],
+        "fit_shared_one_hour_gain": 0.8,
+        "direct_duration_coefficients": [
+          1.0,
+          -0.2200000000000002,
+          0.02000000000000013
+        ],
+        "test_mse_by_hour": {
+          "shared": [
+            0.0,
+            0.0,
+            0.0,
+            3.842575533917413e-33
+          ],
+          "direct": [
+            1.4550993685241554e-32,
+            0.0,
+            6.418031317905502e-05,
+            0.0009267637223055196
+          ]
+        },
+        "composition_mse_1_plus_2": {
+          "shared": 0.0,
+          "direct": 6.418031317905684e-05
+        }
+      },
+      "hidden_clock_shift_after_hour_two": {
+        "true_cumulative_gain": [
+          0.8,
+          0.6400000000000001,
+          0.8640000000000002,
+          1.1664000000000003
+        ],
+        "fit_shared_one_hour_gain": 0.8,
+        "direct_duration_coefficients": [
+          1.0,
+          -0.2200000000000002,
+          0.02000000000000013
+        ],
+        "test_mse_by_hour": {
+          "shared": [
+            0.0,
+            0.0,
+            0.12425308631463651,
+            0.5743598914894075
+          ],
+          "direct": [
+            1.4550993685241554e-32,
+            0.0,
+            0.11866939906805904,
+            0.5291435772485029
+          ]
+        },
+        "composition_mse_1_plus_2": {
+          "shared": 0.0,
+          "direct": 6.418031317905684e-05
+        }
+      }
+    },
+    "rotation_alias_test": {
+      "identity_vs_full_turn_hour_one_mse": 6.207869830120204e-32,
+      "identity_vs_full_turn_hour_one_half_mse": 3.976780114849104
+    },
+    "limit": "The two direct and shared parameterizations impose different extrapolation rules. There is no comparison with a fully specified direct exponential model."
+  },
+  "distribution_shape": {
+    "questions": [
+      "Q5"
+    ],
+    "prediction": "The fourth-moment fit improves held-out log score for strong bimodality. The same extension offers negligible benefit for Gaussian truth.",
+    "training": "Gaussian and mixture fit identical means and variances from the training split. The symmetric mixture additionally uses the training fourth central moment.",
+    "n_train_per_case": 20000,
+    "n_test_per_case": 50000,
+    "true_mixture_component_offset": 0.95,
+    "true_mixture_component_variance": 0.09750000000000003,
+    "cases": {
+      "normal": {
+        "population_mean": 0,
+        "population_variance": 1,
+        "test_empirical_mean": 0.0041217680810190374,
+        "test_empirical_variance": 0.9922928656250543,
+        "fit_shared_mean": 0.0012131306196318263,
+        "fit_shared_variance": 0.9901606519733647,
+        "fit_mixture_component_offset": 0.0,
+        "fit_mixture_component_variance": 0.9901606519733647,
+        "test_mean_nll_nats": {
+          "gaussian": 1.4150754690368026,
+          "moment_matched_mixture": 1.4150754690368026
+        }
+      },
+      "symmetric_mixture": {
+        "population_mean": 0,
+        "population_variance": 1,
+        "test_empirical_mean": -0.0026602553151158143,
+        "test_empirical_variance": 0.9963057356952815,
+        "fit_shared_mean": -0.0033946237757798577,
+        "fit_shared_variance": 0.9946122107162648,
+        "fit_mixture_component_offset": 0.9472829418904756,
+        "fit_mixture_component_variance": 0.09726723871959075,
+        "test_mean_nll_nats": {
+          "gaussian": 1.4170889758120824,
+          "moment_matched_mixture": 0.9425165338131637
+        }
+      }
+    },
+    "limit": "This is a symmetric moment-fitted mixture experiment. Flow parameters and latent readback are outside the tested mechanism."
+  },
+  "observation_update": {
+    "questions": [
+      "Q6"
+    ],
+    "prediction": "Calibrated fusion improves on both single-source estimates. Unmodeled bias can make an otherwise correctly weighted update worse than the prior.",
+    "training": "Known standard normal prior. Bias and measurement variance are estimated from an independent paired calibration split.",
+    "n_calibration": 8192,
+    "n_test": 16384,
+    "cases": {
+      "low_unbiased_noise": {
+        "true_observation_bias": 0,
+        "observation_sd": 0.2,
+        "fitted_observation_bias": 0.0014513704656880472,
+        "fitted_observation_variance": 0.0401294669000363,
+        "fitted_gain": 0.961418777010869,
+        "test_mse": {
+          "prior_mean": 1.009003245920194,
+          "hard_replace": 0.04017697341327199,
+          "correct_oracle_fusion": 0.038620832094953615,
+          "assume_zero_bias": 0.038620832094953615,
+          "calibrated_fusion": 0.038628625494875724
+        },
+        "calibrated_nominal_90_percent_coverage": 0.900390625
+      },
+      "high_unbiased_noise": {
+        "true_observation_bias": 0,
+        "observation_sd": 2,
+        "fitted_observation_bias": 0.01451370465688049,
+        "fitted_observation_variance": 4.012946690003629,
+        "fitted_gain": 0.19948346987094653,
+        "test_mse": {
+          "prior_mean": 1.009003245920194,
+          "hard_replace": 4.017697341327198,
+          "correct_oracle_fusion": 0.8057065065283133,
+          "assume_zero_bias": 0.8057065065283133,
+          "calibrated_fusion": 0.8057412520946621
+        },
+        "calibrated_nominal_90_percent_coverage": 0.900390625
+      },
+      "biased_noise": {
+        "true_observation_bias": 3,
+        "observation_sd": 0.5,
+        "fitted_observation_bias": 3.0036284261642203,
+        "fitted_observation_variance": 0.2508091681252268,
+        "fitted_gain": 0.799482467416551,
+        "test_mse": {
+          "prior_mean": 1.009003245920194,
+          "hard_replace": 9.217668608837965,
+          "correct_oracle_fusion": 0.200877157361471,
+          "assume_zero_bias": 5.940718044576551,
+          "calibrated_fusion": 0.20091083323014286
+        },
+        "calibrated_nominal_90_percent_coverage": 0.900390625
+      }
+    },
+    "limit": "Calibration uses paired truth and additive Gaussian errors. State-dependent errors and unpaired calibration are outside the tested setting."
+  },
+  "independent_middle_readout": {
+    "questions": [
+      "Q8"
+    ],
+    "prediction": "A jointly compatible predicted middle state transfers to an independently fitted readout. Fresh hidden innovation raises the irreducible gap to an observed middle.",
+    "training": "Disjoint first-step training and independent readout training sets. The readout trains exclusively on observed middle states. Both inputs remain frozen at test time.",
+    "n_train_per_fit_per_case": 4096,
+    "n_test_per_case": 8192,
+    "cases": {
+      "predictable_middle": {
+        "middle_innovation_sd": 0.05,
+        "fitted_transition": 0.6503587718971852,
+        "fitted_independent_readout": -1.3000000000000005,
+        "fitted_direct": -0.8448070659957113,
+        "middle_prediction_mse": 0.002503824205787443,
+        "endpoint_mse": {
+          "oracle_middle": 8.485214785273991e-32,
+          "predicted_middle": 0.0042314629077807794,
+          "predicted_middle_plus_offset_0_5": 0.4265595923611878,
+          "within_initial_sign_swap": 0.5127763614595353,
+          "initial_as_middle": 0.2078406191484486,
+          "direct_initial_fit": 0.004230688223732555
+        },
+        "retention_relative_to_initial_as_middle": 0.9796408280291039,
+        "fraction_of_outcome_variance_captured_by_predicted_middle": 0.9939908607790291
+      },
+      "unobserved_middle_innovation": {
+        "middle_innovation_sd": 1.4,
+        "fitted_transition": 0.6600456131211851,
+        "fitted_independent_readout": -1.2999999999999998,
+        "fitted_direct": -0.8395978478799108,
+        "middle_prediction_mse": 1.9629981773373548,
+        "endpoint_mse": {
+          "oracle_middle": 1.31983268323156e-31,
+          "predicted_middle": 3.31746691970013,
+          "predicted_middle_plus_offset_0_5": 3.7351545443955185,
+          "within_initial_sign_swap": 7.139913313353433,
+          "initial_as_middle": 3.5317145575757354,
+          "direct_initial_fit": 3.3168595674063224
+        },
+        "retention_relative_to_initial_as_middle": 0.060663916741524805,
+        "fraction_of_outcome_variance_captured_by_predicted_middle": 0.16986291385028862
+      }
+    },
+    "limit": "The linear direct fit uses initial states plus endpoint labels from the readout split. This control measures interface transfer and response to a coordinate offset. The initial-as-middle baseline can yield high relative retention even when the explained fraction of endpoint variation is low."
+  },
+  "stage_coordinate_alignment": {
+    "questions": [
+      "Q11"
+    ],
+    "prediction": "A coordinate change with noncommuting dynamics breaks reused weights. Paired anchor alignment or recalibration restores compatibility.",
+    "n_train": 1024,
+    "n_paired_anchors": 1024,
+    "n_test": 1024,
+    "test_next_state_mse_in_original_coordinates": {
+      "frozen_coordinates": 2.201319977163793e-31,
+      "rotated_using_old_weights_without_alignment": 0.23433578472123867,
+      "rotated_using_paired_alignment": 7.240330317176969e-31,
+      "rotated_using_recalibrated_transition": 4.044786047459451e-31
+    },
+    "limit": "The anchor is an invertible orthogonal map fit on exact pairs. Full four-stage joint optimization and incomplete or noisy alignment are outside the tested setting."
+  }
+}

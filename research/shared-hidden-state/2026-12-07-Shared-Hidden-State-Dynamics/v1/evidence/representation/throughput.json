@@ -1,0 +1,82 @@
+{
+  "seed": 7,
+  "device": "NVIDIA GeForce RTX 4090",
+  "memory_bytes": 50864390144,
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "model": {
+    "groups": 16,
+    "width": 128,
+    "latent": 32,
+    "heads": 4,
+    "encoder_depth": 4,
+    "context_depth": 2,
+    "flow_depth": 2,
+    "decoder_depth": 2,
+    "action_dim": 64,
+    "slots": 8,
+    "anchor_programs": true,
+    "center_samples": true,
+    "spatial_effect": false
+  },
+  "batch": 16,
+  "metrics": {
+    "4": {
+      "median_seconds": 0.026106277480721474,
+      "p90_seconds": 0.028083185851573943,
+      "measured_steps": 50,
+      "warmup_steps": 20,
+      "median_input_seconds": 0.000401398167014122,
+      "fp32_finite": true,
+      "peak_allocated_bytes": 411139584,
+      "peak_reserved_bytes": 440401920,
+      "peak_rss_bytes": 1630535680
+    },
+    "8": {
+      "median_seconds": 0.025596102699637413,
+      "p90_seconds": 0.027310753613710402,
+      "measured_steps": 50,
+      "warmup_steps": 20,
+      "median_input_seconds": 0.0005423314869403839,
+      "fp32_finite": true,
+      "peak_allocated_bytes": 772999168,
+      "peak_reserved_bytes": 895483904,
+      "peak_rss_bytes": 1630535680
+    },
+    "16": {
+      "median_seconds": 0.029774654656648636,
+      "p90_seconds": 0.031739107146859166,
+      "measured_steps": 50,
+      "warmup_steps": 20,
+      "median_input_seconds": 0.0008584149181842804,
+      "fp32_finite": true,
+      "peak_allocated_bytes": 1485416960,
+      "peak_reserved_bytes": 1627389952,
+      "peak_rss_bytes": 1630535680
+    }
+  },
+  "bf16": {
+    "supported": true,
+    "selected_precision": "fp32",
+    "finite": true,
+    "relative_l2": 0.003748627146705985
+  },
+  "moment_checks": {
+    "mask_error": 3.5762786865234375e-07,
+    "reference_error": 0.0,
+    "relative_min_eigenvalue": -2.033454293837167e-08,
+    "mean_readback_error": 5.2519261828365416e-08,
+    "covariance_readback_error": 7.886248454269662e-07,
+    "edge_open_fm_gradient_norm": [
+      0.5570884943008423,
+      2.202164649963379,
+      0.2513265609741211
+    ],
+    "invalid_time_rejected": true,
+    "rank_fallback": true,
+    "open_target_replacement_equal": true,
+    "torch": "2.5.1+cu121",
+    "device": "cuda"
+  },
+  "frozen_input_hash": "334c32042a0cb19814dd514169a97dfebe382299d92219c89fc17440d722df17"
+}

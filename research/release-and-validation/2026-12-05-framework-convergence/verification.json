@@ -1,0 +1,87 @@
+{
+  "version": "4.1.1",
+  "code_commit": "bff92e7dccd1f3be0af5d3dd0910205b99edf81d",
+  "code_bundle_sha256": "93258c0ddf2a337f9242d00204f545883d278be166a531c991f73d873c37f08f",
+  "full_test_suite": "184 passed in 9.74s",
+  "tests_passed": 184,
+  "D9_umbilical_lineage": {
+    "conditioning": "one observed sister at D9, loss on remaining recovered sisters",
+    "aggregation": "all possible one-sister observations weighted by observed frequencies, then equal clone weights",
+    "input_counts_sha256": "a8ebd954644cafdbc1a868dc3e2963606a8c9231ed2b82a7228ffa4b44a8aa4a",
+    "groups": {
+      "DMSO-A": {
+        "eligible_held_out_clones": 280,
+        "same_clone_NLL": 1.6659622584998381,
+        "no_observation_NLL": 2.152015539576736,
+        "max_difference_from_archived_NLL": 0.0,
+        "forecast_sha256": "539eb2dfa84e62d02e28273c544c3e484e6f04aa0c4073e5a76bb357642c5532"
+      },
+      "DMSO-B": {
+        "eligible_held_out_clones": 352,
+        "same_clone_NLL": 1.523591656791558,
+        "no_observation_NLL": 2.0042029920652857,
+        "max_difference_from_archived_NLL": 4.440892098500626e-16,
+        "forecast_sha256": "7d521c23cbf88fb310285e7e8d47c60adb505c2015c4d666d0dc1720ade6e2a5"
+      },
+      "UM171-A": {
+        "eligible_held_out_clones": 167,
+        "same_clone_NLL": 1.3947995287335333,
+        "no_observation_NLL": 1.7471284227439223,
+        "max_difference_from_archived_NLL": 2.220446049250313e-16,
+        "forecast_sha256": "a2fd7c18c649855c9dec1f31a6b3137588581736003df67d80b7cebf134f689b"
+      },
+      "UM171-B": {
+        "eligible_held_out_clones": 244,
+        "same_clone_NLL": 1.6462033744202447,
+        "no_observation_NLL": 2.140085230641277,
+        "max_difference_from_archived_NLL": 0.0,
+        "forecast_sha256": "c62f493b693514ae374baf8c539875c2bf5087f8d6d8c07acf02fca558a07fc3"
+      }
+    }
+  },
+  "Jerber": {
+    "complete_test_trajectories": 7,
+    "records": 14,
+    "expression_shape": [
+      14,
+      64
+    ],
+    "max_absolute_difference_from_archived_predictions": {
+      "expression_mean": 0.0,
+      "latent_mean": 0.0
+    },
+    "single_endpoint_rejection": "ValueError: fixed-endpoint inference accepts independent single steps; use rollout for a multi-step schedule",
+    "query_sha256": "4257f598d9532750e97812a232fc7d58b501289469b66407d0ce7b75a3eb33df",
+    "checkpoint_sha256": "fbc4814a7dc23c6102dd03ea189b3fa231624047ef2986952404481cc256d535"
+  },
+  "Cuomo": {
+    "complete_test_trajectories": 24,
+    "expression_shape": [
+      24,
+      2,
+      128
+    ],
+    "predicted_hour_values": [
+      24,
+      48
+    ],
+    "max_absolute_difference_from_archived_predictions": 9.5367431640625e-07,
+    "source_archive_sha256": "89176afe2898cf080ac0d38e9d28b5fbe046bd32b8ea6c1a5f129f0b637f8f00",
+    "checkpoint_sha256": "c1a3fadb0a41c812b93e7a256b4395d21ff5d0db3244d8c443b777ad599b7d2c"
+  },
+  "A549_screen": {
+    "held_out_action_records": 20,
+    "drugs": 5,
+    "rank_groups": 11,
+    "largest_group": 10,
+    "elapsed_hours": [
+      24.0,
+      48.0
+    ],
+    "unknown_start_hours_retained": true,
+    "within_group_source_and_elapsed_hours_match": true,
+    "goal_type": "measured-expression priority only",
+    "source_archive_sha256": "70e6c98a6ecfa64c5ef2b2bf4b78a0e2167f400121f218bb733284fba320f8fd",
+    "checkpoint_sha256": "b0f0de1377f4db0c22799b6584d5bdd9822a9a3bde6a74c097c8f98c82fc7a7b"
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "Cuomo": {
+    "scores": {
+      "all legal swapped age updates": {
+        "rmse": 0.15276969765711118,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.13179668416152726,
+          "Cuomo/expt_41": 0.1876061780891657,
+          "Cuomo/expt_44": 0.1320957893104029
+        }
+      },
+      "RNA age chain": {
+        "rmse": 0.15210829790762886,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.13045174852510869,
+          "Cuomo/expt_41": 0.18635280362310516,
+          "Cuomo/expt_44": 0.13291266593375564
+        }
+      },
+      "age reset to training midpoint": {
+        "rmse": 0.15158642218961738,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.13026910524756924,
+          "Cuomo/expt_41": 0.18535252034513036,
+          "Cuomo/expt_44": 0.13270167141544426
+        }
+      },
+      "skip age update": {
+        "rmse": 0.15719376279634797,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.12930389080830149,
+          "Cuomo/expt_41": 0.19975073646638286,
+          "Cuomo/expt_44": 0.13232454152271247
+        }
+      },
+      "source measured fraction persistence": {
+        "rmse": 0.6933977318060703,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.6995701565707803,
+          "Cuomo/expt_41": 0.7502353385878929,
+          "Cuomo/expt_44": 0.6246197052534068
+        }
+      },
+      "memoryless Markov": {
+        "rmse": 0.19122978266956478,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.1926761860475426,
+          "Cuomo/expt_41": 0.21162002495527785,
+          "Cuomo/expt_44": 0.16673134590606303
+        }
+      },
+      "unrestricted Markov": {
+        "rmse": 0.19376470561617276,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.19510616109042353,
+          "Cuomo/expt_41": 0.21470046012306407,
+          "Cuomo/expt_44": 0.16873524159187536
+        }
+      },
+      "training stage mean": {
+        "rmse": 0.16202276331038373,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.13639714650038506,
+          "Cuomo/expt_41": 0.21584654252393692,
+          "Cuomo/expt_44": 0.11644834047427491
+        }
+      },
+      "full direct": {
+        "rmse": 0.16054138441567578,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.16966943143071997,
+          "Cuomo/expt_41": 0.19234805383972145,
+          "Cuomo/expt_44": 0.10740166922517161
+        }
+      },
+      "age direct": {
+        "rmse": 0.1703263653047128,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.1894493117182825,
+          "Cuomo/expt_41": 0.18091751202980016,
+          "Cuomo/expt_44": 0.13568722962813978
+        }
+      },
+      "static progress": {
+        "rmse": 0.17390234170131338,
+        "culture_rmse": {
+          "Cuomo/expt_28": 0.1369799163494901,
+          "Cuomo/expt_41": 0.24236627091149038,
+          "Cuomo/expt_44": 0.11498333178746312
+        }
+      }
+    },
+    "fits": {
+      "observer": {
+        "residence": {
+          "converged": true,
+          "edge_rate_per_hour": [
+            0.04040084212760138,
+            0.039525268842485445
+          ],
+          "edge": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "ordinary": {
+          "converged": true,
+          "edge_rate_per_hour": [
+            0.04568227783089793,
+            0.035742864551771586
+          ],
+          "edge": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "free": {
+          "converged": true,
+          "edge_rate_per_hour": [
+            0.046127473980305554,
+            0.0002807477916285611,
+            0.0006262752600670506,
+            0.03583428155066191,
+            0.0002807477916285611,
+            0.0002807477916285611
+          ],
+          "edge": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "origin_observer_macro_acc": 0.9188689647040937
+      },
+      "windows": {
+        "0": {
+          "max_composition_error": 2.220446049250313e-16,
+          "swapped_pairs": 90
+        },
+        "24": {
+          "max_composition_error": 2.220446049250313e-16,
+          "swapped_pairs": 90
+        }
+      },
+      "config": {
+        "0": {
+          "full direct": "rbf0.3/0.05",
+          "age direct": "lin/4",
+          "static progress": "rbf0.3/0.05"
+        },
+        "24": {
+          "full direct": "rbf0.3/0.05",
+          "age direct": "rbf0.3/0.05",
+          "static progress": "rbf0.3/0.05"
+        }
+      }
+    }
+  },
+  "Jerber": {
+    "scores": {
+      "all legal swapped age updates": {
+        "rmse": 0.19443832106643003,
+        "culture_rmse": {
+          "Jerber/pool1": 0.1559975818031515,
+          "Jerber/pool4": 0.22644486275875922
+        }
+      },
+      "RNA age chain": {
+        "rmse": 0.19467694953649173,
+        "culture_rmse": {
+          "Jerber/pool1": 0.15621856280795013,
+          "Jerber/pool4": 0.22670242609175145
+        }
+      },
+      "age reset to training midpoint": {
+        "rmse": 0.19391243531733005,
+        "culture_rmse": {
+          "Jerber/pool1": 0.155557262076648,
+          "Jerber/pool4": 0.22584508707654558
+        }
+      },
+      "skip age update": {
+        "rmse": 0.19461835099123248,
+        "culture_rmse": {
+          "Jerber/pool1": 0.15628519091471388,
+          "Jerber/pool4": 0.22655583017403144
+        }
+      },
+      "source measured fraction persistence": {
+        "rmse": 0.5281167187972464,
+        "culture_rmse": {
+          "Jerber/pool1": 0.5353297027513261,
+          "Jerber/pool4": 0.5208038466625573
+        }
+      },
+      "memoryless Markov": {
+        "rmse": 0.1808020909578768,
+        "culture_rmse": {
+          "Jerber/pool1": 0.13810987532109317,
+          "Jerber/pool4": 0.21518469863880382
+        }
+      },
+      "unrestricted Markov": {
+        "rmse": 0.17246560752365286,
+        "culture_rmse": {
+          "Jerber/pool1": 0.1473887001085347,
+          "Jerber/pool4": 0.1943330713937331
+        }
+      },
+      "training stage mean": {
+        "rmse": 0.18068125985354364,
+        "culture_rmse": {
+          "Jerber/pool1": 0.15928189964066414,
+          "Jerber/pool4": 0.19980168110250957
+        }
+      },
+      "full direct": {
+        "rmse": 0.1183616267352546,
+        "culture_rmse": {
+          "Jerber/pool1": 0.12530601021264984,
+          "Jerber/pool4": 0.11098357162850171
+        }
+      },
+      "age direct": {
+        "rmse": 0.1724518077155431,
+        "culture_rmse": {
+          "Jerber/pool1": 0.1549993818657985,
+          "Jerber/pool4": 0.18829350384423166
+        }
+      },
+      "static progress": {
+        "rmse": 0.16165441706939038,
+        "culture_rmse": {
+          "Jerber/pool1": 0.15992120864421966,
+          "Jerber/pool4": 0.16336923866462985
+        }
+      }
+    },
+    "fits": {
+      "observer": {
+        "residence": {
+          "converged": true,
+          "edge_rate_per_hour": [
+            0.001992103588612444,
+            0.00019592263189037828,
+            0.040824262038999325,
+            0.013034285897338398
+          ],
+          "edge": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "ordinary": {
+          "converged": true,
+          "edge_rate_per_hour": [
+            0.0018408519086418706,
+            0.0005381795438513167,
+            0.040824262038999325,
+            0.0025479954149242195
+          ],
+          "edge": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "free": {
+          "converged": true,
+          "edge_rate_per_hour": [
+            0.00017485364276244365,
+            0.002685629087806092,
+            0.0001435708423033991,
+            0.0006048353576760268,
+            0.00030601977131370414,
+            0.019079733222609724,
+            0.0006087708029105913,
+            0.00014750901006184896,
+            0.00018347934875720425,
+            1.369501422578347e-05,
+            5.642143211430524e-05,
+            1.369501422578347e-05
+          ],
+          "edge": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "origin_observer_macro_acc": 0.9258904926761197
+      },
+      "windows": {
+        "264": {
+          "max_composition_error": 1.6653345369377348e-15,
+          "swapped_pairs": 348
+        }
+      },
+      "config": {
+        "264": {
+          "full direct": "lin/0.05",
+          "age direct": "rbf0.3/0.5",
+          "static progress": "rbf0.3/4"
+        }
+      }
+    }
+  }
+}

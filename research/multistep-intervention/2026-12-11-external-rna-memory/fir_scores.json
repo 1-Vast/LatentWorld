@@ -1,0 +1,299 @@
+{
+  "script_sha256": "d53fc56c2f0fd23a5215ec51a6359ad53cc2757b8edba50b552a9297d82e7a23",
+  "panel_sha256": "b9e09780663a9d4af0173112c57667712833258e3d18db72fc21f2cf83c2b3a7",
+  "source_f0_sha256": "9a13ecac3744fa78e271501a5d342cb99961ca8b102ece9715f980a79f20f026",
+  "training": [
+    {
+      "axis": "f0",
+      "test_number": 1,
+      "genes": 64,
+      "beta": 0.2992398960652594,
+      "training_d2_energy": 0.2740827930774491
+    },
+    {
+      "axis": "f0",
+      "test_number": 2,
+      "genes": 64,
+      "beta": 0.00524057334652375,
+      "training_d2_energy": 0.249827330860651
+    },
+    {
+      "axis": "f0",
+      "test_number": 3,
+      "genes": 64,
+      "beta": -0.00820134436293777,
+      "training_d2_energy": 0.1584796785944874
+    },
+    {
+      "axis": "broad",
+      "test_number": 1,
+      "genes": 14304,
+      "beta": 0.058018239304917965,
+      "training_d2_energy": 0.39548694971621023
+    },
+    {
+      "axis": "broad",
+      "test_number": 2,
+      "genes": 14342,
+      "beta": 0.05514147141093258,
+      "training_d2_energy": 0.39512205333560685
+    },
+    {
+      "axis": "broad",
+      "test_number": 3,
+      "genes": 14329,
+      "beta": 0.06652443743885594,
+      "training_d2_energy": 0.4260894272665611
+    }
+  ],
+  "support": "All W4 values are external to fitting. W4 paired branch uses numbers 1 and 2; endpoint/change include I4 for number 3. W3 tests a held number with W3 available on the other two.",
+  "definition": "k0=C2-I2, k1=C3-I3 from other-number RNA means. At W4 independent OFF impulses at weeks 2/4 imply C4-I4=k0+k2. Prespecified k2=0, k1, or k1*(k0.dot(k1)/k0.dot(k0)). Beta has no sign constraint.",
+  "anchors": "Continuous C4 = C3 or C3+(C3-C2). Both arms optionally carry the same held acute minus calibration acute offset. These anchors and offsets cancel in equal-week contrasts.",
+  "prior_overlap": "The original direct_W3_mean_add_week2 predicts the zero-tail branch exactly, and direct_W3_path_add_week2 predicts the carry-tail branch exactly. New here are signed projected tail and explicit continuous-arm anchors.",
+  "week4": {
+    "f0": {
+      "carry_hold_C3_own_acute": {
+        "endpoint": 0.3046474134517336,
+        "change_from_W1": 0.30129861459142887,
+        "change_from_previous": 0.3038893993112946,
+        "branch": 0.39125301215136943,
+        "branch_by_number": {
+          "1": 0.4604912579803947,
+          "2": 0.3067664263876881
+        }
+      },
+      "carry_hold_C3_template": {
+        "endpoint": 0.2996583093288925,
+        "change_from_W1": 0.30129861459142887,
+        "change_from_previous": 0.3038893993112946,
+        "branch": 0.39125301215136943,
+        "branch_by_number": {
+          "1": 0.4604912579803947,
+          "2": 0.3067664263876881
+        }
+      },
+      "carry_latest_ON_own_acute": {
+        "endpoint": 0.34298684203886987,
+        "change_from_W1": 0.34015300222026124,
+        "change_from_previous": 0.34129652479058564,
+        "branch": 0.39125301215136943,
+        "branch_by_number": {
+          "1": 0.4604912579803947,
+          "2": 0.3067664263876881
+        }
+      },
+      "carry_latest_ON_template": {
+        "endpoint": 0.3442043850220904,
+        "change_from_W1": 0.34015300222026124,
+        "change_from_previous": 0.34129652479058564,
+        "branch": 0.39125301215136943,
+        "branch_by_number": {
+          "1": 0.4604912579803947,
+          "2": 0.3067664263876881
+        }
+      },
+      "signed_projection_hold_C3_own_acute": {
+        "endpoint": 0.28587825106248893,
+        "change_from_W1": 0.2658694682792157,
+        "change_from_previous": 0.30261787605756385,
+        "branch": 0.32914620650923937,
+        "branch_by_number": {
+          "1": 0.3409642669146773,
+          "2": 0.3168877075656018
+        }
+      },
+      "signed_projection_hold_C3_template": {
+        "endpoint": 0.26692639712137667,
+        "change_from_W1": 0.2658694682792157,
+        "change_from_previous": 0.3026178760575638,
+        "branch": 0.3291462065092393,
+        "branch_by_number": {
+          "1": 0.3409642669146773,
+          "2": 0.31688770756560175
+        }
+      },
+      "signed_projection_latest_ON_own_acute": {
+        "endpoint": 0.35165728975582056,
+        "change_from_W1": 0.33573252992034014,
+        "change_from_previous": 0.364442968719166,
+        "branch": 0.3291462065092393,
+        "branch_by_number": {
+          "1": 0.3409642669146773,
+          "2": 0.3168877075656018
+        }
+      },
+      "signed_projection_latest_ON_template": {
+        "endpoint": 0.3421078857870433,
+        "change_from_W1": 0.33573252992034014,
+        "change_from_previous": 0.364442968719166,
+        "branch": 0.3291462065092393,
+        "branch_by_number": {
+          "1": 0.3409642669146773,
+          "2": 0.31688770756560175
+        }
+      },
+      "zero_hold_C3_own_acute": {
+        "endpoint": 0.2807676755430822,
+        "change_from_W1": 0.25473657096130137,
+        "change_from_previous": 0.30260685630492967,
+        "branch": 0.30996699749485823,
+        "branch_by_number": {
+          "1": 0.3026468510991966,
+          "2": 0.31711821548390373
+        }
+      },
+      "zero_hold_C3_template": {
+        "endpoint": 0.257569431288561,
+        "change_from_W1": 0.25473657096130137,
+        "change_from_previous": 0.30260685630492967,
+        "branch": 0.30996699749485823,
+        "branch_by_number": {
+          "1": 0.3026468510991966,
+          "2": 0.31711821548390373
+        }
+      },
+      "zero_latest_ON_own_acute": {
+        "endpoint": 0.349009723879748,
+        "change_from_W1": 0.32857465330370833,
+        "change_from_previous": 0.3658590339828867,
+        "branch": 0.30996699749485823,
+        "branch_by_number": {
+          "1": 0.3026468510991966,
+          "2": 0.31711821548390373
+        }
+      },
+      "zero_latest_ON_template": {
+        "endpoint": 0.33640888914635614,
+        "change_from_W1": 0.32857465330370833,
+        "change_from_previous": 0.36585903398288677,
+        "branch": 0.30996699749485823,
+        "branch_by_number": {
+          "1": 0.3026468510991966,
+          "2": 0.31711821548390373
+        }
+      }
+    },
+    "broad": {
+      "carry_hold_C3_own_acute": {
+        "endpoint": 0.335568712382352,
+        "change_from_W1": 0.32208562689021236,
+        "change_from_previous": 0.31495268873413274,
+        "branch": 0.37025991676881326,
+        "branch_by_number": {
+          "1": 0.37513683696448785,
+          "2": 0.3653178964731626
+        }
+      },
+      "carry_hold_C3_template": {
+        "endpoint": 0.315824106840432,
+        "change_from_W1": 0.32208562689021236,
+        "change_from_previous": 0.31495268873413274,
+        "branch": 0.37025991676881326,
+        "branch_by_number": {
+          "1": 0.37513683696448785,
+          "2": 0.3653178964731626
+        }
+      },
+      "carry_latest_ON_own_acute": {
+        "endpoint": 0.3979583821305691,
+        "change_from_W1": 0.38649219324764417,
+        "change_from_previous": 0.381642575575656,
+        "branch": 0.37025991676881326,
+        "branch_by_number": {
+          "1": 0.37513683696448785,
+          "2": 0.3653178964731626
+        }
+      },
+      "carry_latest_ON_template": {
+        "endpoint": 0.383305401324721,
+        "change_from_W1": 0.38649219324764417,
+        "change_from_previous": 0.381642575575656,
+        "branch": 0.37025991676881326,
+        "branch_by_number": {
+          "1": 0.37513683696448785,
+          "2": 0.3653178964731626
+        }
+      },
+      "signed_projection_hold_C3_own_acute": {
+        "endpoint": 0.34498175046141344,
+        "change_from_W1": 0.32759594304304857,
+        "change_from_previous": 0.3446731752602644,
+        "branch": 0.4281466640585541,
+        "branch_by_number": {
+          "1": 0.4282687364354237,
+          "2": 0.42802455686670876
+        }
+      },
+      "signed_projection_hold_C3_template": {
+        "endpoint": 0.3225903542657431,
+        "change_from_W1": 0.3275959430430485,
+        "change_from_previous": 0.3446731752602644,
+        "branch": 0.4281466640585541,
+        "branch_by_number": {
+          "1": 0.4282687364354237,
+          "2": 0.42802455686670876
+        }
+      },
+      "signed_projection_latest_ON_own_acute": {
+        "endpoint": 0.48429902791163476,
+        "change_from_W1": 0.4719372769734137,
+        "change_from_previous": 0.48479282606269747,
+        "branch": 0.4281466640585541,
+        "branch_by_number": {
+          "1": 0.4282687364354237,
+          "2": 0.42802455686670876
+        }
+      },
+      "signed_projection_latest_ON_template": {
+        "endpoint": 0.47011841911921465,
+        "change_from_W1": 0.4719372769734137,
+        "change_from_previous": 0.48479282606269747,
+        "branch": 0.4281466640585541,
+        "branch_by_number": {
+          "1": 0.4282687364354237,
+          "2": 0.42802455686670876
+        }
+      },
+      "zero_hold_C3_own_acute": {
+        "endpoint": 0.351017123161632,
+        "change_from_W1": 0.333669580143868,
+        "change_from_previous": 0.3519566420817483,
+        "branch": 0.4372366493950881,
+        "branch_by_number": {
+          "1": 0.43699719063669246,
+          "2": 0.43747597708231317
+        }
+      },
+      "zero_hold_C3_template": {
+        "endpoint": 0.32881395858871104,
+        "change_from_W1": 0.333669580143868,
+        "change_from_previous": 0.3519566420817483,
+        "branch": 0.43723664939508805,
+        "branch_by_number": {
+          "1": 0.43699719063669246,
+          "2": 0.43747597708231317
+        }
+      },
+      "zero_latest_ON_own_acute": {
+        "endpoint": 0.4932666379933728,
+        "change_from_W1": 0.48094375485298146,
+        "change_from_previous": 0.4946349962176221,
+        "branch": 0.43723664939508805,
+        "branch_by_number": {
+          "1": 0.43699719063669246,
+          "2": 0.43747597708231317
+        }
+      },
+      "zero_latest_ON_template": {
+        "endpoint": 0.479198524426478,
+        "change_from_W1": 0.48094375485298146,
+        "change_from_previous": 0.49463499621762214,
+        "branch": 0.43723664939508805,
+        "branch_by_number": {
+          "1": 0.43699719063669246,
+          "2": 0.43747597708231317
+        }
+      }
+    }
+  }
+}
