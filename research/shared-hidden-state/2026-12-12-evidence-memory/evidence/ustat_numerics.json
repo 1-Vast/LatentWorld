@@ -1,0 +1,75 @@
+{
+  "cpu": {
+    "device": "cpu",
+    "torch": "2.5.1+cu121",
+    "torch.float32": {
+      "gradient": {
+        "count": 144,
+        "max_abs": 1.1920928955078125e-07
+      },
+      "probability": {
+        "count": 72,
+        "max_abs": 2.384185791015625e-07
+      },
+      "value": {
+        "count": 80,
+        "max_abs": 1.1920928955078125e-07
+      }
+    },
+    "torch.float64": {
+      "gradient": {
+        "count": 144,
+        "max_abs": 2.220446049250313e-16
+      },
+      "probability": {
+        "count": 72,
+        "max_abs": 4.440892098500626e-16
+      },
+      "value": {
+        "count": 80,
+        "max_abs": 2.7755575615628914e-16
+      }
+    }
+  },
+  "cuda": {
+    "device": "cuda",
+    "torch": "2.5.1+cu121",
+    "torch.float32": {
+      "gradient": {
+        "count": 144,
+        "max_abs": 1.1920928955078125e-07
+      },
+      "probability": {
+        "count": 72,
+        "max_abs": 1.1920928955078125e-07
+      },
+      "value": {
+        "count": 80,
+        "max_abs": 5.960464477539063e-08
+      }
+    },
+    "torch.float64": {
+      "gradient": {
+        "count": 144,
+        "max_abs": 4.440892098500626e-16
+      },
+      "probability": {
+        "count": 72,
+        "max_abs": 4.440892098500626e-16
+      },
+      "value": {
+        "count": 80,
+        "max_abs": 2.220446049250313e-16
+      }
+    }
+  },
+  "rank": {
+    "delete_min": 9,
+    "dense_supported": 6,
+    "full_residual": 6,
+    "group_permutation": true,
+    "pseudo_corrected": 1,
+    "pseudo_empirical": 10,
+    "single_min": -0.5
+  }
+}

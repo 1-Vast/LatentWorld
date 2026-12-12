@@ -1,0 +1,83 @@
+{
+  "input_sha256": {
+    "schedule.xlsx": "b80f3c8a106a6df9623b3c54d522ac3d60c0d34cc633452d1f32a9e9354a9589",
+    "schedule_sequence.py": "d7d964a33dac14f38c9348634e9ff128192092afc9189eceafe32d1e6500ecfb",
+    "sequence-plan.md": "ae7952cae762731cff83d93ce12de8b4afdfaa3030dd25f381e21cad29ce9a09",
+    "sealed.sha256": "f9bb069797cc199609b357ef6f8a2a1caafa66f1d5be9061e3f1e84d2b49527a"
+  },
+  "lines": [
+    "MiaPaCa2",
+    "HPAF"
+  ],
+  "clock_hours": [
+    0,
+    24,
+    48,
+    120,
+    142
+  ],
+  "figure6b": [
+    2,
+    2,
+    5,
+    72
+  ],
+  "figure6c": [
+    10,
+    61
+  ],
+  "missing": "V->PU",
+  "identical_through": {
+    "24h": [],
+    "120h": []
+  },
+  "cut_checks": {
+    "MiaPaCa2_blind": {
+      "weights_V_P": [
+        0.0,
+        0.8554302732057603
+      ],
+      "reference_rmse": 3.745606020577082,
+      "branch_rmse": 13.748463613395728,
+      "swap_distance": 25.06674770352706
+    },
+    "MiaPaCa2_prefix": {
+      "weights_V_P": [
+        0.0,
+        1.0
+      ],
+      "reference_rmse": 0.0,
+      "branch_rmse": 12.837804097710304,
+      "swap_distance": 29.25530270946875
+    },
+    "HPAF_blind": {
+      "weights_V_P": [
+        0.16758112937953729,
+        1.0
+      ],
+      "reference_rmse": 5.737528698379931,
+      "branch_rmse": 8.077198510557773,
+      "swap_distance": 23.658550641283956
+    },
+    "HPAF_prefix": {
+      "weights_V_P": [
+        0.17781179821333348,
+        0.8402360621080762
+      ],
+      "reference_rmse": 0.0,
+      "branch_rmse": 7.639865337221266,
+      "swap_distance": 18.749321911606007
+    }
+  },
+  "unit": "condition mean",
+  "archive_units": "fraction",
+  "summary_units": "percentage points",
+  "checks": [
+    "CRC",
+    "clocks",
+    "headers",
+    "closed form",
+    "branch replay",
+    "outcome masking"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "cpu": {
+    "batch": 512,
+    "device": "cpu",
+    "direct": {
+      "full": {
+        "forward_backward_ms": 7.096550893038511,
+        "forward_ms": 4.5370436273515224
+      },
+      "packed": {
+        "forward_backward_ms": 2.4631346110254526,
+        "forward_ms": 1.13278622739017
+      },
+      "raw": {
+        "forward_backward_ms": 2.7874066028743982,
+        "forward_ms": 1.497237291187048
+      }
+    },
+    "dtype": "torch.float32",
+    "pack_ms": 0.2897097263485193,
+    "repeats": 40,
+    "rollout": {
+      "full": {
+        "forward_backward_ms": 6.512559484690428,
+        "forward_ms": 4.536466766148806
+      },
+      "packed": {
+        "forward_backward_ms": 2.5395754259079695,
+        "forward_ms": 1.1460339184850454
+      },
+      "raw": {
+        "forward_backward_ms": 2.8613259084522724,
+        "forward_ms": 1.4823826495558023
+      }
+    },
+    "threads": 1,
+    "torch": "2.5.1+cu121"
+  },
+  "cuda": {
+    "batch": 512,
+    "device": "cuda",
+    "direct": {
+      "full": {
+        "forward_backward_ms": 14.611967466771603,
+        "forward_ms": 7.117204600945115
+      },
+      "packed": {
+        "forward_backward_ms": 3.979430301114917,
+        "forward_ms": 0.7518419064581394
+      },
+      "raw": {
+        "forward_backward_ms": 3.663727641105652,
+        "forward_ms": 0.47300951555371284
+      }
+    },
+    "dtype": "torch.float32",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "pack_ms": 0.0623845960944891,
+    "repeats": 40,
+    "rollout": {
+      "full": {
+        "forward_backward_ms": 16.186786023899913,
+        "forward_ms": 5.050119198858738
+      },
+      "packed": {
+        "forward_backward_ms": 2.5528728030622005,
+        "forward_ms": 0.4536798223853111
+      },
+      "raw": {
+        "forward_backward_ms": 3.479093359783292,
+        "forward_ms": 0.5366091150790453
+      }
+    },
+    "tf32": false,
+    "threads": 1,
+    "torch": "2.5.1+cu121"
+  }
+}
