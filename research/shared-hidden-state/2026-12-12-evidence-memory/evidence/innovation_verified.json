@@ -1,0 +1,926 @@
+{
+  "max_abs": {
+    "blind_history": 1.9776194570830796e-13,
+    "blind_minus_direct": 1.6635130772879592e-13,
+    "blind_minus_point": 8.014422459012849e-16,
+    "linear_mean": 4.4853010194856324e-14,
+    "linear_variance": 9.534040223968532e-14,
+    "mid": 2.3092638912203256e-14,
+    "observed_history": 2.1549428907974288e-13,
+    "raw_mid": 0.0,
+    "raw_target": 0.0,
+    "reverse_slope": 4.4075854077618715e-14,
+    "support_innovation": 2.1447947584629645e-13,
+    "trajectory": 1.9806378759312793e-13,
+    "variance_direct": 1.7763568394002505e-15,
+    "variance_linear": 1.5543122344752192e-15,
+    "variance_memory": 6.661338147750939e-15,
+    "variance_memoryless": 9.325873406851315e-15,
+    "variance_point": 1.5543122344752192e-15,
+    "y_direct": 1.4210854715202004e-14,
+    "y_history_off": 6.541434061091422e-13,
+    "y_lag": 1.9806378759312793e-13,
+    "y_linear": 1.4210854715202004e-14,
+    "y_memory": 1.9806378759312793e-13,
+    "y_memoryless": 1.4210854715202004e-14,
+    "y_point": 1.865174681370263e-13,
+    "y_refresh": 2.2382096176443156e-13,
+    "y_reset": 1.4210854715202004e-14
+  },
+  "normalized_mse_pools": {
+    "dev/both": {
+      "direct": {
+        "gain_pct": -1.4695039534801335,
+        "oracle_alpha": 0.22720252272189342,
+        "oracle_gain_pct": 0.1401556093671763,
+        "relative_update": 0.23294578964056176
+      },
+      "memoryless": {
+        "gain_pct": 0.30575199696480926,
+        "oracle_alpha": 0.6988648676940336,
+        "oracle_gain_pct": 0.37559480704031367,
+        "relative_update": 0.12390059680537516
+      },
+      "point": {
+        "gain_pct": 3.6085388063236357,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 3.6085388063236357,
+        "relative_update": 0.17438629760495647
+      },
+      "reset": {
+        "gain_pct": -0.762122787586228,
+        "oracle_alpha": 0.39273911231557473,
+        "oracle_gain_pct": 0.5515857840201921,
+        "relative_update": 0.26706542820297013
+      }
+    },
+    "dev/eight": {
+      "direct": {
+        "gain_pct": -2.7231067151921806,
+        "oracle_alpha": 0.16006227533006814,
+        "oracle_gain_pct": 0.1040668884036533,
+        "relative_update": 0.2849504044276574
+      },
+      "memoryless": {
+        "gain_pct": 0.619036670059514,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 0.619036670059514,
+        "relative_update": 0.09514093146689216
+      },
+      "point": {
+        "gain_pct": 7.821119938545696,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 7.821119938545696,
+        "relative_update": 0.20615977691114154
+      },
+      "reset": {
+        "gain_pct": -0.4589259359728759,
+        "oracle_alpha": 0.4498204872179657,
+        "oracle_gain_pct": 0.931725489325741,
+        "relative_update": 0.30276507946992975
+      }
+    },
+    "dev/wide": {
+      "direct": {
+        "gain_pct": -0.20021862206625052,
+        "oracle_alpha": 0.4266690200368584,
+        "oracle_gain_pct": 0.24908350669994306,
+        "relative_update": 0.16532014045192497
+      },
+      "memoryless": {
+        "gain_pct": -0.006551272376142947,
+        "oracle_alpha": 0.49697403745723845,
+        "oracle_gain_pct": 0.2677290497247742,
+        "relative_update": 0.14714251233776188
+      },
+      "point": {
+        "gain_pct": -0.4274945058376556,
+        "oracle_alpha": 0.2661438607109124,
+        "oracle_gain_pct": 0.06490122993911829,
+        "relative_update": 0.1353488380765688
+      },
+      "reset": {
+        "gain_pct": -1.0644100418734315,
+        "oracle_alpha": 0.29010399083873994,
+        "oracle_gain_pct": 0.21476029783963346,
+        "relative_update": 0.2257901515479334
+      }
+    },
+    "test/both": {
+      "direct": {
+        "gain_pct": -1.0903262477792053,
+        "oracle_alpha": 0.301686022774616,
+        "oracle_gain_pct": 0.25187902429884,
+        "relative_update": 0.23511598826102678
+      },
+      "memoryless": {
+        "gain_pct": -0.1712449210731659,
+        "oracle_alpha": 0.4410658338672727,
+        "oracle_gain_pct": 0.2832791818446423,
+        "relative_update": 0.17053405761089482
+      },
+      "point": {
+        "gain_pct": 2.834426110130983,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 2.834426110130983,
+        "relative_update": 0.1824162403058171
+      },
+      "reset": {
+        "gain_pct": -2.739195040390663,
+        "oracle_alpha": 0.20799552611515765,
+        "oracle_gain_pct": 0.20590481941828997,
+        "relative_update": 0.308368910723679
+      }
+    },
+    "test/eight": {
+      "direct": {
+        "gain_pct": -0.779577042278512,
+        "oracle_alpha": 0.4031593180512768,
+        "oracle_gain_pct": 0.6589422992469562,
+        "relative_update": 0.2842793872722083
+      },
+      "memoryless": {
+        "gain_pct": 0.3942076316721277,
+        "oracle_alpha": 0.6454428110457624,
+        "oracle_gain_pct": 0.5650543062015401,
+        "relative_update": 0.16447047857342673
+      },
+      "point": {
+        "gain_pct": 5.671773012077352,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 5.671773012077352,
+        "relative_update": 0.22048503492927035
+      },
+      "reset": {
+        "gain_pct": -3.493452157042043,
+        "oracle_alpha": 0.17917641571165366,
+        "oracle_gain_pct": 0.1780030121620535,
+        "relative_update": 0.3328545351483756
+      }
+    },
+    "test/wide": {
+      "direct": {
+        "gain_pct": -1.400123140676346,
+        "oracle_alpha": 0.025984630421591375,
+        "oracle_gain_pct": 0.0010041736461241513,
+        "relative_update": 0.17246531780058377
+      },
+      "memoryless": {
+        "gain_pct": -0.7335234405746904,
+        "oracle_alpha": 0.2633756958769795,
+        "oracle_gain_pct": 0.10796934615602272,
+        "relative_update": 0.17638931738713648
+      },
+      "point": {
+        "gain_pct": 0.07761466012666807,
+        "oracle_alpha": 0.5432521775473313,
+        "oracle_gain_pct": 0.26504284400459266,
+        "relative_update": 0.1339317692963759
+      },
+      "reset": {
+        "gain_pct": -1.9793594592205421,
+        "oracle_alpha": 0.24821350920323815,
+        "oracle_gain_pct": 0.24486240573724505,
+        "relative_update": 0.28176342671286386
+      }
+    },
+    "transfer/both": {
+      "direct": {
+        "gain_pct": 1.1480613069661416,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 1.1480613069661416,
+        "relative_update": 0.14832403459254043
+      },
+      "memoryless": {
+        "gain_pct": 0.13469313362634017,
+        "oracle_alpha": 0.5284279233680483,
+        "oracle_gain_pct": 0.6632724106224952,
+        "relative_update": 0.2175974842283882
+      },
+      "point": {
+        "gain_pct": 0.6071266601631375,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 0.6071266601631375,
+        "relative_update": 0.08783256258414653
+      },
+      "reset": {
+        "gain_pct": 1.5768098064797842,
+        "oracle_alpha": 0.602812531347336,
+        "oracle_gain_pct": 2.803896031150621,
+        "relative_update": 0.3900747566010651
+      }
+    },
+    "transfer/eight": {
+      "direct": {
+        "gain_pct": 2.4279669683476834,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 2.4279669683476834,
+        "relative_update": 0.179949117987161
+      },
+      "memoryless": {
+        "gain_pct": -0.3453312490877325,
+        "oracle_alpha": 0.42728252132164124,
+        "oracle_gain_pct": 0.43520374129233375,
+        "relative_update": 0.21810878021683713
+      },
+      "point": {
+        "gain_pct": 1.3795317058700296,
+        "oracle_alpha": 1.0,
+        "oracle_gain_pct": 1.3795317058700296,
+        "relative_update": 0.09546874619232754
+      },
+      "reset": {
+        "gain_pct": 0.34913887248557707,
+        "oracle_alpha": 0.5215432298167975,
+        "oracle_gain_pct": 2.2250404089889986,
+        "relative_update": 0.4022205831852742
+      }
+    },
+    "transfer/wide": {
+      "direct": {
+        "gain_pct": -0.11548300244472731,
+        "oracle_alpha": 0.40054555927692365,
+        "oracle_gain_pct": 0.09324401244019676,
+        "relative_update": 0.10778846604002243
+      },
+      "memoryless": {
+        "gain_pct": 0.617036029605067,
+        "oracle_alpha": 0.6305296003269972,
+        "oracle_gain_pct": 0.9412157356193274,
+        "relative_update": 0.2170849839979052
+      },
+      "point": {
+        "gain_pct": -0.1593219572906701,
+        "oracle_alpha": 0.24750118680131722,
+        "oracle_gain_pct": 0.019343216764378113,
+        "relative_update": 0.07946594616979641
+      },
+      "reset": {
+        "gain_pct": 2.8199886175940825,
+        "oracle_alpha": 0.6950554162494935,
+        "oracle_gain_pct": 3.5043555955871053,
+        "relative_update": 0.3775383873685671
+      }
+    }
+  },
+  "numpy": "1.26.4",
+  "oracle": "retrospective convex interpolation only",
+  "panels": 26,
+  "rows": 2602,
+  "seals": {
+    "gdev": "16a3e722d4ea521571d73a345eab9d247dda38a6feed9a416ae4598d8d9de131",
+    "gldev": "30661747f9968f952cd23dab20f810f0f0d7b7d13189748fec28a8899732ecb5",
+    "gltest": "32a9ea19271a151a47beaa47068c35e5c0b123b8efdea044aae8e33b60687697",
+    "gltransfer": "852530421f5d1f678e9c2775b9c00e9bfd4333b93969efcd263c159d2ebe2898",
+    "gtest": "44154f9555596718fd8891ca1e9b2d7a67181a4361172bd2fa1c14e47f4e2d0a",
+    "gtransfer": "0178b6ab58b925fcca8b2abc9134ed2204d496cd4b417176ff89589993d27526",
+    "udev": "04bc03898ee85b4f08989f5d4e8fa1579d1ed3010c1f16f2b2b7cd7289dad08d",
+    "uldev": "9e968a67fe813d77dda25fba8c7353a07a70d5e0454dbd90399868a5b61d30ed",
+    "ultest": "3f6538b7d4b439c51ee6c979e0eb019ddd907822d5356a69fa535fc92172f9a9",
+    "ultransfer": "a111ef572bd8b0f78731e1a37df7b85d115f952ccdfad819cec77deefcc996d3",
+    "utest": "bde188e2f16dac991eff537fcf6c4c1dc6aac98dfd0dfb1c23462edec33047b0",
+    "utransfer": "b97dbe4e93008aa10600b5b9e3721fbadc0b632d9657e1641d5bd77cf79e8fc5"
+  },
+  "studies": {
+    "dev/eight/Cuomo": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 2.704309788027315,
+          "oracle_alpha": 0.9664551456057624,
+          "oracle_gain_pct": 2.707617058847922,
+          "relative_update": 0.23914817846673425
+        },
+        "memoryless": {
+          "gain_pct": 1.1268843671327078,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.1268843671327078,
+          "relative_update": 0.11051207323067107
+        },
+        "point": {
+          "gain_pct": 0.3106962626378884,
+          "oracle_alpha": 0.7232664059717862,
+          "oracle_gain_pct": 0.36407876879114287,
+          "relative_update": 0.11787419163264465
+        },
+        "reset": {
+          "gain_pct": 2.4250409572055043,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 2.4250409572055043,
+          "relative_update": 0.1636159351175931
+        }
+      },
+      "groups": 3
+    },
+    "dev/eight/Jerber": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": -7.8778103810851485,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.3243479839663167
+        },
+        "memoryless": {
+          "gain_pct": 0.11377097005011994,
+          "oracle_alpha": 0.693027529283237,
+          "oracle_gain_pct": 0.1415609832246867,
+          "relative_update": 0.07675073518237162
+        },
+        "point": {
+          "gain_pct": 16.000389410855487,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 16.000389410855487,
+          "relative_update": 0.26666342489935485
+        },
+        "reset": {
+          "gain_pct": -3.262379249248104,
+          "oracle_alpha": 0.28822644292984073,
+          "oracle_gain_pct": 0.6524488394063721,
+          "relative_update": 0.39568069509196596
+        }
+      },
+      "groups": 2
+    },
+    "dev/wide/Cuomo": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 0.5562754598052999,
+          "oracle_alpha": 0.7849129906221378,
+          "oracle_gain_pct": 0.6015743895927739,
+          "relative_update": 0.13953527579375655
+        },
+        "memoryless": {
+          "gain_pct": 0.5559746377456931,
+          "oracle_alpha": 0.686441196775254,
+          "oracle_gain_pct": 0.7030889067934698,
+          "relative_update": 0.17244557982419487
+        },
+        "point": {
+          "gain_pct": -1.5491412759790268,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.11847163583242024
+        },
+        "reset": {
+          "gain_pct": 0.6196572482526475,
+          "oracle_alpha": 0.6190433325435197,
+          "oracle_gain_pct": 0.999277821912159,
+          "relative_update": 0.2277977343134559
+        }
+      },
+      "groups": 3
+    },
+    "dev/wide/Jerber": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": -0.9510439440505447,
+          "oracle_alpha": 0.22846597602708682,
+          "oracle_gain_pct": 0.09188597816949251,
+          "relative_update": 0.18759372187588982
+        },
+        "memoryless": {
+          "gain_pct": -0.5659306849994827,
+          "oracle_alpha": 0.08160054878779598,
+          "oracle_gain_pct": 0.00451611792335882,
+          "relative_update": 0.11646613187203415
+        },
+        "point": {
+          "gain_pct": 0.7068219284357857,
+          "oracle_alpha": 0.8116051929170502,
+          "oracle_gain_pct": 0.7472278100785767,
+          "relative_update": 0.15034323210755077
+        },
+        "reset": {
+          "gain_pct": -2.720871436962957,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.22376455776939655
+        }
+      },
+      "groups": 2
+    },
+    "test/eight/Cuomo": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 0.7190810178927531,
+          "oracle_alpha": 0.6149636582647546,
+          "oracle_gain_pct": 1.1855062078333423,
+          "relative_update": 0.2496470770381705
+        },
+        "memoryless": {
+          "gain_pct": 0.42135122257558333,
+          "oracle_alpha": 0.5905239099252855,
+          "oracle_gain_pct": 0.8131663190276694,
+          "relative_update": 0.2155174890026878
+        },
+        "point": {
+          "gain_pct": -0.0006202742219407753,
+          "oracle_alpha": 0.4996008711338892,
+          "oracle_gain_pct": 0.19413779341890258,
+          "relative_update": 0.12466253977598633
+        },
+        "reset": {
+          "gain_pct": -0.16434736152965979,
+          "oracle_alpha": 0.4887398168720818,
+          "oracle_gain_pct": 1.7601042625424834,
+          "relative_update": 0.3821967642281842
+        }
+      },
+      "groups": 3
+    },
+    "test/eight/Jerber": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": -2.256273273131515,
+          "oracle_alpha": 0.27023241847410145,
+          "oracle_gain_pct": 0.363253128042329,
+          "relative_update": 0.3151283500131687
+        },
+        "memoryless": {
+          "gain_pct": 0.367071435658195,
+          "oracle_alpha": 0.9787454761626503,
+          "oracle_gain_pct": 0.3672449431915803,
+          "relative_update": 0.08748307595369742
+        },
+        "point": {
+          "gain_pct": 11.70784430006826,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 11.70784430006826,
+          "relative_update": 0.28580859404875103
+        },
+        "reset": {
+          "gain_pct": -6.718755598079995,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.27479067770066024
+        }
+      },
+      "groups": 2
+    },
+    "test/wide/Cuomo": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 0.9120609662241708,
+          "oracle_alpha": 0.8698225735350302,
+          "oracle_gain_pct": 0.9330557783089333,
+          "relative_update": 0.15668329789555463
+        },
+        "memoryless": {
+          "gain_pct": -0.9477388834082667,
+          "oracle_alpha": 0.2963847980874314,
+          "oracle_gain_pct": 0.20561756110383245,
+          "relative_update": 0.21625482890573391
+        },
+        "point": {
+          "gain_pct": 1.0961984316687046,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.0961984316687046,
+          "relative_update": 0.10245858258281297
+        },
+        "reset": {
+          "gain_pct": -0.9467799680350719,
+          "oracle_alpha": 0.41395450073853846,
+          "oracle_gain_pct": 0.951741028765718,
+          "relative_update": 0.33249565829278926
+        }
+      },
+      "groups": 3
+    },
+    "test/wide/Jerber": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": -3.6607461092547533,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.18691954378471398
+        },
+        "memoryless": {
+          "gain_pct": -0.5188514848475378,
+          "oracle_alpha": 0.1635254023009876,
+          "oracle_gain_pct": 0.020672897148077407,
+          "relative_update": 0.12433917947112116
+        },
+        "point": {
+          "gain_pct": -0.9306901757459185,
+          "oracle_alpha": 0.13155764223075836,
+          "oracle_gain_pct": 0.021963508685485245,
+          "relative_update": 0.1593037240896653
+        },
+        "reset": {
+          "gain_pct": -3.00158797567609,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.2196085027552339
+        }
+      },
+      "groups": 2
+    },
+    "transfer/eight/CD4": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 3.3712549646680245,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 3.3712549646680245,
+          "relative_update": 0.20887549160052818
+        },
+        "memoryless": {
+          "gain_pct": -1.2432456091226118,
+          "oracle_alpha": 0.16040449465492548,
+          "oracle_gain_pct": 0.04740152697991773,
+          "relative_update": 0.1919301306225078
+        },
+        "point": {
+          "gain_pct": 1.734123001725707,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.734123001725707,
+          "relative_update": 0.10444853451597413
+        },
+        "reset": {
+          "gain_pct": -2.940044583414392,
+          "oracle_alpha": 0.004742273010201938,
+          "oracle_gain_pct": 6.773352350109008e-05,
+          "relative_update": 0.2454314459018774
+        }
+      },
+      "groups": 23
+    },
+    "transfer/eight/GSE113883": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 2.8900158293151734,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 2.8900158293151734,
+          "relative_update": 0.14850110629545343
+        },
+        "memoryless": {
+          "gain_pct": 1.947017020646491,
+          "oracle_alpha": 0.7151696625096725,
+          "oracle_gain_pct": 2.3184197316345134,
+          "relative_update": 0.2993436506782276
+        },
+        "point": {
+          "gain_pct": -0.04702861221779209,
+          "oracle_alpha": 0.45851134955491174,
+          "oracle_gain_pct": 0.11925158991028528,
+          "relative_update": 0.1064798626257163
+        },
+        "reset": {
+          "gain_pct": 0.9143372886222134,
+          "oracle_alpha": 0.547322875746597,
+          "oracle_gain_pct": 2.923462789296394,
+          "relative_update": 0.43855356568034876
+        }
+      },
+      "groups": 11
+    },
+    "transfer/eight/GSE39445": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 2.787553825433098,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 2.787553825433098,
+          "relative_update": 0.19369847882427849
+        },
+        "memoryless": {
+          "gain_pct": -3.9941078095150795,
+          "oracle_alpha": 0.1599283258946591,
+          "oracle_gain_pct": 0.15331716846194166,
+          "relative_update": 0.3461134495653495
+        },
+        "point": {
+          "gain_pct": 2.2018046759905485,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 2.2018046759905485,
+          "relative_update": 0.11512425055484264
+        },
+        "reset": {
+          "gain_pct": -6.687464017793254,
+          "oracle_alpha": 0.16476480669917065,
+          "oracle_gain_pct": 0.2802230322947463,
+          "relative_update": 0.4540440586668561
+        }
+      },
+      "groups": 26
+    },
+    "transfer/eight/GSE48113": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 2.9508370703160813,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 2.9508370703160813,
+          "relative_update": 0.23665019427359538
+        },
+        "memoryless": {
+          "gain_pct": -0.548006825587577,
+          "oracle_alpha": 0.3888401622924352,
+          "oracle_gain_pct": 0.37441431625339083,
+          "relative_update": 0.22233775136258682
+        },
+        "point": {
+          "gain_pct": 1.540727117434082,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.540727117434082,
+          "relative_update": 0.12353690271760326
+        },
+        "reset": {
+          "gain_pct": 0.03949872215845973,
+          "oracle_alpha": 0.5057568902829588,
+          "oracle_gain_pct": 0.8812125869925191,
+          "relative_update": 0.2619115538830124
+        }
+      },
+      "groups": 22
+    },
+    "transfer/eight/GSE56931": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": -0.5346713581498852,
+          "oracle_alpha": 0.34736902485818894,
+          "oracle_gain_pct": 0.21213718122364833,
+          "relative_update": 0.18741392579700525
+        },
+        "memoryless": {
+          "gain_pct": 1.0157372491989003,
+          "oracle_alpha": 0.6093418671196295,
+          "oracle_gain_pct": 1.7308141738190175,
+          "relative_update": 0.304012761376834
+        },
+        "point": {
+          "gain_pct": 1.4107717985790913,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.4107717985790913,
+          "relative_update": 0.10684966554596528
+        },
+        "reset": {
+          "gain_pct": -1.6739432230413742,
+          "oracle_alpha": 0.39415307659563587,
+          "oracle_gain_pct": 1.2465145922594956,
+          "relative_update": 0.3993384604500297
+        }
+      },
+      "groups": 14
+    },
+    "transfer/eight/Hypoxia": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 1.8496026451869874,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.8496026451869874,
+          "relative_update": 0.08595799224708785
+        },
+        "memoryless": {
+          "gain_pct": -0.5196237274341486,
+          "oracle_alpha": 0.24198604285477765,
+          "oracle_gain_pct": 0.059135970768875445,
+          "relative_update": 0.1420974648714199
+        },
+        "point": {
+          "gain_pct": 1.2068030572087718,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.2068030572087718,
+          "relative_update": 0.06048760205635431
+        },
+        "reset": {
+          "gain_pct": 4.784962537696458,
+          "oracle_alpha": 0.6496480132871475,
+          "oracle_gain_pct": 6.818381354640146,
+          "relative_update": 0.5586572376077599
+        }
+      },
+      "groups": 8
+    },
+    "transfer/eight/Strober": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 2.4859013789328643,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 2.4859013789328643,
+          "relative_update": 0.20207486115142784
+        },
+        "memoryless": {
+          "gain_pct": 0.8127250682257281,
+          "oracle_alpha": 0.6781215086897276,
+          "oracle_gain_pct": 1.0503419887346044,
+          "relative_update": 0.21317164793650564
+        },
+        "point": {
+          "gain_pct": 1.3049195621876342,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.3049195621876342,
+          "relative_update": 0.0952440903171451
+        },
+        "reset": {
+          "gain_pct": 1.6325697392559846,
+          "oracle_alpha": 0.6370468247553576,
+          "oracle_gain_pct": 2.4269348010348857,
+          "relative_update": 0.3437332687916327
+        }
+      },
+      "groups": 19
+    },
+    "transfer/wide/CD4": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": -0.6606740020515423,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.11387541527191036
+        },
+        "memoryless": {
+          "gain_pct": -0.4655129222253862,
+          "oracle_alpha": 0.29950413811678267,
+          "oracle_gain_pct": 0.10443317778521255,
+          "relative_update": 0.15255203337894316
+        },
+        "point": {
+          "gain_pct": -0.32198847894391314,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.07571856690677967
+        },
+        "reset": {
+          "gain_pct": -0.6261960863924942,
+          "oracle_alpha": 0.3978248708507641,
+          "oracle_gain_pct": 0.4876822443444895,
+          "relative_update": 0.24794845042596267
+        }
+      },
+      "groups": 23
+    },
+    "transfer/wide/GSE113883": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 1.5557345957385338,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 1.5557345957385338,
+          "relative_update": 0.11262260414786127
+        },
+        "memoryless": {
+          "gain_pct": 1.2371917061399174,
+          "oracle_alpha": 0.6956424346278253,
+          "oracle_gain_pct": 1.5323624543791659,
+          "relative_update": 0.2506914572718261
+        },
+        "point": {
+          "gain_pct": 0.4782406773976011,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 0.4782406773976011,
+          "relative_update": 0.06275896813006956
+        },
+        "reset": {
+          "gain_pct": 1.9625503404655187,
+          "oracle_alpha": 0.6323145147373871,
+          "oracle_gain_pct": 2.9804903124106774,
+          "relative_update": 0.3832351392053968
+        }
+      },
+      "groups": 11
+    },
+    "transfer/wide/GSE39445": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 0.960805862075953,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 0.960805862075953,
+          "relative_update": 0.11057556124577132
+        },
+        "memoryless": {
+          "gain_pct": 0.42632916371028173,
+          "oracle_alpha": 0.5588087631994216,
+          "oracle_gain_pct": 1.1359162404190437,
+          "relative_update": 0.268960264456452
+        },
+        "point": {
+          "gain_pct": 0.6622806570735773,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 0.6622806570735773,
+          "relative_update": 0.05828231673270893
+        },
+        "reset": {
+          "gain_pct": 0.2506944171880576,
+          "oracle_alpha": 0.5150866133322268,
+          "oracle_gain_pct": 2.2263854796892524,
+          "relative_update": 0.40738411695402005
+        }
+      },
+      "groups": 26
+    },
+    "transfer/wide/GSE48113": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 0.6425137193658004,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 0.6425137193658004,
+          "relative_update": 0.09967302596097151
+        },
+        "memoryless": {
+          "gain_pct": -0.5977294592931282,
+          "oracle_alpha": 0.4096731483208317,
+          "oracle_gain_pct": 0.5585259143403132,
+          "relative_update": 0.25762731207742495
+        },
+        "point": {
+          "gain_pct": 0.5548785872544926,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 0.5548785872544926,
+          "relative_update": 0.070309397864502
+        },
+        "reset": {
+          "gain_pct": -1.016540739788141,
+          "oracle_alpha": 0.37979967040688456,
+          "oracle_gain_pct": 0.6149467317091206,
+          "relative_update": 0.29154826726876365
+        }
+      },
+      "groups": 22
+    },
+    "transfer/wide/GSE56931": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": 0.13744626687127726,
+          "oracle_alpha": 0.6596676871608809,
+          "oracle_gain_pct": 0.18734615551708744,
+          "relative_update": 0.09274888031147493
+        },
+        "memoryless": {
+          "gain_pct": 1.1773047480024057,
+          "oracle_alpha": 0.6393779203383573,
+          "oracle_gain_pct": 1.7313790575365196,
+          "relative_update": 0.28977801842109036
+        },
+        "point": {
+          "gain_pct": 0.37092055838574556,
+          "oracle_alpha": 1.0,
+          "oracle_gain_pct": 0.37092055838574556,
+          "relative_update": 0.06907150614257014
+        },
+        "reset": {
+          "gain_pct": 3.306261950587097,
+          "oracle_alpha": 0.702189907909417,
+          "oracle_gain_pct": 4.046641949193807,
+          "relative_update": 0.4010228891123167
+        }
+      },
+      "groups": 14
+    },
+    "transfer/wide/Hypoxia": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": -0.2874375164002574,
+          "oracle_alpha": 0.19557376356801282,
+          "oracle_gain_pct": 0.018084876657364912,
+          "relative_update": 0.09723946121101068
+        },
+        "memoryless": {
+          "gain_pct": 1.001815470816414,
+          "oracle_alpha": 0.700072510265736,
+          "oracle_gain_pct": 1.2284322733075559,
+          "relative_update": 0.22320797929489172
+        },
+        "point": {
+          "gain_pct": -0.7100319299041535,
+          "oracle_alpha": 0.0,
+          "oracle_gain_pct": 0.0,
+          "relative_update": 0.09452438064040773
+        },
+        "reset": {
+          "gain_pct": 7.0162885643761275,
+          "oracle_alpha": 0.7863041062651792,
+          "oracle_gain_pct": 7.598778524540773,
+          "relative_update": 0.4862787169131982
+        }
+      },
+      "groups": 8
+    },
+    "transfer/wide/Strober": {
+      "comparisons": {
+        "direct": {
+          "gain_pct": -0.33035214705663396,
+          "oracle_alpha": 0.24909787771015826,
+          "oracle_gain_pct": 0.04092498165242375,
+          "relative_update": 0.11484042176781045
+        },
+        "memoryless": {
+          "gain_pct": 1.3834437856467985,
+          "oracle_alpha": 0.8120498462603499,
+          "oracle_gain_pct": 1.462330210767382,
+          "relative_update": 0.20982706111715377
+        },
+        "point": {
+          "gain_pct": -0.11785564803297177,
+          "oracle_alpha": 0.31366722695569643,
+          "oracle_gain_pct": 0.031138157571286573,
+          "relative_update": 0.07955335482829155
+        },
+        "reset": {
+          "gain_pct": 3.9510800543415048,
+          "oracle_alpha": 0.7922313664978321,
+          "oracle_gain_pct": 4.249368092287787,
+          "relative_update": 0.36405058172478166
+        }
+      },
+      "groups": 19
+    }
+  },
+  "tasks": 624,
+  "verifier_sha256": "672a3a40453754034893bf3c670b6319e9ef208a5654530a30b626cba5a4e728"
+}

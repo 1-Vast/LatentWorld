@@ -1,0 +1,17 @@
+# Transport of an assay response between measured contexts
+
+Design of December 12, 2026. This registration follows source and column inspection and precedes fitting or scoring. Keep the RNA protocols unchanged. See [sources](evidence/functional-intake.md) and [decision failures](analysis/functional-audit.md).
+
+## Paired roles
+
+Use the 2024 workbook rows 5–1314 and 2026 rows 8–841, excluding controls and flagged repeats outside these ranges. Each unit has reference function y0, a mature protein proxy p0 and a real additional challenge increment d0. In a second context measure or predict y1 and p1 before assessing the corresponding increment d1 and treated function y1+d1. Units are percentage points of wild-type function. Use column T for the protein proxy. Do not give the model variant identity, allele frequency, sequences, study group, final labels, assay uncertainty or quality counts. Check exact row pairing. Average identical reported DNA rows within year. Join rows by DNA name, protein name where available, variant alias or the codon containing the reported coding start. This conservative grouping does not eliminate similarity at neighboring sites. Keep all finite pairs and report exclusions.
+
+Use five fixed blocked folds in 2024. The final fit uses all 2024 data. The primary external test consists of 2026 components with no identity or codon link to 2024. Report weaker exclusion and known overlap separately. The second study changes a component and includes preselected units. Both share a research group. Do not use new results to change candidates, hyperparameters or uncertainty quantiles. Neither panel resolves an unmeasured temporal order or both outcomes for an individual cell.
+
+## Decisions
+
+The proposed reusable state predicts d1 from y0,p0,d0 and the measured y1,p1. The blinded budget substitutes predicted cut values, including in the endpoint. Also examine each partial replacement and an origin-only control without the real challenge d0. Separate new information from prediction. Compare with a direct model operating on an orthogonal mixing of the identical pair of states, with identical architecture, inputs, labels, operations, seeds and optimizer steps. Include direct regression, a dense direct learner, simpler physical and statistical baselines, frozen deletion, misassigned responses, state exchange and protein removal.
+
+The primary score is component-balanced RMSE on d1 using the measured budget. Also score hidden and partial budgets, intermediate and endpoint error, and distance to the wild-type reference. The decision is which tenth of the finite panel to prioritize for a retrospective assay screen by predicted d1. Regret is mean measured increment lost against the best same-size selection. Ties share capacity. Also report other budgets and recovery toward reference separately. There is no patient action or recommended regimen.
+
+Require at least 5% lower primary RMSE and lower top-tenth regret than the equal-compute control and each direct learner on the strict external panel for a priority claim. Report paired component bootstrap intervals, variation by seed, negative controls and predictive coverage. A general functional claim also needs agreement in a second biological system with measured decisions. These thresholds govern interpretation within this study and do not define statistical significance. The three RNA study decisions remain separate.
